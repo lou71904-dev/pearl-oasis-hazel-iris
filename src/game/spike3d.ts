@@ -211,11 +211,11 @@ const SHIP_URL = "/sprites/ship-dogelon.png";
 const PLAYER_SHIP_DEFAULT = { rocket: "/glb/ship-dogelon-rocket.glb?v=cockpit7", v3: "/glb/ship-dogelon-rocket-v3.glb?v=1", old: "/glb/ship-dogelon-rocket-old.glb?v=1", bikeA: "/glb/ship-dogelon.glb?v=r2", png: SHIP_URL } as const; // [drive-feel meshy] r3 = Meshy hero; v3/old hangar picks
 
 /** Drive Feel v1 on Pass A tick (world units along curve). Pace: 38 → 42 m/s. */
-const MAX_SPEED = 42;
+const MAX_SPEED = 52;
 const ACCEL = 24;
-const BRAKE = 28;
+const BRAKE = 38;
 const REVERSE_MAX = 8;
-const COAST_DRAG = 5;
+const COAST_DRAG = 7;
 const STEER_RATE = 4.6;
 const LATERAL_MAX = 1.08;
 /** Drive Feel step: effective steering limit (hard clamp). Was LATERAL_MAX·1.12 ≈ ±1.21, now past the ~2.03 road edge. */
@@ -233,13 +233,13 @@ const BUMP_DECAY = 9.5;
 const BUMP_COOLDOWN = 0.32;
 const BUMP_SPEED_MUL = 0.86;
 const BUMP_LAT_MUL = 0.78;
-const CAM_BACK = 7.2;
-const CAM_HEIGHT = 3.15;
+const CAM_BACK = 5.7;
+const CAM_HEIGHT = 2.75;
 const CAM_LOOK = 5.5;
 const CAM_LOOK_Y = 1.25; // [drive-feel meshy] was 1.1; Meshy hero top ≈1.25 m world
 const CAM_FOLLOW = 20;
 const CAM_BOOST_FOLLOW = 16;
-const CAM_FOV = 70;
+const CAM_FOV = 66;
 const CAM_BOOST_FOV = 73; // legacy rail only; free-drive uses CAM_BOOST_FOV_KICK
 const BANK_LAT = 0.18;
 const BANK_STEER = 0.06;
@@ -2556,7 +2556,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     drift: false,
   };
   // [drive-feel autodrift] begin — keys.drift = manual (Shift / ⚡ pad) OR the auto-drift hold. Writers set the manual part only.
-  const AUTO_DRIFT_HOLD_S = 0.35; // full steer held this long (s) …
+  const AUTO_DRIFT_HOLD_S = 0.2; // full steer held this long (s) …
   const AUTO_DRIFT_MIN_V = 12; // … at ≥ this speed (m/s) while accelerating
   const AUTO_DRIFT_RELEASE_S = 0.1; // opposite steer longer than this releases (neutral releases at once)
   const autoDrift = {
@@ -2566,7 +2566,9 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
         const q = new URLSearchParams(window.location.search).get("autoDrift");
         if (q === "1") return true;
         if (q === "0") return false;
-        return window.localStorage.getItem("drr-auto-drift") === "1";
+        // Phones have no drift or brake button, so a hard slide has to be able to drift.
+        const saved = window.localStorage.getItem("drr-auto-drift");
+        return saved === null ? isPhoneDevice() : saved === "1";
       } catch {
         return false;
       }
@@ -2586,6 +2588,8 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
   // Desktop keys use the same clock ramp as hold-side touch: 0→0.55 in 80 ms, then to 1.0 over 140 ms.
   // Release sheds 0.82 of full lock in 90 ms. A side change eases through 0 in 70 ms.
   let keyAxis = 0;
+  let yawNow = 0;
+  let camRoll = 0;
   let keySign: -1 | 0 | 1 = 0;
   let keyMode: "hold" | "cross" | "release" = "release";
   let keyRampAt = 0;
@@ -4079,9 +4083,9 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     const HARD = 0.85;
     const KEEP = 0.5;
     const analogPhone = steerAxis !== null && Number.isFinite(steerAxis) && !legacyLateral && !fd.driftActive;
-    const keySteer = steerAxis === null && !legacyLateral && !fd.driftActive && keys.left !== keys.right;
-    const engaged = (fingerDown && analogPhone) || keySteer;
-    const turning = engaged && !fd.airborne && fd.steerLockT <= 0 && Math.abs(speed) >= 12 && (keys.accel || keySteer);
+    // Keyboards drift with Shift. Plain steering used to charge a turbo and drag the speed down in every bend.
+    const engaged = fingerDown && analogPhone;
+    const turning = engaged && !fd.airborne && fd.steerLockT <= 0 && Math.abs(speed) >= 12 && keys.accel;
     const onAsphalt = fd.zone === "road";
     let dirtKill = false;
     if (turnCharging && !engaged) {
@@ -4206,6 +4210,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
         const prevH = fd.heading;
         fd.heading = wrapPi(psiV - fd.driftDir * fd.driftSlipMag);
         fd.yawRate = dt > 0 ? -wrapPi(fd.heading - prevH) / dt : 0;
+        yawNow = THREE.MathUtils.clamp(fd.yawRate, -1.6, 1.6);
         fd.vx = Math.sin(psiV) * speed;
         fd.vz = Math.cos(psiV) * speed;
         nX = Math.sin(fd.heading);
@@ -4224,6 +4229,10 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
         // G7 / G1: little steering in the air (costs speed); ~none during the drift hop.
         if (fd.airborne) { fd.yawRate *= K.AIR_STEER_MUL; speed -= K.AIR_STEER_DRAG * Math.abs(fd.steerSm) * dt; }
         else if (fd.hopT >= 0) fd.yawRate *= K.HOP_STEER_MUL;
+        // Turn rate builds and settles instead of snapping.
+        const settling = Math.abs(fd.yawRate) < Math.abs(yawNow) || fd.yawRate * yawNow < 0;
+        yawNow += (fd.yawRate - yawNow) * (1 - Math.exp(-dt / (settling ? K.YAW_EASE_OUT_S : K.YAW_EASE_IN_S)));
+        fd.yawRate = yawNow;
         fd.heading = wrapPi(fd.heading - fd.yawRate * dt);
         nX = Math.sin(fd.heading);
         nZ = Math.cos(fd.heading);
@@ -4234,7 +4243,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
         if (boosting && fd.knockT <= 0 && fd.lowGripT <= 0) gripTarget = K.GRIP_RATE * 1.15;
         if (turnCharging && !fd.airborne && fd.hopT < 0 && fd.knockT <= 0 && fd.lowGripT <= 0) {
           if (boosting) gripTarget = K.GRIP_RATE * 1.15;
-          else if (analogSteer) gripTarget = 16;
+          else if (analogSteer) gripTarget = 9;
         }
         // Europa ice and the other pack grip zones. Lateral only. Tiers stay put.
         const gMul = packMech.gripNow(tParam, lateral);
@@ -4253,7 +4262,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
         fd.slip = Math.atan2(-(nX * fd.vz - nZ * fd.vx) * sgn, (nX * fd.vx + nZ * fd.vz) * sgn);
         // Phone slide: hold the tail at one angle. An uncapped slide ran past 40° and kicked sideways.
         if (analogSteer && !drifting) {
-          const maxSlip = THREE.MathUtils.degToRad(turnCharging ? (boosting ? 4 : 6) : 3);
+          const maxSlip = THREE.MathUtils.degToRad(turnCharging ? (boosting ? 7 : 10) : 7);
           if (Math.abs(fd.slip) > maxSlip && vMag > 0.5) {
             const velA = Math.atan2(fd.vx, fd.vz);
             const aim = wrapPi(fd.heading + Math.sign(fd.slip) * maxSlip);
@@ -4771,7 +4780,10 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       fd.camYaw = wrapPi(fd.camYaw + wrapPi(camGoal - fd.camYaw) * (1 - Math.exp(-K.CAM_YAW_FOLLOW * dt)));
       const cfx = Math.sin(fd.camYaw);
       const cfz = Math.cos(fd.camYaw);
-      camPos.copy(shipGroup.position).add(tmp.set(-cfx * CAM_BACK, CAM_HEIGHT, -cfz * CAM_BACK));
+      // Falls back a little with speed, further under boost, and sinks for a moment on landing.
+      const back = CAM_BACK + 0.9 * Math.min(1, Math.abs(speed) / MAX_SPEED) + 0.9 * fd.fovBoost;
+      const dip = fd.sinceLand < 0.3 && fd.airT > 0.2 ? 0.5 * Math.sin((fd.sinceLand / 0.3) * Math.PI) : 0;
+      camPos.copy(shipGroup.position).add(tmp.set(-cfx * back, CAM_HEIGHT - dip, -cfz * back));
       camPos.addScaledVector(right, -Math.sign(lateral || 1) * bumpAmt * 0.85);
       camTarget.copy(shipGroup.position).add(tmp.set(cfx * CAM_LOOK, CAM_LOOK_Y, cfz * CAM_LOOK));
       camPosSmooth.lerp(camPos, camLerp);
@@ -4811,6 +4823,8 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     if (!debugHoldCam) {
       camera.position.copy(camPosSmooth);
       camera.lookAt(camLookSmooth);
+      camRoll += (-fd.yawRate * FREE_DRIVE_KNOBS.CAM_ROLL * Math.min(1, Math.abs(speed) / 30) - camRoll) * (1 - Math.exp(-5 * dt));
+      camera.rotateZ(camRoll);
       applyFeel(dt);
     }
     decorHandle?.tick?.(camera.position);
@@ -4821,7 +4835,8 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       const KF = FREE_DRIVE_KNOBS;
       const goal = boosting ? 1 : 0;
       fd.fovBoost += (goal - fd.fovBoost) * (1 - Math.exp(-(goal > fd.fovBoost ? KF.CAM_FOV_RATE_UP : KF.CAM_FOV_RATE_DOWN) * dt));
-      nextFov = Math.round((CAM_FOV + KF.CAM_BOOST_FOV_KICK * fd.fovBoost) * 100) / 100;
+      const pace = Math.min(1, Math.abs(speed) / MAX_SPEED);
+      nextFov = Math.round((CAM_FOV + KF.CAM_SPEED_FOV * pace * pace + KF.CAM_BOOST_FOV_KICK * fd.fovBoost) * 10) / 10;
     }
     if (nextFov !== lastFov) {
       lastFov = nextFov;
@@ -4943,6 +4958,121 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
           badge: boosting ? boostBadge.textContent || "" : "",
           mtEvents: events,
         };
+      },
+      /** Drives by itself without drawing and reports what went wrong. mode "keys" steers on/off, "touch" uses the analog axis. */
+      autoDrive: (o: { laps?: number; mode?: "keys" | "touch"; skill?: "flat" | "brake" | "drift"; trace?: number; maxS?: number; look?: number }) => {
+        debugStepping = true;
+        simNow = Math.max(simNow, lastTs, performance.now());
+        const dtMs = 1000 / 60;
+        const want = o.laps ?? 1;
+        const from = spikeTrack.lap.lapsCompleted;
+        const issues: { what: string; t: number; v: number }[] = [];
+        const note = (what: string, v: number) => {
+          const last = issues[issues.length - 1];
+          if (last && last.what === what && Math.abs(last.t - tParam) < 0.006) {
+            if (Math.abs(v) > Math.abs(last.v)) last.v = +v.toFixed(3);
+          } else if (issues.length < 400) issues.push({ what, t: +tParam.toFixed(4), v: +v.toFixed(3) });
+        };
+        const q = new THREE.Vector3();
+        const look = new THREE.Vector3();
+        const prevLook = new THREE.Vector3();
+        let prevTurn = 0;
+        let prevPitch = 0;
+        let n = 0;
+        let offS = 0;
+        let airS = 0;
+        let speedSum = 0;
+        let hits = fd.wallHits;
+        let falls = 0;
+        let wasT = tParam;
+        let prevY = shipGroup.position.y;
+        let prevVy = 0;
+        let camJolt = 0;
+        let botDrift = 0;
+        const log: (number | string)[][] = [];
+        let topV = 0;
+        let brakeS = 0;
+        let driftS = 0;
+        const seenRespawn = () => (spikeTrack.lastRespawn ? JSON.stringify(spikeTrack.lastRespawn) : "");
+        let lastResp = seenRespawn();
+        keys.accel = true;
+        debugInput = { accel: true };
+        for (; n < (o.maxS ?? 150) * 60 && spikeTrack.lap.lapsCompleted < from + want; n++) {
+          const heading = (m: number) => tangentHeading((tParam + m / trackLength) % 1);
+          /** Radius of the road m metres ahead. */
+          const radius = (m: number) => 14 / Math.max(1e-4, Math.abs(wrapPi(heading(m + 7) - heading(m - 7))));
+          const ahead = Math.max(9, Math.abs(speed) * (o.look ?? 0.42));
+          trackCurve.getPointAt((tParam + ahead / trackLength) % 1, q);
+          const err = wrapPi(Math.atan2(q.x - fd.px, q.z - fd.pz) - (fd.driftActive ? Math.atan2(fd.vx, fd.vz) : fd.heading));
+          const steer = THREE.MathUtils.clamp(-err * 4, -1, 1);
+          let brake = false;
+          let drift = false;
+          if (o.skill === "brake" || o.skill === "drift") {
+            const grip = (m: number) => {
+              const R = radius(m);
+              let v = MAX_SPEED * 1.3;
+              while (v > 14 && v / freeYawMax(v) > R * 1.12) v -= 1;
+              return Math.sqrt(v * v + 2 * 30 * Math.max(0, m - 4));
+            };
+            let limit = 99;
+            for (let m = 6; m < 70; m += 5) limit = Math.min(limit, grip(m));
+            if (o.skill === "drift") {
+              const near = Math.min(radius(8), radius(18));
+              if (!botDrift && limit < speed - 2 && near < 60 && Math.abs(steer) > 0.2) botDrift = Math.sign(steer);
+              else if (botDrift && Math.min(radius(6), radius(16)) > 80) botDrift = 0;
+              drift = botDrift !== 0;
+              if (drift) limit = 99;
+            }
+            brake = speed > limit;
+            if (brake) brakeS += 1 / 60;
+            if (fd.driftActive) driftS += 1 / 60;
+          }
+          if (o.mode === "touch") {
+            steerAxis = steer;
+            fingerDown = true;
+          } else {
+            steerAxis = null;
+            const lock = drift && !fd.driftActive;
+            debugInput = { accel: !brake, brake, drift, left: lock ? botDrift < 0 : steer < -0.16, right: lock ? botDrift > 0 : steer > 0.16 };
+            Object.assign(keys, { left: false, right: false }, debugInput);
+          }
+          simNow += dtMs;
+          simStep(dtMs / 1000, simNow, false);
+          speedSum += Math.abs(speed);
+          topV = Math.max(topV, speed);
+          if (fd.offDist > 0) offS += 1 / 60;
+          if (o.trace && n % 12 === 0 && log.length < o.trace) log.push([+(n / 60).toFixed(1), +tParam.toFixed(4), +speed.toFixed(1), +lateral.toFixed(1), +steer.toFixed(2), +fd.steerSm.toFixed(2), +(wrapPi(fd.heading - tangentHeading(tParam)) * 57.3).toFixed(0), +fd.yawRate.toFixed(2), turnCharging ? 1 : 0, fd.driftActive ? 1 : 0, fd.zone]);
+          if (fd.airborne) airS += 1 / 60;
+          if (fd.wallHits !== hits) { note("wall", fd.lastWall?.angleDeg ?? 0); hits = fd.wallHits; }
+          const resp = seenRespawn();
+          if (resp !== lastResp) { note("respawn", 1); lastResp = resp; falls++; }
+          let dT = Math.abs(tParam - wasT);
+          if (dT > 0.5) dT = 1 - dT;
+          if (dT * trackLength > 3) note("jump-along-track m", dT * trackLength);
+          wasT = tParam;
+          const vy = (shipGroup.position.y - prevY) * 60;
+          if (!fd.airborne && n > 5 && Math.abs(vy - prevVy) > 3.2) note("road-kick m/s", vy - prevVy);
+          prevVy = vy;
+          prevY = shipGroup.position.y;
+          camera.getWorldDirection(look);
+          if (n > 5) {
+            const turn = Math.atan2(look.x, look.z) - Math.atan2(prevLook.x, prevLook.z);
+            const pitch = look.y - prevLook.y;
+            const jolt = Math.hypot(wrapPi(turn) - prevTurn, pitch - prevPitch) * 57.3;
+            camJolt = Math.max(camJolt, jolt);
+            if (jolt > 1.6) note("camera-jolt deg", jolt);
+            prevTurn = wrapPi(turn);
+            prevPitch = pitch;
+          }
+          prevLook.copy(look);
+          if (!Number.isFinite(speed + tParam + shipGroup.position.y)) { note("NaN", 1); break; }
+        }
+        debugInput = null;
+        steerAxis = null;
+        for (const k of inputKeys) keys[k] = false;
+        const count: Record<string, number> = {};
+        for (const i of issues) count[i.what] = (count[i.what] ?? 0) + 1;
+        return { seconds: +(n / 60).toFixed(1), lapM: Math.round(trackLength), avg: +(speedSum / n).toFixed(1), done: spikeTrack.lap.lapsCompleted - from, state: spikeTrack.lap.raceState, brakeS: +brakeS.toFixed(1), driftS: +driftS.toFixed(1), top: +topV.toFixed(0), offS: +offS.toFixed(1), airS: +airS.toFixed(1), falls, missed: spikeTrack.lap.invalidLaps, camJolt: +camJolt.toFixed(1), log, count, issues };
       },
       /** Like stepFixed but returns one sample per fixed step (renders once at the end). */
       traceFixed: (ms: number, dtMs = 16.667) => {

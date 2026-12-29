@@ -304,14 +304,18 @@ export const FREE_DRIVE_KNOBS = {
   /** Yaw authority at full lock (rad/s) vs |speed|: 0 at rest, peak at YAW_PEAK_V, YAW_TOP at YAW_TOP_V. */
   /** Full lock turns tighter than the old 38 m/s cruise, so the faster ship still places. */
   YAW_ZERO_V: 3,
-  YAW_PEAK: 1.72,
+  YAW_PEAK: 1.7,
   YAW_PEAK_V: 16,
-  YAW_TOP: 1.62,
-  YAW_TOP_V: 42,
+  /** At top speed the grip line is about a 56 m radius. Anything tighter wants a drift or the brakes. */
+  YAW_TOP: 0.93,
+  YAW_TOP_V: 52,
   /** Above YAW_TOP_V (boost): yaw × (YAW_TOP_V / v)^YAW_FAST_EXP. */
   YAW_FAST_EXP: 0.35,
-  /** Planar velocity catches the nose fast. Steady slip at 26 m/s full lock is about 1.4°, not a slide. */
-  GRIP_RATE: 33,
+  /** How fast the ship's travel follows its nose. Low enough to feel its weight: about 5° of slip in a fast bend. */
+  GRIP_RATE: 11.5,
+  /** The nose has inertia: seconds to reach the asked turn rate, and to come back from it. */
+  YAW_EASE_IN_S: 0.085,
+  YAW_EASE_OUT_S: 0.05,
   /** While drifting (vel lags the nose → real slip angle). */
   DRIFT_GRIP_RATE: 3.2,
   /** Drift yaw (rad/s): driftDir·BASE + steer·TRIM (steer-in tighter, steer-out wider). */
@@ -333,7 +337,7 @@ export const FREE_DRIVE_KNOBS = {
   DRIFT_HARD_FROM: 0.75,
   DRIFT_HARD_CHARGE_BONUS: 0.5,
   /** G4 acceleration (no boost): a(v) = ACCEL_A0·√(1 − v/top). 0→42 m/s in ≈ 2·42/A0 s. */
-  ACCEL_A0: 48,
+  ACCEL_A0: 46,
   ACCEL_FLOOR: 4,
   /** Tiny speed loss while the nose and the path disagree. Kept small so a held turn does not hook tighter as you slow. */
   SCRUB: 0.08,
@@ -377,7 +381,8 @@ export const FREE_DRIVE_KNOBS = {
   BANK_GRIP: 0.35,
   /** Chase cam looks along the nose. Drift adds a small lean toward the slide so the cam does not swing. */
   CAM_VEL_BLEND: 0,
-  CAM_BOOST_FOV_KICK: 4, // was 10 — a +10° kick made boost feel like a loss of control
+  CAM_SPEED_FOV: 10, // the view opens with speed, so going fast looks fast
+  CAM_BOOST_FOV_KICK: 7,
   CAM_FOV_RATE_UP: 4, // was 6; softer kick-in
   CAM_FOV_RATE_DOWN: 2.5,
   CAM_GROUND_MARGIN: 1.0,
@@ -398,12 +403,14 @@ export const FREE_DRIVE_KNOBS = {
   /** Rival contact (R2): grip drops to DRIFT_GRIP_RATE for this long after a contact hit, so a shove slides. */
   HIT_LOW_GRIP_S: 0.08,
   /** Visual hull roll (rad) per m/s² of lateral acceleration. Small, so the hull does not bob with every steer. */
-  ROLL_PER_ACC: 0.0035,
+  ROLL_PER_ACC: 0.0062,
   /** Projection guard: hinted trackEdgeInfo window (lap fraction). */
   PROJECT_MAX_DT: 0.02,
-  /** Chase yaw catches the nose in about two frames. Drift lean stays small. */
-  CAM_YAW_FOLLOW: 20,
-  CAM_DRIFT_VEL_BLEND: 0.12,
+  /** The camera trails the nose a little, so you see the ship turn into the corner. */
+  CAM_YAW_FOLLOW: 8.5,
+  CAM_DRIFT_VEL_BLEND: 0.55,
+  /** Camera tilt per rad/s of turn. */
+  CAM_ROLL: 0.05,
   /** Camera kept this far inside the wall line (m). */
   CAM_WALL_MARGIN: 0.4,
 } as const;

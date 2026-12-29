@@ -6,6 +6,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import type { PackThemeId } from "./spikePackCourses";
 import { groundFieldFor } from "./spikeGround";
+import { trackLift } from "./spikeReshape";
 import type { GlbPayload } from "./spikeGlbWorker";
 import { halfWidthAtOf } from "./spikeCourses";
 import { gridTailM } from "./spikeRivals";
@@ -1266,6 +1267,7 @@ export function loadRacerBoard(
             root.rotation.set(0, job.yaw, 0);
             root.scale.setScalar(job.scale);
             settleStartPiece(root, curve, theme, file);
+            pullOffRoad(root, curve); // the road has moved since these were placed
             prep(root);
             group.add(root);
             roots.push(root);
@@ -1289,7 +1291,7 @@ export function loadRacerBoard(
 
   /** Feet are the GLB origin. New packs already sit on the ground; older packs still plant on the terrain mesh. */
   const plantY = (x: number, z: number, authored: number) => {
-    if (authoredFeet || !field) return authored;
+    if (authoredFeet || !field) return authored + trackLift(theme, x, z);
     const gy = field.heightAt(x, z);
     return gy > -40 ? gy : authored;
   };

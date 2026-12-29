@@ -9,6 +9,7 @@ import io from "./tracks/io.json";
 import station from "./tracks/station.json";
 import europa from "./tracks/europa.json";
 import starbridge from "./tracks/starbridge.json";
+import { reshapePack } from "./spikeReshape";
 import valles from "./tracks/valles.json";
 import tranquility from "./tracks/tranquility.json";
 import ceres from "./tracks/ceres.json";
@@ -113,24 +114,12 @@ const lerpArr = (arr: number[], t: number) => {
   return arr[i]! + (arr[j]! - arr[i]!) * f;
 };
 
-/** Metres along the lap where the driven line clips the shoulder. Extra half-width, metres. */
-const GRAZE: Partial<Record<PackThemeId, [number, number, number][]>> = {
-  io: [[500, 640, 5], [1450, 1600, 5]],
-  tranquility: [[230, 360, 4], [800, 1050, 4], [1650, 1960, 4]],
-  station: [[160, 400, 4], [460, 920, 5], [1280, 1460, 5]],
-  hyperlane: [[1820, 2140, 8]],
-  horizon: [[1450, 1660, 8], [2030, 2120, 5]],
-  saturn: [[180, 280, 4], [1480, 1760, 5], [1940, 2280, 5]],
-  comet: [[280, 360, 4], [1220, 1320, 6], [2160, 2260, 5]],
-};
-
 export function courseFromPack(id: PackThemeId): THREE.CatmullRomCurve3 {
-  const pack = PACKS[id];
+  const pack = reshapePack(id, PACKS[id]);
   const pts = pack.points.map((p) => new THREE.Vector3(p[0], p[1], p[2]));
   const curve = new THREE.CatmullRomCurve3(pts, true, "catmullrom", 0);
   curve.arcLengthDivisions = Math.max(400, Math.round((pack.meta.lapM || 800) / 0.25));
-  // Tight corners (radius under 42 m) get extra asphalt so a 38 m/s line
-  // stays inside the wall. Speed, grip and drift are unchanged.
+  // The tightest corners get a little extra asphalt to drift across.
   const RAD_N = 256;
   const cornerExtra = new Float32Array(RAD_N);
   const ra = new THREE.Vector3();
@@ -154,7 +143,7 @@ export function courseFromPack(id: PackThemeId): THREE.CatmullRomCurve3 {
     const bc = Math.hypot(bcx, bcy, bcz);
     const ac = Math.hypot(acx, acy, acz);
     const radius = area2 < 1e-3 ? 1e6 : (ab * bc * ac) / (2 * area2);
-    cornerExtra[i] = radius < 50 ? Math.min(10, (50 - radius) * 0.5) : 0;
+    cornerExtra[i] = radius < 45 ? Math.min(id === "station" ? 5 : 3, (45 - radius) * 0.2) : 0;
   }
   const rawExtra = cornerExtra.slice();
   for (let i = 0; i < RAD_N; i++) {
@@ -169,15 +158,7 @@ export function courseFromPack(id: PackThemeId): THREE.CatmullRomCurve3 {
     const i = Math.floor(x) % RAD_N;
     const f = x - Math.floor(x);
     const extra = cornerExtra[i]! + (cornerExtra[(i + 1) % RAD_N]! - cornerExtra[i]!) * f;
-    // Shoulder grazes: the racing line is tighter than the asphalt at these metres.
-    // Extra half-width only. Speed, jumps and the Vesta loop mesh are unchanged.
-    const sm = u * lapLen;
-    let graze = 0;
-    const spans = GRAZE[id];
-    if (spans) {
-      for (const [a, b, e] of spans) if (sm >= a && sm <= b) graze = Math.max(graze, e);
-    }
-    return lerpArr(pack.widths, t) * 0.5 + extra + graze;
+    return lerpArr(pack.widths, t) * 0.5 + extra;
   };
   const bankAt = (t: number) => (lerpArr(pack.banks, t) * Math.PI) / 180;
   const surf = makeSurfaceApi(curve, bankAt, hwAt);
