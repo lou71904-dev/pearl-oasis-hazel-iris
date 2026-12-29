@@ -38,7 +38,7 @@ import { createSpeedFx } from "./spikeSpeedFx";
 import { createOffroad } from "./spikeOffroad";
 import { buildCourseDecor, type CourseDecor } from "./spikeDecor3d";
 import { buildPackDecor } from "./spikePackDecor";
-import { startZoneMoves, loadSlimGlb, capTexture, isPhoneDevice, releaseBoardGpu, boardCityUrl } from "./spikeRacerBoards";
+import { startZoneMoves, loadSlimGlb, capTexture, isPhoneDevice, releaseBoardGpu, boardLandmarksUrl } from "./spikeRacerBoards";
 import { createWorldLook, WORLDS, type WorldLook } from "./spikeWorlds";
 import { onCoinsDropped } from "./spikeItems"; // Arcade HUD final: coin count = pickups − dropped
 import { coinTargetFor, createSpikeRace, type SpikeRace } from "./spikeRace"; // Arcade HUD final: mode rules + results
@@ -3184,7 +3184,9 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
         softwareGL,
         center: { x: courseCenter.x, z: courseCenter.z },
         radius: courseSpan * 0.75 + 80,
-        cityUrl: boardCityUrl(currentTheme),
+        landmarksUrl: boardLandmarksUrl(currentTheme),
+        halfWidthAt: (t: number) => roadW.at(t),
+        seed: 11 + THEME_ORDER.indexOf(currentTheme),
       })
     : null;
   // The chase camera is as high as the START banner. Drop the overhead parts while it passes through.
@@ -5209,6 +5211,16 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
         return { n: out.length, worst: out.slice(0, 24) };
       },
       /** Loaded city/prop pieces: gap of the feet to the surface under them, and any footprint on the asphalt. */
+      pickAt: (nx: number, ny: number) => {
+        const ray = new THREE.Raycaster();
+        ray.setFromCamera(new THREE.Vector2(nx, ny), camera);
+        return ray.intersectObjects(scene.children, true).slice(0, 4).map((h) => {
+          const chain: string[] = [];
+          for (let o: THREE.Object3D | null = h.object; o; o = o.parent) chain.push(o.name || o.type);
+          return `${h.distance.toFixed(0)}m ${chain.join(" < ")}`;
+        });
+      },
+      cityStats: () => scene.getObjectByName("worldCity")?.userData.stats,
       cityAudit: () => {
         const pack = scene.getObjectByName("packDecor");
         const pieces = pack ? pack.children.filter((c) => c.userData.boardPiece) : [];

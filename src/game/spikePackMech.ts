@@ -184,6 +184,66 @@ export function mountPackMech(curve: THREE.Curve<THREE.Vector3>, scene: THREE.Sc
   const rndLane = new Map<string, () => number>();
   for (const lane of lanes) rndLane.set(lane.id, mulberry32(lane.seed >>> 0));
   let trafficInited = false;
+  // Traffic bodies: a pointed shuttle, or a tug pulling round tanks. Nose toward +Z, sized to the lane's hit box.
+  const darkMat = new THREE.MeshStandardMaterial({ color: 0x0c1118, roughness: 0.12, metalness: 0.7 });
+  const tailMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(3, 0.35, 0.12) });
+  const headMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 2.6, 3) });
+  const partCache = new Map<string, THREE.BufferGeometry>();
+  /** Rounded body: power < 1 squares it off a little, `nose` narrows the front. */
+  const pod = (w: number, h: number, l: number, power: number, nose: number) => {
+    const key = [w, h, l, power, nose].join("|");
+    const hit = partCache.get(key);
+    if (hit) return hit;
+    const g = new THREE.SphereGeometry(1, 28, 18);
+    const at = g.getAttribute("position") as THREE.BufferAttribute;
+    const bend = (v: number) => Math.sign(v) * Math.abs(v) ** power;
+    for (let i = 0; i < at.count; i++) {
+      const z = bend(at.getZ(i));
+      const slim = 1 - nose * Math.max(0, z) ** 1.6;
+      at.setXYZ(i, bend(at.getX(i)) * (w / 2) * slim, bend(at.getY(i)) * (h / 2) * (1 - nose * 0.7 * Math.max(0, z) ** 1.6), z * (l / 2));
+    }
+    g.computeVertexNormals();
+    partCache.set(key, g);
+    return g;
+  };
+  const trafficShip = (shuttle: boolean, w: number, l: number, paint: THREE.Material) => {
+    const part = (g: THREE.BufferGeometry, m: THREE.Material, x: number, y: number, z: number) => {
+      const c = new THREE.Mesh(g, m);
+      c.position.set(x, y, z);
+      return c;
+    };
+    if (shuttle) {
+      const body = new THREE.Mesh(pod(w * 0.78, 1.5, l, 0.72, 0.62), paint);
+      body.add(part(pod(w * 0.5, 0.8, l * 0.42, 0.85, 0.5), darkMat, 0, 0.55, l * 0.12));
+      for (const side of [-1, 1]) {
+        body.add(part(pod(w * 0.24, 0.6, l * 0.62, 0.8, 0.45), paint, side * w * 0.38, -0.25, -l * 0.16));
+        body.add(part(pod(w * 0.14, 0.34, 0.3, 1, 0), tailMat, side * w * 0.38, -0.25, -l * 0.47));
+        body.add(part(pod(w * 0.1, 0.12, 0.4, 1, 0), headMat, side * w * 0.17, -0.1, l * 0.4));
+      }
+      return body;
+    }
+    const cab = l * 0.26;
+    const body = new THREE.Mesh(pod(w * 0.5, 0.36, l * 0.96, 0.6, 0), darkMat);
+    body.add(part(pod(w * 0.86, 1.7, cab, 0.7, 0.42), paint, 0, 0.25, l / 2 - cab / 2));
+    // Wraparound windshield, a light bar under it, headlights and cab roof beacons.
+    body.add(part(pod(w * 0.74, 0.72, cab * 0.86, 0.72, 0.3), darkMat, 0, 0.66, l / 2 - cab * 0.4));
+    body.add(part(pod(w * 0.5, 0.09, cab * 0.2, 0.7, 0), headMat, 0, 0.16, l / 2 - cab * 0.12));
+    for (const side of [-1, 1]) {
+      body.add(part(pod(w * 0.13, 0.2, 0.36, 0.9, 0), headMat, side * w * 0.2, -0.16, l / 2 - cab * 0.1));
+      body.add(part(pod(w * 0.1, 1.1, cab * 0.5, 0.7, 0.2), darkMat, side * w * 0.42, 0.1, l / 2 - cab * 0.75));
+      body.add(part(pod(0.16, 0.12, 0.3, 1, 0), tailMat, side * w * 0.22, 1.12, l / 2 - cab * 0.7));
+    }
+    const tanks = Math.max(2, Math.round((l - cab) / 3.4));
+    const each = (l - cab) / tanks;
+    for (let i = 0; i < tanks; i++) {
+      const z = -l / 2 + each * (i + 0.5);
+      body.add(part(pod(w * 0.92, 1.75, each * 0.95, 0.62, 0), paint, 0, 0.3, z));
+      body.add(part(pod(w * 0.95, 1.81, each * 0.16, 0.8, 0), darkMat, 0, 0.3, z));
+      for (const side of [-1, 1]) body.add(part(pod(0.1, 0.1, each * 0.6, 1, 0), headMat, side * w * 0.46, 0.3, z));
+    }
+    for (const side of [-1, 1]) body.add(part(pod(w * 0.16, 0.3, 0.3, 1, 0), tailMat, side * w * 0.3, 0.2, -l / 2));
+    return body;
+  };
   const haulerMat = new THREE.MeshStandardMaterial({ color: 0xc9842a, roughness: 0.45, metalness: 0.35 });
   const shuttleMat = new THREE.MeshStandardMaterial({ color: 0x4aa0ff, roughness: 0.4, metalness: 0.4 });
 
@@ -491,7 +551,7 @@ export function mountPackMech(curve: THREE.Curve<THREE.Vector3>, scene: THREE.Sc
         const span = lane.t1 * lapM - 20 - a;
         for (let i = 0; i < lane.count; i++) {
           let s = a + ((i + 0.2 + 0.6 * rnd()) / lane.count) * span;
-          const mesh = new THREE.Mesh(new THREE.BoxGeometry(lane.widthM, 1.6, lane.lenM), lane.kind === "shuttle" ? shuttleMat : haulerMat);
+          const mesh = trafficShip(lane.kind === "shuttle", lane.widthM, lane.lenM, lane.kind === "shuttle" ? shuttleMat : haulerMat);
           group.add(mesh);
           vehs.push({ lane, s, fade: 1, mesh, alive: true });
         }
@@ -732,7 +792,11 @@ export function mountPackMech(curve: THREE.Curve<THREE.Vector3>, scene: THREE.Sc
       wells: wells.length,
       sample: vehs.slice(0, 6).map((v) => ({ kind: v.lane.kind, lat: v.lane.lat, s: Math.round(v.s) })),
     }),
-    dispose() { scene.remove(group); },
+    dispose() {
+      scene.remove(group);
+      for (const g of partCache.values()) g.dispose();
+      for (const m of [darkMat, tailMat, headMat]) m.dispose();
+    },
   };
   void origPush;
   void pendingHits;

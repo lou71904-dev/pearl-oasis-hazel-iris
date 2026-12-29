@@ -18,8 +18,9 @@ import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
 import { groundFieldFor } from "./spikeGround";
 import { buildSky, type SkySpec } from "./spikeSkies";
+import { buildCity, CITY_FRAG_HEAD, CITY_SURFACE, CITY_VERT, CITY_VERT_HEAD, type CityStyle, type Keepout } from "./spikeCity";
 
-type Kind = "sand" | "verge" | "cliff" | "rock" | "road" | "built" | "trim" | "ship";
+type Kind = "sand" | "verge" | "cliff" | "rock" | "road" | "built" | "trim" | "ship" | "city";
 type LitMaterial = THREE.MeshLambertMaterial | THREE.MeshPhongMaterial | THREE.MeshStandardMaterial;
 
 export type WorldLook = {
@@ -32,6 +33,7 @@ export type WorldLook = {
 type RGB = [number, number, number];
 
 export type World = {
+  city: CityStyle;
   /** Omit for Mars, which has its own live dust sky. */
   sky?: SkySpec;
   sun: RGB;
@@ -83,6 +85,7 @@ export type World = {
 };
 
 const MARS: World = {
+  city: { tall: ["bulge", "needle", "rocket", "tiers", "mast"], low: ["dome", "dome", "vaults", "pods", "tanks"], height: 0.62, density: 0.8, glass: [0.1, 0.075, 0.06], metal: [0.5, 0.43, 0.38], warm: [1, 0.62, 0.3], cool: [0.75, 0.88, 1], stripA: [1, 0.36, 0.08], stripB: [1, 0.72, 0.28], lit: 0.3 },
   sun: [0.55, 0.36, -0.72], sunColor: [1, 0.8, 0.6], sunPower: 5,
   hemiSky: [0.95, 0.72, 0.56], hemiGround: [0.5, 0.25, 0.14], hemiPower: 1.5,
   exposure: 1.05, reflections: 0.55, bloom: 0.32,
@@ -113,6 +116,7 @@ export const WORLDS: Partial<Record<string, World>> = {
   // Orbital ring: metal decks under hard sunlight with Earth filling the view.
   station: {
     ...VACUUM,
+    city: { tall: ["needle", "tiers", "rocket", "mast", "bulge"], low: ["pods", "pods", "tanks", "dome", "arena"], height: 0.8, density: 0.75, glass: [0.06, 0.1, 0.14], metal: [0.5, 0.53, 0.57], warm: [1, 0.86, 0.66], cool: [0.45, 0.85, 1], stripA: [0.08, 0.72, 0.95], stripB: [0.9, 0.95, 1], lit: 0.45 },
     sky: {
       top: [0.002, 0.003, 0.006], horizon: [0.004, 0.008, 0.016], floor: [0.006, 0.009, 0.014], air: 0, stars: 3200, galaxy: 0.5, sunSize: 0.00006,
       planet: { dir: [-0.62, 0.3, 0.72], size: 0.42, kind: "earth", a: [0.012, 0.05, 0.13], b: [0.07, 0.11, 0.035], c: [0.26, 0.18, 0.09], air: [0.2, 0.46, 1] },
@@ -126,6 +130,7 @@ export const WORLDS: Partial<Record<string, World>> = {
   // Sulphur plains cracked over lava, Jupiter overhead.
   io: {
     ...VACUUM,
+    city: { tall: ["needle", "bulge", "rocket", "mast"], low: ["tanks", "tanks", "vaults", "dome", "pods"], height: 0.75, density: 0.75, glass: [0.12, 0.085, 0.04], metal: [0.36, 0.29, 0.2], warm: [1, 0.55, 0.16], cool: [1, 0.82, 0.45], stripA: [1, 0.42, 0.03], stripB: [1, 0.2, 0.03], lit: 0.45 },
     sky: {
       top: [0.004, 0.003, 0.004], horizon: [0.2, 0.075, 0.02], floor: [0.05, 0.018, 0.006], air: 0.55, stars: 1800, sunSize: 0.00004,
       planet: { dir: [0.3, 0.42, 0.85], size: 0.38, kind: "gas", a: [0.5, 0.33, 0.2], b: [0.72, 0.58, 0.42], c: [0.36, 0.15, 0.07], air: [0.5, 0.35, 0.22] },
@@ -141,6 +146,7 @@ export const WORLDS: Partial<Record<string, World>> = {
   // Blue ice laced with rust-red fractures under Jupiter and a green aurora.
   europa: {
     ...VACUUM,
+    city: { tall: ["crystal", "sails", "twist", "needle", "crystal"], low: ["dome", "arena", "pods", "vaults"], height: 0.95, density: 0.85, glass: [0.07, 0.16, 0.24], metal: [0.52, 0.62, 0.7], warm: [0.85, 0.94, 1], cool: [0.25, 0.6, 1], stripA: [0.06, 0.34, 1], stripB: [0.2, 0.85, 1], lit: 0.42 },
     sky: {
       top: [0.003, 0.007, 0.018], horizon: [0.05, 0.15, 0.21], floor: [0.03, 0.08, 0.11], air: 0.45, stars: 2600, galaxy: 0.35, sunSize: 0.00004,
       aurora: { low: [0.1, 1, 0.55], high: [0.14, 0.3, 0.85], amount: 0.95 },
@@ -157,6 +163,7 @@ export const WORLDS: Partial<Record<string, World>> = {
   // The Moon, with Earth over the domes.
   tranquility: {
     ...VACUUM,
+    city: { tall: ["bulge", "tiers", "needle", "twist"], low: ["dome", "dome", "arena", "vaults"], height: 0.85, density: 0.85, glass: [0.09, 0.08, 0.06], metal: [0.5, 0.46, 0.38], warm: [1, 0.78, 0.42], cool: [1, 0.93, 0.8], stripA: [1, 0.66, 0.1], stripB: [1, 0.85, 0.45], lit: 0.42 },
     sky: {
       top: [0.0015, 0.0015, 0.002], horizon: [0.002, 0.002, 0.003], floor: [0.05, 0.05, 0.05], air: 0, stars: 3400, galaxy: 0.55, sunSize: 0.00007,
       planet: { dir: [0.74, 0.42, 0.5], size: 0.11, kind: "earth", a: [0.012, 0.05, 0.13], b: [0.07, 0.11, 0.035], c: [0.26, 0.18, 0.09], air: [0.2, 0.46, 1] },
@@ -167,6 +174,7 @@ export const WORLDS: Partial<Record<string, World>> = {
   // Titan-like violet dusk on a ringed giant's moon.
   saturn: {
     ...VACUUM,
+    city: { tall: ["sails", "tiers", "twist", "arch", "needle"], low: ["arena", "dome", "pods"], height: 0.95, density: 0.85, glass: [0.08, 0.08, 0.15], metal: [0.46, 0.43, 0.52], warm: [1, 0.76, 0.55], cool: [0.5, 0.65, 1], stripA: [0.12, 0.36, 1], stripB: [0.85, 0.5, 1], lit: 0.45 },
     sky: {
       top: [0.012, 0.01, 0.026], horizon: [0.2, 0.135, 0.22], floor: [0.08, 0.058, 0.08], air: 0.7, stars: 2200, galaxy: 0.25, sunSize: 0.00004,
       planet: { dir: [0.62, 0.3, 0.72], size: 0.21, kind: "gas", a: [0.6, 0.45, 0.27], b: [0.82, 0.68, 0.46], c: [0.42, 0.29, 0.17], air: [0.6, 0.48, 0.34], rings: true },
@@ -182,6 +190,7 @@ export const WORLDS: Partial<Record<string, World>> = {
   // Night-side cargo highway: wet black deck, city light, violet nebula.
   hyperlane: {
     ...VACUUM,
+    city: { tall: ["twist", "sails", "tiers", "bulge", "twist"], low: ["arena", "tiers", "pods"], height: 1.35, density: 1.25, glass: [0.045, 0.06, 0.08], metal: [0.3, 0.33, 0.38], warm: [1, 0.8, 0.55], cool: [0.5, 1, 0.72], stripA: [0.05, 1, 0.32], stripB: [0.55, 0.3, 1], lit: 0.55 },
     sky: {
       top: [0.003, 0.003, 0.01], horizon: [0.02, 0.022, 0.06], floor: [0.006, 0.007, 0.018], air: 0.3, stars: 3000, galaxy: 0.3, sunSize: 0.00003,
       nebula: { a: [0.3, 0.06, 0.55], b: [0.03, 0.26, 0.42], amount: 0.7 },
@@ -196,6 +205,7 @@ export const WORLDS: Partial<Record<string, World>> = {
   // Obsidian shelf at the edge of a black hole, lit by its disc.
   horizon: {
     ...VACUUM,
+    city: { tall: ["crystal", "arch", "sails", "needle", "crystal"], low: ["arena", "dome", "pods"], height: 0.95, density: 0.8, glass: [0.08, 0.05, 0.1], metal: [0.3, 0.25, 0.32], warm: [1, 0.62, 0.36], cool: [0.75, 0.45, 1], stripA: [0.55, 0.16, 1], stripB: [0.1, 0.8, 0.8], lit: 0.45 },
     sky: {
       top: [0.002, 0.0015, 0.004], horizon: [0.05, 0.018, 0.012], floor: [0.014, 0.007, 0.008], air: 0.3, stars: 2800, galaxy: 0.35, sunSize: 0,
       nebula: { a: [0.3, 0.05, 0.22], b: [0.42, 0.12, 0.03], amount: 0.45 },
@@ -212,6 +222,7 @@ export const WORLDS: Partial<Record<string, World>> = {
   // Ribbon through deep space over a dark crystal platform, wrapped in aurora.
   starbridge: {
     ...VACUUM,
+    city: { tall: ["sails", "crystal", "twist", "arch", "needle"], low: ["arena", "pods", "dome"], height: 1.1, density: 0.95, glass: [0.05, 0.09, 0.14], metal: [0.4, 0.45, 0.55], warm: [0.8, 0.9, 1], cool: [0.35, 1, 0.92], stripA: [0.06, 0.85, 0.9], stripB: [0.62, 0.3, 1], lit: 0.5 },
     sky: {
       top: [0.003, 0.004, 0.012], horizon: [0.012, 0.03, 0.055], floor: [0.004, 0.008, 0.016], air: 0.25, stars: 3400, galaxy: 0.4, sunSize: 0.00003,
       nebula: { a: [0.22, 0.05, 0.5], b: [0.02, 0.36, 0.42], amount: 0.85 },
@@ -227,6 +238,7 @@ export const WORLDS: Partial<Record<string, World>> = {
   // Dark, cratered dwarf planet with bright salt.
   ceres: {
     ...VACUUM,
+    city: { tall: ["needle", "rocket", "mast", "tiers"], low: ["vaults", "tanks", "dome", "dome"], height: 0.65, density: 0.8, glass: [0.09, 0.08, 0.065], metal: [0.44, 0.4, 0.34], warm: [1, 0.7, 0.36], cool: [1, 0.9, 0.7], stripA: [1, 0.45, 0.06], stripB: [1, 0.8, 0.3], lit: 0.4 },
     sky: { top: [0.0015, 0.0015, 0.002], horizon: [0.003, 0.0025, 0.002], floor: [0.03, 0.026, 0.021], air: 0, stars: 3400, galaxy: 0.7, sunSize: 0.00003 },
     sun: [0.68, 0.3, 0.6], sunColor: [1, 0.93, 0.82], sunPower: 5, hemiPower: 1.15,
     lo: [0.075, 0.066, 0.055], hi: [0.17, 0.15, 0.125], stone: [0.05, 0.045, 0.038], rock: [0.055, 0.048, 0.04], rockHi: [0.16, 0.14, 0.115],
@@ -236,6 +248,7 @@ export const WORLDS: Partial<Record<string, World>> = {
   // Dirty snow venting under violet and teal curtains.
   comet: {
     ...VACUUM,
+    city: { tall: ["crystal", "needle", "twist", "mast"], low: ["dome", "vaults", "pods", "dome"], height: 0.8, density: 0.8, glass: [0.06, 0.13, 0.17], metal: [0.44, 0.52, 0.58], warm: [0.9, 0.95, 1], cool: [0.3, 1, 0.95], stripA: [0.03, 0.85, 1], stripB: [0.55, 0.36, 1], lit: 0.42 },
     sky: {
       top: [0.006, 0.004, 0.022], horizon: [0.02, 0.1, 0.12], floor: [0.012, 0.045, 0.055], air: 0.45, stars: 2800, galaxy: 0.45, sunSize: 0.00004,
       aurora: { low: [0.08, 0.85, 0.75], high: [0.45, 0.16, 0.95], amount: 1.1 },
@@ -251,6 +264,7 @@ export const WORLDS: Partial<Record<string, World>> = {
   // Fractured basalt asteroid.
   vesta: {
     ...VACUUM,
+    city: { tall: ["tiers", "needle", "mast", "bulge"], low: ["vaults", "tanks", "dome", "pods"], height: 0.75, density: 0.8, glass: [0.085, 0.08, 0.08], metal: [0.42, 0.39, 0.38], warm: [1, 0.72, 0.42], cool: [0.4, 0.95, 0.88], stripA: [1, 0.48, 0.14], stripB: [0.08, 0.75, 0.68], lit: 0.42 },
     sky: {
       top: [0.002, 0.002, 0.004], horizon: [0.004, 0.004, 0.007], floor: [0.03, 0.028, 0.03], air: 0, stars: 3200, galaxy: 0.55, sunSize: 0.00003,
       nebula: { a: [0.14, 0.06, 0.26], b: [0.03, 0.18, 0.2], amount: 0.35 },
@@ -441,6 +455,7 @@ vec3 marsPlates(vec2 p, float size) {
 }
 vec3 marsBump = vec3(0.0);
 float marsRough = 0.95;
+float marsMetal = -1.0;
 vec4 marsTri(vec3 p, vec3 n, float s) {
   vec3 w = pow(abs(n), vec3(4.0));
   w /= (w.x + w.y + w.z);
@@ -576,6 +591,7 @@ const SURFACE: Record<Kind, string> = {
   trim: /* glsl */ `
     marsRough = 0.55;
     totalEmissiveRadiance += diffuseColor.rgb * uEdgeGlow;`,
+  city: CITY_SURFACE,
   ship: /* glsl */ `
     marsRough = -1.0;
     float edgeOn = 1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition)));
@@ -590,6 +606,8 @@ const sharedUniforms = (w: World, sun: THREE.Vector3, detail: THREE.Texture, cel
   uCrackCol: col(w.crackColor), uGlow: col(w.glow), uRoad: col(w.road), uRim: col(w.rim),
   uRoadDust: { value: w.roadDust }, uRoofDust: { value: w.roofDust }, uRipple: { value: w.ripples }, uCrater: { value: w.craters },
   uCrack: { value: w.cracks }, uCrackM: { value: w.crackSize }, uPlate: { value: w.plates }, uGroundRough: { value: w.groundRough },
+  uCGlass: col(w.city.glass), uCMetal: col(w.city.metal), uCWarm: col(w.city.warm), uCCool: col(w.city.cool),
+  uCStripA: col(w.city.stripA), uCStripB: col(w.city.stripB), uCLit: { value: w.city.lit },
   uRoadRough: { value: w.roadRough }, uRoadPlate: { value: w.roadPlates }, uEdgeGlow: { value: w.edgeGlow },
 });
 
@@ -598,19 +616,20 @@ const patch = (mat: LitMaterial, kind: Kind, uniforms: Record<string, THREE.IUni
   mat.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
     shader.vertexShader = shader.vertexShader
-      .replace("#include <common>", "#include <common>\nvarying vec3 vMarsW;")
+      .replace("#include <common>", `#include <common>\nvarying vec3 vMarsW;${kind === "city" ? CITY_VERT_HEAD : ""}`)
       .replace("#include <project_vertex>", `#include <project_vertex>
         vec4 marsP = vec4(transformed, 1.0);
         #ifdef USE_INSTANCING
           marsP = instanceMatrix * marsP;
         #endif
-        vMarsW = (modelMatrix * marsP).xyz;`);
+        vMarsW = (modelMatrix * marsP).xyz;${kind === "city" ? CITY_VERT : ""}`);
     shader.fragmentShader = shader.fragmentShader
-      .replace("#include <common>", `#include <common>\n${FRAG_HEAD}`)
+      .replace("#include <common>", `#include <common>\n${FRAG_HEAD}${kind === "city" ? CITY_FRAG_HEAD : ""}`)
       .replace("#include <color_fragment>", `#include <color_fragment>
         vec3 gN = normalize(cross(dFdx(vMarsW), dFdy(vMarsW)));
         { ${SURFACE[kind]} }`)
       .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\nif (marsRough >= 0.0) roughnessFactor = marsRough;")
+      .replace("#include <metalnessmap_fragment>", "#include <metalnessmap_fragment>\nif (marsMetal >= 0.0) metalnessFactor = marsMetal;")
       .replace("#include <normal_fragment_maps>", "#include <normal_fragment_maps>\nnormal = normalize(normal + (viewMatrix * vec4(marsBump, 0.0)).xyz);")
       // A low sun mirrored in the road would hide the racers ahead, so keep the sheen and drop the glare.
       .replace("#include <aomap_fragment>", ["road", "sand", "verge"].includes(kind) ? "#include <aomap_fragment>\nreflectedLight.directSpecular *= 0.22;" : "#include <aomap_fragment>")
@@ -708,9 +727,7 @@ const fbm = (x: number, y: number, oct = 5) => {
   return s;
 };
 
-type Spot = { x: number; y: number; z: number };
-
-const makeRelief = (w: World, cx: number, cz: number, inner: number, city: Spot[], phone: boolean) => {
+const makeRelief = (w: World, cx: number, cz: number, inner: number, phone: boolean) => {
   const around = phone ? 200 : 420;
   const rings = phone ? 44 : 92;
   const outer = 1500;
@@ -740,19 +757,7 @@ const makeRelief = (w: World, cx: number, cz: number, inner: number, city: Spot[
       h *= w.reliefHeight;
       h += (fbm(x * 0.03, z * 0.03, 4) - 0.45) * (5 + h * 0.1);
       h *= smooth(r, inner, inner * 1.22);
-      let y = -3 + h;
-      // Keep the canyon floor open and level under the outer city blocks.
-      let near = Infinity;
-      let floor = 0;
-      for (const c of city) {
-        const d = (c.x - x) ** 2 + (c.z - z) ** 2;
-        if (d < near) {
-          near = d;
-          floor = c.y;
-        }
-      }
-      const open = 1 - smooth(Math.sqrt(near), 65, 190);
-      if (r > inner * 1.02) y = y * (1 - open) + (floor - 0.25) * open;
+      const y = -3 + h;
       pos[k++] = x;
       pos[k++] = y;
       pos[k++] = z;
@@ -826,7 +831,10 @@ export function createWorldLook(w: World, o: {
   softwareGL: boolean;
   center: { x: number; z: number };
   radius: number;
-  cityUrl: string;
+  /** Landmark statues that stay. The generated city leaves room for them. */
+  landmarksUrl: string;
+  halfWidthAt: (t: number) => number;
+  seed: number;
 }): WorldLook {
   const { scene, camera, renderer, phone } = o;
   let forced = "";
@@ -867,9 +875,9 @@ export function createWorldLook(w: World, o: {
   let lastTick = 0;
   let disposed = false;
 
-  const city: Promise<Spot[]> = fetch(o.cityUrl)
-    .then((r) => (r.ok ? (r.json() as Promise<{ chunks: { position: [number, number, number] }[] }>) : { chunks: [] }))
-    .then((j) => j.chunks.map((c) => ({ x: c.position[0], y: c.position[1], z: c.position[2] })))
+  const landmarks: Promise<Keepout[]> = fetch(o.landmarksUrl)
+    .then((r) => (r.ok ? (r.json() as Promise<{ props: { position: [number, number, number]; footprintRadiusM?: number }[] }>) : { props: [] }))
+    .then((j) => j.props.map((p) => ({ x: p.position[0], z: p.position[2], r: Math.max(5, p.footprintRadiusM ?? 5) + 4 })))
     .catch(() => []);
 
   /* --- lights and air --- */
@@ -931,6 +939,7 @@ export function createWorldLook(w: World, o: {
     if (src.userData.mars || src.onBeforeCompile !== THREE.Material.prototype.onBeforeCompile) return src;
     const hit = swapped.get(src);
     if (hit) return hit;
+    if (src.userData.keep) kind = "ship"; // landmark statues keep their own finish
     let out: LitMaterial = lit;
     if (high && !isStd) {
       out = own(new THREE.MeshStandardMaterial({
@@ -1000,6 +1009,8 @@ export function createWorldLook(w: World, o: {
     // Raised branch roads are a bare ribbon. Give them the road surface and solid rock down to the ground.
     const branches: THREE.Mesh[] = [];
     scene.traverse((obj) => {
+      // Plain rings and spheres from the first version of the tracks. The city has taken their place.
+      if (obj.name.startsWith("landmarks-")) obj.visible = false;
       // Grid boxes read as paint once some of the road shows through.
       if (obj.name.startsWith("gridBox-")) {
         const paint = (obj as THREE.Mesh).material as THREE.Material;
@@ -1269,7 +1280,7 @@ export function createWorldLook(w: World, o: {
 
   return {
     apply: async () => {
-      const spots = await city;
+      const keepouts = await landmarks;
       if (disposed) return;
       setLights();
       dressGround();
@@ -1283,11 +1294,27 @@ export function createWorldLook(w: World, o: {
         if (m?.isMeshStandardMaterial) m.emissiveIntensity *= 0.4;
       });
       if (w.relief !== "none") {
-      const cliffs = new THREE.Mesh(own(makeRelief(w, o.center.x, o.center.z, o.radius * 0.97, spots, phone)), surface("cliff"));
+      const cliffs = new THREE.Mesh(own(makeRelief(w, o.center.x, o.center.z, o.radius * 0.97, phone)), surface("cliff"));
       cliffs.name = "worldRelief";
       cliffs.frustumCulled = false;
       add(cliffs);
       }
+      const pack = (o.curve as unknown as { userData?: { pack?: { branches?: { points: number[][]; widths?: number[] }[] } } }).userData?.pack;
+      const glassAndSteel = own(new THREE.MeshStandardMaterial({ color: 0xffffff }));
+      if (high) glassAndSteel.defines = { ...glassAndSteel.defines, CITY_ROOMS: "" };
+      const built = own(buildCity(w.city, {
+        curve: o.curve,
+        halfWidthAt: o.halfWidthAt,
+        branches: (pack?.branches ?? []).flatMap((b) => b.points.map((p, i) => ({ x: p[0]!, z: p[2]!, hw: (b.widths?.[i] ?? 24) / 2 + 3 }))),
+        keepouts,
+        center: o.center,
+        radius: o.radius,
+        seed: o.seed,
+        phone,
+        shadows: high,
+        material: patch(glassAndSteel, "city", uniforms),
+      }));
+      add(built.group);
       scatterRocks();
       add(air);
       add(puffs);

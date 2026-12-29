@@ -28,7 +28,9 @@ const BOARD_OF: Partial<Record<PackThemeId | "highway" | "olympus" | "belt", str
   belt: "belt",
 };
 
-export const boardCityUrl = (theme: string) => `/boards/${BOARD_OF[theme as keyof typeof BOARD_OF] ?? "none"}/city/chunks.json`;
+export const boardLandmarksUrl = (theme: string) => `/boards/${BOARD_OF[theme as keyof typeof BOARD_OF] ?? "none"}/placements.json`;
+/** These three still use the old city packs. Every other track builds its city in spikeCity.ts. */
+const OLD_CITY = new Set(["highway", "olympus", "belt"]);
 
 export const isPhoneDevice = () => {
   try {
@@ -614,6 +616,7 @@ const phoneTexEdge = (url?: string) => {
   if (u.includes("/glb/")) return 512;
   // A whole city shares about a dozen 128 px textures, so full size costs a phone roughly 1 MB.
   if (u.includes("/tracks/")) return 256;
+  if (u.includes("/props/")) return isPhoneDevice() ? 256 : 512;
   return 128;
 };
 
@@ -630,7 +633,7 @@ export async function parseGlbPhone(buf: ArrayBuffer, baseUrl?: string): Promise
   const texByImage = new Map<number, THREE.Texture | null>();
   const matCache = new Map<number, THREE.Material>();
   const texEdge = phoneTexEdge(baseUrl);
-  const hero = (baseUrl ?? "").includes("/glb/");
+  const hero = /\/(glb|props)\//.test(baseUrl ?? "");
   const mips = texEdge > 32;
 
   const imageBytes = async (index: number) => {
@@ -1029,7 +1032,7 @@ const pumpDecode = () => {
 const decodeGlb = (buf: ArrayBuffer, baseUrl?: string) => {
   if (phoneDevice()) return runPhone(() => parseGlbPhone(buf, baseUrl));
   const maxTex = (baseUrl ?? "").includes("/tracks/") ? 512 : (baseUrl ?? "").includes("/glb/ship-") ? 1024 : phoneTexEdge(baseUrl);
-  const pbr = (baseUrl ?? "").includes("/glb/");
+  const pbr = /\/(glb|props)\//.test(baseUrl ?? "");
   const base = baseUrl ? new URL(".", new URL(baseUrl, window.location.href)).href : "";
   return new Promise<THREE.Group>((resolve, reject) => {
     waiting.push({ id: ++decodeId, buf, maxTex, base, pbr, pending: { resolve, reject } });
@@ -1118,7 +1121,7 @@ export function loadRacerBoard(
     const hit = decoded.get(url);
     if (hit) return hit;
     const pending = fetchArrayBuffer(url, loads.signal)
-      .then((buf) => (gone() ? Promise.reject(new Error("cancelled")) : decodeGlb(buf)))
+      .then((buf) => (gone() ? Promise.reject(new Error("cancelled")) : decodeGlb(buf, url)))
       .then((root) => {
         templates.push(root);
         return root;
@@ -1311,14 +1314,14 @@ export function loadRacerBoard(
   const propsP = fetch(packUrl(`/boards/${folder}/placements.json`))
     .then((r) => (r.ok ? (r.json() as Promise<{ props: Placement[] }>) : null))
     .catch(() => null);
-  const cityP = fetch(packUrl(`/boards/${folder}/city/chunks.json`))
+  const cityP = !OLD_CITY.has(theme) ? Promise.resolve({ chunks: [] as CityChunk[] }) : fetch(packUrl(`/boards/${folder}/city/chunks.json`))
     .then((r) => (r.ok ? (r.json() as Promise<{ chunks: CityChunk[] }>) : null))
     .catch(() => null);
   Promise.all([propsP, cityP]).then(([board, city]) => {
     if (gone()) return;
     const props = board?.props ?? [];
     const chunks = city?.chunks ?? [];
-    if (!board || !city || chunks.length === 0) {
+    if (!board || !city || props.length + chunks.length === 0) {
       fail("City pack did not load");
       return;
     }
