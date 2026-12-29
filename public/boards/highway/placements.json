@@ -1,0 +1,158 @@
+{
+ "board": "highway",
+ "track": "highway",
+ "units": "m",
+ "up": "+Y",
+ "coords": "same as track.json points [x,y,z]",
+ "propForward": "+Z (rotate yaw so +Z faces the road)",
+ "props": [
+  {
+   "file": "props/01-overhead-light-gantry.glb",
+   "t": 0.9157,
+   "side": "right",
+   "position": [
+    -77.01,
+    0.5,
+    16.5
+   ],
+   "rotationYDeg": 149.6,
+   "scale": 1.0,
+   "footprintRadiusM": 3.58,
+   "zone": "approach (outside start clear zone)"
+  },
+  {
+   "file": "props/02-toll-booth.glb",
+   "t": 0.164,
+   "side": "left",
+   "position": [
+    115.75,
+    -1.79,
+    -26.49
+   ],
+   "rotationYDeg": 22.5,
+   "scale": 1.0,
+   "footprintRadiusM": 3.41,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/03-rainbow-pylon.glb",
+   "t": 0.0628,
+   "side": "right",
+   "position": [
+    48.06,
+    0.0,
+    26.83
+   ],
+   "rotationYDeg": -180.0,
+   "scale": 1.0,
+   "footprintRadiusM": 1.4,
+   "zone": "monument (outside start clear zone)"
+  },
+  {
+   "file": "props/04-hover-billboard.glb",
+   "t": 0.26,
+   "side": "left",
+   "position": [
+    124.79,
+    4.94,
+    -66.74
+   ],
+   "rotationYDeg": 90.0,
+   "scale": 1.0,
+   "footprintRadiusM": 3.51,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/05-service-station.glb",
+   "t": 0.38,
+   "side": "right",
+   "position": [
+    97.67,
+    11.54,
+    -145.29
+   ],
+   "rotationYDeg": -9.5,
+   "scale": 1.0,
+   "footprintRadiusM": 4.82,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/07-speed-camera.glb",
+   "t": 0.516,
+   "side": "left",
+   "position": [
+    50.12,
+    2.21,
+    -100.03
+   ],
+   "rotationYDeg": -90.0,
+   "scale": 1.0,
+   "footprintRadiusM": 2.53,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/08-signal-tower.glb",
+   "t": 0.62,
+   "side": "left",
+   "position": [
+    -33.44,
+    1.85,
+    -100.46
+   ],
+   "rotationYDeg": 90.0,
+   "scale": 1.0,
+   "footprintRadiusM": 1.42,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/09-neon-cone-barriers.glb",
+   "t": 0.74,
+   "side": "right",
+   "position": [
+    -87.75,
+    5.44,
+    -148.5
+   ],
+   "rotationYDeg": 42.2,
+   "scale": 1.0,
+   "footprintRadiusM": 3.32,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/10-retro-diner.glb",
+   "t": 0.86,
+   "side": "left",
+   "position": [
+    -57.38,
+    2.07,
+    -41.79
+   ],
+   "rotationYDeg": -89.3,
+   "scale": 1.0,
+   "footprintRadiusM": 4.57,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/06-speed-ring.glb",
+   "t": null,
+   "side": "skyline",
+   "position": [
+    210.13,
+    -2.36,
+    -68.84
+   ],
+   "rotationYDeg": -90.0,
+   "scale": 2.0,
+   "footprintRadiusM": 7.45,
+   "zone": "skyline backdrop"
+  }
+ ],
+ "rules": {
+  "roadClearance": "footprint edge >= road half-width + 5 m off-road band + 4 m margin from every road sample (main loop, branches, overpasses)",
+  "startFinishClearZoneM": 40.0,
+  "jumpWindows": "no props beside jump/gap/kicker take-off or landing",
+  "archClearanceMinM": 8,
+  "ground": "y = road/band height at the nearest road point (props sit on the ground beside the road)",
+  "validated": "tools/validate_placements.py -> 0 violations"
+ }
+}

@@ -1,0 +1,44 @@
+{
+  "highway": {
+    "curb": {
+      "across": 0.4,
+      "along": 2
+    },
+    "surface": {
+      "across": 4,
+      "along": 4
+    },
+    "center": {
+      "across": 0.15,
+      "along": 3
+    }
+  },
+  "olympus": {
+    "curb": {
+      "across": 0.4,
+      "along": 2
+    },
+    "surface": {
+      "across": 4,
+      "along": 4
+    },
+    "center": {
+      "across": 0.15,
+      "along": 3
+    }
+  },
+  "belt": {
+    "curb": {
+      "across": 0.4,
+      "along": 2
+    },
+    "surface": {
+      "across": 4,
+      "along": 4
+    },
+    "center": {
+      "across": 0.15,
+      "along": 3
+    }
+  }
+}

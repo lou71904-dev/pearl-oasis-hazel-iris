@@ -1,0 +1,158 @@
+{
+ "board": "ceres",
+ "track": "ceres",
+ "units": "m",
+ "up": "+Y",
+ "coords": "same as track.json points [x,y,z]",
+ "propForward": "+Z (rotate yaw so +Z faces the road)",
+ "props": [
+  {
+   "file": "props/01-deflector-turret.glb",
+   "t": 0.9222,
+   "side": "right",
+   "position": [
+    -50.92,
+    0.116,
+    22.22
+   ],
+   "rotationYDeg": -151.8,
+   "scale": 1,
+   "footprintRadiusM": 4.19,
+   "zone": "approach (outside start clear zone)"
+  },
+  {
+   "file": "props/02-shield-dome-generator.glb",
+   "t": 0.0838,
+   "side": "left",
+   "position": [
+    -31.35,
+    3.374156629102749,
+    -8.44
+   ],
+   "rotationYDeg": -25.6,
+   "scale": 1,
+   "footprintRadiusM": 3.3,
+   "zone": "monument (outside start clear zone)"
+  },
+  {
+   "file": "props/03-smoking-meteor.glb",
+   "t": 0.14,
+   "side": "right",
+   "position": [
+    -39.88,
+    3.927,
+    -12.11
+   ],
+   "rotationYDeg": 137.8,
+   "scale": 1,
+   "footprintRadiusM": 4.84,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/04-warning-beacons.glb",
+   "t": 0.26,
+   "side": "left",
+   "position": [
+    230.31,
+    7.95,
+    133.02
+   ],
+   "rotationYDeg": -55.2,
+   "scale": 1,
+   "footprintRadiusM": 3.15,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/05-missile-battery.glb",
+   "t": 0.38,
+   "side": "right",
+   "position": [
+    185.96,
+    7.95,
+    208.5
+   ],
+   "rotationYDeg": 85.1,
+   "scale": 1,
+   "footprintRadiusM": 2.4,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/06-phased-radar-array.glb",
+   "t": 0.5,
+   "side": "left",
+   "position": [
+    119.85,
+    6.883,
+    239.05
+   ],
+   "rotationYDeg": 132.8,
+   "scale": 1,
+   "footprintRadiusM": 2.57,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/07-debris-crater.glb",
+   "t": 0.62,
+   "side": "right",
+   "position": [
+    172.42,
+    7.95,
+    190.92
+   ],
+   "rotationYDeg": -17.5,
+   "scale": 1,
+   "footprintRadiusM": 5.13,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/08-blast-bunker.glb",
+   "t": 0.74,
+   "side": "left",
+   "position": [
+    -82.34,
+    -2.907379210257303,
+    113.05
+   ],
+   "rotationYDeg": 135.9,
+   "scale": 1,
+   "footprintRadiusM": 5.46,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/09-tracking-laser.glb",
+   "t": 0.86,
+   "side": "right",
+   "position": [
+    -35.78,
+    3.3070575738160906,
+    6.96
+   ],
+   "rotationYDeg": -80.7,
+   "scale": 1,
+   "footprintRadiusM": 9.03,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/10-giant-impactor.glb",
+   "t": null,
+   "side": "skyline",
+   "position": [
+    284.63,
+    7.11,
+    102.49
+   ],
+   "rotationYDeg": -90,
+   "scale": 2,
+   "footprintRadiusM": 21.1,
+   "zone": "skyline backdrop"
+  }
+ ],
+ "rules": {
+  "roadClearance": "footprint edge >= road half-width + 5 m off-road band + 4 m margin from every road sample (main loop, branches, overpasses)",
+  "startFinishClearZoneM": 40,
+  "jumpWindows": "no props beside jump/gap/kicker take-off or landing",
+  "archClearanceMinM": 8,
+  "ground": "y = road/band height at the nearest road point (props sit on the ground beside the road)",
+  "validated": "tools/validate_placements.py -> 0 violations"
+ }
+}

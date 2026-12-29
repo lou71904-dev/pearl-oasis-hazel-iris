@@ -1,0 +1,6602 @@
+{
+ "board": "ceres",
+ "chunks": [
+  {
+   "name": "ceres-city-m004",
+   "file": "ceres-city-m004.glb",
+   "lod1": "ceres-city-m004_lod1.glb",
+   "position": [
+    135.61,
+    7.88,
+    -194.46
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    9.56
+   ],
+   "tris": 9764,
+   "kb": 845,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 29,
+   "merged": [
+    "ceres-district4-q",
+    "ceres-filler-1_-2_y15_376",
+    "ceres-filler-1_-2_y15_375"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 17
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     135.61,
+     7.88,
+     -194.46
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m008",
+   "file": "ceres-city-m008.glb",
+   "lod1": "ceres-city-m008_lod1.glb",
+   "position": [
+    165.44,
+    7.87,
+    -296.98
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    9.33
+   ],
+   "tris": 5778,
+   "kb": 529,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 13,
+   "merged": [
+    "ceres-filler-1_-3_y15_366",
+    "ceres-district4-d"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     165.44,
+     7.87,
+     -296.98
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m013",
+   "file": "ceres-city-m013.glb",
+   "lod1": "ceres-city-m013_lod1.glb",
+   "position": [
+    206.431,
+    7.811,
+    -165.297
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.79,
+    9.74
+   ],
+   "tris": 6760,
+   "kb": 588,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 13,
+   "merged": [
+    "ceres-district4-r",
+    "ceres-filler-1_-2_y15_380",
+    "ceres-filler-1_-2_y15_381"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     8.101,
+     -0.079,
+     33.823
+    ],
+    "pos0": [
+     198.33,
+     7.89,
+     -199.12
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m014",
+   "file": "ceres-city-m014.glb",
+   "lod1": "ceres-city-m014_lod1.glb",
+   "position": [
+    237.293,
+    7.891,
+    -264.554
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    9.51
+   ],
+   "tris": 4932,
+   "kb": 490,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 13,
+   "merged": [
+    "ceres-filler-1_-3_y15_372",
+    "ceres-district4-f"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -12.097,
+     0.021,
+     17.756
+    ],
+    "pos0": [
+     249.39,
+     7.87,
+     -282.31
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m019",
+   "file": "ceres-city-m019.glb",
+   "lod1": "ceres-city-m019_lod1.glb",
+   "position": [
+    295.834,
+    8.74,
+    -262.109
+   ],
+   "footY": 0,
+   "groundYRange": [
+    8.84,
+    10.57
+   ],
+   "tris": 6464,
+   "kb": 573,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 12,
+   "merged": [
+    "ceres-signs-y15-s-1-2",
+    "ceres-filler-2_-2_y15_430",
+    "ceres-district4-g"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -6.226,
+     0.89,
+     -2.159
+    ],
+    "pos0": [
+     302.06,
+     7.85,
+     -259.95
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m024",
+   "file": "ceres-city-m024.glb",
+   "lod1": "ceres-city-m024_lod1.glb",
+   "position": [
+    330.52,
+    8.77,
+    -222.92
+   ],
+   "footY": 0,
+   "groundYRange": [
+    8.84,
+    10.54
+   ],
+   "tris": 6986,
+   "kb": 634,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 11,
+   "merged": [
+    "ceres-filler-2_-2_y15_435",
+    "ceres-filler-2_-2_y15_437",
+    "ceres-district4-h"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.89,
+     0
+    ],
+    "pos0": [
+     330.52,
+     7.88,
+     -222.92
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m025",
+   "file": "ceres-city-m025.glb",
+   "lod1": "ceres-city-m025_lod1.glb",
+   "position": [
+    238.841,
+    2.3315209572380216,
+    -139.755
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.05,
+    7.96
+   ],
+   "tris": 7766,
+   "kb": 682,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 14,
+   "merged": [
+    "ceres-district4-s",
+    "ceres-filler-2_-2_y15_439"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -10.389,
+     -0.895,
+     2.355
+    ],
+    "pos0": [
+     249.23,
+     7.88,
+     -142.11
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m068",
+   "file": "ceres-city-m068.glb",
+   "lod1": "ceres-city-m068_lod1.glb",
+   "position": [
+    -180.15,
+    6.97,
+    327.96
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.03,
+    9.84
+   ],
+   "tris": 4196,
+   "kb": 422,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 12,
+   "merged": [
+    "ceres-district2-h",
+    "ceres-filler--2_2_y14_211"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -180.15,
+     6.97,
+     327.96
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m071",
+   "file": "ceres-city-m071.glb",
+   "lod1": "ceres-city-m071_lod1.glb",
+   "position": [
+    -183.914,
+    6.51,
+    300.882
+   ],
+   "footY": 0,
+   "groundYRange": [
+    6.56,
+    7.96
+   ],
+   "tris": 3060,
+   "kb": 340,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 8,
+   "merged": [
+    "ceres-district2-g",
+    "ceres-filler--2_2_y13_202",
+    "ceres-filler--2_2_y13_205"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -3.044,
+     0.07,
+     6.852
+    ],
+    "pos0": [
+     -180.87,
+     6.44,
+     294.03
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m072",
+   "file": "ceres-city-m072.glb",
+   "lod1": "ceres-city-m072_lod1.glb",
+   "position": [
+    -150.75,
+    5.49,
+    217.13
+   ],
+   "footY": 0,
+   "groundYRange": [
+    5.56,
+    7.84
+   ],
+   "tris": 4036,
+   "kb": 421,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 10,
+   "merged": [
+    "ceres-signs-y12-s1-0",
+    "ceres-filler--2_1_y12_189",
+    "ceres-district2-f",
+    "ceres-filler--2_2_y12_199"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -150.75,
+     5.49,
+     217.13
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m094",
+   "file": "ceres-city-m094.glb",
+   "lod1": "ceres-city-m094_lod1.glb",
+   "position": [
+    -151.094,
+    -7.802,
+    133.466
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -7.76,
+    -4.81
+   ],
+   "tris": 6280,
+   "kb": 593,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 14,
+   "merged": [
+    "ceres-filler--2_0_y-16_135",
+    "ceres-filler--2_0_y-15_142",
+    "ceres-filler--2_0_y-15_141",
+    "ceres-district1-a",
+    "ceres-filler--2_1_y-15_168",
+    "ceres-filler--2_0_y-14_149",
+    "ceres-filler--2_0_y-14_148",
+    "ceres-district1-b"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 6,
+    "reoriginShift": [
+     9.816,
+     0.058,
+     13.306
+    ],
+    "pos0": [
+     -160.91,
+     -7.86,
+     120.16
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m100",
+   "file": "ceres-city-m100.glb",
+   "lod1": "ceres-city-m100_lod1.glb",
+   "position": [
+    -67.69,
+    -3.13,
+    57.36
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.03,
+    0.97
+   ],
+   "tris": 6690,
+   "kb": 598,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 14,
+   "merged": [
+    "ceres-signs-y-6-s1-0",
+    "ceres-filler--1_0_y-5_250",
+    "ceres-filler--1_0_y-4_251",
+    "ceres-filler--1_0_y-2_253",
+    "ceres-filler--1_0_y-3_252",
+    "ceres-district1-f",
+    "ceres-district1-i",
+    "ceres-district1-h"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 4,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -67.69,
+     -3.13,
+     57.36
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m104",
+   "file": "ceres-city-m104.glb",
+   "lod1": "ceres-city-m104_lod1.glb",
+   "position": [
+    -47.86278745327212,
+    4.593,
+    -20.39194012798547
+   ],
+   "footY": 0,
+   "groundYRange": [
+    4.64,
+    7.88
+   ],
+   "tris": 8248,
+   "kb": 675,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 25,
+   "merged": [
+    "ceres-filler--1_-1_y6_238",
+    "ceres-filler--1_-1_y5_237",
+    "ceres-district1-k",
+    "ceres-filler--1_-1_y4_236",
+    "ceres-district1-l",
+    "ceres-district1-j"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -51.294,
+     4.593,
+     -20.064
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m107",
+   "file": "ceres-city-m107.glb",
+   "lod1": "ceres-city-m107_lod1.glb",
+   "position": [
+    -111.92,
+    6.521,
+    -98.217
+   ],
+   "footY": 0,
+   "groundYRange": [
+    6.58,
+    8.36
+   ],
+   "tris": 7170,
+   "kb": 615,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 23,
+   "merged": [
+    "ceres-filler--1_-1_y9_241",
+    "ceres-district1-n",
+    "ceres-district1-m",
+    "ceres-filler--1_-1_y8_240"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 14
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -39.54,
+     2.731,
+     -12.957
+    ],
+    "pos0": [
+     -72.38,
+     3.79,
+     -85.26
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m116",
+   "file": "ceres-city-m116.glb",
+   "lod1": "ceres-city-m116_lod1.glb",
+   "position": [
+    -355.067,
+    7.885,
+    -158.867
+   ],
+   "footY": 0,
+   "groundYRange": [
+    8.01,
+    10.7
+   ],
+   "tris": 13102,
+   "kb": 1060,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 47,
+   "merged": [
+    "ceres-filler--4_-1_y15_1",
+    "ceres-district3-a",
+    "ceres-filler--3_-1_y15_47",
+    "ceres-filler--3_-2_y15_7",
+    "ceres-filler--3_-2_y15_8"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 22
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -5.337,
+     0.025,
+     -88.567
+    ],
+    "pos0": [
+     -349.73,
+     7.86,
+     -70.3
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m118",
+   "file": "ceres-city-m118.glb",
+   "lod1": "ceres-city-m118_lod1.glb",
+   "position": [
+    -354.899,
+    8.748,
+    -188.582
+   ],
+   "footY": 0,
+   "groundYRange": [
+    8.8,
+    10.45
+   ],
+   "tris": 4788,
+   "kb": 461,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 3,
+   "pieces": 10,
+   "merged": [
+    "ceres-district3-d",
+    "ceres-filler--3_-2_y15_18",
+    "ceres-filler--3_-2_y15_19",
+    "ceres-filler--3_-2_y15_20"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -29.809,
+     0.858,
+     11.688
+    ],
+    "pos0": [
+     -325.09,
+     7.89,
+     -200.27
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m125",
+   "file": "ceres-city-m125.glb",
+   "lod1": "ceres-city-m125_lod1.glb",
+   "position": [
+    -241.06,
+    6.787,
+    -170.132
+   ],
+   "footY": 0,
+   "groundYRange": [
+    6.88,
+    8.54
+   ],
+   "tris": 3092,
+   "kb": 340,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 5,
+   "merged": [
+    "ceres-filler--3_-2_y15_30",
+    "ceres-district3-h"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 1
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     4.09,
+     -1.073,
+     6.228
+    ],
+    "pos0": [
+     -245.15,
+     7.86,
+     -176.36
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m126",
+   "file": "ceres-city-m126.glb",
+   "lod1": "ceres-city-m126_lod1.glb",
+   "position": [
+    -228.42,
+    7.85,
+    -309.05
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    9.63
+   ],
+   "tris": 9430,
+   "kb": 809,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 3,
+   "pieces": 35,
+   "merged": [
+    "ceres-district3-c",
+    "ceres-filler--3_-3_y15_6",
+    "ceres-district3-e",
+    "ceres-filler--2_-3_y15_80"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 13
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -228.42,
+     7.85,
+     -309.05
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m127",
+   "file": "ceres-city-m127.glb",
+   "lod1": "ceres-city-m127_lod1.glb",
+   "position": [
+    -234.052,
+    6.816,
+    -173.253
+   ],
+   "footY": 0,
+   "groundYRange": [
+    6.88,
+    9.48
+   ],
+   "tris": 10828,
+   "kb": 899,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 32,
+   "merged": [
+    "ceres-filler--2_-2_y15_92",
+    "ceres-filler--2_-2_y15_95",
+    "ceres-signs-y15-s1-7",
+    "ceres-filler--2_-2_y15_93",
+    "ceres-district4-v"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -14.682,
+     -0.714,
+     -42.043
+    ],
+    "pos0": [
+     -219.37,
+     7.53,
+     -131.21
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m130",
+   "file": "ceres-city-m130.glb",
+   "lod1": "ceres-city-m130_lod1.glb",
+   "position": [
+    -150.55,
+    6.269966316223143,
+    -197.8
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    9.57
+   ],
+   "tris": 10958,
+   "kb": 894,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 31,
+   "merged": [
+    "ceres-filler--2_-2_y15_96",
+    "ceres-district3-i",
+    "ceres-filler--2_-2_y15_98"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -150.55,
+     7.86,
+     -197.8
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m132",
+   "file": "ceres-city-m132.glb",
+   "lod1": "ceres-city-m132_lod1.glb",
+   "position": [
+    -123.57,
+    7.89,
+    -212.71
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.91,
+    9.52
+   ],
+   "tris": 12012,
+   "kb": 982,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 41,
+   "merged": [
+    "ceres-filler--2_-3_y15_88",
+    "ceres-filler--2_-2_y15_99",
+    "ceres-filler--1_-3_y15_217",
+    "ceres-district4-w",
+    "ceres-filler--1_-2_y15_233"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 21
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -123.57,
+     7.89,
+     -212.71
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m133",
+   "file": "ceres-city-m133.glb",
+   "lod1": "ceres-city-m133_lod1.glb",
+   "position": [
+    -120.32,
+    7.85,
+    -327.07
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    9.64
+   ],
+   "tris": 14836,
+   "kb": 1177,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 40,
+   "merged": [
+    "ceres-district4-o",
+    "ceres-filler--1_-3_y15_215",
+    "ceres-filler--1_-3_y15_214",
+    "ceres-filler--1_-3_y15_219",
+    "ceres-filler--1_-3_y15_220",
+    "ceres-filler--1_-3_y15_218",
+    "ceres-district4-p"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 19
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -120.32,
+     7.85,
+     -327.07
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m010",
+   "file": "ceres-city-m010.glb",
+   "lod1": "ceres-city-m010_lod1.glb",
+   "position": [
+    165.256,
+    7.89,
+    -205.348
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    9.72
+   ],
+   "tris": 1644,
+   "kb": 194,
+   "kind": "signs",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 5,
+   "merged": [
+    "ceres-filler-1_-2_y15_377",
+    "ceres-signs-y15-s1-1"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 1
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -2.884,
+     0,
+     13.802
+    ],
+    "pos0": [
+     168.14,
+     7.89,
+     -219.15
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m000",
+   "file": "ceres-city-m000.glb",
+   "lod1": "ceres-city-m000_lod1.glb",
+   "position": [
+    94.539,
+    7.89,
+    -309.169
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    9.64
+   ],
+   "tris": 4076,
+   "kb": 405,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 26,
+   "merged": [
+    "ceres-signs-y15-s-1-0",
+    "ceres-filler-0_-3_y15_298",
+    "ceres-filler-0_-3_y15_299",
+    "ceres-filler-0_-3_y15_301",
+    "ceres-filler-0_-3_y15_300"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 15
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -0.461,
+     0,
+     26.331
+    ],
+    "pos0": [
+     95,
+     7.89,
+     -335.5
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m001",
+   "file": "ceres-city-m001.glb",
+   "lod1": "ceres-city-m001_lod1.glb",
+   "position": [
+    59.554,
+    7.89,
+    -239.247
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    9.73
+   ],
+   "tris": 2220,
+   "kb": 267,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 11,
+   "merged": [
+    "ceres-signs-y15-s1-0",
+    "ceres-filler-0_-3_y15_304",
+    "ceres-filler-0_-3_y15_303"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0.634,
+     0,
+     8.863
+    ],
+    "pos0": [
+     58.92,
+     7.89,
+     -248.11
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m002",
+   "file": "ceres-city-m002.glb",
+   "lod1": "ceres-city-m002_lod1.glb",
+   "position": [
+    129.96,
+    7.89,
+    -316.07
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    9.72
+   ],
+   "tris": 6316,
+   "kb": 556,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 19,
+   "merged": [
+    "ceres-filler-0_-3_y15_302",
+    "ceres-filler-0_-3_y15_306",
+    "ceres-filler-0_-3_y15_307",
+    "ceres-filler-0_-3_y15_305",
+    "ceres-signs-y15-s-1-1",
+    "ceres-district4-c"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     129.96,
+     7.89,
+     -316.07
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m003",
+   "file": "ceres-city-m003.glb",
+   "lod1": "ceres-city-m003_lod1.glb",
+   "position": [
+    77.763,
+    7.89,
+    -233.865
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    9.69
+   ],
+   "tris": 4348,
+   "kb": 432,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 39,
+   "merged": [
+    "ceres-filler-0_-2_y15_309",
+    "ceres-filler-0_-3_y15_308"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 21
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -16.737,
+     0,
+     7.425
+    ],
+    "pos0": [
+     94.5,
+     7.89,
+     -241.29
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m005",
+   "file": "ceres-city-m005.glb",
+   "lod1": "ceres-city-m005_lod1.glb",
+   "position": [
+    113.872,
+    7.89,
+    -223.1
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    9.72
+   ],
+   "tris": 1712,
+   "kb": 225,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 15,
+   "merged": [
+    "ceres-filler-0_-2_y15_310"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     4.142,
+     0,
+     -5.36
+    ],
+    "pos0": [
+     109.73,
+     7.89,
+     -217.74
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m006",
+   "file": "ceres-city-m006.glb",
+   "lod1": "ceres-city-m006_lod1.glb",
+   "position": [
+    122.681,
+    7.89,
+    -303.244
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    9.57
+   ],
+   "tris": 3144,
+   "kb": 347,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 27,
+   "merged": [
+    "ceres-filler-1_-3_y15_365",
+    "ceres-filler-1_-3_y15_364"
+   ],
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 16
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -10.799,
+     0,
+     -11.874
+    ],
+    "pos0": [
+     133.48,
+     7.89,
+     -291.37
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m007",
+   "file": "ceres-city-m007.glb",
+   "lod1": "ceres-city-m007_lod1.glb",
+   "position": [
+    132.743,
+    7.89,
+    -213.919
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    9.51
+   ],
+   "tris": 1424,
+   "kb": 222,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 13,
+   "merged": [
+    "ceres-filler-1_-2_y15_373",
+    "ceres-filler-1_-2_y15_374"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 13
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -12.577,
+     0,
+     11.411
+    ],
+    "pos0": [
+     145.32,
+     7.89,
+     -225.33
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m009",
+   "file": "ceres-city-m009.glb",
+   "lod1": "ceres-city-m009_lod1.glb",
+   "position": [
+    188.596,
+    7.89,
+    -277.225
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    9.73
+   ],
+   "tris": 2032,
+   "kb": 268,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 18,
+   "merged": [
+    "ceres-filler-1_-3_y15_367",
+    "ceres-filler-1_-3_y15_368"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 13
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     19.366,
+     0,
+     5.435
+    ],
+    "pos0": [
+     169.23,
+     7.89,
+     -282.66
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m011",
+   "file": "ceres-city-m011.glb",
+   "lod1": "ceres-city-m011_lod1.glb",
+   "position": [
+    178.1,
+    7.89,
+    -201.305
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    9.67
+   ],
+   "tris": 1676,
+   "kb": 244,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 14,
+   "merged": [
+    "ceres-filler-1_-2_y15_379",
+    "ceres-filler-1_-2_y15_378"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     19.95,
+     0,
+     -4.005
+    ],
+    "pos0": [
+     158.15,
+     7.89,
+     -197.3
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m012",
+   "file": "ceres-city-m012.glb",
+   "lod1": "ceres-city-m012_lod1.glb",
+   "position": [
+    214.19,
+    7.89,
+    -290.08
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    9.6
+   ],
+   "tris": 5574,
+   "kb": 535,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 21,
+   "merged": [
+    "ceres-filler-1_-3_y15_370",
+    "ceres-filler-1_-3_y15_369",
+    "ceres-filler-1_-3_y15_371",
+    "ceres-district4-e"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     214.19,
+     7.89,
+     -290.08
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m015",
+   "file": "ceres-city-m015.glb",
+   "lod1": "ceres-city-m015_lod1.glb",
+   "position": [
+    228.224,
+    7.269,
+    -184.435
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.32,
+    9.7
+   ],
+   "tris": 1528,
+   "kb": 232,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 14,
+   "merged": [
+    "ceres-filler-1_-2_y15_382",
+    "ceres-filler-1_-2_y15_383"
+   ],
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     9.564,
+     -0.621,
+     9.955
+    ],
+    "pos0": [
+     218.66,
+     7.89,
+     -194.39
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m016",
+   "file": "ceres-city-m016.glb",
+   "lod1": "ceres-city-m016_lod1.glb",
+   "position": [
+    241.032,
+    7.9,
+    -265.039
+   ],
+   "footY": 0,
+   "groundYRange": [
+    8.04,
+    10.07
+   ],
+   "tris": 2836,
+   "kb": 325,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 26,
+   "merged": [
+    "ceres-filler-2_-3_y15_423"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 19
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -6.728,
+     0.01,
+     1.601
+    ],
+    "pos0": [
+     247.76,
+     7.89,
+     -266.64
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m017",
+   "file": "ceres-city-m017.glb",
+   "lod1": "ceres-city-m017_lod1.glb",
+   "position": [
+    237.696,
+    7,
+    -175.123
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.06,
+    9.09
+   ],
+   "tris": 2176,
+   "kb": 279,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 19,
+   "merged": [
+    "ceres-filler-1_-2_y15_385",
+    "ceres-filler-1_-2_y15_384",
+    "ceres-filler-2_-2_y15_427"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     8.616,
+     -0.89,
+     14.397
+    ],
+    "pos0": [
+     229.08,
+     7.89,
+     -189.52
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m018",
+   "file": "ceres-city-m018.glb",
+   "lod1": "ceres-city-m018_lod1.glb",
+   "position": [
+    278.338,
+    8.779,
+    -240.868
+   ],
+   "footY": 0,
+   "groundYRange": [
+    8.84,
+    10.59
+   ],
+   "tris": 884,
+   "kb": 167,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 7,
+   "merged": [
+    "ceres-filler-2_-2_y15_424",
+    "ceres-filler-2_-2_y15_426",
+    "ceres-filler-2_-2_y15_425"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     3.698,
+     0.889,
+     -13.218
+    ],
+    "pos0": [
+     274.64,
+     7.89,
+     -227.65
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m020",
+   "file": "ceres-city-m020.glb",
+   "lod1": "ceres-city-m020_lod1.glb",
+   "position": [
+    242.383,
+    6.995,
+    -173.636
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.05,
+    8.5
+   ],
+   "tris": 1016,
+   "kb": 194,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "ceres-filler-2_-2_y15_428",
+    "ceres-filler-2_-2_y15_429"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -11.337,
+     -0.895,
+     -4.826
+    ],
+    "pos0": [
+     253.72,
+     7.89,
+     -168.81
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m021",
+   "file": "ceres-city-m021.glb",
+   "lod1": "ceres-city-m021_lod1.glb",
+   "position": [
+    327.34,
+    8.78,
+    -234.87
+   ],
+   "footY": 0,
+   "groundYRange": [
+    8.84,
+    10.32
+   ],
+   "tris": 1264,
+   "kb": 196,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 11,
+   "merged": [
+    "ceres-filler-2_-2_y15_431",
+    "ceres-filler-2_-2_y15_433"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.89,
+     0
+    ],
+    "pos0": [
+     327.34,
+     7.89,
+     -234.87
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m022",
+   "file": "ceres-city-m022.glb",
+   "lod1": "ceres-city-m022_lod1.glb",
+   "position": [
+    259.311,
+    6.994,
+    -153.876
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.05,
+    8.5
+   ],
+   "tris": 1328,
+   "kb": 217,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 11,
+   "merged": [
+    "ceres-filler-2_-2_y15_432",
+    "ceres-filler-2_-2_y15_436"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     2.501,
+     -0.896,
+     8.784
+    ],
+    "pos0": [
+     256.81,
+     7.89,
+     -162.66
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m023",
+   "file": "ceres-city-m023.glb",
+   "lod1": "ceres-city-m023_lod1.glb",
+   "position": [
+    305.89,
+    9.788,
+    -205.35
+   ],
+   "footY": 0,
+   "groundYRange": [
+    9.84,
+    10.44
+   ],
+   "tris": 64,
+   "kb": 61,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 1,
+   "merged": [
+    "ceres-filler-2_-2_y15_434"
+   ],
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     1.898,
+     0
+    ],
+    "pos0": [
+     305.89,
+     7.89,
+     -205.35
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m026",
+   "file": "ceres-city-m026.glb",
+   "lod1": "ceres-city-m026_lod1.glb",
+   "position": [
+    333.788,
+    8.78,
+    -186.48
+   ],
+   "footY": 0,
+   "groundYRange": [
+    8.84,
+    10.26
+   ],
+   "tris": 3392,
+   "kb": 360,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 13,
+   "merged": [
+    "ceres-filler-2_-2_y15_438",
+    "ceres-filler-2_-2_y15_442",
+    "ceres-filler-2_-2_y15_443",
+    "ceres-district4-i"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     2.638,
+     0.89,
+     9.36
+    ],
+    "pos0": [
+     331.15,
+     7.89,
+     -195.84
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m027",
+   "file": "ceres-city-m027.glb",
+   "lod1": "ceres-city-m027_lod1.glb",
+   "position": [
+    275.65,
+    7.325,
+    -138.044
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.38,
+    9.16
+   ],
+   "tris": 3058,
+   "kb": 334,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 17,
+   "merged": [
+    "ceres-filler-2_-1_y15_454",
+    "ceres-filler-2_-1_y15_450",
+    "ceres-filler-2_-2_y15_445",
+    "ceres-filler-2_-2_y15_440",
+    "ceres-filler-2_-2_y15_446",
+    "ceres-signs-y15-s1-2",
+    "ceres-filler-2_-1_y15_451",
+    "ceres-filler-2_-2_y15_441",
+    "ceres-filler-2_-1_y15_452"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     21.27,
+     -0.565,
+     -36.804
+    ],
+    "pos0": [
+     254.38,
+     7.89,
+     -101.24
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m028",
+   "file": "ceres-city-m028.glb",
+   "lod1": "ceres-city-m028_lod1.glb",
+   "position": [
+    359.468,
+    7.894,
+    -119.81
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    10.01
+   ],
+   "tris": 7932,
+   "kb": 699,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 37,
+   "merged": [
+    "ceres-filler-2_-2_y15_447",
+    "ceres-filler-2_-2_y15_444",
+    "ceres-filler-2_-2_y15_448",
+    "ceres-filler-2_-1_y15_455",
+    "ceres-filler-2_-2_y15_449",
+    "ceres-filler-2_-1_y15_453",
+    "ceres-district4-j",
+    "ceres-filler-3_-2_y15_505"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 15
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -3.752,
+     0.014,
+     22.96
+    ],
+    "pos0": [
+     363.22,
+     7.88,
+     -142.77
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m029",
+   "file": "ceres-city-m029.glb",
+   "lod1": "ceres-city-m029_lod1.glb",
+   "position": [
+    267.3,
+    7.85,
+    -93.34
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    9.44
+   ],
+   "tris": 9356,
+   "kb": 787,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 60,
+   "merged": [
+    "ceres-district4-t",
+    "ceres-filler-2_-1_y15_461",
+    "ceres-filler-2_-1_y15_456",
+    "ceres-filler-2_-1_y15_464",
+    "ceres-filler-2_-1_y15_469",
+    "ceres-filler-2_-1_y15_457",
+    "ceres-filler-2_-1_y15_458",
+    "ceres-filler-2_-1_y15_462",
+    "ceres-filler-2_-1_y15_465",
+    "ceres-filler-2_-1_y15_466"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 27
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     267.3,
+     7.85,
+     -93.34
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m030",
+   "file": "ceres-city-m030.glb",
+   "lod1": "ceres-city-m030_lod1.glb",
+   "position": [
+    355.364,
+    7.89,
+    -111.571
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    9.54
+   ],
+   "tris": 2228,
+   "kb": 276,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 19,
+   "merged": [
+    "ceres-filler-2_-1_y15_459",
+    "ceres-filler-2_-1_y15_463",
+    "ceres-filler-2_-1_y15_460"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     11.554,
+     0,
+     -2.211
+    ],
+    "pos0": [
+     343.81,
+     7.89,
+     -109.36
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m031",
+   "file": "ceres-city-m031.glb",
+   "lod1": "ceres-city-m031_lod1.glb",
+   "position": [
+    373.25,
+    5.29814667701721,
+    -94.36
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    9.72
+   ],
+   "tris": 9494,
+   "kb": 780,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 46,
+   "merged": [
+    "ceres-filler-2_-1_y15_467",
+    "ceres-signs-y15-s-1-3",
+    "ceres-filler-2_-1_y15_468",
+    "ceres-filler-3_-1_y15_506",
+    "ceres-district4-k"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 20
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     373.25,
+     7.86,
+     -94.36
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m032",
+   "file": "ceres-city-m032.glb",
+   "lod1": "ceres-city-m032_lod1.glb",
+   "position": [
+    371.016,
+    7.89,
+    -17.551
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    9.36
+   ],
+   "tris": 2194,
+   "kb": 273,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 22,
+   "merged": [
+    "ceres-filler-2_-1_y15_473",
+    "ceres-filler-2_-1_y15_474",
+    "ceres-filler-3_-1_y15_507"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     10.586,
+     0,
+     1.909
+    ],
+    "pos0": [
+     360.43,
+     7.89,
+     -19.46
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m033",
+   "file": "ceres-city-m033.glb",
+   "lod1": "ceres-city-m033_lod1.glb",
+   "position": [
+    253.197,
+    7.89,
+    102.031
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.85,
+    9.54
+   ],
+   "tris": 1588,
+   "kb": 238,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 14,
+   "merged": [
+    "ceres-filler-2_0_y15_482",
+    "ceres-filler-2_-1_y15_470",
+    "ceres-filler-2_-1_y15_471",
+    "ceres-filler-2_-1_y15_472"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -55.123,
+     0,
+     102.341
+    ],
+    "pos0": [
+     308.32,
+     7.89,
+     -0.31
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m034",
+   "file": "ceres-city-m034.glb",
+   "lod1": "ceres-city-m034_lod1.glb",
+   "position": [
+    301.983,
+    6.993,
+    77.736
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.06,
+    9.64
+   ],
+   "tris": 9238,
+   "kb": 751,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 4,
+   "pieces": 57,
+   "merged": [
+    "ceres-district4-u",
+    "ceres-filler-2_0_y15_476",
+    "ceres-filler-2_0_y15_475",
+    "ceres-filler-2_0_y15_477",
+    "ceres-filler-2_0_y15_478",
+    "ceres-signs-y15-s1-3",
+    "ceres-filler-2_0_y15_479",
+    "ceres-filler-2_0_y15_480"
+   ],
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 33
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     10.433,
+     -0.857,
+     30.156
+    ],
+    "pos0": [
+     291.55,
+     7.85,
+     47.58
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m035",
+   "file": "ceres-city-m035.glb",
+   "lod1": "ceres-city-m035_lod1.glb",
+   "position": [
+    379.9,
+    7.89,
+    9.07
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    10.33
+   ],
+   "tris": 9950,
+   "kb": 825,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 99,
+   "merged": [
+    "ceres-filler-2_0_y15_481",
+    "ceres-filler-3_0_y15_510",
+    "ceres-filler-3_0_y15_508",
+    "ceres-filler-3_0_y15_509"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 41
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     379.9,
+     7.89,
+     9.07
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m036",
+   "file": "ceres-city-m036.glb",
+   "lod1": "ceres-city-m036_lod1.glb",
+   "position": [
+    355.521,
+    8.768,
+    144.248
+   ],
+   "footY": 0,
+   "groundYRange": [
+    8.76,
+    10.54
+   ],
+   "tris": 3416,
+   "kb": 365,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 26,
+   "merged": [
+    "ceres-signs-y15-s-1-4",
+    "ceres-filler-2_1_y15_484",
+    "ceres-filler-2_1_y15_483",
+    "ceres-filler-3_1_y15_511"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     11.091,
+     0.878,
+     1.728
+    ],
+    "pos0": [
+     344.43,
+     7.89,
+     142.52
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m037",
+   "file": "ceres-city-m037.glb",
+   "lod1": "ceres-city-m037_lod1.glb",
+   "position": [
+    345.965,
+    8.625,
+    156.359
+   ],
+   "footY": 0,
+   "groundYRange": [
+    8.68,
+    10.38
+   ],
+   "tris": 942,
+   "kb": 187,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "ceres-filler-2_1_y15_485"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     5.135,
+     0.735,
+     11.219
+    ],
+    "pos0": [
+     340.83,
+     7.89,
+     145.14
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m038",
+   "file": "ceres-city-m038.glb",
+   "lod1": "ceres-city-m038_lod1.glb",
+   "position": [
+    332.042,
+    8.112,
+    170.591
+   ],
+   "footY": 0,
+   "groundYRange": [
+    8.16,
+    9.78
+   ],
+   "tris": 1748,
+   "kb": 245,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 18,
+   "merged": [
+    "ceres-filler-2_1_y15_486"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -23.828,
+     0.222,
+     7.311
+    ],
+    "pos0": [
+     355.87,
+     7.89,
+     163.28
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m039",
+   "file": "ceres-city-m039.glb",
+   "lod1": "ceres-city-m039_lod1.glb",
+   "position": [
+    318.566,
+    7.89,
+    200.07
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    9.51
+   ],
+   "tris": 2168,
+   "kb": 280,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 22,
+   "merged": [
+    "ceres-filler-2_1_y15_490",
+    "ceres-filler-2_1_y15_491",
+    "ceres-filler-2_1_y15_492"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     11.446,
+     0,
+     21.13
+    ],
+    "pos0": [
+     307.12,
+     7.89,
+     178.94
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m040",
+   "file": "ceres-city-m040.glb",
+   "lod1": "ceres-city-m040_lod1.glb",
+   "position": [
+    269.75,
+    7.874,
+    125.024
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.93,
+    9.35
+   ],
+   "tris": 1936,
+   "kb": 260,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 15,
+   "merged": [
+    "ceres-filler-2_1_y15_495",
+    "ceres-filler-2_1_y15_489",
+    "ceres-filler-2_1_y15_487",
+    "ceres-filler-2_1_y15_488"
+   ],
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     1.307,
+     0,
+     -22.257
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     8.433,
+     -0.016,
+     1.801
+    ],
+    "pos0": [
+     261.317,
+     7.89,
+     123.223
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m041",
+   "file": "ceres-city-m041.glb",
+   "lod1": "ceres-city-m041_lod1.glb",
+   "position": [
+    309.619,
+    7.89,
+    210.033
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    9.55
+   ],
+   "tris": 1080,
+   "kb": 200,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 13,
+   "merged": [
+    "ceres-filler-2_1_y15_496",
+    "ceres-filler-2_1_y15_497",
+    "ceres-filler-2_1_y15_499"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -3.391,
+     0,
+     15.233
+    ],
+    "pos0": [
+     313.01,
+     7.89,
+     194.8
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m042",
+   "file": "ceres-city-m042.glb",
+   "lod1": "ceres-city-m042_lod1.glb",
+   "position": [
+    257.146,
+    7.89,
+    139.337
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    9.72
+   ],
+   "tris": 2518,
+   "kb": 295,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 14,
+   "merged": [
+    "ceres-filler-2_1_y15_493",
+    "ceres-signs-y15-s1-4",
+    "ceres-filler-2_1_y15_494"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     11.876,
+     0,
+     -27.193
+    ],
+    "pos0": [
+     245.27,
+     7.89,
+     166.53
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m043",
+   "file": "ceres-city-m043.glb",
+   "lod1": "ceres-city-m043_lod1.glb",
+   "position": [
+    300.59,
+    7.89,
+    207.1
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    9.55
+   ],
+   "tris": 968,
+   "kb": 191,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "ceres-filler-2_1_y15_498"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     300.59,
+     7.89,
+     207.1
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m044",
+   "file": "ceres-city-m044.glb",
+   "lod1": "ceres-city-m044_lod1.glb",
+   "position": [
+    230.097,
+    7.89,
+    167.09
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    9.61
+   ],
+   "tris": 2516,
+   "kb": 302,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 26,
+   "merged": [
+    "ceres-filler-1_1_y15_389",
+    "ceres-filler-1_1_y15_386",
+    "ceres-filler-1_1_y15_391",
+    "ceres-filler-1_1_y15_388"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     8.057,
+     0,
+     -12.24
+    ],
+    "pos0": [
+     222.04,
+     7.89,
+     179.33
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m045",
+   "file": "ceres-city-m045.glb",
+   "lod1": "ceres-city-m045_lod1.glb",
+   "position": [
+    279.177,
+    7.89,
+    224.935
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    9.38
+   ],
+   "tris": 2468,
+   "kb": 299,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 21,
+   "merged": [
+    "ceres-filler-2_1_y15_502",
+    "ceres-filler-2_1_y15_503"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 15
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -4.883,
+     0,
+     6.045
+    ],
+    "pos0": [
+     284.06,
+     7.89,
+     218.89
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m046",
+   "file": "ceres-city-m046.glb",
+   "lod1": "ceres-city-m046_lod1.glb",
+   "position": [
+    268.217,
+    8.342,
+    226.725
+   ],
+   "footY": 0,
+   "groundYRange": [
+    8.4,
+    9.56
+   ],
+   "tris": 256,
+   "kb": 120,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 3,
+   "merged": [
+    "ceres-filler-2_1_y15_500"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 1
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -0.993,
+     0.452,
+     7.885
+    ],
+    "pos0": [
+     269.21,
+     7.89,
+     218.84
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m047",
+   "file": "ceres-city-m047.glb",
+   "lod1": "ceres-city-m047_lod1.glb",
+   "position": [
+    207.097,
+    4.5649841653973775,
+    189.026
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    9.33
+   ],
+   "tris": 3188,
+   "kb": 351,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 28,
+   "merged": [
+    "ceres-filler-1_1_y15_392",
+    "ceres-filler-1_1_y15_387",
+    "ceres-filler-1_1_y15_390"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     26.227,
+     0,
+     11.856
+    ],
+    "pos0": [
+     180.87,
+     7.89,
+     177.17
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m048",
+   "file": "ceres-city-m048.glb",
+   "lod1": "ceres-city-m048_lod1.glb",
+   "position": [
+    268.154,
+    7.949,
+    232.008
+   ],
+   "footY": 0,
+   "groundYRange": [
+    8.01,
+    9.15
+   ],
+   "tris": 436,
+   "kb": 115,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 4,
+   "merged": [
+    "ceres-filler-2_1_y15_501"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     13.934,
+     0.059,
+     -2.182
+    ],
+    "pos0": [
+     254.22,
+     7.89,
+     234.19
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m049",
+   "file": "ceres-city-m049.glb",
+   "lod1": "ceres-city-m049_lod1.glb",
+   "position": [
+    254.606,
+    7.89,
+    249.538
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    9.35
+   ],
+   "tris": 3102,
+   "kb": 348,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 34,
+   "merged": [
+    "ceres-filler-2_2_y15_504"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -13.244,
+     0,
+     7.708
+    ],
+    "pos0": [
+     267.85,
+     7.89,
+     241.83
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m050",
+   "file": "ceres-city-m050.glb",
+   "lod1": "ceres-city-m050_lod1.glb",
+   "position": [
+    193.388,
+    7.89,
+    202.618
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    9.47
+   ],
+   "tris": 844,
+   "kb": 163,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "ceres-filler-1_1_y15_395",
+    "ceres-filler-1_1_y15_394",
+    "ceres-filler-1_1_y15_396"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     3.938,
+     0,
+     -12.872
+    ],
+    "pos0": [
+     189.45,
+     7.89,
+     215.49
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m051",
+   "file": "ceres-city-m051.glb",
+   "lod1": "ceres-city-m051_lod1.glb",
+   "position": [
+    233.241,
+    7.89,
+    269.642
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    9.72
+   ],
+   "tris": 3032,
+   "kb": 335,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 19,
+   "merged": [
+    "ceres-filler-1_2_y15_404",
+    "ceres-signs-y15-s-1-5",
+    "ceres-filler-1_2_y15_403",
+    "ceres-filler-1_2_y15_402"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -0.299,
+     0,
+     -15.188
+    ],
+    "pos0": [
+     233.54,
+     7.89,
+     284.83
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m052",
+   "file": "ceres-city-m052.glb",
+   "lod1": "ceres-city-m052_lod1.glb",
+   "position": [
+    142.977,
+    7.562,
+    240.797
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.62,
+    9.53
+   ],
+   "tris": 2892,
+   "kb": 333,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 32,
+   "merged": [
+    "ceres-filler-1_1_y15_397",
+    "ceres-filler-1_1_y15_393"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -30.633,
+     -0.328,
+     23.287
+    ],
+    "pos0": [
+     173.61,
+     7.89,
+     217.51
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m053",
+   "file": "ceres-city-m053.glb",
+   "lod1": "ceres-city-m053_lod1.glb",
+   "position": [
+    219.644,
+    7.89,
+    283.856
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    9.51
+   ],
+   "tris": 1232,
+   "kb": 207,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 11,
+   "merged": [
+    "ceres-filler-1_2_y15_399",
+    "ceres-filler-1_2_y15_401"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     7.404,
+     0,
+     5.176
+    ],
+    "pos0": [
+     212.24,
+     7.89,
+     278.68
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m054",
+   "file": "ceres-city-m054.glb",
+   "lod1": "ceres-city-m054_lod1.glb",
+   "position": [
+    142.607,
+    7.114,
+    252.066
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.17,
+    9.63
+   ],
+   "tris": 1284,
+   "kb": 214,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 11,
+   "merged": [
+    "ceres-filler-1_2_y15_405",
+    "ceres-filler-1_2_y15_398"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -20.903,
+     -0.776,
+     1.876
+    ],
+    "pos0": [
+     163.51,
+     7.89,
+     250.19
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m055",
+   "file": "ceres-city-m055.glb",
+   "lod1": "ceres-city-m055_lod1.glb",
+   "position": [
+    214.89,
+    7.89,
+    295.8
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.96,
+    9.57
+   ],
+   "tris": 2300,
+   "kb": 291,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 23,
+   "merged": [
+    "ceres-filler-1_2_y15_408",
+    "ceres-filler-1_2_y15_400"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     214.89,
+     7.89,
+     295.8
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m056",
+   "file": "ceres-city-m056.glb",
+   "lod1": "ceres-city-m056_lod1.glb",
+   "position": [
+    129.331,
+    6.827,
+    251.395
+   ],
+   "footY": 0,
+   "groundYRange": [
+    6.89,
+    8.99
+   ],
+   "tris": 1352,
+   "kb": 203,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 12,
+   "merged": [
+    "ceres-filler-1_2_y15_415",
+    "ceres-filler-1_2_y15_410",
+    "ceres-filler-1_2_y15_409",
+    "ceres-filler-1_2_y15_411",
+    "ceres-filler-1_2_y15_406"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -9.699,
+     -1.063,
+     -15.845
+    ],
+    "pos0": [
+     139.03,
+     7.89,
+     267.24
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m057",
+   "file": "ceres-city-m057.glb",
+   "lod1": "ceres-city-m057_lod1.glb",
+   "position": [
+    196.397,
+    8.413,
+    304.301
+   ],
+   "footY": 0,
+   "groundYRange": [
+    8.46,
+    9.93
+   ],
+   "tris": 664,
+   "kb": 170,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 6,
+   "merged": [
+    "ceres-filler-1_2_y15_412",
+    "ceres-filler-1_2_y15_407"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     11.397,
+     0.523,
+     1.801
+    ],
+    "pos0": [
+     185,
+     7.89,
+     302.5
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m058",
+   "file": "ceres-city-m058.glb",
+   "lod1": "ceres-city-m058_lod1.glb",
+   "position": [
+    193.779,
+    8.618,
+    313.93
+   ],
+   "footY": 0,
+   "groundYRange": [
+    8.68,
+    10.49
+   ],
+   "tris": 3138,
+   "kb": 348,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 32,
+   "merged": [
+    "ceres-filler-1_2_y15_416",
+    "ceres-filler-1_2_y15_418",
+    "ceres-filler-1_2_y15_413",
+    "ceres-filler-1_2_y15_414"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 22
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     28.569,
+     0.728,
+     -7.64
+    ],
+    "pos0": [
+     165.21,
+     7.89,
+     321.57
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m059",
+   "file": "ceres-city-m059.glb",
+   "lod1": "ceres-city-m059_lod1.glb",
+   "position": [
+    129.199,
+    6.823,
+    260.06
+   ],
+   "footY": 0,
+   "groundYRange": [
+    6.88,
+    9.57
+   ],
+   "tris": 7420,
+   "kb": 652,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 60,
+   "merged": [
+    "ceres-filler-0_2_y15_341",
+    "ceres-filler-0_2_y15_338",
+    "ceres-filler-0_2_y15_336",
+    "ceres-filler-0_2_y15_337",
+    "ceres-filler-0_2_y15_333",
+    "ceres-filler-0_2_y15_334",
+    "ceres-filler-0_2_y15_330",
+    "ceres-filler-0_2_y15_326",
+    "ceres-filler-0_2_y15_324",
+    "ceres-filler-0_1_y15_311",
+    "ceres-filler-0_2_y15_325",
+    "ceres-filler-0_2_y15_319",
+    "ceres-filler-0_2_y15_320",
+    "ceres-filler-0_2_y15_318",
+    "ceres-filler-0_2_y15_316",
+    "ceres-filler-0_2_y15_321",
+    "ceres-filler-0_2_y15_313",
+    "ceres-filler-0_2_y15_312",
+    "ceres-filler-0_2_y15_314",
+    "ceres-filler-1_2_y15_419",
+    "ceres-signs-y15-s1-5"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 25
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     66.079,
+     -1.067,
+     -18.86
+    ],
+    "pos0": [
+     63.12,
+     7.89,
+     278.92
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m060",
+   "file": "ceres-city-m060.glb",
+   "lod1": "ceres-city-m060_lod1.glb",
+   "position": [
+    115.796,
+    8.135,
+    349.91
+   ],
+   "footY": 0,
+   "groundYRange": [
+    8.2,
+    10.45
+   ],
+   "tris": 6380,
+   "kb": 568,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 32,
+   "merged": [
+    "ceres-filler-0_2_y15_317",
+    "ceres-filler-0_2_y15_315",
+    "ceres-filler-1_2_y15_421",
+    "ceres-filler-1_3_y15_422",
+    "ceres-filler-1_2_y15_420",
+    "ceres-district4-l",
+    "ceres-filler-1_2_y15_417"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 13
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -42.644,
+     0.285,
+     3.51
+    ],
+    "pos0": [
+     158.44,
+     7.85,
+     346.4
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m061",
+   "file": "ceres-city-m061.glb",
+   "lod1": "ceres-city-m061_lod1.glb",
+   "position": [
+    28.346,
+    7.885,
+    380.315
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.94,
+    9.85
+   ],
+   "tris": 7422,
+   "kb": 654,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 62,
+   "merged": [
+    "ceres-filler-0_2_y15_356",
+    "ceres-filler-0_2_y15_352",
+    "ceres-filler-0_2_y15_350",
+    "ceres-filler-0_2_y15_349",
+    "ceres-filler-0_2_y15_345",
+    "ceres-filler-0_2_y15_346",
+    "ceres-signs-y15-s-1-6",
+    "ceres-filler-0_2_y15_342",
+    "ceres-filler-0_3_y15_362",
+    "ceres-filler-0_2_y15_339",
+    "ceres-filler-0_2_y15_340",
+    "ceres-filler-0_2_y15_335",
+    "ceres-filler-0_2_y15_332",
+    "ceres-filler-0_2_y15_331",
+    "ceres-filler-0_2_y15_329",
+    "ceres-filler-0_2_y15_327",
+    "ceres-filler-0_2_y15_328",
+    "ceres-filler-0_2_y15_323",
+    "ceres-filler-0_2_y15_322"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 25
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -4.014,
+     0.005,
+     35.335
+    ],
+    "pos0": [
+     32.36,
+     7.88,
+     344.98
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m062",
+   "file": "ceres-city-m062.glb",
+   "lod1": "ceres-city-m062_lod1.glb",
+   "position": [
+    -51.48,
+    7.84,
+    262.8
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.88,
+    9.58
+   ],
+   "tris": 12180,
+   "kb": 1019,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 45,
+   "merged": [
+    "ceres-filler--1_2_y15_264",
+    "ceres-filler--1_2_y15_262",
+    "ceres-filler--1_2_y15_263",
+    "ceres-filler-0_2_y15_358",
+    "ceres-filler-0_2_y15_355",
+    "ceres-district2-l",
+    "ceres-filler-0_2_y15_353",
+    "ceres-filler-0_2_y15_354",
+    "ceres-filler-0_2_y15_351",
+    "ceres-filler-0_2_y15_347",
+    "ceres-filler-0_2_y15_348",
+    "ceres-filler-0_2_y15_344",
+    "ceres-filler-0_2_y15_343"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 22
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -51.48,
+     7.84,
+     262.8
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m063",
+   "file": "ceres-city-m063.glb",
+   "lod1": "ceres-city-m063_lod1.glb",
+   "position": [
+    -37.253,
+    7.81,
+    374.298
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.89,
+    9.56
+   ],
+   "tris": 10196,
+   "kb": 879,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 35,
+   "merged": [
+    "ceres-filler--1_2_y15_279",
+    "ceres-filler--1_2_y15_275",
+    "ceres-filler--1_2_y15_276",
+    "ceres-filler--1_2_y15_272",
+    "ceres-district2-j",
+    "ceres-filler--1_2_y15_268",
+    "ceres-filler--1_2_y15_269",
+    "ceres-filler--1_2_y15_265",
+    "ceres-filler-0_2_y15_359",
+    "ceres-filler-0_3_y15_363",
+    "ceres-filler-0_2_y15_360",
+    "ceres-filler-0_2_y15_361",
+    "ceres-filler-0_2_y15_357"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 17
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     4.487,
+     0,
+     0.108
+    ],
+    "pos0": [
+     -41.74,
+     7.81,
+     374.19
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m064",
+   "file": "ceres-city-m064.glb",
+   "lod1": "ceres-city-m064_lod1.glb",
+   "position": [
+    -93.264,
+    6.269,
+    278.991
+   ],
+   "footY": 0,
+   "groundYRange": [
+    6.32,
+    9.69
+   ],
+   "tris": 8028,
+   "kb": 696,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 66,
+   "merged": [
+    "ceres-filler--1_2_y15_289",
+    "ceres-filler--1_2_y15_290",
+    "ceres-filler--1_2_y15_287",
+    "ceres-filler--1_2_y15_286",
+    "ceres-filler--1_2_y15_283",
+    "ceres-filler--1_2_y15_282",
+    "ceres-filler--1_2_y15_281",
+    "ceres-filler--1_2_y15_280",
+    "ceres-filler--1_2_y15_277",
+    "ceres-filler--1_2_y15_278",
+    "ceres-filler--1_2_y15_273",
+    "ceres-filler--1_2_y15_274",
+    "ceres-filler--1_2_y15_270",
+    "ceres-signs-y15-s1-6",
+    "ceres-filler--1_2_y15_271",
+    "ceres-filler--1_2_y15_267",
+    "ceres-filler--1_2_y15_266"
+   ],
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 30
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     4.496,
+     -1.201,
+     1.661
+    ],
+    "pos0": [
+     -97.76,
+     7.47,
+     277.33
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m065",
+   "file": "ceres-city-m065.glb",
+   "lod1": "ceres-city-m065_lod1.glb",
+   "position": [
+    -49.452,
+    7.817,
+    360.75
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.89,
+    10.55
+   ],
+   "tris": 10654,
+   "kb": 906,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 49,
+   "merged": [
+    "ceres-filler--1_3_y15_297",
+    "ceres-filler--1_2_y15_291",
+    "ceres-filler--1_2_y15_294",
+    "ceres-filler--1_2_y15_292",
+    "ceres-filler--1_2_y15_293",
+    "ceres-district2-k",
+    "ceres-filler--1_2_y15_288",
+    "ceres-filler--1_3_y15_296",
+    "ceres-filler--1_2_y15_284",
+    "ceres-filler--1_2_y15_285"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 21
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     81.978,
+     0.277,
+     7
+    ],
+    "pos0": [
+     -131.43,
+     7.54,
+     353.75
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m066",
+   "file": "ceres-city-m066.glb",
+   "lod1": "ceres-city-m066_lod1.glb",
+   "position": [
+    -141.61,
+    8.339,
+    335.87
+   ],
+   "footY": 0,
+   "groundYRange": [
+    8.38,
+    10.62
+   ],
+   "tris": 2580,
+   "kb": 299,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "ceres-filler--2_2_y15_212",
+    "ceres-filler--2_3_y15_213",
+    "ceres-signs-y15-s-1-7"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.899,
+     0
+    ],
+    "pos0": [
+     -141.61,
+     7.44,
+     335.87
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m067",
+   "file": "ceres-city-m067.glb",
+   "lod1": "ceres-city-m067_lod1.glb",
+   "position": [
+    -80.323,
+    6.284,
+    256.689
+   ],
+   "footY": 0,
+   "groundYRange": [
+    6.32,
+    8.43
+   ],
+   "tris": 4352,
+   "kb": 443,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 27,
+   "merged": [
+    "ceres-filler--2_2_y14_208",
+    "ceres-filler--2_2_y14_207",
+    "ceres-filler--1_2_y14_261",
+    "ceres-filler--1_2_y15_295",
+    "ceres-district2-i",
+    "ceres-district2-m"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     36.407,
+     -0.616,
+     7.169
+    ],
+    "pos0": [
+     -116.73,
+     6.9,
+     249.52
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m069",
+   "file": "ceres-city-m069.glb",
+   "lod1": "ceres-city-m069_lod1.glb",
+   "position": [
+    -176.59,
+    6.91,
+    319.82
+   ],
+   "footY": 0,
+   "groundYRange": [
+    6.97,
+    8.56
+   ],
+   "tris": 642,
+   "kb": 149,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 6,
+   "merged": [
+    "ceres-filler--2_2_y14_210",
+    "ceres-filler--2_2_y14_209"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -176.59,
+     6.91,
+     319.82
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m070",
+   "file": "ceres-city-m070.glb",
+   "lod1": "ceres-city-m070_lod1.glb",
+   "position": [
+    -138.26,
+    6.31,
+    237.64
+   ],
+   "footY": 0,
+   "groundYRange": [
+    6.35,
+    8.25
+   ],
+   "tris": 2210,
+   "kb": 275,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 20,
+   "merged": [
+    "ceres-filler--2_2_y13_203",
+    "ceres-filler--2_2_y13_204",
+    "ceres-filler--2_1_y13_190",
+    "ceres-filler--2_2_y13_201",
+    "ceres-filler--2_2_y14_206",
+    "ceres-filler--1_1_y13_260"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -138.26,
+     6.31,
+     237.64
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m073",
+   "file": "ceres-city-m073.glb",
+   "lod1": "ceres-city-m073_lod1.glb",
+   "position": [
+    -220.44,
+    4.88,
+    275.69
+   ],
+   "footY": 0,
+   "groundYRange": [
+    4.95,
+    7.71
+   ],
+   "tris": 3668,
+   "kb": 389,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 18,
+   "merged": [
+    "ceres-district2-c",
+    "ceres-filler--2_2_y11_196",
+    "ceres-district2-e",
+    "ceres-filler--2_2_y12_197",
+    "ceres-filler--2_2_y12_200",
+    "ceres-filler--2_2_y12_198"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -220.44,
+     4.88,
+     275.69
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m074",
+   "file": "ceres-city-m074.glb",
+   "lod1": "ceres-city-m074_lod1.glb",
+   "position": [
+    -159.3,
+    4.53,
+    194.53
+   ],
+   "footY": 0,
+   "groundYRange": [
+    4.58,
+    7.04
+   ],
+   "tris": 1772,
+   "kb": 247,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 11,
+   "merged": [
+    "ceres-filler--2_1_y10_187",
+    "ceres-filler--2_1_y11_188",
+    "ceres-district2-d"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -159.3,
+     4.53,
+     194.53
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m075",
+   "file": "ceres-city-m075.glb",
+   "lod1": "ceres-city-m075_lod1.glb",
+   "position": [
+    -229.6,
+    4.23,
+    266.15
+   ],
+   "footY": 0,
+   "groundYRange": [
+    4.28,
+    6.59
+   ],
+   "tris": 1336,
+   "kb": 220,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 13,
+   "merged": [
+    "ceres-filler--2_2_y9_194",
+    "ceres-filler--2_2_y10_195"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -229.6,
+     4.23,
+     266.15
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m076",
+   "file": "ceres-city-m076.glb",
+   "lod1": "ceres-city-m076_lod1.glb",
+   "position": [
+    -180.21,
+    3.36,
+    187.54
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.43,
+    6.17
+   ],
+   "tris": 3000,
+   "kb": 331,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 11,
+   "merged": [
+    "ceres-filler--2_1_y8_185",
+    "ceres-district2-b",
+    "ceres-filler--2_1_y9_186"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -180.21,
+     3.36,
+     187.54
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m077",
+   "file": "ceres-city-m077.glb",
+   "lod1": "ceres-city-m077_lod1.glb",
+   "position": [
+    -253.04,
+    2.68,
+    254.22
+   ],
+   "footY": 0,
+   "groundYRange": [
+    2.73,
+    5.72
+   ],
+   "tris": 2230,
+   "kb": 284,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 12,
+   "merged": [
+    "ceres-filler--3_2_y6_79",
+    "ceres-district2-a",
+    "ceres-filler--2_2_y6_191",
+    "ceres-filler--2_2_y7_192",
+    "ceres-filler--2_2_y8_193"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -253.04,
+     2.68,
+     254.22
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m078",
+   "file": "ceres-city-m078.glb",
+   "lod1": "ceres-city-m078_lod1.glb",
+   "position": [
+    -201.48,
+    1.843,
+    179.94
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.89,
+    4.9
+   ],
+   "tris": 4012,
+   "kb": 397,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 11,
+   "merged": [
+    "ceres-filler--2_1_y5_182",
+    "ceres-filler--2_1_y6_183",
+    "ceres-district4-b",
+    "ceres-filler--2_1_y7_184"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     -0.117,
+     0
+    ],
+    "pos0": [
+     -201.48,
+     1.96,
+     179.94
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m079",
+   "file": "ceres-city-m079.glb",
+   "lod1": "ceres-city-m079_lod1.glb",
+   "position": [
+    -257.43,
+    1.912,
+    237.7
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.96,
+    3.97
+   ],
+   "tris": 1242,
+   "kb": 191,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 10,
+   "merged": [
+    "ceres-filler--3_2_y4_77",
+    "ceres-filler--3_1_y4_72",
+    "ceres-filler--3_2_y5_78",
+    "ceres-filler--3_1_y5_73"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.222,
+     0
+    ],
+    "pos0": [
+     -257.43,
+     1.69,
+     237.7
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m080",
+   "file": "ceres-city-m080.glb",
+   "lod1": "ceres-city-m080_lod1.glb",
+   "position": [
+    -221.08,
+    -1.855,
+    173.46
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.81,
+    3.32
+   ],
+   "tris": 1012,
+   "kb": 193,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 10,
+   "merged": [
+    "ceres-filler--2_1_y1_178",
+    "ceres-filler--2_1_y2_179",
+    "ceres-filler--2_1_y3_180",
+    "ceres-filler--2_1_y4_181"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     -1.575,
+     0
+    ],
+    "pos0": [
+     -221.08,
+     -0.28,
+     173.46
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m081",
+   "file": "ceres-city-m081.glb",
+   "lod1": "ceres-city-m081_lod1.glb",
+   "position": [
+    -294.819,
+    1.787,
+    238.102
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.84,
+    3.67
+   ],
+   "tris": 2768,
+   "kb": 321,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 17,
+   "merged": [
+    "ceres-filler--3_2_y1_74",
+    "ceres-filler--3_2_y2_75",
+    "ceres-filler--3_2_y3_76",
+    "ceres-filler--3_1_y1_69",
+    "ceres-filler--3_1_y2_70",
+    "ceres-filler--3_1_y3_71",
+    "ceres-signs-y2-s-1-0"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     1.301,
+     1.607,
+     -1.278
+    ],
+    "pos0": [
+     -296.12,
+     0.18,
+     239.38
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m082",
+   "file": "ceres-city-m082.glb",
+   "lod1": "ceres-city-m082_lod1.glb",
+   "position": [
+    -299.58001506577443,
+    0.294,
+    180.85134882510437
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.35,
+    2.73
+   ],
+   "tris": 3996,
+   "kb": 408,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 37,
+   "merged": [
+    "ceres-filler--3_1_y-3_65",
+    "ceres-filler--3_1_y-2_66",
+    "ceres-filler--3_1_y-1_67",
+    "ceres-filler--3_1_y0_68"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 18
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -292.982,
+     0.294,
+     179.812
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m083",
+   "file": "ceres-city-m083.glb",
+   "lod1": "ceres-city-m083_lod1.glb",
+   "position": [
+    -226.885,
+    -4.112,
+    164.777
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -4.05,
+    -2.98
+   ],
+   "tris": 308,
+   "kb": 106,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 3,
+   "merged": [
+    "ceres-filler--2_1_y-4_175",
+    "ceres-filler--2_1_y-3_176",
+    "ceres-filler--2_1_y-2_177"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 1
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     1.235,
+     -1.412,
+     0.047
+    ],
+    "pos0": [
+     -228.12,
+     -2.7,
+     164.73
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m084",
+   "file": "ceres-city-m084.glb",
+   "lod1": "ceres-city-m084_lod1.glb",
+   "position": [
+    -292.338,
+    -2.188,
+    123.721
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.14,
+    0.98
+   ],
+   "tris": 4344,
+   "kb": 430,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 43,
+   "merged": [
+    "ceres-filler--3_1_y-4_64",
+    "ceres-filler--3_1_y-7_61",
+    "ceres-filler--3_1_y-5_63",
+    "ceres-filler--3_1_y-6_62",
+    "ceres-filler--3_1_y-8_60"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 20
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -292.338,
+     -2.188,
+     123.721
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m085",
+   "file": "ceres-city-m085.glb",
+   "lod1": "ceres-city-m085_lod1.glb",
+   "position": [
+    -224.18,
+    -6.258,
+    153.4
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -6.21,
+    -4.34
+   ],
+   "tris": 300,
+   "kb": 122,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 2,
+   "merged": [
+    "ceres-filler--2_1_y-9_173",
+    "ceres-filler--2_1_y-6_174"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     -1.358,
+     0
+    ],
+    "pos0": [
+     -224.18,
+     -4.9,
+     153.4
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m086",
+   "file": "ceres-city-m086.glb",
+   "lod1": "ceres-city-m086_lod1.glb",
+   "position": [
+    -273.82,
+    -3.109,
+    109.95
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.06,
+    -0.71
+   ],
+   "tris": 1924,
+   "kb": 263,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 20,
+   "merged": [
+    "ceres-filler--3_0_y-9_57",
+    "ceres-filler--3_1_y-9_59",
+    "ceres-filler--3_0_y-10_56",
+    "ceres-filler--3_1_y-10_58"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -273.82,
+     -3.109,
+     109.95
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m087",
+   "file": "ceres-city-m087.glb",
+   "lod1": "ceres-city-m087_lod1.glb",
+   "position": [
+    -270.863,
+    -3.741,
+    94.855
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.71,
+    -1.54
+   ],
+   "tris": 1752,
+   "kb": 225,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 8,
+   "merged": [
+    "ceres-filler--3_0_y-11_55",
+    "ceres-signs-y-11-s-1-0"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 1
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -270.863,
+     -3.741,
+     94.855
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m088",
+   "file": "ceres-city-m088.glb",
+   "lod1": "ceres-city-m088_lod1.glb",
+   "position": [
+    -210.994,
+    -7.603,
+    150.324
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -7.59,
+    -6.15
+   ],
+   "tris": 812,
+   "kb": 179,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 7,
+   "merged": [
+    "ceres-filler--2_1_y-11_172",
+    "ceres-filler--2_1_y-12_171",
+    "ceres-filler--2_1_y-13_170",
+    "ceres-filler--2_1_y-14_169"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -5.194,
+     -0.413,
+     10.944
+    ],
+    "pos0": [
+     -205.8,
+     -7.19,
+     139.38
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m089",
+   "file": "ceres-city-m089.glb",
+   "lod1": "ceres-city-m089_lod1.glb",
+   "position": [
+    -236.264,
+    -6.857,
+    72.596
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -6.82,
+    -3.34
+   ],
+   "tris": 2946,
+   "kb": 333,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 29,
+   "merged": [
+    "ceres-filler--3_0_y-12_54",
+    "ceres-filler--3_0_y-13_53",
+    "ceres-filler--3_0_y-14_52",
+    "ceres-filler--2_0_y-14_143",
+    "ceres-filler--2_0_y-14_144"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 14
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -5.944,
+     0.293,
+     -12.064
+    ],
+    "pos0": [
+     -230.32,
+     -7.15,
+     84.66
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m090",
+   "file": "ceres-city-m090.glb",
+   "lod1": "ceres-city-m090_lod1.glb",
+   "position": [
+    -193.135,
+    -7.568,
+    144.522
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -7.51,
+    -5.82
+   ],
+   "tris": 1060,
+   "kb": 197,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "ceres-filler--2_1_y-15_166",
+    "ceres-filler--2_1_y-15_167"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -1.785,
+     0.112,
+     8.042
+    ],
+    "pos0": [
+     -191.35,
+     -7.68,
+     136.48
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m091",
+   "file": "ceres-city-m091.glb",
+   "lod1": "ceres-city-m091_lod1.glb",
+   "position": [
+    -207.873,
+    -7.906,
+    66.045
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -7.86,
+    -6.21
+   ],
+   "tris": 2756,
+   "kb": 323,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 24,
+   "merged": [
+    "ceres-filler--2_0_y-15_137",
+    "ceres-filler--2_0_y-16_130",
+    "ceres-filler--2_0_y-16_133",
+    "ceres-filler--2_0_y-16_134",
+    "ceres-filler--2_0_y-16_132"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -11.293,
+     0.034,
+     -9.835
+    ],
+    "pos0": [
+     -196.58,
+     -7.94,
+     75.88
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m092",
+   "file": "ceres-city-m092.glb",
+   "lod1": "ceres-city-m092_lod1.glb",
+   "position": [
+    -164.33,
+    -8.97123154179911,
+    140.94
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -7.91,
+    -6.54
+   ],
+   "tris": 5678,
+   "kb": 521,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 26,
+   "merged": [
+    "ceres-filler--2_1_y-16_165",
+    "ceres-district4-a"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -164.33,
+     -7.96,
+     140.94
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m093",
+   "file": "ceres-city-m093.glb",
+   "lod1": "ceres-city-m093_lod1.glb",
+   "position": [
+    -196.76,
+    -7.962,
+    65.35
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -7.91,
+    -5.97
+   ],
+   "tris": 4200,
+   "kb": 419,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 35,
+   "merged": [
+    "ceres-filler--2_0_y-16_131",
+    "ceres-filler--2_0_y-16_129",
+    "ceres-signs-y-16-s-1-0",
+    "ceres-filler--2_0_y-16_136",
+    "ceres-filler--2_0_y-15_138",
+    "ceres-filler--2_0_y-15_140",
+    "ceres-filler--2_0_y-14_145",
+    "ceres-filler--2_0_y-15_139",
+    "ceres-filler--2_0_y-14_146",
+    "ceres-filler--2_0_y-14_147"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 13
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     -0.002,
+     0
+    ],
+    "pos0": [
+     -196.76,
+     -7.96,
+     65.35
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m095",
+   "file": "ceres-city-m095.glb",
+   "lod1": "ceres-city-m095_lod1.glb",
+   "position": [
+    -156.293,
+    -8.183,
+    45.327
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -8.13,
+    -4.72
+   ],
+   "tris": 784,
+   "kb": 139,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 8,
+   "merged": [
+    "ceres-filler--2_0_y-13_150",
+    "ceres-filler--2_0_y-11_153",
+    "ceres-filler--2_0_y-10_154",
+    "ceres-filler--2_0_y-13_151",
+    "ceres-filler--2_0_y-9_155"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -0.633,
+     -1.343,
+     -10.813
+    ],
+    "pos0": [
+     -155.66,
+     -6.84,
+     56.14
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m096",
+   "file": "ceres-city-m096.glb",
+   "lod1": "ceres-city-m096_lod1.glb",
+   "position": [
+    -109.982,
+    -5.137,
+    126.104
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -5.25,
+    -2.28
+   ],
+   "tris": 1656,
+   "kb": 240,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 8,
+   "merged": [
+    "ceres-filler--2_0_y-13_152",
+    "ceres-filler--1_0_y-13_243",
+    "ceres-filler--1_1_y-13_258",
+    "ceres-district1-c",
+    "ceres-filler--1_1_y-12_259"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 1
+   },
+   "heightAt": {
+    "posts": 5,
+    "reoriginShift": [
+     1.958,
+     1.363,
+     12.874
+    ],
+    "pos0": [
+     -111.94,
+     -6.5,
+     113.23
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m097",
+   "file": "ceres-city-m097.glb",
+   "lod1": "ceres-city-m097_lod1.glb",
+   "position": [
+    -101.56997315243952,
+    -3.906,
+    108.00407252712102
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.84,
+    -2.04
+   ],
+   "tris": 2954,
+   "kb": 324,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 15,
+   "merged": [
+    "ceres-filler--1_0_y-12_244",
+    "ceres-filler--1_0_y-11_245",
+    "ceres-district1-d"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     6.33,
+     2.124,
+     3.854
+    ],
+    "pos0": [
+     -110.69,
+     -6.03,
+     100.44
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m098",
+   "file": "ceres-city-m098.glb",
+   "lod1": "ceres-city-m098_lod1.glb",
+   "position": [
+    -74.355,
+    -3.593,
+    76.469
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.54,
+    -1.86
+   ],
+   "tris": 2830,
+   "kb": 350,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 20,
+   "merged": [
+    "ceres-filler--1_0_y-10_246",
+    "ceres-filler--1_0_y-9_247",
+    "ceres-filler--1_0_y-8_248",
+    "ceres-district1-e",
+    "ceres-filler--1_0_y-7_249"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     10.625,
+     1.657,
+     -9.181
+    ],
+    "pos0": [
+     -84.98,
+     -5.25,
+     85.65
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m099",
+   "file": "ceres-city-m099.glb",
+   "lod1": "ceres-city-m099_lod1.glb",
+   "position": [
+    -153.65,
+    -5.399,
+    39.91
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -5.35,
+    -1.57
+   ],
+   "tris": 2158,
+   "kb": 269,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "ceres-filler--2_0_y-8_156",
+    "ceres-filler--2_0_y-7_157",
+    "ceres-filler--2_0_y-6_158",
+    "ceres-filler--2_0_y-5_159"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0,
+     -0.879,
+     0
+    ],
+    "pos0": [
+     -153.65,
+     -4.52,
+     39.91
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m101",
+   "file": "ceres-city-m101.glb",
+   "lod1": "ceres-city-m101_lod1.glb",
+   "position": [
+    -149.95,
+    -2.44,
+    15.51
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.39,
+    0.53
+   ],
+   "tris": 3352,
+   "kb": 379,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 1,
+   "pieces": 10,
+   "merged": [
+    "ceres-district1-g",
+    "ceres-filler--2_0_y-4_160",
+    "ceres-filler--2_0_y-3_161",
+    "ceres-filler--2_0_y-1_163",
+    "ceres-filler--2_0_y-2_162"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -149.95,
+     -2.44,
+     15.51
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m102",
+   "file": "ceres-city-m102.glb",
+   "lod1": "ceres-city-m102_lod1.glb",
+   "position": [
+    -62.2859049033135,
+    -0.263,
+    23.95367519743099
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.5,
+    6.11
+   ],
+   "tris": 2708,
+   "kb": 312,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 22,
+   "merged": [
+    "ceres-filler--1_0_y0_255",
+    "ceres-filler--1_-1_y2_234",
+    "ceres-filler--1_0_y1_256",
+    "ceres-filler--1_0_y2_257",
+    "ceres-filler--1_-1_y3_235",
+    "ceres-filler--1_0_y-1_254"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 14
+   },
+   "heightAt": {
+    "posts": 4,
+    "reoriginShift": [
+     7.275,
+     0.177,
+     2.376
+    ],
+    "pos0": [
+     -72.78,
+     -0.44,
+     20.31
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m103",
+   "file": "ceres-city-m103.glb",
+   "lod1": "ceres-city-m103_lod1.glb",
+   "position": [
+    -126.84,
+    0.105,
+    -3.56
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.15,
+    1.28
+   ],
+   "tris": 224,
+   "kb": 99,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 2,
+   "merged": [
+    "ceres-filler--2_-1_y0_100"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 1
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.375,
+     0
+    ],
+    "pos0": [
+     -126.84,
+     -0.27,
+     -3.56
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m105",
+   "file": "ceres-city-m105.glb",
+   "lod1": "ceres-city-m105_lod1.glb",
+   "position": [
+    -61.32,
+    6.441,
+    -65.24
+   ],
+   "footY": 0,
+   "groundYRange": [
+    6.48,
+    8.34
+   ],
+   "tris": 2476,
+   "kb": 264,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 12,
+   "merged": [
+    "ceres-signs-y7-s1-0",
+    "ceres-filler--1_-1_y7_239"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -61.32,
+     6.441,
+     -65.24
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m106",
+   "file": "ceres-city-m106.glb",
+   "lod1": "ceres-city-m106_lod1.glb",
+   "position": [
+    -120.46,
+    1.264,
+    -23.34
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.31,
+    6.06
+   ],
+   "tris": 228,
+   "kb": 99,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 2,
+   "merged": [
+    "ceres-filler--2_-1_y10_105",
+    "ceres-filler--2_-1_y8_101"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 1
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     -2.216,
+     0
+    ],
+    "pos0": [
+     -120.46,
+     3.48,
+     -23.34
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m108",
+   "file": "ceres-city-m108.glb",
+   "lod1": "ceres-city-m108_lod1.glb",
+   "position": [
+    -134.585,
+    0.9640390348517105,
+    -100.173
+   ],
+   "footY": 0,
+   "groundYRange": [
+    5.87,
+    8.7
+   ],
+   "tris": 8626,
+   "kb": 733,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 38,
+   "merged": [
+    "ceres-signs-y13-s1-0",
+    "ceres-district1-s",
+    "ceres-filler--2_-1_y13_115",
+    "ceres-filler--2_-2_y13_90",
+    "ceres-filler--2_-1_y13_114",
+    "ceres-district1-q",
+    "ceres-filler--2_-1_y12_109",
+    "ceres-filler--2_-1_y12_110",
+    "ceres-filler--2_-2_y12_89",
+    "ceres-district1-o",
+    "ceres-filler--2_-1_y11_107",
+    "ceres-filler--2_-1_y11_106",
+    "ceres-filler--2_-1_y10_103",
+    "ceres-filler--2_-1_y10_102",
+    "ceres-filler--2_-1_y10_104",
+    "ceres-filler--1_-1_y10_242",
+    "ceres-filler--1_-2_y10_232"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 27
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     -19.355,
+     0.941,
+     -20.013
+    ],
+    "pos0": [
+     -115.23,
+     4.88,
+     -80.16
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m109",
+   "file": "ceres-city-m109.glb",
+   "lod1": "ceres-city-m109_lod1.glb",
+   "position": [
+    -144.644,
+    5.682,
+    -18.65
+   ],
+   "footY": 0,
+   "groundYRange": [
+    5.73,
+    8.83
+   ],
+   "tris": 9342,
+   "kb": 801,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 53,
+   "merged": [
+    "ceres-filler--2_-1_y15_128",
+    "ceres-filler--2_-1_y14_123",
+    "ceres-filler--2_-1_y14_122",
+    "ceres-filler--2_0_y14_164",
+    "ceres-district1-r",
+    "ceres-filler--2_-1_y14_121",
+    "ceres-filler--2_-1_y14_120",
+    "ceres-filler--2_-1_y13_116",
+    "ceres-filler--2_-1_y13_117",
+    "ceres-district1-p",
+    "ceres-filler--2_-1_y12_111",
+    "ceres-filler--2_-1_y12_112",
+    "ceres-filler--2_-1_y12_113",
+    "ceres-filler--2_-1_y11_108"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 42
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     -3.134,
+     -0.018,
+     11.52
+    ],
+    "pos0": [
+     -141.51,
+     5.7,
+     -30.17
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m110",
+   "file": "ceres-city-m110.glb",
+   "lod1": "ceres-city-m110_lod1.glb",
+   "position": [
+    -268.633,
+    6.469,
+    -106.938
+   ],
+   "footY": 0,
+   "groundYRange": [
+    6.52,
+    9.05
+   ],
+   "tris": 7914,
+   "kb": 685,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 50,
+   "merged": [
+    "ceres-filler--3_-1_y15_38",
+    "ceres-filler--3_-1_y15_39",
+    "ceres-filler--3_-1_y15_37",
+    "ceres-filler--3_-1_y15_31",
+    "ceres-filler--3_-1_y15_32",
+    "ceres-filler--3_-1_y15_33",
+    "ceres-district1-u",
+    "ceres-filler--2_-1_y15_124",
+    "ceres-filler--2_-1_y15_125",
+    "ceres-filler--2_-1_y15_126",
+    "ceres-filler--2_-1_y14_118",
+    "ceres-filler--2_-1_y14_119",
+    "ceres-filler--2_-2_y14_91"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 22
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -88.083,
+     -0.471,
+     -18.438
+    ],
+    "pos0": [
+     -180.55,
+     6.94,
+     -88.5
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m111",
+   "file": "ceres-city-m111.glb",
+   "lod1": "ceres-city-m111_lod1.glb",
+   "position": [
+    -214.96,
+    7.35,
+    -3.58
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.41,
+    11.24
+   ],
+   "tris": 8474,
+   "kb": 733,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 55,
+   "merged": [
+    "ceres-filler--3_-1_y15_40",
+    "ceres-filler--3_-1_y15_42",
+    "ceres-filler--3_-1_y15_41",
+    "ceres-filler--3_-1_y15_36",
+    "ceres-signs-y15-s-1-8",
+    "ceres-filler--3_-1_y15_34",
+    "ceres-filler--3_-1_y15_35",
+    "ceres-district1-t",
+    "ceres-filler--2_-1_y15_127"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 22
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -214.96,
+     7.35,
+     -3.58
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m112",
+   "file": "ceres-city-m112.glb",
+   "lod1": "ceres-city-m112_lod1.glb",
+   "position": [
+    -308.896,
+    9.863,
+    -43.211
+   ],
+   "footY": 0,
+   "groundYRange": [
+    9.9,
+    11.59
+   ],
+   "tris": 1756,
+   "kb": 251,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 18,
+   "merged": [
+    "ceres-filler--3_-1_y15_46"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -5.086,
+     2.033,
+     4.509
+    ],
+    "pos0": [
+     -303.81,
+     7.83,
+     -47.72
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m113",
+   "file": "ceres-city-m113.glb",
+   "lod1": "ceres-city-m113_lod1.glb",
+   "position": [
+    -268.6311656996247,
+    4.1172964357445165,
+    -117.92584771544455
+   ],
+   "footY": 0,
+   "groundYRange": [
+    5.75,
+    9.35
+   ],
+   "tris": 8906,
+   "kb": 754,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 34,
+   "merged": [
+    "ceres-filler--3_-2_y15_9",
+    "ceres-filler--3_-2_y15_10",
+    "ceres-signs-y15-s1-8",
+    "ceres-filler--3_-1_y15_51",
+    "ceres-filler--3_-2_y15_11",
+    "ceres-filler--3_-2_y15_21",
+    "ceres-filler--3_-2_y15_15",
+    "ceres-filler--3_-1_y15_44",
+    "ceres-filler--3_-2_y15_12",
+    "ceres-district3-g",
+    "ceres-filler--3_-2_y15_16"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 17
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -30.636,
+     -1.979,
+     17.909
+    ],
+    "pos0": [
+     -241.23,
+     7.68,
+     -133.39
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m114",
+   "file": "ceres-city-m114.glb",
+   "lod1": "ceres-city-m114_lod1.glb",
+   "position": [
+    -337.531,
+    9.962,
+    -30.883
+   ],
+   "footY": 0,
+   "groundYRange": [
+    10.04,
+    11.43
+   ],
+   "tris": 4640,
+   "kb": 445,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 15,
+   "merged": [
+    "ceres-district4-m",
+    "ceres-filler--3_-1_y15_43",
+    "ceres-filler--3_-1_y15_45"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 16
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     3.779,
+     2.142,
+     1.957
+    ],
+    "pos0": [
+     -341.31,
+     7.82,
+     -32.84
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m115",
+   "file": "ceres-city-m115.glb",
+   "lod1": "ceres-city-m115_lod1.glb",
+   "position": [
+    -341.7182387201642,
+    10.011,
+    -70.33572911524587
+   ],
+   "footY": 0,
+   "groundYRange": [
+    10.07,
+    11.62
+   ],
+   "tris": 1824,
+   "kb": 249,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 14,
+   "merged": [
+    "ceres-filler--3_-1_y15_48",
+    "ceres-filler--3_-1_y15_49",
+    "ceres-filler--3_-1_y15_50"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     2.297,
+     2.151,
+     -2.248
+    ],
+    "pos0": [
+     -341.71,
+     7.86,
+     -69.83
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m117",
+   "file": "ceres-city-m117.glb",
+   "lod1": "ceres-city-m117_lod1.glb",
+   "position": [
+    -369.075,
+    7.89,
+    -160.741
+   ],
+   "footY": 0,
+   "groundYRange": [
+    8.01,
+    9.71
+   ],
+   "tris": 3268,
+   "kb": 368,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 35,
+   "merged": [
+    "ceres-filler--4_-2_y15_0",
+    "ceres-filler--3_-2_y15_13",
+    "ceres-filler--3_-2_y15_17",
+    "ceres-filler--3_-2_y15_14"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -5.675,
+     0.01,
+     -40.371
+    ],
+    "pos0": [
+     -363.4,
+     7.88,
+     -120.37
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m119",
+   "file": "ceres-city-m119.glb",
+   "lod1": "ceres-city-m119_lod1.glb",
+   "position": [
+    -264.488,
+    6.823,
+    -173.233
+   ],
+   "footY": 0,
+   "groundYRange": [
+    6.88,
+    8.49
+   ],
+   "tris": 1602,
+   "kb": 236,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 13,
+   "merged": [
+    "ceres-filler--3_-2_y15_22",
+    "ceres-filler--3_-2_y15_28",
+    "ceres-filler--3_-2_y15_27"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     13.822,
+     -1.067,
+     -11.323
+    ],
+    "pos0": [
+     -278.31,
+     7.89,
+     -161.91
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m120",
+   "file": "ceres-city-m120.glb",
+   "lod1": "ceres-city-m120_lod1.glb",
+   "position": [
+    -327.742,
+    8.958,
+    -220.237
+   ],
+   "footY": 0,
+   "groundYRange": [
+    9.02,
+    10.72
+   ],
+   "tris": 2340,
+   "kb": 263,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 10,
+   "merged": [
+    "ceres-filler--3_-2_y15_24",
+    "ceres-filler--3_-2_y15_23",
+    "ceres-signs-y15-s-1-9"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -12.182,
+     1.068,
+     2.733
+    ],
+    "pos0": [
+     -315.56,
+     7.89,
+     -222.97
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m121",
+   "file": "ceres-city-m121.glb",
+   "lod1": "ceres-city-m121_lod1.glb",
+   "position": [
+    -304.279,
+    8.967,
+    -252.565
+   ],
+   "footY": 0,
+   "groundYRange": [
+    9.02,
+    10.63
+   ],
+   "tris": 1528,
+   "kb": 226,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 3,
+   "pieces": 6,
+   "merged": [
+    "ceres-district3-b",
+    "ceres-filler--3_-2_y15_26",
+    "ceres-filler--3_-2_y15_25"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -6.439,
+     1.077,
+     -17.805
+    ],
+    "pos0": [
+     -297.84,
+     7.89,
+     -234.76
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m122",
+   "file": "ceres-city-m122.glb",
+   "lod1": "ceres-city-m122_lod1.glb",
+   "position": [
+    -258.397,
+    6.817,
+    -185.896
+   ],
+   "footY": 0,
+   "groundYRange": [
+    6.88,
+    8.35
+   ],
+   "tris": 2120,
+   "kb": 273,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 18,
+   "merged": [
+    "ceres-filler--3_-2_y15_29"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     2.623,
+     -1.073,
+     7.534
+    ],
+    "pos0": [
+     -261.02,
+     7.89,
+     -193.43
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m123",
+   "file": "ceres-city-m123.glb",
+   "lod1": "ceres-city-m123_lod1.glb",
+   "position": [
+    -285.382,
+    8.954,
+    -261.352
+   ],
+   "footY": 0,
+   "groundYRange": [
+    9.01,
+    10.41
+   ],
+   "tris": 1736,
+   "kb": 257,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 18,
+   "merged": [
+    "ceres-filler--3_-3_y15_2"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     44.068,
+     1.064,
+     -15.182
+    ],
+    "pos0": [
+     -329.45,
+     7.89,
+     -246.17
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m124",
+   "file": "ceres-city-m124.glb",
+   "lod1": "ceres-city-m124_lod1.glb",
+   "position": [
+    -261.129,
+    8.646,
+    -281.127
+   ],
+   "footY": 0,
+   "groundYRange": [
+    8.7,
+    10.48
+   ],
+   "tris": 4092,
+   "kb": 411,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 19,
+   "merged": [
+    "ceres-district4-n",
+    "ceres-filler--3_-3_y15_4",
+    "ceres-filler--3_-3_y15_5",
+    "ceres-filler--3_-3_y15_3"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 14
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     33.871,
+     0.756,
+     -9.237
+    ],
+    "pos0": [
+     -295,
+     7.89,
+     -271.89
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m128",
+   "file": "ceres-city-m128.glb",
+   "lod1": "ceres-city-m128_lod1.glb",
+   "position": [
+    -160.297,
+    7.89,
+    -221.603
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    9.52
+   ],
+   "tris": 1968,
+   "kb": 262,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 18,
+   "merged": [
+    "ceres-filler--2_-2_y15_94",
+    "ceres-filler--2_-2_y15_97"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 13
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     20.063,
+     0,
+     -5.383
+    ],
+    "pos0": [
+     -180.36,
+     7.89,
+     -216.22
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m129",
+   "file": "ceres-city-m129.glb",
+   "lod1": "ceres-city-m129_lod1.glb",
+   "position": [
+    -185.918,
+    7.89,
+    -299.152
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    9.43
+   ],
+   "tris": 2204,
+   "kb": 280,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 19,
+   "merged": [
+    "ceres-filler--2_-3_y15_81",
+    "ceres-filler--2_-3_y15_82",
+    "ceres-filler--2_-3_y15_87"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     14.932,
+     0,
+     -19.802
+    ],
+    "pos0": [
+     -200.85,
+     7.89,
+     -279.35
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m131",
+   "file": "ceres-city-m131.glb",
+   "lod1": "ceres-city-m131_lod1.glb",
+   "position": [
+    -174.66,
+    7.87,
+    -296.03
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    9.72
+   ],
+   "tris": 8090,
+   "kb": 691,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 3,
+   "pieces": 28,
+   "merged": [
+    "ceres-district3-f",
+    "ceres-filler--2_-3_y15_86",
+    "ceres-filler--2_-3_y15_85",
+    "ceres-filler--2_-3_y15_84",
+    "ceres-signs-y15-s-1-10",
+    "ceres-filler--2_-3_y15_83"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -174.66,
+     7.87,
+     -296.03
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m134",
+   "file": "ceres-city-m134.glb",
+   "lod1": "ceres-city-m134_lod1.glb",
+   "position": [
+    -55.687,
+    7.89,
+    -247.447
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    9.51
+   ],
+   "tris": 1478,
+   "kb": 205,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 14,
+   "merged": [
+    "ceres-filler--1_-3_y15_216",
+    "ceres-filler--1_-3_y15_222",
+    "ceres-filler--1_-3_y15_223",
+    "ceres-filler--1_-3_y15_221"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 14
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     15.413,
+     0,
+     6.793
+    ],
+    "pos0": [
+     -71.1,
+     7.89,
+     -254.24
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m135",
+   "file": "ceres-city-m135.glb",
+   "lod1": "ceres-city-m135_lod1.glb",
+   "position": [
+    -69.837,
+    7.89,
+    -321.849
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.95,
+    9.57
+   ],
+   "tris": 2844,
+   "kb": 301,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 15,
+   "merged": [
+    "ceres-filler--1_-3_y15_224",
+    "ceres-filler--1_-3_y15_226",
+    "ceres-filler--1_-3_y15_225",
+    "ceres-filler--1_-3_y15_229",
+    "ceres-filler--1_-3_y15_230",
+    "ceres-signs-y15-s-1-11"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -9.257,
+     0,
+     -1.999
+    ],
+    "pos0": [
+     -60.58,
+     7.89,
+     -319.85
+    ]
+   }
+  },
+  {
+   "name": "ceres-city-m136",
+   "file": "ceres-city-m136.glb",
+   "lod1": "ceres-city-m136_lod1.glb",
+   "position": [
+    -45.759,
+    7.89,
+    -248.799
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.91,
+    9.68
+   ],
+   "tris": 3252,
+   "kb": 337,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 17,
+   "merged": [
+    "ceres-filler--1_-3_y15_228",
+    "ceres-filler--1_-3_y15_227",
+    "ceres-filler--1_-3_y15_231",
+    "ceres-signs-y15-s1-9"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     7.341,
+     0,
+     14.141
+    ],
+    "pos0": [
+     -53.1,
+     7.89,
+     -262.94
+    ]
+   }
+  }
+ ],
+ "pieceManifest": {
+  "district1": [
+   "mineshaft#6",
+   "drill#9",
+   "loader#5",
+   "drill#18",
+   "ventstack#7",
+   "silo#2",
+   "craterdome#3",
+   "silo#11",
+   "oreprocessor#22",
+   "silo#20",
+   "billboard#9000",
+   "drill#0",
+   "tunnelmouth#17",
+   "oreprocessor#13",
+   "ventstack#16",
+   "loader#14",
+   "conveyor#19",
+   "craterdome#21",
+   "loader#23",
+   "mineshaft#15",
+   "tunnelmouth#8",
+   "conveyor#10",
+   "craterdome#12",
+   "conveyor#1",
+   "oreprocessor#4"
+  ],
+  "skybridges": [
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   2,
+   1,
+   3,
+   0,
+   4,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   4,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   3,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   4,
+   0,
+   5,
+   1,
+   2,
+   0,
+   0,
+   1,
+   3
+  ],
+  "district2": [
+   "craterdome#1003",
+   "loader#1014",
+   "oreprocessor#1013",
+   "conveyor#1019",
+   "drill#1009",
+   "mineshaft#1006",
+   "ventstack#1007",
+   "oreprocessor#1022",
+   "drill#1000",
+   "conveyor#1010",
+   "conveyor#1001",
+   "mineshaft#1015",
+   "tunnelmouth#1017",
+   "silo#1011",
+   "craterdome#1021",
+   "billboard#9001",
+   "oreprocessor#1004",
+   "loader#1023",
+   "craterdome#1012",
+   "silo#1002",
+   "ventstack#1016",
+   "loader#1005",
+   "drill#1018",
+   "silo#1020",
+   "tunnelmouth#1008"
+  ],
+  "district3": [
+   "silo#2011",
+   "mineshaft#2015",
+   "loader#2014",
+   "mineshaft#2006",
+   "oreprocessor#2013",
+   "conveyor#2010",
+   "tunnelmouth#2017",
+   "conveyor#2019",
+   "drill#2009",
+   "craterdome#2021",
+   "silo#2002",
+   "billboard#9002",
+   "craterdome#2003",
+   "drill#2000",
+   "ventstack#2007",
+   "conveyor#2001",
+   "tunnelmouth#2008",
+   "ventstack#2016",
+   "loader#2005",
+   "loader#2023",
+   "craterdome#2012",
+   "drill#2018",
+   "oreprocessor#2022",
+   "oreprocessor#2004",
+   "silo#2020"
+  ],
+  "district4": [
+   "billboard#9006",
+   "billboard#9004",
+   "conveyor#80001",
+   "craterdome#80003",
+   "loader#80005",
+   "ventstack#80007",
+   "conveyor#3001",
+   "tunnelmouth#80008",
+   "craterdome#3003",
+   "conveyor#80010",
+   "silo#80011",
+   "loader#3023",
+   "ventstack#3007",
+   "mineshaft#3006",
+   "billboard#9003",
+   "drill#3000",
+   "ventstack#3016",
+   "loader#80014",
+   "silo#3020",
+   "oreprocessor#3004",
+   "drill#3018",
+   "silo#3002",
+   "loader#3014",
+   "loader#3005",
+   "craterdome#3012",
+   "billboard#9007",
+   "billboard#9005",
+   "ventstack#80016",
+   "conveyor#80019",
+   "craterdome#80021",
+   "loader#80023",
+   "billboard#9009",
+   "drill#80027",
+   "silo#80029",
+   "oreprocessor#80031",
+   "drill#80000",
+   "silo#80002",
+   "oreprocessor#80004",
+   "mineshaft#80006",
+   "silo#3011",
+   "drill#80009",
+   "oreprocessor#3013",
+   "craterdome#3021",
+   "oreprocessor#3022",
+   "tunnelmouth#3017",
+   "craterdome#80012",
+   "oreprocessor#80013",
+   "conveyor#3010",
+   "mineshaft#3015",
+   "drill#3009",
+   "billboard#9010",
+   "tunnelmouth#3008",
+   "conveyor#3019",
+   "billboard#9008",
+   "mineshaft#80015",
+   "tunnelmouth#80017",
+   "drill#80018",
+   "silo#80020",
+   "oreprocessor#80022",
+   "mineshaft#80024",
+   "ventstack#80025",
+   "tunnelmouth#80026",
+   "conveyor#80028",
+   "craterdome#80030"
+  ],
+  "signs": 29
+ },
+ "loadBudget": {
+  "chunks": 137,
+  "glbFiles": 274,
+  "totalKB": 54970,
+  "totalMB": 53.68,
+  "maxKB": 1177,
+  "totalTris": 544482,
+  "streamOrder": [
+   "district",
+   "signs",
+   "filler"
+  ],
+  "source": "merge.py (lite)"
+ },
+ "before": {
+  "chunks": 607,
+  "totalKB": 91611,
+  "totalMB": 89.46,
+  "maxKB": 747,
+  "totalTris": 544482,
+  "byKind": {
+   "district": 66,
+   "signs": 29,
+   "filler": 512
+  },
+  "streamOrder": [
+   "district",
+   "signs",
+   "filler"
+  ]
+ }
+}

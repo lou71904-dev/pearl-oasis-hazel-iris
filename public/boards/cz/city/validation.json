@@ -1,0 +1,1123 @@
+{
+ "board": "cz",
+ "violations": 0,
+ "detail": [],
+ "feet": {
+  "cz-city-m004.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.05,
+   "cellsOnGround": 0.542,
+   "p5": 0.326,
+   "p10": 0.548,
+   "p25": 2.053,
+   "below1": 0.137,
+   "below6": 0.435
+  },
+  "cz-city-m007.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.308,
+   "cellsOnGround": 0.093,
+   "p5": 1.112,
+   "p10": 2.017,
+   "p25": 3.339,
+   "below1": 0.042,
+   "below6": 0.404
+  },
+  "cz-city-m010.glb": {
+   "ymin": 0.0,
+   "footPlane": 2.046,
+   "cellsOnGround": 0.012,
+   "p5": 2.036,
+   "p10": 2.319,
+   "p25": 3.532,
+   "below1": 0.01,
+   "below6": 0.462
+  },
+  "cz-city-m012.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.043,
+   "cellsOnGround": 0.487,
+   "p5": 0.62,
+   "p10": 3.128,
+   "p25": 4.702,
+   "below1": 0.058,
+   "below6": 0.339
+  },
+  "cz-city-m013.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.251,
+   "cellsOnGround": 0.149,
+   "p5": 0.655,
+   "p10": 0.998,
+   "p25": 1.796,
+   "below1": 0.101,
+   "below6": 0.472
+  },
+  "cz-city-m015.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.058,
+   "cellsOnGround": 0.377,
+   "p5": 0.516,
+   "p10": 2.095,
+   "p25": 3.86,
+   "below1": 0.064,
+   "below6": 0.374
+  },
+  "cz-city-m021.glb": {
+   "ymin": 0.0,
+   "footPlane": 2.268,
+   "cellsOnGround": 0.008,
+   "p5": 2.314,
+   "p10": 2.472,
+   "p25": 3.238,
+   "below1": 0.001,
+   "below6": 0.474
+  },
+  "cz-city-m025.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.019,
+   "cellsOnGround": 0.618,
+   "p5": 0.08,
+   "p10": 0.296,
+   "p25": 1.2,
+   "below1": 0.212,
+   "below6": 0.604
+  },
+  "cz-city-m028.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.06,
+   "cellsOnGround": 0.769,
+   "p5": 0.263,
+   "p10": 0.471,
+   "p25": 2.129,
+   "below1": 0.143,
+   "below6": 0.407
+  },
+  "cz-city-m049.glb": {
+   "ymin": -0.314,
+   "footPlane": 0.563,
+   "cellsOnGround": 0.108,
+   "p5": 0.989,
+   "p10": 1.673,
+   "p25": 3.022,
+   "below1": 0.05,
+   "below6": 0.466
+  },
+  "cz-city-m051.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.207,
+   "cellsOnGround": 0.178,
+   "p5": 0.585,
+   "p10": 0.746,
+   "p25": 1.642,
+   "below1": 0.176,
+   "below6": 0.454
+  },
+  "cz-city-m022.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.089,
+   "cellsOnGround": 0.333,
+   "p5": 6.136,
+   "p10": 8.312,
+   "p25": 8.46,
+   "below1": 0.008,
+   "below6": 0.037
+  },
+  "cz-city-m057.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.237,
+   "cellsOnGround": 0.231,
+   "p5": 7.622,
+   "p10": 9.598,
+   "p25": 10.077,
+   "below1": 0.015,
+   "below6": 0.044
+  },
+  "cz-city-m000.glb": {
+   "ymin": -0.442,
+   "footPlane": 0.005,
+   "cellsOnGround": 0.594,
+   "p5": 0.015,
+   "p10": 0.185,
+   "p25": 0.88,
+   "below1": 0.265,
+   "below6": 0.606
+  },
+  "cz-city-m001.glb": {
+   "ymin": -0.735,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.816,
+   "p5": 0.005,
+   "p10": 0.039,
+   "p25": 0.655,
+   "below1": 0.306,
+   "below6": 0.678
+  },
+  "cz-city-m002.glb": {
+   "ymin": -0.393,
+   "footPlane": 0.036,
+   "cellsOnGround": 0.386,
+   "p5": 0.195,
+   "p10": 0.495,
+   "p25": 1.68,
+   "below1": 0.172,
+   "below6": 0.666
+  },
+  "cz-city-m003.glb": {
+   "ymin": 0.0,
+   "footPlane": 2.204,
+   "cellsOnGround": 0.037,
+   "p5": 1.935,
+   "p10": 2.204,
+   "p25": 2.664,
+   "below1": 0.021,
+   "below6": 0.825
+  },
+  "cz-city-m005.glb": {
+   "ymin": -0.496,
+   "footPlane": 0.038,
+   "cellsOnGround": 0.756,
+   "p5": 0.147,
+   "p10": 0.215,
+   "p25": 0.544,
+   "below1": 0.385,
+   "below6": 0.844
+  },
+  "cz-city-m006.glb": {
+   "ymin": -0.128,
+   "footPlane": 0.156,
+   "cellsOnGround": 0.179,
+   "p5": 0.49,
+   "p10": 1.122,
+   "p25": 2.339,
+   "below1": 0.086,
+   "below6": 0.605
+  },
+  "cz-city-m008.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.019,
+   "cellsOnGround": 0.5,
+   "p5": 0.298,
+   "p10": 0.5,
+   "p25": 1.031,
+   "below1": 0.194,
+   "below6": 0.713
+  },
+  "cz-city-m009.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.25,
+   "cellsOnGround": 0.242,
+   "p5": 0.275,
+   "p10": 0.642,
+   "p25": 1.333,
+   "below1": 0.182,
+   "below6": 0.864
+  },
+  "cz-city-m011.glb": {
+   "ymin": 0.0,
+   "footPlane": 3.069,
+   "cellsOnGround": 0.02,
+   "p5": 3.09,
+   "p10": 3.674,
+   "p25": 4.8,
+   "below1": 0.011,
+   "below6": 0.487
+  },
+  "cz-city-m014.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.543,
+   "cellsOnGround": 0.121,
+   "p5": 0.649,
+   "p10": 1.054,
+   "p25": 2.078,
+   "below1": 0.091,
+   "below6": 0.733
+  },
+  "cz-city-m016.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.185,
+   "cellsOnGround": 0.548,
+   "p5": 0.23,
+   "p10": 0.283,
+   "p25": 0.567,
+   "below1": 0.418,
+   "below6": 0.945
+  },
+  "cz-city-m017.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.297,
+   "cellsOnGround": 0.2,
+   "p5": 0.451,
+   "p10": 0.575,
+   "p25": 0.99,
+   "below1": 0.255,
+   "below6": 0.888
+  },
+  "cz-city-m018.glb": {
+   "ymin": -0.74,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.425,
+   "p5": 0.01,
+   "p10": 0.29,
+   "p25": 1.039,
+   "below1": 0.243,
+   "below6": 0.723
+  },
+  "cz-city-m019.glb": {
+   "ymin": -0.382,
+   "footPlane": 0.149,
+   "cellsOnGround": 0.691,
+   "p5": 0.149,
+   "p10": 0.219,
+   "p25": 0.758,
+   "below1": 0.32,
+   "below6": 0.612
+  },
+  "cz-city-m020.glb": {
+   "ymin": -0.539,
+   "footPlane": 0.06,
+   "cellsOnGround": 0.293,
+   "p5": 0.24,
+   "p10": 0.565,
+   "p25": 1.9,
+   "below1": 0.156,
+   "below6": 0.708
+  },
+  "cz-city-m023.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.096,
+   "cellsOnGround": 0.364,
+   "p5": 0.091,
+   "p10": 0.105,
+   "p25": 1.079,
+   "below1": 0.237,
+   "below6": 0.833
+  },
+  "cz-city-m024.glb": {
+   "ymin": -0.278,
+   "footPlane": 0.107,
+   "cellsOnGround": 0.243,
+   "p5": 0.3,
+   "p10": 0.791,
+   "p25": 2.4,
+   "below1": 0.122,
+   "below6": 0.848
+  },
+  "cz-city-m026.glb": {
+   "ymin": 0.0,
+   "footPlane": 2.31,
+   "cellsOnGround": 0.014,
+   "p5": 2.31,
+   "p10": 2.32,
+   "p25": 2.799,
+   "below1": 0.006,
+   "below6": 0.653
+  },
+  "cz-city-m027.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.54,
+   "cellsOnGround": 0.075,
+   "p5": 0.909,
+   "p10": 1.655,
+   "p25": 2.473,
+   "below1": 0.054,
+   "below6": 0.627
+  },
+  "cz-city-m029.glb": {
+   "ymin": -0.497,
+   "footPlane": 0.079,
+   "cellsOnGround": 0.243,
+   "p5": 0.298,
+   "p10": 0.709,
+   "p25": 1.868,
+   "below1": 0.124,
+   "below6": 0.656
+  },
+  "cz-city-m030.glb": {
+   "ymin": -0.739,
+   "footPlane": 0.001,
+   "cellsOnGround": 0.811,
+   "p5": 0.005,
+   "p10": 0.157,
+   "p25": 0.715,
+   "below1": 0.299,
+   "below6": 0.648
+  },
+  "cz-city-m031.glb": {
+   "ymin": -0.73,
+   "footPlane": 0.01,
+   "cellsOnGround": 0.818,
+   "p5": 0.01,
+   "p10": 0.01,
+   "p25": 0.313,
+   "below1": 0.466,
+   "below6": 0.831
+  },
+  "cz-city-m032.glb": {
+   "ymin": -0.74,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.733,
+   "p5": 0.0,
+   "p10": 0.0,
+   "p25": 0.309,
+   "below1": 0.471,
+   "below6": 0.834
+  },
+  "cz-city-m033.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.346,
+   "cellsOnGround": 0.04,
+   "p5": 0.406,
+   "p10": 0.632,
+   "p25": 1.64,
+   "below1": 0.158,
+   "below6": 0.481
+  },
+  "cz-city-m034.glb": {
+   "ymin": -0.74,
+   "footPlane": 0.04,
+   "cellsOnGround": 0.315,
+   "p5": 0.14,
+   "p10": 0.468,
+   "p25": 1.428,
+   "below1": 0.181,
+   "below6": 0.717
+  },
+  "cz-city-m035.glb": {
+   "ymin": 0.0,
+   "footPlane": 2.211,
+   "cellsOnGround": 0.006,
+   "p5": 2.045,
+   "p10": 2.251,
+   "p25": 3.203,
+   "below1": 0.01,
+   "below6": 0.58
+  },
+  "cz-city-m036.glb": {
+   "ymin": -0.708,
+   "footPlane": 0.118,
+   "cellsOnGround": 0.229,
+   "p5": 0.317,
+   "p10": 0.476,
+   "p25": 0.703,
+   "below1": 0.359,
+   "below6": 0.921
+  },
+  "cz-city-m037.glb": {
+   "ymin": -0.046,
+   "footPlane": 0.317,
+   "cellsOnGround": 0.156,
+   "p5": 0.324,
+   "p10": 0.49,
+   "p25": 0.747,
+   "below1": 0.304,
+   "below6": 0.933
+  },
+  "cz-city-m038.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.652,
+   "cellsOnGround": 0.021,
+   "p5": 1.611,
+   "p10": 1.929,
+   "p25": 2.861,
+   "below1": 0.013,
+   "below6": 0.631
+  },
+  "cz-city-m039.glb": {
+   "ymin": -0.175,
+   "footPlane": 0.501,
+   "cellsOnGround": 0.051,
+   "p5": 0.594,
+   "p10": 0.713,
+   "p25": 1.308,
+   "below1": 0.214,
+   "below6": 0.668
+  },
+  "cz-city-m040.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.447,
+   "cellsOnGround": 0.077,
+   "p5": 0.692,
+   "p10": 1.143,
+   "p25": 3.153,
+   "below1": 0.078,
+   "below6": 0.487
+  },
+  "cz-city-m041.glb": {
+   "ymin": -0.704,
+   "footPlane": 0.036,
+   "cellsOnGround": 0.397,
+   "p5": 0.243,
+   "p10": 0.715,
+   "p25": 1.803,
+   "below1": 0.139,
+   "below6": 0.57
+  },
+  "cz-city-m042.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.592,
+   "cellsOnGround": 0.024,
+   "p5": 0.595,
+   "p10": 0.697,
+   "p25": 1.481,
+   "below1": 0.171,
+   "below6": 0.539
+  },
+  "cz-city-m043.glb": {
+   "ymin": 0.0,
+   "footPlane": 2.24,
+   "cellsOnGround": 0.03,
+   "p5": 2.151,
+   "p10": 2.286,
+   "p25": 3.039,
+   "below1": 0.012,
+   "below6": 0.572
+  },
+  "cz-city-m044.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.106,
+   "cellsOnGround": 0.25,
+   "p5": 0.18,
+   "p10": 0.497,
+   "p25": 1.412,
+   "below1": 0.184,
+   "below6": 0.86
+  },
+  "cz-city-m045.glb": {
+   "ymin": -0.701,
+   "footPlane": 0.089,
+   "cellsOnGround": 0.772,
+   "p5": 0.09,
+   "p10": 0.244,
+   "p25": 0.479,
+   "below1": 0.465,
+   "below6": 0.885
+  },
+  "cz-city-m046.glb": {
+   "ymin": -0.41,
+   "footPlane": 0.079,
+   "cellsOnGround": 0.531,
+   "p5": 0.267,
+   "p10": 0.459,
+   "p25": 1.197,
+   "below1": 0.243,
+   "below6": 0.953
+  },
+  "cz-city-m047.glb": {
+   "ymin": -0.74,
+   "footPlane": 0.008,
+   "cellsOnGround": 0.441,
+   "p5": 0.147,
+   "p10": 0.491,
+   "p25": 1.543,
+   "below1": 0.171,
+   "below6": 0.604
+  },
+  "cz-city-m048.glb": {
+   "ymin": 0.0,
+   "footPlane": 2.371,
+   "cellsOnGround": 0.005,
+   "p5": 2.404,
+   "p10": 2.584,
+   "p25": 3.438,
+   "below1": 0.002,
+   "below6": 0.498
+  },
+  "cz-city-m050.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.054,
+   "cellsOnGround": 0.111,
+   "p5": 1.16,
+   "p10": 1.163,
+   "p25": 1.542,
+   "below1": 0.007,
+   "below6": 1.0
+  },
+  "cz-city-m052.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.093,
+   "cellsOnGround": 0.312,
+   "p5": 0.447,
+   "p10": 0.473,
+   "p25": 1.297,
+   "below1": 0.207,
+   "below6": 0.614
+  },
+  "cz-city-m053.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.888,
+   "cellsOnGround": 0.015,
+   "p5": 1.912,
+   "p10": 2.321,
+   "p25": 3.605,
+   "below1": 0.01,
+   "below6": 0.451
+  },
+  "cz-city-m054.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.235,
+   "cellsOnGround": 0.179,
+   "p5": 0.322,
+   "p10": 0.646,
+   "p25": 1.021,
+   "below1": 0.247,
+   "below6": 0.881
+  },
+  "cz-city-m055.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.035,
+   "cellsOnGround": 0.741,
+   "p5": 0.088,
+   "p10": 0.183,
+   "p25": 0.45,
+   "below1": 0.584,
+   "below6": 0.849
+  },
+  "cz-city-m056.glb": {
+   "ymin": -0.055,
+   "footPlane": 0.567,
+   "cellsOnGround": 0.092,
+   "p5": 0.577,
+   "p10": 0.876,
+   "p25": 2.044,
+   "below1": 0.121,
+   "below6": 0.692
+  },
+  "cz-city-m058.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.845,
+   "cellsOnGround": 0.083,
+   "p5": 0.841,
+   "p10": 1.273,
+   "p25": 1.88,
+   "below1": 0.06,
+   "below6": 0.885
+  },
+  "cz-city-m059.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.025,
+   "cellsOnGround": 0.684,
+   "p5": 0.048,
+   "p10": 0.205,
+   "p25": 1.05,
+   "below1": 0.233,
+   "below6": 0.813
+  },
+  "cz-city-m060.glb": {
+   "ymin": -0.238,
+   "footPlane": 0.044,
+   "cellsOnGround": 0.778,
+   "p5": 0.079,
+   "p10": 0.09,
+   "p25": 0.865,
+   "below1": 0.273,
+   "below6": 0.472
+  },
+  "props/01-gold-diamond-lattice-tower.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.009,
+   "p10": 0.127,
+   "p25": 0.287,
+   "below1": 0.685,
+   "below6": 0.794
+  },
+  "props/02-rotating-diamond-beacon.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.982,
+   "p10": 1.018,
+   "p25": 3.605,
+   "below1": 0.064,
+   "below6": 0.43
+  },
+  "props/03-gold-coin-fountain.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.768,
+   "p10": 2.711,
+   "p25": 3.022,
+   "below1": 0.088,
+   "below6": 1.0
+  },
+  "props/04-black-gold-skyscrapers.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.008,
+   "p10": 0.019,
+   "p25": 0.06,
+   "below1": 0.473,
+   "below6": 0.584
+  },
+  "props/05-hover-tram-gold-rails.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 3.2,
+   "p10": 3.206,
+   "p25": 4.25,
+   "below1": 0.026,
+   "below6": 1.0
+  },
+  "props/06-neon-boost-arch.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.667,
+   "p5": 0.12,
+   "p10": 0.24,
+   "p25": 5.875,
+   "below1": 0.113,
+   "below6": 0.354
+  },
+  "props/07-gold-vault-door.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.541,
+   "p10": 0.816,
+   "p25": 1.624,
+   "below1": 0.118,
+   "below6": 0.998
+  },
+  "props/08-diamond-crystal-pillars.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.294,
+   "p10": 0.4,
+   "p25": 0.437,
+   "below1": 0.555,
+   "below6": 0.91
+  },
+  "props/09-holo-ticker-pillars.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.016,
+   "p10": 0.06,
+   "p25": 0.12,
+   "below1": 0.321,
+   "below6": 0.952
+  },
+  "props/10-gold-drone-swarm.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.071,
+   "p10": 0.279,
+   "p25": 2.094,
+   "below1": 0.177,
+   "below6": 0.849
+  },
+  "props/11-rooftop-landing-pad.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 1.928,
+   "p10": 3.474,
+   "p25": 3.684,
+   "below1": 0.04,
+   "below6": 0.537
+  },
+  "props/13-binance-logo-monument.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.009,
+   "p10": 0.562,
+   "p25": 0.591,
+   "below1": 0.443,
+   "below6": 0.948
+  },
+  "props/12-gold-black-checker-plaza.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.002,
+   "p10": 0.005,
+   "p25": 0.009,
+   "below1": 0.874,
+   "below6": 0.993
+  }
+ },
+ "audit": {
+  "board": "cz",
+  "track": "tranquility",
+  "chunks": 61,
+  "maxKB": 1673,
+  "totalMB": 36.88,
+  "totalTris": 417682,
+  "over2MB": 0,
+  "violations": 0,
+  "terrainContact": {
+   "max": 5.753,
+   "p95": 0.11,
+   "p50": 0.059,
+   "layoutMax": 0.752,
+   "layoutP95": 0.0
+  },
+  "slopeGap": {
+   "max": 3.17,
+   "p95": 1.121,
+   "note": "raw terrain variation inside 4 m cells (informational)"
+  },
+  "unfilledSlopeGap": {
+   "max": 1.188,
+   "p95": 0.178
+  },
+  "surfaceContact": {
+   "n": 8004,
+   "absP95": 0.303,
+   "absMax": 4.535,
+   "hoverP95": 0.0,
+   "hoverMax": 4.535,
+   "embedP95": 0.245,
+   "structAbsP95": 0.174,
+   "structAbsMax": 4.535,
+   "rockCells": 295,
+   "note": "struct = all non-rock/crystal cells (abs error); rocks/crystals are half-sunk by design, judged on hover only"
+  },
+  "roadIntersections": 0,
+  "bendClimbRoadHits": 0,
+  "floating": {
+   "count": 17,
+   "worst": 0.752
+  },
+  "buried": {
+   "count": 0,
+   "worst": 0
+  },
+  "pieceOverlaps": 0,
+  "landmarks": {
+   "count": 14,
+   "facingOk": 14,
+   "nearJump": 0,
+   "detail": [
+    {
+     "x": 470.81,
+     "z": 433.86,
+     "yaw": -174.8,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.473
+    },
+    {
+     "x": -150.35,
+     "z": 115.3,
+     "yaw": 19.9,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.866
+    },
+    {
+     "x": 171.07,
+     "z": 121.03,
+     "yaw": 92.7,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.244
+    },
+    {
+     "x": 179.54,
+     "z": 327.6,
+     "yaw": -29.7,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.668
+    },
+    {
+     "x": 393.83,
+     "z": 278.55,
+     "yaw": -121.2,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.362
+    },
+    {
+     "x": 130.5,
+     "z": 454.36,
+     "yaw": 119.9,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.627
+    },
+    {
+     "x": 408.56,
+     "z": 64.72,
+     "yaw": -124.0,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.164
+    },
+    {
+     "x": 54.66,
+     "z": 114.02,
+     "yaw": -89.5,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.927
+    },
+    {
+     "x": -71.58,
+     "z": 220.01,
+     "yaw": -13.0,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.822
+    },
+    {
+     "x": 390.55,
+     "z": 48.41,
+     "yaw": -117.7,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.156
+    },
+    {
+     "x": 278.28,
+     "z": 274.51,
+     "yaw": -152.4,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.305
+    },
+    {
+     "x": 290.78,
+     "z": -54.53,
+     "yaw": -55.7,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.112
+    },
+    {
+     "x": 45.02,
+     "z": 243.43,
+     "yaw": 44.4,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.716
+    },
+    {
+     "x": 361.73,
+     "z": 187.12,
+     "yaw": -61.6,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.346
+    }
+   ]
+  },
+  "skyline": {
+   "nearN": 59,
+   "farN": 80,
+   "nearMedian": 5.66,
+   "farMedian": 5.76,
+   "layered": true
+  },
+  "missingModels": [],
+  "props": [
+   {
+    "file": "props/01-gold-diamond-lattice-tower.glb",
+    "footR": 3.38,
+    "declared": 3.38,
+    "scaleOk": true,
+    "yErr": 0.172,
+    "ymin": 0.0,
+    "pos": [
+     -60.57,
+     -0.619,
+     23.71
+    ]
+   },
+   {
+    "file": "props/02-rotating-diamond-beacon.glb",
+    "footR": 1.8,
+    "declared": 1.8,
+    "scaleOk": true,
+    "yErr": 0.065,
+    "ymin": 0.0,
+    "pos": [
+     107.13,
+     -0.541,
+     27.86
+    ]
+   },
+   {
+    "file": "props/03-gold-coin-fountain.glb",
+    "footR": 3.18,
+    "declared": 3.18,
+    "scaleOk": true,
+    "yErr": 0.0,
+    "ymin": 0.0,
+    "pos": [
+     135.25,
+     -2.05,
+     61.9
+    ]
+   },
+   {
+    "file": "props/04-black-gold-skyscrapers.glb",
+    "footR": 4.08,
+    "declared": 4.08,
+    "scaleOk": true,
+    "yErr": 0.0,
+    "ymin": 0.0,
+    "pos": [
+     180.14,
+     -2.05,
+     61.92
+    ]
+   },
+   {
+    "file": "props/05-hover-tram-gold-rails.glb",
+    "footR": 6.02,
+    "declared": 6.02,
+    "scaleOk": true,
+    "yErr": 0.076,
+    "ymin": 0.0,
+    "pos": [
+     177.61,
+     -1.245,
+     148.56
+    ]
+   },
+   {
+    "file": "props/06-neon-boost-arch.glb",
+    "footR": 4.32,
+    "declared": 4.32,
+    "scaleOk": true,
+    "yErr": 0.0,
+    "ymin": 0.0,
+    "pos": [
+     170.43,
+     -0.621,
+     204.82
+    ]
+   },
+   {
+    "file": "props/07-gold-vault-door.glb",
+    "footR": 3.55,
+    "declared": 3.55,
+    "scaleOk": true,
+    "yErr": 0.0,
+    "ymin": 0.0,
+    "pos": [
+     44.82,
+     0.979,
+     133.33
+    ]
+   },
+   {
+    "file": "props/08-diamond-crystal-pillars.glb",
+    "footR": 1.99,
+    "declared": 1.99,
+    "scaleOk": true,
+    "yErr": 0.0,
+    "ymin": 1.1922249854023903e-08,
+    "pos": [
+     29.38,
+     1.119,
+     152.88
+    ]
+   },
+   {
+    "file": "props/09-holo-ticker-pillars.glb",
+    "footR": 3.22,
+    "declared": 3.22,
+    "scaleOk": true,
+    "yErr": 0.244,
+    "ymin": 0.0,
+    "pos": [
+     4.7,
+     2.367,
+     122.29
+    ]
+   },
+   {
+    "file": "props/10-gold-drone-swarm.glb",
+    "footR": 2.21,
+    "declared": 2.21,
+    "scaleOk": true,
+    "yErr": 0.0,
+    "ymin": 0.0,
+    "pos": [
+     -65.75,
+     -1.931,
+     66.58
+    ]
+   },
+   {
+    "file": "props/11-rooftop-landing-pad.glb",
+    "footR": 4.27,
+    "declared": 4.27,
+    "scaleOk": true,
+    "yErr": 0.0,
+    "ymin": 0.0,
+    "pos": [
+     -101.54,
+     0.019,
+     56.37
+    ]
+   },
+   {
+    "file": "props/13-binance-logo-monument.glb",
+    "footR": 3.71,
+    "declared": 3.71,
+    "scaleOk": true,
+    "yErr": 0.299,
+    "ymin": 0.0,
+    "pos": [
+     106.97,
+     -1.533,
+     -32.61
+    ]
+   },
+   {
+    "file": "props/12-gold-black-checker-plaza.glb",
+    "footR": 28.47,
+    "declared": 28.47,
+    "scaleOk": true,
+    "yErr": 0.913,
+    "ymin": 0.0,
+    "pos": [
+     293.09,
+     -3.088,
+     65.81
+    ]
+   }
+  ],
+  "trackBarrierDecor": true,
+  "pass": true,
+  "failReasons": [],
+  "strictPass": false,
+  "strictFail": [
+   "floating 17"
+  ],
+  "unverifiedAtRuntime": [
+   "Grok Preview seating",
+   "full-lap drive-through",
+   "LOD swap",
+   "barrier mesh ownership beyond r4 decor files"
+  ],
+  "loadBudget": {
+   "chunks": 61,
+   "glbFiles": 122,
+   "totalKB": 37754,
+   "totalMB": 36.87,
+   "maxKB": 1673,
+   "totalTris": 417586,
+   "streamOrder": [
+    "district",
+    "signs",
+    "filler"
+   ],
+   "source": "merge.py (lite)"
+  },
+  "glbCount": 122,
+  "startStrip": 29
+ }
+}

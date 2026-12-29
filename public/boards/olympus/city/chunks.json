@@ -1,0 +1,638 @@
+{
+ "board": "olympus",
+ "chunks": [
+  {
+   "name": "olympus-district1-a",
+   "file": "olympus-district1-a.glb",
+   "lod1": "olympus-district1-a_lod1.glb",
+   "position": [
+    34.67,
+    18.08,
+    -293.25
+   ],
+   "tris": 40782,
+   "kb": 2946,
+   "kind": "district",
+   "district": 1,
+   "pieces": 13
+  },
+  {
+   "name": "olympus-district1-b",
+   "file": "olympus-district1-b.glb",
+   "lod1": "olympus-district1-b_lod1.glb",
+   "position": [
+    2.47,
+    15.73,
+    -275.45
+   ],
+   "tris": 29872,
+   "kb": 2201,
+   "kind": "district",
+   "district": 1,
+   "pieces": 12
+  },
+  {
+   "name": "olympus-district2-a",
+   "file": "olympus-district2-a.glb",
+   "lod1": "olympus-district2-a_lod1.glb",
+   "position": [
+    134.74,
+    -5.76,
+    17.61
+   ],
+   "tris": 37982,
+   "kb": 2626,
+   "kind": "district",
+   "district": 2,
+   "pieces": 13
+  },
+  {
+   "name": "olympus-district2-b",
+   "file": "olympus-district2-b.glb",
+   "lod1": "olympus-district2-b_lod1.glb",
+   "position": [
+    148.65,
+    -3.69,
+    40.63
+   ],
+   "tris": 29592,
+   "kb": 2158,
+   "kind": "district",
+   "district": 2,
+   "pieces": 12
+  },
+  {
+   "name": "olympus-district3-a",
+   "file": "olympus-district3-a.glb",
+   "lod1": "olympus-district3-a_lod1.glb",
+   "position": [
+    -112.86,
+    -0.84,
+    15.11
+   ],
+   "tris": 30438,
+   "kb": 2216,
+   "kind": "district",
+   "district": 3,
+   "pieces": 12
+  },
+  {
+   "name": "olympus-district3-b",
+   "file": "olympus-district3-b.glb",
+   "lod1": "olympus-district3-b_lod1.glb",
+   "position": [
+    -115.41,
+    -1.2,
+    13.43
+   ],
+   "tris": 22592,
+   "kb": 1686,
+   "kind": "district",
+   "district": 3,
+   "pieces": 12
+  },
+  {
+   "name": "olympus-district4-a",
+   "file": "olympus-district4-a.glb",
+   "lod1": "olympus-district4-a_lod1.glb",
+   "position": [
+    92.83,
+    8.75,
+    -175.32
+   ],
+   "tris": 45154,
+   "kb": 3251,
+   "kind": "district",
+   "district": 4,
+   "pieces": 13
+  },
+  {
+   "name": "olympus-district4-b",
+   "file": "olympus-district4-b.glb",
+   "lod1": "olympus-district4-b_lod1.glb",
+   "position": [
+    69.02,
+    7.84,
+    -158.65
+   ],
+   "tris": 30844,
+   "kb": 2262,
+   "kind": "district",
+   "district": 4,
+   "pieces": 13
+  },
+  {
+   "name": "olympus-signs",
+   "file": "olympus-signs.glb",
+   "lod1": "olympus-signs_lod1.glb",
+   "position": [
+    9.71,
+    -0.02,
+    -52.68
+   ],
+   "tris": 29088,
+   "kb": 2009,
+   "kind": "signs",
+   "pieces": 8
+  },
+  {
+   "name": "olympus-filler--3_-1",
+   "file": "olympus-filler--3_-1.glb",
+   "lod1": "olympus-filler--3_-1_lod1.glb",
+   "position": [
+    -220.5,
+    2.91,
+    -42.48
+   ],
+   "tris": 48,
+   "kb": 44,
+   "kind": "filler",
+   "pieces": 1
+  },
+  {
+   "name": "olympus-filler--2_-3",
+   "file": "olympus-filler--2_-3.glb",
+   "lod1": "olympus-filler--2_-3_lod1.glb",
+   "position": [
+    -123.4,
+    13.2,
+    -267.19
+   ],
+   "tris": 602,
+   "kb": 136,
+   "kind": "filler",
+   "pieces": 14
+  },
+  {
+   "name": "olympus-filler--2_-2",
+   "file": "olympus-filler--2_-2.glb",
+   "lod1": "olympus-filler--2_-2_lod1.glb",
+   "position": [
+    -146.09,
+    4.3,
+    -155.71
+   ],
+   "tris": 1744,
+   "kb": 225,
+   "kind": "filler",
+   "pieces": 38
+  },
+  {
+   "name": "olympus-filler--2_-1",
+   "file": "olympus-filler--2_-1.glb",
+   "lod1": "olympus-filler--2_-1_lod1.glb",
+   "position": [
+    -145.79,
+    1.48,
+    -49.16
+   ],
+   "tris": 4256,
+   "kb": 429,
+   "kind": "filler",
+   "pieces": 59
+  },
+  {
+   "name": "olympus-filler--2_0",
+   "file": "olympus-filler--2_0.glb",
+   "lod1": "olympus-filler--2_0_lod1.glb",
+   "position": [
+    -166.08,
+    -0.81,
+    50.84
+   ],
+   "tris": 1992,
+   "kb": 269,
+   "kind": "filler",
+   "pieces": 39
+  },
+  {
+   "name": "olympus-filler--2_1",
+   "file": "olympus-filler--2_1.glb",
+   "lod1": "olympus-filler--2_1_lod1.glb",
+   "position": [
+    -122.2,
+    -0.71,
+    116.62
+   ],
+   "tris": 112,
+   "kb": 12,
+   "kind": "filler",
+   "pieces": 2
+  },
+  {
+   "name": "olympus-filler--1_-4",
+   "file": "olympus-filler--1_-4.glb",
+   "lod1": "olympus-filler--1_-4_lod1.glb",
+   "position": [
+    -50.59,
+    21.25,
+    -359.75
+   ],
+   "tris": 1404,
+   "kb": 228,
+   "kind": "filler",
+   "pieces": 30
+  },
+  {
+   "name": "olympus-filler--1_-3",
+   "file": "olympus-filler--1_-3.glb",
+   "lod1": "olympus-filler--1_-3_lod1.glb",
+   "position": [
+    -34.68,
+    20.96,
+    -262.14
+   ],
+   "tris": 8278,
+   "kb": 688,
+   "kind": "filler",
+   "pieces": 87
+  },
+  {
+   "name": "olympus-filler--1_-2",
+   "file": "olympus-filler--1_-2.glb",
+   "lod1": "olympus-filler--1_-2_lod1.glb",
+   "position": [
+    -43.89,
+    9.42,
+    -184.45
+   ],
+   "tris": 5692,
+   "kb": 511,
+   "kind": "filler",
+   "pieces": 52
+  },
+  {
+   "name": "olympus-filler--1_-1",
+   "file": "olympus-filler--1_-1.glb",
+   "lod1": "olympus-filler--1_-1_lod1.glb",
+   "position": [
+    -101.87,
+    1.41,
+    -51.21
+   ],
+   "tris": 2268,
+   "kb": 275,
+   "kind": "filler",
+   "pieces": 17
+  },
+  {
+   "name": "olympus-filler--1_0",
+   "file": "olympus-filler--1_0.glb",
+   "lod1": "olympus-filler--1_0_lod1.glb",
+   "position": [
+    -71.64,
+    -1.25,
+    45.09
+   ],
+   "tris": 3226,
+   "kb": 358,
+   "kind": "filler",
+   "pieces": 33
+  },
+  {
+   "name": "olympus-filler--1_1",
+   "file": "olympus-filler--1_1.glb",
+   "lod1": "olympus-filler--1_1_lod1.glb",
+   "position": [
+    -58.11,
+    -0.73,
+    125.01
+   ],
+   "tris": 650,
+   "kb": 155,
+   "kind": "filler",
+   "pieces": 15
+  },
+  {
+   "name": "olympus-filler-0_-4",
+   "file": "olympus-filler-0_-4.glb",
+   "lod1": "olympus-filler-0_-4_lod1.glb",
+   "position": [
+    58.1,
+    21.21,
+    -371.47
+   ],
+   "tris": 1498,
+   "kb": 214,
+   "kind": "filler",
+   "pieces": 37
+  },
+  {
+   "name": "olympus-filler-0_-3",
+   "file": "olympus-filler-0_-3.glb",
+   "lod1": "olympus-filler-0_-3_lod1.glb",
+   "position": [
+    60.27,
+    18.48,
+    -271.12
+   ],
+   "tris": 9744,
+   "kb": 767,
+   "kind": "filler",
+   "pieces": 84
+  },
+  {
+   "name": "olympus-filler-0_-2",
+   "file": "olympus-filler-0_-2.glb",
+   "lod1": "olympus-filler-0_-2_lod1.glb",
+   "position": [
+    54.58,
+    11.16,
+    -160.56
+   ],
+   "tris": 6640,
+   "kb": 563,
+   "kind": "filler",
+   "pieces": 54
+  },
+  {
+   "name": "olympus-filler-0_-1",
+   "file": "olympus-filler-0_-1.glb",
+   "lod1": "olympus-filler-0_-1_lod1.glb",
+   "position": [
+    76.05,
+    -3.33,
+    -63.66
+   ],
+   "tris": 5928,
+   "kb": 520,
+   "kind": "filler",
+   "pieces": 44
+  },
+  {
+   "name": "olympus-filler-0_0",
+   "file": "olympus-filler-0_0.glb",
+   "lod1": "olympus-filler-0_0_lod1.glb",
+   "position": [
+    76.59,
+    -4.66,
+    49.44
+   ],
+   "tris": 3912,
+   "kb": 392,
+   "kind": "filler",
+   "pieces": 44
+  },
+  {
+   "name": "olympus-filler-0_1",
+   "file": "olympus-filler-0_1.glb",
+   "lod1": "olympus-filler-0_1_lod1.glb",
+   "position": [
+    53.59,
+    -4.36,
+    124.57
+   ],
+   "tris": 864,
+   "kb": 112,
+   "kind": "filler",
+   "pieces": 18
+  },
+  {
+   "name": "olympus-filler-1_-4",
+   "file": "olympus-filler-1_-4.glb",
+   "lod1": "olympus-filler-1_-4_lod1.glb",
+   "position": [
+    124.81,
+    21.58,
+    -345.06
+   ],
+   "tris": 314,
+   "kb": 85,
+   "kind": "filler",
+   "pieces": 8
+  },
+  {
+   "name": "olympus-filler-1_-3",
+   "file": "olympus-filler-1_-3.glb",
+   "lod1": "olympus-filler-1_-3_lod1.glb",
+   "position": [
+    149.57,
+    18.49,
+    -272.59
+   ],
+   "tris": 1796,
+   "kb": 253,
+   "kind": "filler",
+   "pieces": 38
+  },
+  {
+   "name": "olympus-filler-1_-2",
+   "file": "olympus-filler-1_-2.glb",
+   "lod1": "olympus-filler-1_-2_lod1.glb",
+   "position": [
+    147.61,
+    4.21,
+    -142.15
+   ],
+   "tris": 3708,
+   "kb": 385,
+   "kind": "filler",
+   "pieces": 47
+  },
+  {
+   "name": "olympus-filler-1_-1",
+   "file": "olympus-filler-1_-1.glb",
+   "lod1": "olympus-filler-1_-1_lod1.glb",
+   "position": [
+    161.92,
+    -0.2,
+    -58.52
+   ],
+   "tris": 7792,
+   "kb": 646,
+   "kind": "filler",
+   "pieces": 68
+  },
+  {
+   "name": "olympus-filler-1_0",
+   "file": "olympus-filler-1_0.glb",
+   "lod1": "olympus-filler-1_0_lod1.glb",
+   "position": [
+    148.83,
+    -3.49,
+    38.05
+   ],
+   "tris": 4800,
+   "kb": 468,
+   "kind": "filler",
+   "pieces": 61
+  },
+  {
+   "name": "olympus-filler-1_1",
+   "file": "olympus-filler-1_1.glb",
+   "lod1": "olympus-filler-1_1_lod1.glb",
+   "position": [
+    143.82,
+    -4.07,
+    123.36
+   ],
+   "tris": 422,
+   "kb": 116,
+   "kind": "filler",
+   "pieces": 10
+  },
+  {
+   "name": "olympus-filler-2_-2",
+   "file": "olympus-filler-2_-2.glb",
+   "lod1": "olympus-filler-2_-2_lod1.glb",
+   "position": [
+    235.56,
+    3.38,
+    -133.36
+   ],
+   "tris": 332,
+   "kb": 88,
+   "kind": "filler",
+   "pieces": 7
+  },
+  {
+   "name": "olympus-filler-2_-1",
+   "file": "olympus-filler-2_-1.glb",
+   "lod1": "olympus-filler-2_-1_lod1.glb",
+   "position": [
+    249.58,
+    0.33,
+    -54.06
+   ],
+   "tris": 1452,
+   "kb": 222,
+   "kind": "filler",
+   "pieces": 31
+  },
+  {
+   "name": "olympus-filler-2_0",
+   "file": "olympus-filler-2_0.glb",
+   "lod1": "olympus-filler-2_0_lod1.glb",
+   "position": [
+    242.04,
+    -1.9,
+    35.36
+   ],
+   "tris": 806,
+   "kb": 151,
+   "kind": "filler",
+   "pieces": 18
+  }
+ ],
+ "pieceManifest": {
+  "district1": [
+   "cliffdwell#0",
+   "gantry#2",
+   "ashsilo#4",
+   "starshiploader#6",
+   "reddome#8",
+   "observatory#10",
+   "lavaterrace#12",
+   "calderaview#14",
+   "ridgewatch#16",
+   "cliffdwell#18",
+   "gantry#20",
+   "ashsilo#22",
+   "billboard#9000",
+   "observatory#1",
+   "lavaterrace#3",
+   "calderaview#5",
+   "ridgewatch#7",
+   "cliffdwell#9",
+   "gantry#11",
+   "ashsilo#13",
+   "starshiploader#15",
+   "reddome#17",
+   "observatory#19",
+   "lavaterrace#21",
+   "calderaview#23"
+  ],
+  "skybridges": [
+   5,
+   0,
+   4,
+   5,
+   5,
+   3,
+   5,
+   3
+  ],
+  "district2": [
+   "cliffdwell#1000",
+   "gantry#1002",
+   "ashsilo#1004",
+   "starshiploader#1006",
+   "reddome#1008",
+   "observatory#1010",
+   "lavaterrace#1012",
+   "calderaview#1014",
+   "ridgewatch#1016",
+   "cliffdwell#1018",
+   "gantry#1020",
+   "ashsilo#1022",
+   "billboard#9001",
+   "observatory#1001",
+   "lavaterrace#1003",
+   "calderaview#1005",
+   "ridgewatch#1007",
+   "cliffdwell#1009",
+   "gantry#1011",
+   "ashsilo#1013",
+   "starshiploader#1015",
+   "reddome#1017",
+   "observatory#1019",
+   "lavaterrace#1021",
+   "calderaview#1023"
+  ],
+  "district3": [
+   "cliffdwell#2000",
+   "gantry#2002",
+   "ashsilo#2004",
+   "starshiploader#2006",
+   "reddome#2008",
+   "observatory#2010",
+   "lavaterrace#2012",
+   "calderaview#2014",
+   "ridgewatch#2016",
+   "cliffdwell#2018",
+   "gantry#2020",
+   "ashsilo#2022",
+   "observatory#2001",
+   "lavaterrace#2003",
+   "calderaview#2005",
+   "ridgewatch#2007",
+   "cliffdwell#2009",
+   "gantry#2011",
+   "ashsilo#2013",
+   "starshiploader#2015",
+   "reddome#2017",
+   "observatory#2019",
+   "lavaterrace#2021",
+   "calderaview#2023"
+  ],
+  "district4": [
+   "cliffdwell#3000",
+   "gantry#3002",
+   "ashsilo#3004",
+   "starshiploader#3006",
+   "reddome#3008",
+   "observatory#3010",
+   "lavaterrace#3012",
+   "calderaview#3014",
+   "ridgewatch#3016",
+   "cliffdwell#3018",
+   "gantry#3020",
+   "ashsilo#3022",
+   "billboard#9004",
+   "observatory#3001",
+   "lavaterrace#3003",
+   "calderaview#3005",
+   "ridgewatch#3007",
+   "cliffdwell#3009",
+   "gantry#3011",
+   "ashsilo#3013",
+   "starshiploader#3015",
+   "reddome#3017",
+   "observatory#3019",
+   "lavaterrace#3021",
+   "calderaview#3023",
+   "billboard#9005"
+  ],
+  "signs": 8
+ }
+}

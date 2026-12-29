@@ -1,0 +1,4077 @@
+import * as THREE from "three";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import * as Sfx from "./audio";
+import { courseFor } from "./spikeCourses";
+import { buildKenneyTrack, applyKenneyRoadTexture } from "./buildKenneyTrack";
+import { createRivalField, RIVAL_KNOBS, type RivalDifficulty, type RivalField } from "./spikeRivals";
+import {
+  DRIFT_CHARGE_PINK,
+  DRIFT_MT_PINK,
+  DRIFT_MT_MULT_PINK,
+  DRIFT_MT_PINK_BADGE,
+  PINK_SPARK,
+  applyOffroad,
+  offroadDistance,
+  createRoadHalfWidthAt, // Drive Feel r1: per-position road half-width adapter
+  driftEdgeSteerMul,
+  STEER_PAST_EDGE,
+  WALL_PAST_EDGE,
+  SHOULDER_WALL_PAST_EDGE,
+  ROAD_HALF_WIDTH,
+  createRocketStart,
+  createCountdownAdapter,
+  emitMiniTurbo,
+  onMiniTurbo, // Arcade HUD final b: tiered MT popup
+  FREE_DRIVE_KNOBS, // Drive Feel R3 D1–D4: free-heading kart knobs
+  freeYawMax,
+  emitWallHit,
+} from "./spikeFeelExtras";
+import { surfaceAtOf, frameAtOf, newSurfaceSample, newTrackFrame } from "./spikeCourses"; // R3 T1 surface API (Track Mesh)
+import { getShipBounds, PLAYER_SHIP_ID } from "./spikeShips"; // R3 R1 hull bounds (Rocket Ships)
+import { onWallHit } from "./spikeFeelExtras"; // Exhaust FX R3: D3 wall-hit sparks
+import { createExhaustR3, createSurfaceLeveller, leanFromBank, onShipContact, shipDims, type ShipContactEvent } from "./spikeExhaustR3"; // Exhaust FX R3 (E1–E3)
+import { configureTrackEdge, createSpikeTrack, trackEdgeInfo, type TrackEdgeInfo } from "./spikeTrack"; // Track Mesh: lap loop / respawn / shadows / dash / landmarks
+// Spike Art FX: pickups / speed lines / offroad ground (hooks marked "Spike Art FX")
+import { createPickups } from "./spikePickups";
+import { createSpeedFx } from "./spikeSpeedFx";
+import { createOffroad } from "./spikeOffroad";
+import { buildCourseDecor, type CourseDecor } from "./spikeDecor3d";
+import { onCoinsDropped } from "./spikeItems"; // Arcade HUD final: coin count = pickups − dropped
+import { coinTargetFor, createSpikeRace, type SpikeRace } from "./spikeRace"; // Arcade HUD final: mode rules + results
+import { createSpikeRaceHud, type SpikeRaceHud } from "./spikeHud"; // Arcade HUD final: race chrome
+import { createSpikeTouchControls } from "./spikeTouchControls"; // [mobile-thumb r3c]
+import { createSpikeItems, onItemSlot } from "./spikeItems"; // Item Juice: bursts, spin-out, roulette + items
+import { buildPlayerShip, disposeSpikeShips, PLAYER_HARDPOINTS, RIVAL_MOUNT_Y, GLB_RIVAL_IDS, GLB_SHIP_NAMES, mountRivalGlb, takeGlbEmpties, attachRiderGlb } from "./spikeShips"; // [meshy-riders] attachRiderGlb // Rocket Ships: 3D player + rival models; [drive-feel glb] GLB roster
+/** Rocket Ships: true = 3D ship models (spikeShips.ts); false = legacy procedural hull + PNG rival billboards. */
+const SPIKE_SHIPS_3D = true; // Rocket Ships
+/** Rocket Ships: spikeRivals boost-glow sprite. false = hidden (Exhaust FX instanced plumes replace it); true = restore it behind the 3D stern. */
+const RIVAL_BOOST_GLOW = false; // Rocket Ships
+
+export type Spike3dHandle = {
+  dispose: () => void;
+  /** Drive Feel rivals v1: race position / slipstream / pickup hooks. */
+  rivals?: RivalField;
+};
+
+/** Final HUD pass — Spike race modes. "free" = legacy preview drive (no race state). */
+export type SpikeMode = "free" | "gp" | "trial" | "coins";
+
+export type SpikeRacerResult = {
+  id: string;
+  name: string;
+  place: number;
+  /** Finish time (s). Coin Hunt: session length. */
+  time: number;
+  coins: number;
+  isPlayer: boolean;
+  finished: boolean;
+};
+
+export type SpikeResult = {
+  mode: Exclude<SpikeMode, "free">;
+  theme: ThemeId;
+  themeLabel: string;
+  laps: number;
+  time: number;
+  lapSplits: number[];
+  bestLap: number | null;
+  place: number;
+  field: number;
+  coins: number;
+  coinTarget: number;
+  targetHit: boolean;
+  racers: SpikeRacerResult[];
+};
+
+export type SpikeOptions = {
+  mode?: SpikeMode;
+  theme?: ThemeId;
+  laps?: number;
+  playerName?: string;
+  /** Small caption on the POS plate, e.g. "Cup 2/3". */
+  cupLabel?: string;
+  /** Drive Feel r1: rival AI precision (never speed). Default "normal". */
+  aiDifficulty?: "easy" | "normal" | "hard";
+  /** [drive-feel autodrift] Hold a full turn → automatic drift. Default: off (touch players opt in via the touch settings / localStorage drr-touch-autodrift="1"). */
+  autoDrift?: boolean;
+  onFinish?: (r: SpikeResult) => void;
+  onRestart?: () => void;
+  onExit?: () => void;
+};
+
+/** Art-direction palettes (color fallbacks if textures fail). */
+const HIGHWAY = {
+  bg: 0x142848,
+  skyTop: 0x3a6ecc,
+  skyMid: 0x1a3868,
+  skyBot: 0x0a1428,
+  ion: 0x4de8ff,
+};
+const OLYMPUS = {
+  bg: 0x2a1040,
+  skyTop: 0x8a40a8,
+  skyMid: 0x3a1848,
+  skyBot: 0x140818,
+  ridge: 0x4a2038,
+};
+const BELT = {
+  bg: 0x101848,
+  skyTop: 0x5040c0,
+  skyMid: 0x1a2460,
+  skyBot: 0x06081a,
+};
+
+export type ThemeId = "highway" | "olympus" | "belt";
+
+const THEMES: Record<
+  ThemeId,
+  { label: string; sky: string; road: string; bg: number; key: string }
+> = {
+  highway: {
+    label: "Highway",
+    sky: "/spike/01_sky_highway.png",
+    road: "/spike/04_road_highway.png",
+    bg: HIGHWAY.bg,
+    key: "H",
+  },
+  olympus: {
+    label: "Olympus",
+    sky: "/spike/02_sky_olympus.png",
+    road: "/spike/05_road_olympus.png",
+    bg: OLYMPUS.bg,
+    key: "O",
+  },
+  belt: {
+    label: "Neon Belt",
+    sky: "/spike/03_sky_neon_belt.png",
+    road: "/spike/06_road_neon_belt.png",
+    bg: BELT.bg,
+    key: "B",
+  },
+};
+
+const THEME_ORDER: ThemeId[] = ["highway", "olympus", "belt"];
+
+/** AI rival roster (8 rivals). [drive-feel glb] GLB rockets (ship-<id>.glb); billboard PNG only as a per-rival fallback. */
+const RACER_IDS = GLB_RIVAL_IDS;
+type RacerId = (typeof RACER_IDS)[number];
+const racerUrl = (id: RacerId) => (["elon", "saylor", "vitalik"].includes(id) ? `/spike/racers/ship-${id}.png` : "/spike/11_ship_34.png"); // [drive-feel glb] new ids have no PNG yet
+/** Player = live /sprites/ship-dogelon.png ONLY (Unity likeness lock). */
+const SHIP_URL = "/sprites/ship-dogelon.png";
+/** [opt A] Player ship default (confirmed): Dogelon rocket GLB → Bike A GLB → SHIP_URL PNG billboard. The hangar's Bike A pick skips the rocket. */
+const PLAYER_SHIP_DEFAULT = { rocket: "/glb/ship-dogelon-rocket.glb?v=cockpit6", v3: "/glb/ship-dogelon-rocket-v3.glb?v=1", old: "/glb/ship-dogelon-rocket-old.glb?v=1", bikeA: "/glb/ship-dogelon.glb?v=r2", png: SHIP_URL } as const; // [drive-feel meshy] r3 = Meshy hero; v3/old hangar picks
+const SHIP_FALLBACK_URL = "/spike/11_ship_34.png"; // never AI racers/ship-dogelon
+
+/** Drive Feel v1 on Pass A tick (world units along curve). */
+const MAX_SPEED = 26;
+const ACCEL = 20;
+const BRAKE = 28;
+const REVERSE_MAX = 8;
+const COAST_DRAG = 5;
+const STEER_RATE = 3.4;
+const LATERAL_MAX = 1.08;
+/** Drive Feel step: effective steering limit (hard clamp). Was LATERAL_MAX·1.12 ≈ ±1.21, now past the ~2.03 road edge. */
+const LATERAL_LIMIT = 2.3;
+/** Soft wall (lerp-back + wall bump) keeps the old 1.12 overshoot ratio: 2.3 / 1.12 ≈ 2.054. */
+const LATERAL_WALL = LATERAL_LIMIT / 1.12;
+const LATERAL_SPRING = 1.25;
+const BOOST_MULT = 1.75;
+const BOOST_DURATION = 0.95;
+const BOOST_COOLDOWN = 1.8;
+const BUMP_PUNCH = 0.62;
+const BUMP_DECAY = 9.5;
+const BUMP_COOLDOWN = 0.32;
+const BUMP_SPEED_MUL = 0.86;
+const BUMP_LAT_MUL = 0.78;
+const CAM_BACK = 7.0;
+const CAM_HEIGHT = 3.05;
+const CAM_LOOK = 4.6;
+const CAM_LOOK_Y = 1.25; // [drive-feel meshy] was 1.1; Meshy hero top ≈1.25 m world
+const CAM_FOLLOW = 7.2;
+const CAM_BOOST_FOLLOW = 9.0;
+const CAM_FOV = 55;
+const CAM_BOOST_FOV = 58.5;
+const BANK_LAT = 0.18;
+const BANK_STEER = 0.06;
+// Drive Feel MK-bar v2 — rubber / drift / mini-turbo (preview)
+const RUBBER_GRIP = 0.72;
+const RUBBER_SLIP = 0.38;
+const WEIGHT_BANK = 0.24;
+/** Drive Feel r1 task 8: hull bank never exceeds this (rad); old max at the 2.3 limit was 0.61 (drift). */
+const BANK_MAX_RAD = 0.5;
+/** r1 task 11: coins may spread to this fraction of the LOCAL half-width (passed as Spike Art lateralMaxAt; no single lateralMax cap on variable courses). */
+const COIN_LAT_FRAC = 0.6;
+const DRIFT_MIN_SPEED = 10;
+const DRIFT_STEER_MUL = 1.35;
+const DRIFT_SPEED_DRAG = 3.2;
+const DRIFT_CHARGE_BLUE = 0.55;
+const DRIFT_CHARGE_ORANGE = 1.15;
+const DRIFT_MT_BLUE = 0.55;
+const DRIFT_MT_ORANGE = 0.95;
+const DRIFT_MT_MULT_BLUE = 1.45;
+const DRIFT_MT_MULT_ORANGE = 1.75;
+const TRACK_RADIUS = 1.35;
+
+/**
+ * Preview-only Three.js driveable chase-cam spike. Does not touch Mode-7 / createRally.
+ * Art: skydome 01–03, Kenney road + asphalt 04–06, cropped props 07–10,
+ * player = Lock A procedural hero (plump egg-capsule, gold nose, X-fins, stacked
+ * vertical nozzles) + Exhaust FX plumes; AI rivals stay /spike/racers billboards.
+ * H/O/B theme. Pass A tick + Drive Feel v1 + Track Mesh. Touch pads thickened.
+ * Drive Feel MK-bar v2: Shift drift hold + release mini-turbo, rubber grip/slip,
+ * WEIGHT_BANK while drifting; Space short-hop boost. Engine-rev only (no whoosh).
+ */
+export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): Spike3dHandle {
+  // Arcade HUD final: menu-selected mode ("free" = legacy preview drive, no race chrome).
+  // Arcade HUD final b: default to a real race (GP) so no caller lands in the legacy free-drive
+  // layout (Track Mesh lap plate + Item Juice TEMP slot overlapped there). "free" must be explicit.
+  const spikeMode: SpikeMode = opts.mode ?? "gp";
+  const raceMode = spikeMode === "free" ? null : spikeMode;
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(HIGHWAY.bg);
+
+  const camera = new THREE.PerspectiveCamera(CAM_FOV, 1, 0.1, 2000);
+  let lastFov = CAM_FOV;
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(container.clientWidth || 1, container.clientHeight || 1);
+  renderer.domElement.style.display = "block";
+  renderer.domElement.style.width = "100%";
+  renderer.domElement.style.height = "100%";
+  renderer.domElement.style.touchAction = "none";
+  container.appendChild(renderer.domElement);
+
+  // Input harden (Preview): focusable host/canvas so W/A/D/Shift/Space reach Spike
+  // even when the overlay stole focus or automation clicks the canvas first.
+  container.tabIndex = 0;
+  container.style.outline = "none";
+  renderer.domElement.tabIndex = 0;
+  renderer.domElement.style.outline = "none";
+  try {
+    container.focus({ preventScroll: true });
+  } catch {
+    container.focus();
+  }
+
+  const loader = new THREE.TextureLoader();
+  const gltfLoader = new GLTFLoader();
+  const ownedTextures: THREE.Texture[] = [];
+  const trackOwned = (tex: THREE.Texture) => {
+    ownedTextures.push(tex);
+    return tex;
+  };
+
+  // --- procedural skydome fallback (kept; texture dome prefers on top) ---
+  const skyGeo = new THREE.SphereGeometry(420, 48, 32);
+  const skyMat = new THREE.ShaderMaterial({
+    side: THREE.BackSide,
+    depthWrite: false,
+    depthTest: false,
+    uniforms: {
+      highwayNavy: { value: new THREE.Color(HIGHWAY.bg) },
+      olympusTop: { value: new THREE.Color(OLYMPUS.skyTop) },
+      olympusMid: { value: new THREE.Color(OLYMPUS.skyMid) },
+      ionCyan: { value: new THREE.Color(HIGHWAY.ion) },
+      ridgeColor: { value: new THREE.Color(OLYMPUS.ridge) },
+    },
+    vertexShader: /* glsl */ `
+      varying vec3 vDir;
+      void main() {
+        vDir = normalize(position);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      uniform vec3 highwayNavy;
+      uniform vec3 olympusTop;
+      uniform vec3 olympusMid;
+      uniform vec3 ionCyan;
+      uniform vec3 ridgeColor;
+      varying vec3 vDir;
+
+      float hash(vec2 p) {
+        return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+      }
+
+      void main() {
+        float y = vDir.y;
+        float elev = y * 0.5 + 0.5;
+        vec3 col = mix(highwayNavy, olympusMid, smoothstep(0.05, 0.45, elev));
+        col = mix(col, olympusTop, smoothstep(0.4, 1.0, elev));
+        // horizon band so procedural never reads as void
+        float hz = exp(-pow((elev - 0.48) * 10.0, 2.0));
+        col += ionCyan * hz * 0.22;
+        vec2 laneUv = vec2(atan(vDir.z, vDir.x) * 0.3183 + 0.5, elev);
+        float stars = step(0.992, hash(floor(laneUv * vec2(48.0, 24.0))));
+        stars *= smoothstep(0.25, 0.45, elev) * smoothstep(0.85, 0.55, elev);
+        col += vec3(0.75, 0.8, 1.0) * stars * 0.35;
+        float az = atan(vDir.z, vDir.x);
+        float ion = 0.0;
+        ion += exp(-pow((elev - 0.52) * 14.0, 2.0)) * exp(-pow(sin(az * 1.5 + 0.4) * 2.2, 2.0));
+        ion += exp(-pow((elev - 0.62) * 18.0, 2.0)) * exp(-pow(sin(az * 2.1 - 1.1) * 2.8, 2.0)) * 0.6;
+        col += ionCyan * ion * 0.07;
+        float ridgeLine = 0.22
+          + 0.04 * sin(az * 3.0)
+          + 0.025 * sin(az * 7.0 + 1.3)
+          + 0.015 * sin(az * 13.0 - 0.7);
+        float ridge = 1.0 - smoothstep(ridgeLine - 0.012, ridgeLine + 0.008, elev);
+        ridge *= step(elev, 0.38);
+        col = mix(col, ridgeColor, ridge * 0.92);
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `,
+  });
+  const skydomeProc = new THREE.Mesh(skyGeo, skyMat);
+  skydomeProc.frustumCulled = false;
+  skydomeProc.renderOrder = -1000;
+  scene.add(skydomeProc);
+
+  const skyTexGeo = new THREE.SphereGeometry(410, 64, 40);
+  const skyTexMat = new THREE.MeshBasicMaterial({
+    side: THREE.BackSide,
+    depthWrite: false,
+    depthTest: false,
+    color: 0xffffff,
+    transparent: false,
+  });
+  const skydomeTex = new THREE.Mesh(skyTexGeo, skyTexMat);
+  skydomeTex.frustumCulled = false;
+  skydomeTex.renderOrder = -999;
+  skydomeTex.visible = false;
+  scene.add(skydomeTex);
+
+  const skyCache: Partial<Record<ThemeId, THREE.Texture>> = {};
+
+  const applySkyTexture = (theme: ThemeId, tex: THREE.Texture) => {
+    tex.colorSpace = THREE.SRGBColorSpace;
+    // Fill the entire view even if the mesh dome fails to read
+    tex.mapping = THREE.EquirectangularReflectionMapping;
+    tex.needsUpdate = true;
+    scene.background = tex;
+    // Dome uses UV wrap of the same landscape painting (readable horizon band)
+    const domeMap = tex.clone();
+    domeMap.mapping = THREE.UVMapping;
+    domeMap.colorSpace = THREE.SRGBColorSpace;
+    domeMap.wrapS = THREE.RepeatWrapping;
+    domeMap.wrapT = THREE.ClampToEdgeWrapping;
+    domeMap.needsUpdate = true;
+    if (skyTexMat.map && skyTexMat.map !== tex) skyTexMat.map.dispose();
+    skyTexMat.map = domeMap;
+    skyTexMat.needsUpdate = true;
+    skydomeTex.visible = true;
+    skydomeProc.visible = false;
+  };
+
+  const loadSky = (theme: ThemeId, onOk?: () => void) => {
+    const cached = skyCache[theme];
+    if (cached) {
+      applySkyTexture(theme, cached);
+      onOk?.();
+      return;
+    }
+    loader.load(
+      THEMES[theme].sky,
+      (tex) => {
+        trackOwned(tex);
+        skyCache[theme] = tex;
+        applySkyTexture(theme, tex);
+        onOk?.();
+      },
+      undefined,
+      () => {
+        skydomeTex.visible = false;
+        skydomeProc.visible = true;
+        skyTexMat.map = null;
+        skyTexMat.needsUpdate = true;
+        // Brighter solid + procedural dome so a failed load still reads as sky
+        scene.background = new THREE.Color(THEMES[theme].bg);
+      },
+    );
+  };
+
+  scene.add(new THREE.AmbientLight(0xb7c4de, 0.9));
+  scene.add(new THREE.HemisphereLight(0x9ec4ff, 0x3a2a22, 0.5));
+  const sun = new THREE.DirectionalLight(0xffe6c8, 1.7);
+  sun.position.set(40, 60, 20);
+  scene.add(sun);
+
+  // Closed course for this theme: ~760 m, straight + S + hairpin. Name stays trackCurve.
+  const trackCurve = courseFor(opts.theme ?? "highway");
+  const trackLength = trackCurve.getLength();
+  // Drive Feel r1: road half-width per lap position (Track Mesh halfWidthAt; 2.03 fallback = today).
+  const roadW = createRoadHalfWidthAt(trackCurve);
+
+  // Theme id hoisted so Kenney .then can loadRoad after group exists.
+  let currentTheme: ThemeId = "highway";
+
+  let kenneyTrack: THREE.Group | null = null;
+  const roadCache: Partial<Record<ThemeId, THREE.Texture>> = {};
+
+  const applyRoadTexture = (tex: THREE.Texture) => {
+    if (!kenneyTrack) return;
+    applyKenneyRoadTexture(kenneyTrack, tex);
+  };
+
+  const loadRoad = (theme: ThemeId) => {
+    const cached = roadCache[theme];
+    if (cached) {
+      applyRoadTexture(cached);
+      return;
+    }
+    loader.load(
+      THEMES[theme].road,
+      (tex) => {
+        trackOwned(tex);
+        roadCache[theme] = tex;
+        applyRoadTexture(tex);
+      },
+      undefined,
+      () => {
+        if (kenneyTrack) applyKenneyRoadTexture(kenneyTrack, null);
+      },
+    );
+  };
+
+  // MK leap v1.1: denser samples, wider than ship (TRACK_RADIUS*3 ≈ 4.05),
+  // overlap 1.15; texture applied AFTER group exists via loadRoad.
+  buildKenneyTrack(trackCurve, gltfLoader, {
+    segments: Math.round(THREE.MathUtils.clamp(trackLength / 1.5, 180, 520)),
+    roadWidth: TRACK_RADIUS * 3.0,
+    lengthOverlap: 1.15,
+  })
+    .then((group) => {
+      if (disposed) {
+        group.traverse((obj) => {
+          const mesh = obj as THREE.Mesh;
+          if (!mesh.isMesh) return;
+          mesh.geometry?.dispose();
+          const m = mesh.material;
+          if (Array.isArray(m)) m.forEach((x) => x.dispose());
+          else m?.dispose();
+        });
+        return;
+      }
+      kenneyTrack = group;
+      scene.add(group);
+      // Always (re)apply theme road mats after group exists — fixes gray
+      // untextured tiles when loadRoad raced ahead of GLB build.
+      loadRoad(currentTheme);
+    })
+    .catch(() => {
+      /* motion still uses trackCurve */
+    });
+
+  // Solid instanced roadside props (barriers, arches, blocks). Not flat cards.
+  const decorGroup = new THREE.Group();
+  scene.add(decorGroup);
+  let decorGen = 0;
+  let decorHandle: CourseDecor | null = null;
+
+  const clearDecor = () => {
+    decorHandle?.dispose();
+    decorHandle = null;
+    decorGroup.clear();
+  };
+
+  const rebuildDecor = (theme: ThemeId, gen: number) => {
+    if (gen !== decorGen) return;
+    clearDecor();
+    decorHandle = buildCourseDecor(trackCurve, theme);
+    decorGroup.add(decorHandle.group);
+  };
+
+  // --- ship: procedural low-poly rocket + aft thruster hardpoints ---
+  // Orientation: shipGroup.lookAt → local -Z = forward, +Z = aft (exhaust).
+  // Spike Art handoff: replace hullRoot children with a GLTF hull; keep
+  // thrusterHardpoints / thrusterL / thrusterR world-stable for plume parenting.
+  const shipGroup = new THREE.Group();
+  scene.add(shipGroup);
+
+  /**
+   * Lock A silhouette (docs/refs/ship-lock-a-dogelon.jpg):
+   * two stacked VERTICAL dual-nozzle bells on flat aft — not side-by-side.
+   * thrusterL = upper, thrusterR = lower (names preserved for plume parenting).
+   */
+  const NOZZLE_STACK_Y = { top: 0.13, bot: -0.13 } as const;
+  const HULL_LEN = 2.15;
+  const HULL_Y = 0.55;
+  const nozzleZ = HULL_LEN * 0.48; // aft hardpoint on flat rear
+
+  const hullRoot = new THREE.Group();
+  hullRoot.name = "hullRoot";
+  hullRoot.position.y = HULL_Y;
+  hullRoot.userData.artContract = {
+    /** Spike Art: drop GLTF under hullRoot; keep thrusterL/R names + local aft +Z. */
+    replaceHull: true,
+    referenceSprite: SHIP_URL,
+    referenceFallback: SHIP_FALLBACK_URL,
+    silhouetteSource: "Lock A",
+    silhouetteRef: "docs/refs/ship-lock-a-dogelon.jpg",
+    hardpoints: ["thrusterL", "thrusterR"],
+    nozzleLayout: "stacked-vertical",
+    forward: "-Z",
+    aft: "+Z",
+  };
+  shipGroup.add(hullRoot);
+
+  const thrusterHardpoints = new THREE.Group();
+  thrusterHardpoints.name = "thrusterHardpoints";
+  thrusterHardpoints.position.y = HULL_Y;
+  shipGroup.add(thrusterHardpoints);
+  // Exhaust FX pass 2: initial pose only — levelShipVisuals() (plume block) rebuilds the
+  // hull/hardpoint transform every frame from travel dir + bank (hull-local −Z nose, +Z aft).
+  hullRoot.rotation.y = Math.PI;
+  thrusterHardpoints.rotation.y = Math.PI;
+
+  const thrusterL = new THREE.Group();
+  thrusterL.name = "thrusterL";
+  thrusterL.position.set(0, NOZZLE_STACK_Y.top, nozzleZ);
+  const thrusterR = new THREE.Group();
+  thrusterR.name = "thrusterR";
+  thrusterR.position.set(0, NOZZLE_STACK_Y.bot, nozzleZ);
+  thrusterHardpoints.add(thrusterL, thrusterR);
+  // [drive-feel meshy] upper bell pair (Meshy hero thrusterL2/R2); hidden until a GLB supplies the empties
+  const thrusterL2 = new THREE.Group();
+  thrusterL2.name = "thrusterL2";
+  const thrusterR2 = new THREE.Group();
+  thrusterR2.name = "thrusterR2";
+  thrusterL2.visible = thrusterR2.visible = false;
+  thrusterHardpoints.add(thrusterL2, thrusterR2);
+
+  // Materials — Lock A: glossy red hull, gold nose/fins/rim, silver ribbed nozzles
+  const bodyMat = new THREE.MeshStandardMaterial({
+    color: 0xc4282a,
+    roughness: 0.22,
+    metalness: 0.78,
+  });
+  const goldMat = new THREE.MeshStandardMaterial({
+    color: 0xf0c040,
+    roughness: 0.28,
+    metalness: 0.82,
+  });
+  const nozzleShellMat = new THREE.MeshStandardMaterial({
+    color: 0xb8c0cc,
+    roughness: 0.35,
+    metalness: 0.88,
+  });
+  const nozzleRibMat = new THREE.MeshStandardMaterial({
+    color: 0x8a929e,
+    roughness: 0.4,
+    metalness: 0.9,
+  });
+  const nozzleGlowMat = new THREE.MeshStandardMaterial({
+    color: 0x1a6070,
+    roughness: 0.35,
+    metalness: 0.2,
+    emissive: 0x2ee8ff,
+    emissiveIntensity: 1.15,
+  });
+  const canopyMat = new THREE.MeshStandardMaterial({
+    color: 0x7adfff,
+    roughness: 0.12,
+    metalness: 0.15,
+    transparent: true,
+    opacity: 0.42,
+    emissive: 0x0a4050,
+    emissiveIntensity: 0.4,
+    depthWrite: false,
+  });
+  const pilotFurMat = new THREE.MeshStandardMaterial({
+    color: 0xf4a460,
+    roughness: 0.72,
+    metalness: 0.05,
+  });
+  const pilotFurLightMat = new THREE.MeshStandardMaterial({
+    color: 0xfff0e0,
+    roughness: 0.7,
+    metalness: 0.04,
+  });
+  const suitWhiteMat = new THREE.MeshStandardMaterial({
+    color: 0xf2f4f8,
+    roughness: 0.55,
+    metalness: 0.12,
+  });
+  const suitBlueMat = new THREE.MeshStandardMaterial({
+    color: 0x2a6fd4,
+    roughness: 0.45,
+    metalness: 0.2,
+  });
+  const scarfMat = new THREE.MeshStandardMaterial({
+    color: 0x2a2a32,
+    roughness: 0.8,
+    metalness: 0.05,
+  });
+  const yokeMat = new THREE.MeshStandardMaterial({
+    color: 0x1a1c22,
+    roughness: 0.55,
+    metalness: 0.35,
+  });
+
+  const ownedGeos: THREE.BufferGeometry[] = [];
+  const trackGeo = <T extends THREE.BufferGeometry>(g: T) => {
+    ownedGeos.push(g);
+    return g;
+  };
+
+  // --- Hero hull Lock A: short plump egg-capsule (readable at chase-cam) ---
+  // Fuselage egg along Z (−Z nose / +Z aft). No wheels — rocket, not kart.
+  // No Option B plaque / heavy rivet mid-band.
+  const fuselage = new THREE.Mesh(
+    trackGeo(new THREE.SphereGeometry(1, 18, 14)),
+    bodyMat,
+  );
+  fuselage.name = "fuselage";
+  fuselage.scale.set(0.5, 0.44, 0.92);
+  fuselage.position.z = 0.06;
+  hullRoot.add(fuselage);
+
+  // Faint mid-panel cue (subtle seam, not rivet band)
+  const panelSeam = new THREE.Mesh(
+    trackGeo(new THREE.TorusGeometry(0.42, 0.01, 6, 28)),
+    new THREE.MeshStandardMaterial({
+      color: 0xa02022,
+      roughness: 0.4,
+      metalness: 0.7,
+    }),
+  );
+  panelSeam.name = "panelSeam";
+  panelSeam.rotation.y = Math.PI / 2;
+  panelSeam.position.z = 0.02;
+  panelSeam.scale.set(1, 0.92, 1);
+  hullRoot.add(panelSeam);
+
+  // Rounded blunt GOLD nose cone (−Z)
+  const nose = new THREE.Mesh(
+    trackGeo(new THREE.SphereGeometry(0.4, 14, 12, 0, Math.PI * 2, 0, Math.PI * 0.62)),
+    goldMat,
+  );
+  nose.name = "nose";
+  nose.rotation.x = Math.PI / 2;
+  nose.scale.set(0.95, 1.05, 0.88);
+  nose.position.z = -HULL_LEN * 0.4;
+  hullRoot.add(nose);
+  const noseTip = new THREE.Mesh(trackGeo(new THREE.SphereGeometry(0.14, 10, 8)), goldMat);
+  noseTip.name = "noseTip";
+  noseTip.position.z = -HULL_LEN * 0.52;
+  hullRoot.add(noseTip);
+
+  // Flat aft plate (engine attach face)
+  const aftPlate = new THREE.Mesh(
+    trackGeo(new THREE.CylinderGeometry(0.34, 0.34, 0.07, 18)),
+    bodyMat,
+  );
+  aftPlate.name = "aftPlate";
+  aftPlate.rotation.x = Math.PI / 2;
+  aftPlate.position.z = HULL_LEN * 0.42;
+  hullRoot.add(aftPlate);
+
+  // Subtle gold ring near rear engine attach (Lock A OK; not Option B rivet band)
+  const rearRing = new THREE.Mesh(
+    trackGeo(new THREE.TorusGeometry(0.35, 0.02, 8, 24)),
+    goldMat,
+  );
+  rearRing.name = "rearGoldRing";
+  rearRing.rotation.y = Math.PI / 2;
+  rearRing.position.z = HULL_LEN * 0.36;
+  hullRoot.add(rearRing);
+
+  // Large hemispherical cyan-tinted canopy on top + thick GOLD rim
+  const canopy = new THREE.Mesh(
+    trackGeo(new THREE.SphereGeometry(0.34, 16, 14, 0, Math.PI * 2, 0, Math.PI * 0.55)),
+    canopyMat,
+  );
+  canopy.name = "canopy";
+  canopy.position.set(0, 0.36, -0.12);
+  canopy.scale.set(1.12, 1.0, 1.18);
+  hullRoot.add(canopy);
+
+  const canopyRim = new THREE.Mesh(
+    trackGeo(new THREE.TorusGeometry(0.32, 0.038, 8, 22)),
+    goldMat,
+  );
+  canopyRim.name = "canopyRim";
+  canopyRim.rotation.x = Math.PI / 2;
+  canopyRim.position.set(0, 0.24, -0.12);
+  hullRoot.add(canopyRim);
+
+  // Soft-orange/white Shiba (Dogelon) pilot — white suit + blue accents + dark scarf + yoke
+  const pilot = new THREE.Group();
+  pilot.name = "pilotShiba";
+  pilot.position.set(0, 0.26, -0.1);
+
+  const suitTorso = new THREE.Mesh(trackGeo(new THREE.SphereGeometry(0.095, 10, 8)), suitWhiteMat);
+  suitTorso.scale.set(0.9, 1.1, 0.8);
+  suitTorso.position.set(0, -0.02, 0.02);
+
+  const makeArm = (xSign: number) => {
+    const arm = new THREE.Mesh(trackGeo(new THREE.CapsuleGeometry(0.025, 0.06, 4, 8)), suitWhiteMat);
+    arm.position.set(xSign * 0.1, -0.02, -0.02);
+    arm.rotation.z = xSign * 0.55;
+    arm.rotation.x = 0.4;
+    pilot.add(arm);
+    const blue = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.035, 0.04, 0.028)), suitBlueMat);
+    blue.position.set(xSign * 0.1, 0.0, -0.01);
+    blue.rotation.z = xSign * 0.55;
+    pilot.add(blue);
+  };
+  makeArm(-1);
+  makeArm(1);
+
+  const pilotHead = new THREE.Mesh(trackGeo(new THREE.SphereGeometry(0.085, 10, 8)), pilotFurMat);
+  pilotHead.position.set(0, 0.09, -0.02);
+  const muzzle = new THREE.Mesh(trackGeo(new THREE.SphereGeometry(0.04, 8, 6)), pilotFurLightMat);
+  muzzle.scale.set(0.95, 0.75, 1.15);
+  muzzle.position.set(0, 0.07, -0.085);
+  const noseDot = new THREE.Mesh(trackGeo(new THREE.SphereGeometry(0.012, 6, 5)), yokeMat);
+  noseDot.position.set(0, 0.075, -0.12);
+  const makeEar = (xSign: number) => {
+    const ear = new THREE.Mesh(trackGeo(new THREE.ConeGeometry(0.035, 0.08, 6)), pilotFurMat);
+    ear.position.set(xSign * 0.055, 0.16, -0.01);
+    ear.rotation.z = xSign * -0.35;
+    ear.rotation.x = 0.15;
+    pilot.add(ear);
+  };
+  makeEar(-1);
+  makeEar(1);
+
+  // Dark scarf around neck
+  const scarf = new THREE.Mesh(trackGeo(new THREE.TorusGeometry(0.055, 0.022, 6, 14)), scarfMat);
+  scarf.rotation.x = Math.PI / 2;
+  scarf.position.set(0, 0.03, 0.0);
+  const scarfTail = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.04, 0.08, 0.02)), scarfMat);
+  scarfTail.position.set(0.04, -0.02, 0.04);
+  scarfTail.rotation.z = 0.3;
+
+  // Simple steering yoke (paws at controls)
+  const yoke = new THREE.Group();
+  yoke.name = "yoke";
+  yoke.position.set(0, 0.0, -0.12);
+  const yokeBar = new THREE.Mesh(trackGeo(new THREE.CylinderGeometry(0.012, 0.012, 0.16, 8)), yokeMat);
+  yokeBar.rotation.z = Math.PI / 2;
+  const yokeCol = new THREE.Mesh(trackGeo(new THREE.CylinderGeometry(0.01, 0.014, 0.06, 6)), yokeMat);
+  yokeCol.position.set(0, -0.03, 0.0);
+  yoke.add(yokeBar, yokeCol);
+  const makeGrip = (xSign: number) => {
+    const grip = new THREE.Mesh(trackGeo(new THREE.SphereGeometry(0.018, 6, 5)), yokeMat);
+    grip.position.set(xSign * 0.08, 0, 0);
+    yoke.add(grip);
+    const paw = new THREE.Mesh(trackGeo(new THREE.SphereGeometry(0.02, 6, 5)), suitWhiteMat);
+    paw.position.set(xSign * 0.08, 0.012, 0.01);
+    yoke.add(paw);
+  };
+  makeGrip(-1);
+  makeGrip(1);
+
+  pilot.add(suitTorso, pilotHead, muzzle, noseDot, scarf, scarfTail, yoke);
+  hullRoot.add(pilot);
+
+  // Four GOLD fins at rear in X / diagonal cross (not red; no orange tips)
+  const makeXFin = (ang: number) => {
+    const fin = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.055, 0.4, 0.58)), goldMat);
+    fin.name = "finGold";
+    const r = 0.36;
+    fin.position.set(Math.cos(ang) * r, Math.sin(ang) * r, 0.52);
+    fin.rotation.z = ang;
+    hullRoot.add(fin);
+  };
+  for (const ang of [Math.PI / 4, (3 * Math.PI) / 4, (5 * Math.PI) / 4, (7 * Math.PI) / 4]) {
+    makeXFin(ang);
+  }
+
+  // TWO stacked VERTICAL dual nozzle bells at flat aft — silver/steel ribbed
+  // Decorative shells on hullRoot; plumes stay on thrusterL (upper) / thrusterR (lower)
+  const nozzleLipMats: THREE.MeshStandardMaterial[] = [];
+  const makeNozzleBell = (hp: THREE.Group, y: number) => {
+    const bell = new THREE.Mesh(
+      trackGeo(new THREE.CylinderGeometry(0.07, 0.155, 0.3, 12, 1, true)),
+      nozzleShellMat,
+    );
+    bell.name = "nozzleBell";
+    bell.rotation.x = Math.PI / 2;
+    bell.position.set(0, y, nozzleZ - 0.02);
+    hullRoot.add(bell);
+
+    // Rib rings along bell (steel look)
+    for (let i = 0; i < 4; i++) {
+      const t = i / 3;
+      const rr = 0.075 + t * 0.07;
+      const rib = new THREE.Mesh(
+        trackGeo(new THREE.TorusGeometry(rr, 0.012, 6, 14)),
+        nozzleRibMat,
+      );
+      rib.rotation.y = Math.PI / 2;
+      rib.position.set(0, y, nozzleZ - 0.12 + t * 0.22);
+      hullRoot.add(rib);
+    }
+
+    // Cyan emissive interior (reads as hot nozzle from chase cam)
+    const glow = new THREE.Mesh(
+      trackGeo(new THREE.CylinderGeometry(0.05, 0.11, 0.18, 10, 1, true)),
+      nozzleGlowMat,
+    );
+    glow.name = "nozzleGlow";
+    glow.rotation.x = Math.PI / 2;
+    glow.position.set(0, y, nozzleZ + 0.02);
+    hullRoot.add(glow);
+
+    const core = new THREE.Mesh(
+      trackGeo(new THREE.CircleGeometry(0.065, 12)),
+      nozzleGlowMat,
+    );
+    core.position.set(0, y, nozzleZ + 0.12);
+    hullRoot.add(core);
+
+    // Glow lip at hardpoint origin (plume parent)
+    const lipMat = new THREE.MeshStandardMaterial({
+      color: 0x8a929e,
+      emissive: 0xffa22a, // Exhaust FX pass 2: driven per frame to flame colour
+      emissiveIntensity: 0.6,
+      roughness: 0.35,
+      metalness: 0.6,
+    });
+    nozzleLipMats.push(lipMat);
+    const lip = new THREE.Mesh(
+      trackGeo(new THREE.TorusGeometry(0.11, 0.026, 8, 16)),
+      lipMat,
+    );
+    lip.rotation.y = Math.PI / 2;
+    hp.add(lip);
+  };
+  makeNozzleBell(thrusterL, NOZZLE_STACK_Y.top);
+  makeNozzleBell(thrusterR, NOZZLE_STACK_Y.bot);
+  if (SPIKE_SHIPS_3D) { for (const c of [...hullRoot.children]) { hullRoot.remove(c); c.traverse((o) => (o as THREE.Mesh).geometry?.dispose()); } hullRoot.add(buildPlayerShip({ nozzleGlowMaterial: nozzleGlowMat })); } // Rocket Ships: Dogelon model "playerVisual" replaces legacy hullRoot children; thrusterL/R + lips untouched
+  if (SPIKE_SHIPS_3D && (thrusterL.position.distanceTo(new THREE.Vector3(...PLAYER_HARDPOINTS.thrusterL)) > 1e-3 || thrusterR.position.distanceTo(new THREE.Vector3(...PLAYER_HARDPOINTS.thrusterR)) > 1e-3)) console.warn("[Rocket Ships] thrusterL/R moved; nozzle bells are modelled at", PLAYER_HARDPOINTS); // Rocket Ships: contract check
+  // [drive-feel glb] begin — player = Unity's 3D Dogelon bike + rider GLB (A/B picked in the hangar, localStorage "drr-bike").
+  // The procedural model above stays until the GLB arrives; if the GLB fails, the flat /sprites/ship-dogelon.png billboard is the fallback.
+  // thrusterL/R (Exhaust FX plume parents) are moved onto the GLB's thrusterL/R empties; Exhaust FX code is untouched.
+  const dfBike = { bike: "rocket" as "rocket" | "v3" | "old" | "bikeA", /* [drive-feel meshy] */ thrusterL2: null as number[] | null, thrusterR2: null as number[] | null, url: "", loaded: "", status: "loading" as "loading" | "glb" | "png" | "error", size: [0, 0, 0] as number[], min: [0, 0, 0] as number[], max: [0, 0, 0] as number[], thrusterL: null as number[] | null, thrusterR: null as number[] | null, tris: 0, meshes: 0 };
+  {
+    let qs: URLSearchParams | null = null;
+    try { qs = new URLSearchParams(window.location.search); } catch { /* ignore */ }
+    const qBike = qs?.get("bike");
+    let saved: string | null = null;
+    try { saved = window.localStorage.getItem("drr-bike"); } catch { /* ignore */ }
+    const okBike = (b: string | null | undefined): b is "rocket" | "v3" | "old" | "bikeA" => b === "rocket" || b === "v3" || b === "old" || b === "bikeA"; // [drive-feel meshy]
+    dfBike.bike = okBike(qBike) ? qBike : okBike(saved) ? saved : "rocket";
+    // ?spikeDebug&bikeUrl=… lets the fallback be tested with a bad URL (debug only).
+    const dbgUrl = qs && qs.has("spikeDebug") ? qs.get("bikeUrl") : null;
+    const urls: string[] = dbgUrl ? [dbgUrl] : dfBike.bike === "bikeA" ? [PLAYER_SHIP_DEFAULT.bikeA] : [PLAYER_SHIP_DEFAULT[dfBike.bike], PLAYER_SHIP_DEFAULT.bikeA]; // [drive-feel meshy] v3/old use the same fallback chain // rocket default; bike A if the rocket fails; PNG after
+    dfBike.url = urls[0]!;
+    const clearHull = () => { for (const c of [...hullRoot.children]) { hullRoot.remove(c); c.traverse((o) => { const m = o as THREE.Mesh; m.geometry?.dispose(); }); } };
+    const tryLoad = (i: number) => gltfLoader.load(
+      urls[i]!,
+      (gltf) => {
+        dfBike.loaded = urls[i]!;
+        const root = gltf.scene;
+        root.name = "playerVisual";
+        root.updateMatrixWorld(true);
+        root.traverse((o) => {
+          const m = o as THREE.Mesh;
+          if (!m.isMesh) return;
+          dfBike.meshes++;
+          const g = m.geometry;
+          dfBike.tris += g.index ? g.index.count / 3 : (g.attributes.position?.count ?? 0) / 3;
+          const mats = Array.isArray(m.material) ? m.material : [m.material];
+          for (const mat of mats) { const sm = mat as THREE.MeshStandardMaterial; if (sm.map) sm.map.colorSpace = THREE.SRGBColorSpace; }
+        });
+        const box = new THREE.Box3().setFromObject(root);
+        dfBike.min = box.min.toArray().map((v) => +v.toFixed(3));
+        dfBike.max = box.max.toArray().map((v) => +v.toFixed(3));
+        dfBike.size = box.getSize(new THREE.Vector3()).toArray().map((v) => +v.toFixed(3));
+        // Model space: nose −Z, up +Y, origin = hull centre. [drive-feel meshy] Meshy hero belly −0.42 → HULL_Y 0.55 leaves 0.13 m.
+        const em = takeGlbEmpties(root); // root is unparented with identity transform → model space; empties renamed glb_*
+        if (em.thrusterL) { thrusterL.position.fromArray(em.thrusterL); dfBike.thrusterL = em.thrusterL; }
+        if (em.thrusterR) { thrusterR.position.fromArray(em.thrusterR); dfBike.thrusterR = em.thrusterR; }
+        // [drive-feel meshy] upper bell pair: plumes on thrusterL2/R2 only when the GLB has them; otherwise hidden (no cold rig)
+        thrusterL2.position.fromArray(em.thrusterL2 ?? [0, 0, 0]); thrusterR2.position.fromArray(em.thrusterR2 ?? [0, 0, 0]);
+        thrusterL2.visible = !!em.thrusterL2; thrusterR2.visible = !!em.thrusterR2;
+        dfBike.thrusterL2 = em.thrusterL2 ?? null; dfBike.thrusterR2 = em.thrusterR2 ?? null;
+        if (dfBike.bike === "rocket") attachRiderGlb(root, "dogelon", gltfLoader); // [meshy-riders]
+        clearHull();
+        hullRoot.add(root);
+        dfBike.status = "glb";
+      },
+      undefined,
+      (err) => {
+        if (i + 1 < urls.length) { console.warn("[drive-feel glb] player GLB failed, trying next", urls[i], err); tryLoad(i + 1); return; }
+        console.warn("[drive-feel glb] player GLB failed, using PNG billboard", urls[i], err);
+        loader.load(
+          PLAYER_SHIP_DEFAULT.png,
+          (tex) => {
+            trackOwned(tex);
+            tex.colorSpace = THREE.SRGBColorSpace;
+            const img = tex.image as { width?: number; height?: number } | undefined;
+            const aspect = img?.width && img?.height ? img.width / img.height : 1;
+            const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
+            spr.name = "playerVisualPng";
+            const h = 1.5;
+            spr.scale.set(h * aspect, h, 1);
+            spr.position.y = 0.35;
+            clearHull();
+            hullRoot.add(spr);
+            dfBike.status = "png";
+          },
+          undefined,
+          () => { dfBike.status = "error"; }, // keep the procedural model
+        );
+      },
+    );
+    tryLoad(0);
+  }
+  (window as unknown as { __driveFeelBike?: typeof dfBike }).__driveFeelBike = dfBike;
+  // [drive-feel glb] end
+
+  // Last-resort box if something strips the hull (kept unused but disposable)
+  const boxFallback = new THREE.Mesh(
+    trackGeo(new THREE.BoxGeometry(1.1, 0.55, 1.6)),
+    bodyMat.clone(),
+  );
+  boxFallback.position.y = 0.35;
+  boxFallback.visible = false;
+  shipGroup.add(boxFallback);
+
+  // --- Exhaust FX Pass 2 (MK8 thrust + drift MT colors) -----------------------
+  // Per hardpoint: 2 lathe flame cones (sheath + hot core, additive ShaderMaterial),
+  // nozzle heat-bloom sprite + white-hot mouth sprite, trailing spark Points, and a
+  // one-shot tier burst Points (MK-style). Visual-only: reads boosting / driftCharge /
+  // keys.drift / boostBadge / boostDurationActive — never writes drive state, no audio.
+  type PlumeRig = {
+    root: THREE.Group;
+    mouth: THREE.Mesh; // Exhaust FX Grok r1: hot mouth disc at the bell exit (replaces hull-sized bloom sprite)
+    mouthMat: THREE.ShaderMaterial;
+    core: THREE.Sprite; // tiny white-hot accent at the mouth only
+    coreMat: THREE.SpriteMaterial;
+    mouthR: number; // per-rig nozzle mouth radius (ATTACH.md mouthRadius -> hp.userData.mouthRadius)
+    sheath: THREE.Mesh;
+    sheathMat: THREE.ShaderMaterial;
+    flame: THREE.Mesh;
+    flameMat: THREE.ShaderMaterial;
+    points: THREE.Points;
+    pointsMat: THREE.PointsMaterial;
+    burst: THREE.Points;
+    burstMat: THREE.PointsMaterial;
+    burstVel: Float32Array;
+    burstLife: number;
+    phase: number;
+  };
+  const plumeRigs: PlumeRig[] = [];
+  let plumeAmt = 0; // smoothed 0..1 visual thrust
+  let plumeBoostAmt = 0;
+  let plumePulse = 0;
+  // Pass 2 visual-only state
+  let fxPrevBoosting = false;
+  let touchControlsBuzz: ((ms: number) => void) | null = null; // [mobile-thumb r3c] set once touch controls mount
+  let fxPrevTier = 0; // 0 none · 1 gray · 2 blue · 3 orange (mirrors HUD pip)
+  let fxMtTier = 0; // tier of the active / last mini-turbo (0 = normal boost)
+  let fxTintAmt = 0; // 0..1 how much tier palette overrides base flame
+  let fxChargeAmt = 0; // 0..1 drift-charge flame swell
+  let fxTime = 0;
+  // Optional Item Juice hook: sputter/dim during spin-out. import.meta.glob resolves
+  // to {} if src/game/spikeItems.ts doesn't exist yet, so nothing breaks.
+  let fxSpinActive = false;
+  let fxSpinDim = 0; // smoothed 0..1
+  let fxSpinProgress: (() => number) | null = null;
+  let fxSpinUnsub: (() => void) | null = null;
+  // Exhaust FX shield bubble (Item Juice onShield / isShielded) — visual only.
+  let fxShieldWant = false;
+  let fxShieldUnsub: (() => void) | null = null;
+  {
+    type SpikeItemsMod = {
+      onSpinout?: (cb: (phase: "start" | "end", durationSec: number) => void) => () => void;
+      spinoutProgress?: () => number;
+      onShield?: (cb: (on: boolean) => void) => () => void;
+      isShielded?: () => boolean;
+    };
+    const mods = import.meta.glob("./spikeItems.ts") as Record<string, () => Promise<SpikeItemsMod>>;
+    const load = mods["./spikeItems.ts"];
+    if (load) {
+      load()
+        .then((m) => {
+          if (disposed) return;
+          if (typeof m.onSpinout === "function") {
+            if (typeof m.spinoutProgress === "function") fxSpinProgress = m.spinoutProgress;
+            fxSpinUnsub = m.onSpinout((phase) => {
+              fxSpinActive = phase === "start";
+            });
+          }
+          if (typeof m.onShield === "function") {
+            fxShieldWant = typeof m.isShielded === "function" ? !!m.isShielded() : false;
+            fxShieldUnsub = m.onShield((on) => {
+              fxShieldWant = on;
+            });
+          }
+        })
+        .catch(() => {
+          /* Item Juice module optional */
+        });
+    }
+  }
+
+  // Palettes: [nozzle, mid, tip] for sheath; [nozzle, mid, tip] for core; spark color.
+  type FxPal = { sA: THREE.Color; sB: THREE.Color; sC: THREE.Color; cA: THREE.Color; cB: THREE.Color; cC: THREE.Color; spark: THREE.Color };
+  const mkPal = (s: [number, number, number], c: [number, number, number], spark: number): FxPal => ({
+    sA: new THREE.Color(s[0]),
+    sB: new THREE.Color(s[1]),
+    sC: new THREE.Color(s[2]),
+    cA: new THREE.Color(c[0]),
+    cB: new THREE.Color(c[1]),
+    cC: new THREE.Color(c[2]),
+    spark: new THREE.Color(spark),
+  });
+  // Idle: warm yellow-orange, Dogelon red-orange tip.
+  const PAL_IDLE = mkPal([0xffe08a, 0xffa22a, 0xff4a12], [0xffffff, 0xfff0b0, 0xffb040], 0xffc070);
+  // Boost: hot white core, gold→orange sheath (HUD boost fill #c87820→#ffb040), red tip.
+  const PAL_BOOST = mkPal([0xfff6d8, 0xffb040, 0xff4418], [0xffffff, 0xfffaf0, 0xffd27a], 0xffd890);
+  // Drift tiers — HUD pip gradients exactly.
+  const PAL_GRAY = mkPal([0xffffff, 0xa8b0c0, 0x6a7080], [0xffffff, 0xf2f4fa, 0xa8b0c0], 0xe4e8f0);
+  const PAL_BLUE = mkPal([0xe8ffff, 0x7ef0ff, 0x2a9fff], [0xffffff, 0xdcfcff, 0x7ef0ff], 0x4de8ff);
+  const PAL_ORANGE = mkPal([0xfff0d0, 0xffc060, 0xff7a20], [0xffffff, 0xffeccc, 0xffc060], 0xff9a3a);
+  // Drive Feel: pink Ultra MT tier (4).
+  const PAL_PINK = mkPal([0xffe8f8, 0xff8ae0, 0xff3fb8], [0xffffff, 0xffe0f6, 0xff8ae0], PINK_SPARK);
+  const tierPal = (tier: number) =>
+    tier >= 4 ? PAL_PINK : tier >= 3 ? PAL_ORANGE : tier >= 2 ? PAL_BLUE : PAL_GRAY;
+  // Exhaust FX R3: ground drift sparks (E2) + wall / ship-contact sparks (E3), one shared pool (spikeExhaustR3.ts).
+  const exhaustR3 = createExhaustR3({
+    parent: scene,
+    tiers: { blue: DRIFT_CHARGE_BLUE, orange: DRIFT_CHARGE_ORANGE, pink: DRIFT_CHARGE_PINK },
+    driftColors: { gray: PAL_GRAY.spark, blue: PAL_BLUE.spark, orange: PAL_ORANGE.spark, pink: PAL_PINK.spark },
+    wallHot: PAL_BOOST.spark,
+    wallCool: PAL_IDLE.spark,
+    dims: shipDims(PLAYER_SHIP_ID, HULL_Y),
+    viewPos: () => camera.position,
+    contactY: () => shipGroup.position.y,
+  });
+  const fxVel = { x: 0, y: 0, z: 0 };
+  const fxWallUnsub = onWallHit((ev) => {
+    if (!legacyLateral) { fxVel.x = fd.vx; fxVel.z = fd.vz; }
+    exhaustR3.wallHit(ev, { pos: shipGroup.position, heading: fxHeading(), normal: fxNormal(), groundY: fxGroundY(), vel: legacyLateral ? undefined : fxVel });
+  });
+  const fxContactUnsub = onShipContact((ev) => {
+    exhaustR3.shipContact(ev);
+  });
+  // Ship↔ship contacts from Rocket Ships R2 (spikeRivals `RivalFrameResult.contacts`, first frame only, rebuilt every
+  // update). Captured by a pass-through wrapper on rivalField.update (installed lazily in updateExhaustFx: rivalField is
+  // declared further down), so simStep is untouched. Before R2 lands `contacts` is undefined → nothing happens.
+  let fxRivalTap = false;
+  const fxContactQ: ShipContactEvent[] = [];
+  if (import.meta.env.DEV && typeof location !== "undefined" && new URLSearchParams(location.search).has("spikeDebug")) {
+    (window as unknown as { __exhaustR3?: object }).__exhaustR3 = { fx: exhaustR3, group: shipGroup, hull: hullRoot, hardpoints: thrusterHardpoints, renderer, camera, airborne: () => fxAirborne(), blending: () => fxLeveller.blending() };
+  }
+  // Live smoothed palettes
+  const palTint = mkPal([0xffffff, 0xa8b0c0, 0x6a7080], [0xffffff, 0xf2f4fa, 0xa8b0c0], 0xe4e8f0);
+  const palOut = mkPal([0, 0, 0], [0, 0, 0], 0);
+  const lerpPal = (dst: FxPal, a: FxPal, b: FxPal, t: number) => {
+    dst.sA.copy(a.sA).lerp(b.sA, t);
+    dst.sB.copy(a.sB).lerp(b.sB, t);
+    dst.sC.copy(a.sC).lerp(b.sC, t);
+    dst.cA.copy(a.cA).lerp(b.cA, t);
+    dst.cB.copy(a.cB).lerp(b.cB, t);
+    dst.cC.copy(a.cC).lerp(b.cC, t);
+    dst.spark.copy(a.spark).lerp(b.spark, t);
+  };
+
+  const makeCanvasGlow = (size: number, hot: boolean): THREE.CanvasTexture => {
+    // Neutral white falloff (tinted per tier via material color) — fallback while PNGs load.
+    const c = document.createElement("canvas");
+    c.width = size;
+    c.height = size;
+    const ctx = c.getContext("2d")!;
+    const cx = size / 2;
+    const g = ctx.createRadialGradient(cx, cx, 0, cx, cx, cx);
+    g.addColorStop(0, "rgba(255,255,255,1)");
+    g.addColorStop(hot ? 0.25 : 0.12, hot ? "rgba(255,255,255,0.85)" : "rgba(255,255,255,0.7)");
+    g.addColorStop(hot ? 0.55 : 0.45, "rgba(255,255,255,0.22)");
+    g.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, size, size);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    trackOwned(tex);
+    return tex;
+  };
+
+  // Exhaust FX Grok r1: the 128px soft bloom sprite (read as a hull glow blob) is gone.
+  // Only the small hot-disc map remains, for the mouth accent + spark points.
+  let plumeCoreMap: THREE.Texture = makeCanvasGlow(64, true);
+  loader.load("/vfx/plume-core.png", (tex) => {
+    trackOwned(tex);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    plumeCoreMap = tex;
+    for (const rig of plumeRigs) {
+      rig.coreMat.map = tex;
+      rig.coreMat.needsUpdate = true;
+      rig.pointsMat.map = tex;
+      rig.pointsMat.needsUpdate = true;
+      rig.burstMat.map = tex;
+      rig.burstMat.needsUpdate = true;
+    }
+  });
+
+  // Flame cone: lathe profile along +Z (0 = nozzle, 1 = tip), bulge then taper.
+  const flameGeo = (() => {
+    const pts: THREE.Vector2[] = [];
+    const N = 14;
+    for (let j = 0; j <= N; j++) {
+      const s = j / N;
+      const r = (1 + 0.9 * s) * Math.pow(1 - s, 0.9) + 0.01; // Grok r1: r(0)=1 → scaled by mouthR
+      pts.push(new THREE.Vector2(r, s));
+    }
+    const g = new THREE.LatheGeometry(pts, 14);
+    g.rotateX(Math.PI / 2); // lathe Y → local +Z (aft)
+    return trackGeo(g);
+  })();
+
+  const FLAME_VS = /* glsl */ `
+    uniform float uTime;
+    uniform float uWobble;
+    varying vec2 vUv;
+    varying float vFacing;
+    void main() {
+      vUv = uv;
+      vec3 p = position;
+      float t = uv.y;
+      float w = 1.0 + uWobble * t * (sin(uTime * 31.0 + t * 9.0) * 0.5 + sin(uTime * 47.0 - t * 13.0 + uv.x * 12.566) * 0.5);
+      p.xy *= w;
+      vec4 mv = modelViewMatrix * vec4(p, 1.0);
+      vec3 n = normalize(normalMatrix * normal);
+      vFacing = abs(dot(n, normalize(-mv.xyz)));
+      gl_Position = projectionMatrix * mv;
+    }
+  `;
+  const FLAME_FS = /* glsl */ `
+    uniform vec3 uColA;
+    uniform vec3 uColB;
+    uniform vec3 uColC;
+    uniform float uIntensity;
+    uniform float uAlpha;
+    uniform float uEdge;
+    uniform float uTime;
+    varying vec2 vUv;
+    varying float vFacing;
+    void main() {
+      float t = clamp(vUv.y, 0.0, 1.0);
+      vec3 col = t < 0.45 ? mix(uColA, uColB, t / 0.45) : mix(uColB, uColC, (t - 0.45) / 0.55);
+      float bands = 0.72 + 0.28 * sin(t * 24.0 - uTime * 40.0 + vUv.x * 12.566);
+      float fall = pow(1.0 - t, 1.25) * smoothstep(0.0, 0.05, t + 0.01);
+      // Soft rim only: chase cam looks nearly down the plume axis, so don't
+      // let fresnel kill the body (edge ≈ 1 except at true grazing silhouettes).
+      float edge = pow(smoothstep(0.0, 0.55, vFacing), uEdge);
+      float a = clamp(uAlpha * fall * edge * mix(1.0, bands, t), 0.0, 1.0);
+      gl_FragColor = vec4(col * uIntensity, a);
+      #include <colorspace_fragment>
+    }
+  `;
+  const makeFlameMat = (edge: number, wobble: number) =>
+    new THREE.ShaderMaterial({
+      vertexShader: FLAME_VS,
+      fragmentShader: FLAME_FS,
+      uniforms: {
+        uColA: { value: new THREE.Color(0xffffff) },
+        uColB: { value: new THREE.Color(0xffa22a) },
+        uColC: { value: new THREE.Color(0xff4a12) },
+        uIntensity: { value: 1 },
+        uAlpha: { value: 0 },
+        uEdge: { value: edge },
+        uWobble: { value: wobble },
+        uTime: { value: 0 },
+      },
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      depthTest: true,
+      side: THREE.DoubleSide,
+    });
+
+  // Exhaust FX Grok r1: white-hot mouth disc (radial hot→tier rim), CircleGeometry faces +Z (aft).
+  const MOUTH_VS = /* glsl */ `
+    varying vec2 vUv;
+    void main() {
+      vUv = uv;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `;
+  const MOUTH_FS = /* glsl */ `
+    uniform vec3 uHot;
+    uniform vec3 uRim;
+    uniform float uAlpha;
+    uniform float uIntensity;
+    varying vec2 vUv;
+    void main() {
+      float r = length(vUv - 0.5) * 2.0;
+      float a = uAlpha * (1.0 - smoothstep(0.7, 1.0, r));
+      vec3 col = mix(uHot, uRim, smoothstep(0.15, 0.95, r));
+      gl_FragColor = vec4(col * uIntensity, a);
+      #include <colorspace_fragment>
+    }
+  `;
+  const makeMouthMat = () =>
+    new THREE.ShaderMaterial({
+      vertexShader: MOUTH_VS,
+      fragmentShader: MOUTH_FS,
+      uniforms: {
+        uHot: { value: new THREE.Color(0xffffff) },
+        uRim: { value: new THREE.Color(0xffa22a) },
+        uAlpha: { value: 0 },
+        uIntensity: { value: 1 },
+      },
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      depthTest: true,
+      side: THREE.DoubleSide,
+    });
+  const mouthGeo = trackGeo(new THREE.CircleGeometry(1, 20));
+  /** Per-rig nozzle params. Defaults = current Lock A bells; ATTACH.md values go on hp.userData. */
+  const PLUME_MOUTH_R = 0.1; // visible bell exit (aft rib r≈0.145, glow lip r=0.11) — ATTACH.md overrides
+  const PLUME_MOUTH_Z = 0.1; // rig origin along hp +Z (just inside the bell exit at ~0.13)
+  // Rocket Ships contract (spikeShips.ts SHIP_SPECS): mouth plane sits exactly on the hardpoint,
+  // radius = shipSpec.nozzleMouthRadius on playerVisual / rivalVisual userData. Read-only lookup.
+  const plumeShipSpec = (hp: THREE.Object3D): { nozzleMouthRadius?: number } | null => {
+    for (let o: THREE.Object3D | null = hp; o; o = o.parent) {
+      const sp = o.userData?.shipSpec as { nozzleMouthRadius?: number } | undefined;
+      if (sp) return sp;
+    }
+    if (hp === thrusterL || hp === thrusterR) {
+      const pv = hullRoot.getObjectByName("playerVisual");
+      return (pv?.userData.shipSpec as { nozzleMouthRadius?: number } | undefined) ?? null;
+    }
+    return null;
+  };
+  const plumeMouthR = (hp: THREE.Object3D) => {
+    if (typeof hp.userData.mouthRadius === "number") return hp.userData.mouthRadius as number;
+    const r = plumeShipSpec(hp)?.nozzleMouthRadius;
+    return typeof r === "number" ? r : PLUME_MOUTH_R;
+  };
+  /** Rig origin on hp +Z: 3D ships = 0.03 inside the mouth plane; legacy hull = inside its bell. */
+  const plumeMouthZ = (hp: THREE.Object3D) =>
+    typeof hp.userData.mouthZ === "number" ? (hp.userData.mouthZ as number) : plumeShipSpec(hp) ? -0.03 : PLUME_MOUTH_Z;
+
+  const SPARK_COUNT = 40;
+  const BURST_COUNT = 28;
+
+  const buildPlumeRig = (hp: THREE.Group, idx: number, mouthR = plumeMouthR(hp)): PlumeRig => {
+    const root = new THREE.Group();
+    root.name = "plumeRig";
+    root.position.z = plumeMouthZ(hp); // start just inside bell exit
+    hp.add(root);
+
+    const sheathMat = makeFlameMat(1.1, 0.12);
+    const sheath = new THREE.Mesh(flameGeo, sheathMat);
+    sheath.name = "plumeSheath";
+    sheath.renderOrder = 2;
+    sheath.frustumCulled = false;
+    root.add(sheath);
+
+    const flameMat = makeFlameMat(0.55, 0.06);
+    const flame = new THREE.Mesh(flameGeo, flameMat);
+    flame.name = "plumeCore";
+    flame.renderOrder = 3;
+    flame.frustumCulled = false;
+    root.add(flame);
+
+    const mouthMat = makeMouthMat();
+    const mouth = new THREE.Mesh(mouthGeo, mouthMat);
+    mouth.name = "nozzleMouthDisc";
+    mouth.position.z = 0.025; // ≈ mouth plane (just inside the bell), in front of the throat disc
+    mouth.scale.setScalar(mouthR * 0.95);
+    mouth.renderOrder = 1;
+    mouth.frustumCulled = false;
+    root.add(mouth);
+
+    const coreMat = new THREE.SpriteMaterial({
+      map: plumeCoreMap,
+      color: 0xffffff,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      depthTest: true,
+      opacity: 0,
+    });
+    const core = new THREE.Sprite(coreMat);
+    core.name = "nozzleMouthAccent";
+    core.position.z = 0.04;
+    core.renderOrder = 4;
+    root.add(core);
+
+    const positions = new Float32Array(SPARK_COUNT * 3);
+    for (let i = 0; i < SPARK_COUNT; i++) {
+      positions[i * 3] = (Math.random() - 0.5) * 0.12;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 0.12;
+      positions[i * 3 + 2] = Math.random() * 1.6;
+    }
+    const pGeo = trackGeo(new THREE.BufferGeometry());
+    pGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    const pointsMat = new THREE.PointsMaterial({
+      map: plumeCoreMap,
+      color: 0xffc070,
+      size: 0.1,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      opacity: 0,
+      sizeAttenuation: true,
+    });
+    const points = new THREE.Points(pGeo, pointsMat);
+    points.frustumCulled = false;
+    points.renderOrder = 5;
+    root.add(points);
+
+    const bGeo = trackGeo(new THREE.BufferGeometry());
+    bGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(BURST_COUNT * 3), 3));
+    const burstMat = new THREE.PointsMaterial({
+      map: plumeCoreMap,
+      color: 0x7ef0ff,
+      size: 0.11, // Grok r1: small tier burst
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      opacity: 0,
+      sizeAttenuation: true,
+    });
+    const burst = new THREE.Points(bGeo, burstMat);
+    burst.name = "tierBurst";
+    burst.frustumCulled = false;
+    burst.visible = false;
+    burst.renderOrder = 6;
+    root.add(burst);
+
+    const rig: PlumeRig = {
+      root,
+      mouth,
+      mouthMat,
+      core,
+      coreMat,
+      mouthR,
+      sheath,
+      sheathMat,
+      flame,
+      flameMat,
+      points,
+      pointsMat,
+      burst,
+      burstMat,
+      burstVel: new Float32Array(BURST_COUNT * 3),
+      burstLife: 0,
+      phase: idx * 1.7,
+    };
+    plumeRigs.push(rig);
+    return rig;
+  };
+  buildPlumeRig(thrusterL, 0);
+  buildPlumeRig(thrusterR, 1);
+  buildPlumeRig(thrusterL2, 2); // [drive-feel meshy] upper plumes (parent hidden when the GLB has no L2/R2)
+  buildPlumeRig(thrusterR2, 3);
+
+  // --- Exhaust FX shield bubble: fresnel sphere + shimmer, pop-in, shatter flash ---
+  const SHIELD_R = 1.3;
+  const SHIELD_SHARDS = 36;
+  const shieldMat = new THREE.ShaderMaterial({
+    vertexShader: /* glsl */ `
+      varying vec3 vN;
+      varying vec3 vV;
+      varying vec3 vP;
+      void main() {
+        vP = position;
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        vN = normalize(normalMatrix * normal);
+        vV = normalize(-mv.xyz);
+        gl_Position = projectionMatrix * mv;
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      uniform vec3 uRim;
+      uniform vec3 uCore;
+      uniform float uAlpha;
+      uniform float uFlash;
+      uniform float uTime;
+      varying vec3 vN;
+      varying vec3 vV;
+      varying vec3 vP;
+      void main() {
+        float f = 1.0 - abs(dot(normalize(vN), normalize(vV)));
+        float rim = pow(f, 2.4);
+        // hex-ish shimmer bands drifting over the surface
+        float sh = sin(vP.x * 9.0 + uTime * 2.3) * sin(vP.y * 9.0 - uTime * 1.7) * sin(vP.z * 9.0 + uTime * 1.1);
+        float cells = smoothstep(0.55, 0.95, abs(sh));
+        float sweep = smoothstep(0.92, 1.0, sin(vP.y * 2.2 - uTime * 3.0));
+        float a = uAlpha * (0.1 + rim * 0.85 + cells * 0.12 * (0.4 + rim) + sweep * 0.18) + uFlash * (0.35 + rim * 0.65);
+        vec3 col = mix(uCore, uRim, rim) + vec3(uFlash);
+        gl_FragColor = vec4(col, clamp(a, 0.0, 1.0));
+        #include <colorspace_fragment>
+      }
+    `,
+    uniforms: {
+      uRim: { value: new THREE.Color(0x7ef0ff) },
+      uCore: { value: new THREE.Color(0x2a6fff) },
+      uAlpha: { value: 0 },
+      uFlash: { value: 0 },
+      uTime: { value: 0 },
+    },
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    side: THREE.FrontSide,
+  });
+  const shieldMesh = new THREE.Mesh(trackGeo(new THREE.SphereGeometry(1, 32, 20)), shieldMat);
+  shieldMesh.name = "exhaustShieldBubble";
+  shieldMesh.position.set(0, HULL_Y + 0.05, 0);
+  shieldMesh.renderOrder = 7;
+  shieldMesh.visible = false;
+  shipGroup.add(shieldMesh);
+  const shardGeo = trackGeo(new THREE.BufferGeometry());
+  shardGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(SHIELD_SHARDS * 3), 3));
+  const shardMat = new THREE.PointsMaterial({
+    map: plumeCoreMap,
+    color: 0x9ef6ff,
+    size: 0.22,
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    opacity: 0,
+    sizeAttenuation: true,
+  });
+  const shieldShards = new THREE.Points(shardGeo, shardMat);
+  shieldShards.name = "exhaustShieldShards";
+  shieldShards.position.copy(shieldMesh.position);
+  shieldShards.visible = false;
+  shieldShards.frustumCulled = false;
+  shieldShards.renderOrder = 8;
+  shipGroup.add(shieldShards);
+  const shardVel = new Float32Array(SHIELD_SHARDS * 3);
+  let fxShieldOn = false;
+  let fxShieldT = 0; // time since pop-in
+  let fxShieldAmt = 0; // 0..1 presence
+  let fxShatterT = -1; // <0 idle, else seconds since shatter
+  const updateShieldFx = (dt: number) => {
+    if (!shardMat.map || shardMat.map !== plumeCoreMap) {
+      shardMat.map = plumeCoreMap;
+      shardMat.needsUpdate = true;
+    }
+    if (fxShieldWant && !fxShieldOn) {
+      fxShieldOn = true;
+      fxShieldT = 0;
+      fxShatterT = -1;
+    } else if (!fxShieldWant && fxShieldOn) {
+      fxShieldOn = false;
+      fxShatterT = 0;
+      const pos = shardGeo.attributes.position as THREE.BufferAttribute;
+      const arr = pos.array as Float32Array;
+      for (let i = 0; i < SHIELD_SHARDS; i++) {
+        const u = Math.random() * 2 - 1;
+        const th = Math.random() * Math.PI * 2;
+        const r = Math.sqrt(1 - u * u);
+        const dx = r * Math.cos(th), dy = u, dz = r * Math.sin(th);
+        arr[i * 3] = dx * SHIELD_R;
+        arr[i * 3 + 1] = dy * SHIELD_R;
+        arr[i * 3 + 2] = dz * SHIELD_R;
+        const sp = 2.5 + Math.random() * 3;
+        shardVel[i * 3] = dx * sp;
+        shardVel[i * 3 + 1] = dy * sp + 1.2;
+        shardVel[i * 3 + 2] = dz * sp;
+      }
+      pos.needsUpdate = true;
+      shieldShards.visible = true;
+    }
+    shieldMat.uniforms.uTime.value = fxTime;
+    if (fxShieldOn) {
+      fxShieldT += dt;
+      fxShieldAmt = Math.min(1, fxShieldAmt + dt / 0.12);
+      // pop-in: easeOutBack 0 → 1 over 0.28 s
+      const k = Math.min(1, fxShieldT / 0.28);
+      const c1 = 1.9;
+      const pop = 1 + (c1 + 1) * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2);
+      const breathe = 1 + Math.sin(fxTime * 3.4) * 0.015;
+      shieldMesh.scale.setScalar(SHIELD_R * Math.max(0.05, pop) * breathe);
+      shieldMat.uniforms.uAlpha.value = 0.75 * fxShieldAmt * (0.92 + Math.sin(fxTime * 11) * 0.04);
+      shieldMat.uniforms.uFlash.value = Math.max(0, 1 - fxShieldT / 0.22) * 0.6; // pop flash
+      shieldMesh.visible = true;
+    } else if (fxShatterT >= 0) {
+      fxShatterT += dt;
+      const k = Math.min(1, fxShatterT / 0.3);
+      shieldMesh.scale.setScalar(SHIELD_R * (1 + k * 0.35));
+      shieldMat.uniforms.uAlpha.value = 0.75 * (1 - k);
+      shieldMat.uniforms.uFlash.value = (1 - k) * (1 - k) * 1.2;
+      shieldMesh.visible = k < 1;
+      const pos = shardGeo.attributes.position as THREE.BufferAttribute;
+      const arr = pos.array as Float32Array;
+      const drag = Math.exp(-3 * dt);
+      for (let p = 0; p < arr.length; p += 3) {
+        arr[p] += shardVel[p]! * dt;
+        arr[p + 1] += shardVel[p + 1]! * dt;
+        arr[p + 2] += shardVel[p + 2]! * dt;
+        shardVel[p] = shardVel[p]! * drag;
+        shardVel[p + 1] = shardVel[p + 1]! * drag - 4 * dt;
+        shardVel[p + 2] = shardVel[p + 2]! * drag;
+      }
+      pos.needsUpdate = true;
+      const life = Math.max(0, 1 - fxShatterT / 0.55);
+      shardMat.opacity = life;
+      shardMat.size = 0.12 + life * 0.14;
+      if (life <= 0) {
+        shieldShards.visible = false;
+        fxShatterT = -1;
+        fxShieldAmt = 0;
+      }
+    } else {
+      shieldMesh.visible = false;
+    }
+  };
+
+  /** MK-style radial spark pop at both nozzles (tier reached / MT fired). */
+  const fireTierBurst = (color: THREE.Color, power: number) => {
+    for (const rig of plumeRigs) {
+      const pos = rig.burst.geometry.attributes.position as THREE.BufferAttribute;
+      const arr = pos.array as Float32Array;
+      const v = rig.burstVel;
+      for (let i = 0; i < BURST_COUNT; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const r = (1.2 + Math.random() * 2.2) * power;
+        arr[i * 3] = (Math.random() - 0.5) * 0.06;
+        arr[i * 3 + 1] = (Math.random() - 0.5) * 0.06;
+        arr[i * 3 + 2] = 0.05;
+        v[i * 3] = Math.cos(a) * r;
+        v[i * 3 + 1] = Math.sin(a) * r * 0.8 + 0.6;
+        v[i * 3 + 2] = (0.8 + Math.random() * 2.6) * power;
+      }
+      pos.needsUpdate = true;
+      rig.burstMat.color.copy(color);
+      rig.burstLife = 1;
+      rig.burst.visible = true;
+    }
+  };
+
+  const fxLerp = (rate: number, dt: number) => 1 - Math.exp(-rate * dt);
+
+  // --- Exhaust FX Grok r1: rival plumes (instanced, 2 draw calls for the whole field) ---
+  // Every thrusterL / thrusterR under a rival group (Rocket Ships rivalVisual) gets one
+  // flame instance + one mouth-disc instance. ONE InstancedMesh for all rival flames (outer
+  // sheath + white-hot core blended in one shader by view-facing) and ONE for all rival mouth
+  // discs, in world space. Sized per ship from rivalVisual.userData.shipSpec.nozzleMouthRadius.
+  // Per-instance aHeat (0 idle → 1 boost) drives length + heat only. No rival sparks.
+  // Player thrusterL/R are excluded, so rivals never share the player's bells.
+  const RIVAL_PLUME_MAX = 36; // [drive-feel meshy-rivals] was 32; Meshy rivals need 33 bells (instanced: same 2 draw calls)
+  const RIVAL_FLAME_VS = /* glsl */ `
+    attribute float aHeat;
+    uniform float uTime;
+    varying vec2 vUv;
+    varying float vFacing;
+    varying float vHeat;
+    void main() {
+      vUv = uv;
+      vHeat = aHeat;
+      vec3 p = position;
+      float t = uv.y;
+      float wob = 0.08 + 0.06 * aHeat;
+      float ph = float(gl_InstanceID) * 1.37;
+      p.xy *= 1.0 + wob * t * (sin(uTime * 31.0 + t * 9.0 + ph) * 0.5 + sin(uTime * 47.0 - t * 13.0 + uv.x * 12.566) * 0.5);
+      vec4 wp = instanceMatrix * vec4(p, 1.0);
+      vec4 mv = viewMatrix * wp;
+      vec3 n = normalize(mat3(viewMatrix) * mat3(instanceMatrix) * normal);
+      vFacing = abs(dot(n, normalize(-mv.xyz)));
+      gl_Position = projectionMatrix * mv;
+    }
+  `;
+  const RIVAL_FLAME_FS = /* glsl */ `
+    uniform vec3 uIdleA; uniform vec3 uIdleB; uniform vec3 uIdleC;
+    uniform vec3 uBoostA; uniform vec3 uBoostB; uniform vec3 uBoostC;
+    uniform vec3 uCore;
+    uniform float uTime;
+    varying vec2 vUv;
+    varying float vFacing;
+    varying float vHeat;
+    void main() {
+      float t = clamp(vUv.y, 0.0, 1.0);
+      vec3 a = mix(uIdleA, uBoostA, vHeat);
+      vec3 b = mix(uIdleB, uBoostB, vHeat);
+      vec3 c = mix(uIdleC, uBoostC, vHeat);
+      vec3 col = t < 0.45 ? mix(a, b, t / 0.45) : mix(b, c, (t - 0.45) / 0.55);
+      // white-hot core down the axis (facing ≈ 1 at the centre of the cone from the chase cam)
+      float core = smoothstep(0.55, 0.95, vFacing) * (1.0 - smoothstep(0.2, 0.75, t));
+      col = mix(col, uCore, core * (0.6 + 0.3 * vHeat));
+      float bands = 0.72 + 0.28 * sin(t * 24.0 - uTime * 40.0 + vUv.x * 12.566);
+      float fall = pow(1.0 - t, 1.25);
+      float edge = pow(smoothstep(0.0, 0.55, vFacing), 1.1);
+      float alpha = clamp((0.8 + 0.2 * vHeat) * fall * edge * mix(1.0, bands, t), 0.0, 1.0);
+      gl_FragColor = vec4(col * (1.1 + 0.35 * vHeat), alpha);
+      #include <colorspace_fragment>
+    }
+  `;
+  const RIVAL_MOUTH_VS = /* glsl */ `
+    attribute float aHeat;
+    varying vec2 vUv;
+    varying float vHeat;
+    void main() {
+      vUv = uv;
+      vHeat = aHeat;
+      gl_Position = projectionMatrix * viewMatrix * instanceMatrix * vec4(position, 1.0);
+    }
+  `;
+  const RIVAL_MOUTH_FS = /* glsl */ `
+    uniform vec3 uHot; uniform vec3 uRimIdle; uniform vec3 uRimBoost;
+    varying vec2 vUv;
+    varying float vHeat;
+    void main() {
+      float r = length(vUv - 0.5) * 2.0;
+      float a = 0.9 * (1.0 - smoothstep(0.7, 1.0, r));
+      vec3 col = mix(uHot, mix(uRimIdle, uRimBoost, vHeat), smoothstep(0.15, 0.95, r));
+      gl_FragColor = vec4(col * (1.0 + 0.45 * vHeat), a);
+      #include <colorspace_fragment>
+    }
+  `;
+  const rivalFlameGeo = trackGeo(flameGeo.clone());
+  const rivalMouthGeo = trackGeo(mouthGeo.clone());
+  const rivalHeatFlame = new THREE.InstancedBufferAttribute(new Float32Array(RIVAL_PLUME_MAX), 1);
+  const rivalHeatMouth = new THREE.InstancedBufferAttribute(new Float32Array(RIVAL_PLUME_MAX), 1);
+  rivalHeatFlame.setUsage(THREE.DynamicDrawUsage);
+  rivalHeatMouth.setUsage(THREE.DynamicDrawUsage);
+  rivalFlameGeo.setAttribute("aHeat", rivalHeatFlame);
+  rivalMouthGeo.setAttribute("aHeat", rivalHeatMouth);
+  const rivalFlameMat = new THREE.ShaderMaterial({
+    vertexShader: RIVAL_FLAME_VS,
+    fragmentShader: RIVAL_FLAME_FS,
+    uniforms: {
+      uIdleA: { value: PAL_IDLE.sA.clone() }, uIdleB: { value: PAL_IDLE.sB.clone() }, uIdleC: { value: PAL_IDLE.sC.clone() },
+      uBoostA: { value: PAL_BOOST.sA.clone() }, uBoostB: { value: PAL_BOOST.sB.clone() }, uBoostC: { value: PAL_BOOST.sC.clone() },
+      uCore: { value: new THREE.Color(0xffffff) },
+      uTime: { value: 0 },
+    },
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    depthTest: true,
+    side: THREE.DoubleSide,
+  });
+  const rivalMouthMat = new THREE.ShaderMaterial({
+    vertexShader: RIVAL_MOUTH_VS,
+    fragmentShader: RIVAL_MOUTH_FS,
+    uniforms: {
+      uHot: { value: new THREE.Color(0xffffff) },
+      uRimIdle: { value: PAL_IDLE.sB.clone() },
+      uRimBoost: { value: PAL_BOOST.sB.clone() },
+    },
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    depthTest: true,
+    side: THREE.DoubleSide,
+  });
+  const rivalFlames = new THREE.InstancedMesh(rivalFlameGeo, rivalFlameMat, RIVAL_PLUME_MAX);
+  rivalFlames.name = "rivalPlumeFlames";
+  const rivalMouths = new THREE.InstancedMesh(rivalMouthGeo, rivalMouthMat, RIVAL_PLUME_MAX);
+  rivalMouths.name = "rivalPlumeMouths";
+  for (const im of [rivalFlames, rivalMouths]) {
+    im.count = 0;
+    im.frustumCulled = false;
+    im.matrixAutoUpdate = false;
+    im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    scene.add(im);
+  }
+  rivalFlames.renderOrder = 2;
+  rivalMouths.renderOrder = 1;
+  type RivalPlume = { hp: THREE.Object3D; group: THREE.Object3D; mouthR: number; mouthZ: number; rival: number; boost: number; phase: number };
+  const rivalPlumes: RivalPlume[] = [];
+  const rivalRigged = new WeakSet<THREE.Object3D>();
+  let rivalScanT = 0;
+  const scanRivalHardpoints = () => {
+    aiRacerGroups.forEach((ai, rival) => {
+      ai.group.traverse((o) => {
+        if (!/^thruster(L|R|C|L2|R2|L3|R3)$/.test(o.name) || o === thrusterL || o === thrusterR) return; // [qa-r3] + GLB extra thrusters; [drive-feel meshy-rivals] + CZ L3/R3
+        if (rivalRigged.has(o) || rivalPlumes.length >= RIVAL_PLUME_MAX) return;
+        rivalRigged.add(o);
+        rivalPlumes.push({ hp: o, group: ai.group, mouthR: plumeMouthR(o), mouthZ: plumeMouthZ(o), rival, boost: 0, phase: rivalPlumes.length * 1.37 });
+      });
+    });
+  };
+  const _rpM = new THREE.Matrix4();
+  const _rpS = new THREE.Matrix4();
+  const _rpK = new THREE.Matrix4();
+  const updateRivalPlumes = (dt: number) => {
+    rivalScanT -= dt;
+    if (rivalScanT <= 0) {
+      rivalScanT = 0.5;
+      // Drop hardpoints that left the scene (model swapped), then pick up new ones.
+      for (let i = rivalPlumes.length - 1; i >= 0; i--) {
+        let o: THREE.Object3D | null = rivalPlumes[i]!.hp;
+        while (o && o !== scene) o = o.parent;
+        if (!o) rivalPlumes.splice(i, 1);
+      }
+      scanRivalHardpoints();
+    }
+    rivalFlameMat.uniforms.uTime.value = fxTime;
+    const states = rivalPlumes.length ? rivalField.getRivalStates() : [];
+    let n = 0;
+    for (const rp of rivalPlumes) {
+      if (!rp.group.visible) continue;
+      const boosting = !!states[rp.rival]?.boosting;
+      rp.boost = THREE.MathUtils.lerp(rp.boost, boosting ? 1 : 0, fxLerp(boosting ? 12 : 4.5, dt));
+      const f = 1 + Math.sin(fxTime * 17 + rp.phase) * 0.04 + Math.sin(fxTime * 29 + rp.phase * 2.1) * 0.025;
+      const len = THREE.MathUtils.lerp(0.62, 1.9, rp.boost) * f;
+      const sr = rp.mouthR * 1.25 * (1 + rp.boost * 0.1) * f;
+      rp.hp.updateWorldMatrix(true, false);
+      _rpM.copy(rp.hp.matrixWorld).multiply(_rpS.makeTranslation(0, 0, rp.mouthZ));
+      rivalFlames.setMatrixAt(n, _rpS.copy(_rpM).multiply(_rpK.makeScale(sr, sr, len)));
+      _rpM.multiply(_rpS.makeTranslation(0, 0, 0.025));
+      _rpS.makeScale(rp.mouthR * 0.95, rp.mouthR * 0.95, 1);
+      rivalMouths.setMatrixAt(n, _rpM.multiply(_rpS));
+      rivalHeatFlame.setX(n, rp.boost);
+      rivalHeatMouth.setX(n, rp.boost);
+      n++;
+    }
+    rivalFlames.count = n;
+    rivalMouths.count = n;
+    rivalFlames.visible = rivalMouths.visible = n > 0;
+    if (n > 0) {
+      rivalFlames.instanceMatrix.needsUpdate = true;
+      rivalMouths.instanceMatrix.needsUpdate = true;
+      rivalHeatFlame.needsUpdate = true;
+      rivalHeatMouth.needsUpdate = true;
+    }
+  };
+  /** Exhaust FX Grok r1: frees what the shipGroup traverse can't reach (rival plume instancing). */
+  const disposeExhaustFx = () => {
+    exhaustR3.dispose(); // Exhaust FX R3
+    fxWallUnsub();
+    fxContactUnsub();
+    rivalPlumes.length = 0;
+    for (const im of [rivalFlames, rivalMouths]) {
+      scene.remove(im);
+      im.geometry.dispose();
+      (im.material as THREE.Material).dispose();
+      im.dispose();
+    }
+  };
+
+  // Exhaust FX R3 E1: hull / hardpoints / shield follow the T1 surface normal (D1 fdSurf), D1 heading ψ and
+  // D1's visual lean (userData.bank minus its surface roll) via spikeExhaustR3.applySurfaceLevel.
+  // Legacy rail A/B (?spikeDebug setLegacyLateral) keeps world up + travel dir (old behaviour).
+  const fxLevelRig = { group: shipGroup, hull: hullRoot, hardpoints: thrusterHardpoints, shield: shieldMesh, shieldShards, hullY: HULL_Y };
+  const fxNormal = () => (legacyLateral ? null : fdSurf.normal);
+  const fxHeading = () =>
+    legacyLateral ? Math.atan2(lookAhead.x - shipGroup.position.x, lookAhead.z - shipGroup.position.z) : fd.heading;
+  const fxGroundY = () => (legacyLateral ? shipGroup.position.y - HULL_Y : fdSurf.y);
+  // Airtime: Drive Feel G7 flag if/when it exists, a real gap above the surface, or the T2 kicker flight window.
+  const fxKickers = (trackCurve as unknown as { userData?: { kickers?: { tLip: number; tLand: number }[] } }).userData?.kickers ?? [];
+  const fxAirborne = () => {
+    if (legacyLateral) return false;
+    const f = fd as unknown as { airborne?: boolean; air?: boolean };
+    if (f.airborne || f.air) return true;
+    if (shipGroup.position.y - HULL_Y - fdSurf.y > 0.12) return true;
+    const t = ((tParam % 1) + 1) % 1;
+    return fxKickers.some((k) => (k.tLip <= k.tLand ? t >= k.tLip && t <= k.tLand : t >= k.tLip || t <= k.tLand));
+  };
+  const fxLeveller = createSurfaceLeveller();
+  const levelShipVisuals = (dt: number) => {
+    const bank = typeof shipGroup.userData.bank === "number" ? (shipGroup.userData.bank as number) : shipGroup.rotation.z;
+    const n = fxNormal();
+    const psi = fxHeading();
+    fxLeveller.apply(fxLevelRig, { normal: n, heading: psi, roll: leanFromBank(bank, n, psi), airborne: fxAirborne(), dt });
+  };
+  const updateExhaustFx = (dt: number, speed01: number, isBoosting: boolean) => {
+    fxTime += dt;
+    levelShipVisuals(dt);
+    updateShieldFx(dt);
+    updateRivalPlumes(dt); // Grok r1
+    updateNameTags(); // [opt A] name-tag distance fade
+    // --- visual-only reads of Drive Feel state (HUD pip parity) ---
+    const charging = keys.drift && driftCharge > 0 && !isBoosting;
+    const tier = !charging
+      ? 0
+      : driftCharge >= DRIFT_CHARGE_PINK
+        ? 4
+        : driftCharge >= DRIFT_CHARGE_ORANGE
+          ? 3
+          : driftCharge >= DRIFT_CHARGE_BLUE
+            ? 2
+            : 1;
+    if (tier > fxPrevTier && tier >= 2) fireTierBurst(tierPal(tier).spark, tier >= 3 ? 0.8 : 0.7); // Grok r1: small
+    if (tier > fxPrevTier && tier >= 2) touchControlsBuzz?.(tier === 4 ? 40 : tier === 3 ? 30 : 20); // [mobile-thumb r3c] haptic on drift tier change (reads existing tiers only)
+    fxPrevTier = tier;
+    if (!fxRivalTap) {
+      fxRivalTap = true;
+      const origRivalUpdate = rivalField.update;
+      rivalField.update = (...a: Parameters<RivalField["update"]>) => {
+        const r = origRivalUpdate(...a);
+        const c = (r as { contacts?: ShipContactEvent[] }).contacts;
+        if (c?.length) fxContactQ.push(...c);
+        return r;
+      };
+    }
+    for (const c of fxContactQ) exhaustR3.shipContact(c);
+    fxContactQ.length = 0;
+    // Exhaust FX R3 E2: ground drift sparks — same `charging` gate as the nozzle tint, so colours flip on the same frame.
+    if (!legacyLateral) { fxVel.x = fd.vx; fxVel.z = fd.vz; }
+    exhaustR3.update(dt, {
+      drifting: charging, driftCharge, driftDir: fd.driftDir, heading: fxHeading(),
+      shipPos: shipGroup.position, groundY: fxGroundY(), normal: fxNormal(), speed01,
+      shipVel: legacyLateral ? undefined : fxVel, airborne: fxAirborne(),
+    });
+
+    if (isBoosting && !fxPrevBoosting) {
+      const badgeTxt = boostBadge.textContent || "";
+      const isMt = badgeTxt === "MINI-TURBO";
+      fxMtTier =
+        badgeTxt === DRIFT_MT_PINK_BADGE
+          ? 4
+          : isMt
+            ? boostDurationActive >= DRIFT_MT_ORANGE - 1e-3
+              ? 3
+              : 2
+            : 0;
+      // Grok r1: MT release changes only length + heat (tier colour held) — no extra burst.
+    }
+    fxPrevBoosting = isBoosting;
+
+    // Tint target: drift charge tier while holding, MT tier while MT boost runs.
+    let tintTarget = 0;
+    let tintTier = 0;
+    if (tier > 0) {
+      tintTier = tier;
+      tintTarget = tier === 1 ? 0.45 : 0.88;
+    } else if (isBoosting && fxMtTier) {
+      tintTier = fxMtTier;
+      tintTarget = 1;
+    } else if (fxMtTier) {
+      tintTier = fxMtTier; // ease out in MT color after MT ends
+    }
+    if (tintTier) lerpPal(palTint, palTint, tierPal(tintTier), fxLerp(16, dt));
+    fxTintAmt = THREE.MathUtils.lerp(fxTintAmt, tintTarget, fxLerp(tintTarget > fxTintAmt ? 12 : 3.2, dt));
+    if (!isBoosting && tier === 0 && fxTintAmt < 0.01) fxMtTier = 0;
+    fxChargeAmt = THREE.MathUtils.lerp(fxChargeAmt, charging ? Math.min(1, driftCharge / DRIFT_CHARGE_ORANGE) : 0, fxLerp(8, dt));
+
+    // Spin-out sputter (visual only): dim + stutter while spinning, relight on end.
+    let spinProg = 0;
+    if (fxSpinActive && fxSpinProgress) {
+      try {
+        spinProg = THREE.MathUtils.clamp(fxSpinProgress(), 0, 1);
+      } catch {
+        spinProg = 0;
+      }
+    }
+    fxSpinDim = THREE.MathUtils.lerp(fxSpinDim, fxSpinActive ? 1 - spinProg * 0.6 : 0, fxLerp(fxSpinActive ? 14 : 6, dt));
+    const sputter = fxSpinDim > 0.01
+      ? 1 - fxSpinDim * (0.55 + 0.4 * (Math.sin(fxTime * 53.0) > 0.35 ? 1 : 0))
+      : 1;
+    // --- thrust envelope ---
+    const moving = speed01 > 0.03 || keys.accel;
+    const wantCruise = moving ? THREE.MathUtils.clamp(0.55 + speed01 * 0.45, 0.55, 1) : 0;
+    const hyper = isBoosting && speed01 > 0.82;
+    plumeAmt = THREE.MathUtils.lerp(plumeAmt, wantCruise, fxLerp(8, dt));
+    plumeBoostAmt = THREE.MathUtils.lerp(plumeBoostAmt, isBoosting ? 1 : 0, fxLerp(isBoosting ? 12 : 4.5, dt));
+    plumePulse += dt * (isBoosting ? 30 : 17);
+
+    const boostMix = plumeBoostAmt;
+    const thrust = Math.max(plumeAmt, boostMix) * sputter;
+    const mtBlueTrim = fxMtTier === 2 ? 0.88 : 1; // blue MT a touch shorter than orange/boost
+    // Idle ~0.85 · boost ~2.1 (≈2.4×) · hyper ~2.35
+    const idleLen = 0.62 + speed01 * 0.16 + fxChargeAmt * 0.12; // Grok r1: short + warm
+    const boostLen = (hyper ? 2.35 : 2.1) * mtBlueTrim;
+    const len = THREE.MathUtils.lerp(idleLen, boostLen, boostMix);
+    const width = 1 + boostMix * 0.12 + fxChargeAmt * 0.06; // Grok r1: boost = length + heat, not girth
+
+    lerpPal(palOut, PAL_IDLE, PAL_BOOST, boostMix);
+    lerpPal(palOut, palOut, palTint, fxTintAmt);
+
+    // Grok r1: no longer mutates nozzleGlowMat / lip materials (ships share merged materials;
+    // tinting them would tint every ship). Nozzle heat = our own mouth-disc mesh + material only.
+
+    const flickerBase =
+      1 + Math.sin(plumePulse) * 0.035 + Math.sin(plumePulse * 1.73 + 0.4) * 0.025 + Math.sin(plumePulse * 3.1) * 0.015;
+
+    for (let i = 0; i < plumeRigs.length; i++) {
+      const rig = plumeRigs[i]!;
+      const f = flickerBase + Math.sin(plumePulse * 1.21 + rig.phase) * 0.03;
+      const vis = thrust > 0.01;
+      rig.root.visible = vis || rig.burstLife > 0;
+      rig.sheath.visible = vis;
+      rig.flame.visible = vis;
+      rig.points.visible = vis;
+
+      // Sheath (outer flame)
+      const su = rig.sheathMat.uniforms;
+      su.uTime.value = fxTime + rig.phase;
+      su.uColA.value.copy(palOut.sA);
+      su.uColB.value.copy(palOut.sB);
+      su.uColC.value.copy(palOut.sC);
+      su.uAlpha.value = thrust * f;
+      su.uIntensity.value = 1.1 + boostMix * 0.3;
+      su.uWobble.value = 0.1 + boostMix * 0.08;
+      const sr = rig.mouthR * 1.3 * width; // flame leaves the bell at mouth radius, expands slightly
+      rig.sheath.scale.set(sr * f, sr * f, len * f);
+
+      // Hot core (white → tier)
+      const cu = rig.flameMat.uniforms;
+      cu.uTime.value = fxTime * 1.3 + rig.phase;
+      cu.uColA.value.copy(palOut.cA);
+      cu.uColB.value.copy(palOut.cB);
+      cu.uColC.value.copy(palOut.cC);
+      cu.uAlpha.value = thrust * (0.75 + boostMix * 0.25) * f;
+      cu.uIntensity.value = 1.05 + boostMix * 0.45;
+      const cr = rig.mouthR * 0.62 * (1 + boostMix * 0.12);
+      rig.flame.scale.set(cr, cr, len * (0.6 + boostMix * 0.08) * f);
+
+      // Grok r1: hot mouth disc inside the bell + a tiny accent sprite (no hull-sized halo)
+      const mu = rig.mouthMat.uniforms;
+      mu.uHot.value.copy(palOut.cA);
+      mu.uRim.value.copy(palOut.sB);
+      mu.uAlpha.value = Math.min(1, thrust * (0.8 + boostMix * 0.2)) * f;
+      mu.uIntensity.value = 1.0 + boostMix * 0.5;
+      rig.mouth.visible = vis;
+      rig.coreMat.color.copy(palOut.cA);
+      rig.coreMat.opacity = thrust * (0.22 + boostMix * 0.25);
+      const ms = rig.mouthR * (2.0 + boostMix * 0.5);
+      rig.core.scale.set(ms, ms, 1);
+
+      // Trailing sparks: more + faster on boost, spray while drift charging
+      rig.pointsMat.color.copy(palOut.spark);
+      rig.pointsMat.opacity = thrust * (0.12 + boostMix * 0.6 + fxChargeAmt * 0.45);
+      rig.pointsMat.size = 0.05 + boostMix * 0.04 + fxChargeAmt * 0.03;
+      const pos = rig.points.geometry.attributes.position as THREE.BufferAttribute;
+      const arr = pos.array as Float32Array;
+      const scroll = (1.4 + boostMix * 4.2 + fxChargeAmt * 1.5) * dt;
+      const maxZ = len * 1.35 + 0.2;
+      const spread = rig.mouthR * (1.2 + boostMix * 0.8 + fxChargeAmt * 1.2);
+      for (let p = 0; p < arr.length; p += 3) {
+        arr[p + 2] += scroll * (0.6 + (p % 7) * 0.08);
+        arr[p] *= 1 + dt * 0.8;
+        arr[p + 1] *= 1 + dt * 0.8;
+        if (arr[p + 2] > maxZ) {
+          arr[p] = (Math.random() - 0.5) * spread;
+          arr[p + 1] = (Math.random() - 0.5) * spread;
+          arr[p + 2] = Math.random() * 0.15;
+        }
+      }
+      pos.needsUpdate = true;
+
+      // Tier burst
+      if (rig.burstLife > 0) {
+        rig.burstLife = Math.max(0, rig.burstLife - dt / 0.42);
+        const bp = rig.burst.geometry.attributes.position as THREE.BufferAttribute;
+        const ba = bp.array as Float32Array;
+        const v = rig.burstVel;
+        const drag = Math.exp(-4.5 * dt);
+        for (let p = 0; p < ba.length; p += 3) {
+          ba[p] += v[p]! * dt;
+          ba[p + 1] += v[p + 1]! * dt;
+          ba[p + 2] += v[p + 2]! * dt;
+          v[p] = v[p]! * drag;
+          v[p + 1] = v[p + 1]! * drag - 3.2 * dt;
+          v[p + 2] = v[p + 2]! * drag;
+        }
+        bp.needsUpdate = true;
+        rig.burstMat.opacity = Math.pow(rig.burstLife, 0.7);
+        rig.burstMat.size = 0.1 + rig.burstLife * 0.1;
+        if (rig.burstLife <= 0) rig.burst.visible = false;
+      }
+    }
+  };
+
+  // AI rival billboards (7) — never AI dogelon as player
+  const aiRacerGroups: { group: THREE.Group; tOff: number; side: number }[] = [];
+  // Ships pass2 (Rocket Ships art): rival PNGs are now a shared 1024x640 canvas with
+  // equal visible mass, so aspect is identical for all 7. Dropped the old `* 0.55`
+  // horizontal squash (art now displays undistorted) and resized 2.2 -> 1.6 so hull
+  // length ~= player Lock A length; y 1.05 -> 0.75 keeps belly near player hover line.
+  // Visual-only: no effect on AI placement, speed, or collision.
+  const makeAiSprite = (tex: THREE.Texture, scale = 1.6) => {
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const mat = new THREE.SpriteMaterial({
+      map: tex,
+      transparent: true,
+      depthTest: true,
+      alphaTest: 0.08,
+    });
+    const sprite = new THREE.Sprite(mat);
+    const aspect = (tex.image?.width || 16) / (tex.image?.height || 9);
+    sprite.scale.set(scale * aspect, scale, 1);
+    sprite.position.y = 0.75;
+    return sprite;
+  };
+  // [drive-feel glb] name tags: one CanvasTexture sprite per rival, fixed screen size (sizeAttenuation off), depth-tested.
+  const tagTextures: THREE.Texture[] = [];
+  const nameTags: THREE.Sprite[] = [];
+  const _tagP = new THREE.Vector3();
+  /** [opt A] full opacity within TAG_NEAR_M of the camera, gone by TAG_FAR_M. */
+  const TAG_NEAR_M = 25;
+  const TAG_FAR_M = 60;
+  const updateNameTags = () => {
+    for (const t of nameTags) {
+      t.getWorldPosition(_tagP);
+      const dist = _tagP.distanceTo(camera.position);
+      const a = THREE.MathUtils.clamp((TAG_FAR_M - dist) / (TAG_FAR_M - TAG_NEAR_M), 0, 1);
+      (t.material as THREE.SpriteMaterial).opacity = a;
+      t.visible = a > 0.01;
+    }
+  };
+  const addNameTag = (g: THREE.Group, name: string) => {
+    const cv = document.createElement("canvas");
+    cv.width = 256;
+    cv.height = 64;
+    const cx = cv.getContext("2d");
+    if (!cx) return;
+    cx.font = "bold 34px system-ui, sans-serif";
+    const w = Math.min(248, cx.measureText(name).width + 28);
+    cx.fillStyle = "rgba(10,12,20,0.72)";
+    cx.beginPath();
+    cx.roundRect?.((256 - w) / 2, 8, w, 48, 12);
+    cx.fill();
+    cx.fillStyle = "#fff3d6";
+    cx.textAlign = "center";
+    cx.textBaseline = "middle";
+    cx.fillText(name, 128, 33);
+    const tex = new THREE.CanvasTexture(cv);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tagTextures.push(trackOwned(tex));
+    const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, sizeAttenuation: false }));
+    spr.name = "nameTag";
+    spr.scale.set(0.16, 0.04, 1);
+    spr.position.y = 1.75;
+    spr.renderOrder = 5;
+    g.add(spr);
+    nameTags.push(spr);
+  };
+  const FIELD_IDS: readonly RacerId[] = spikeMode === "trial" ? [] : RACER_IDS; // Arcade HUD final: Time Trial is solo
+  FIELD_IDS.forEach((id, i) => {
+    const g = new THREE.Group();
+    scene.add(g);
+    aiRacerGroups.push({ group: g, tOff: (0.11 + i * 0.12) % 1, side: i % 2 === 0 ? 1 : -1 });
+    const loadBillboard = () => loader.load(
+      racerUrl(id),
+      (tex) => {
+        trackOwned(tex);
+        g.add(makeAiSprite(tex));
+      },
+      undefined,
+      () => {
+        /* skip missing AI */
+      },
+    );
+    addNameTag(g, GLB_SHIP_NAMES[id] ?? id.toUpperCase());
+    if (SPIKE_SHIPS_3D) { mountRivalGlb(g, id, gltfLoader, () => { console.warn("[drive-feel glb] rival GLB failed, billboard", id); loadBillboard(); }); return; } // [drive-feel glb] GLB rival; billboard = per-rival fallback
+    loadBillboard();
+  });
+
+  // Drive Feel rivals v1 — competitive AI (src/game/spikeRivals.ts). Replaces the
+  // old fixed-tOff followers; groups/sprites above are unchanged.
+  const rivalField: RivalField = createRivalField(
+    trackCurve,
+    trackLength,
+    aiRacerGroups.map((a) => a.group),
+    {
+      maxSpeed: MAX_SPEED,
+      accel: ACCEL,
+      lateralMax: roadW.variable ? roadW.max + STEER_PAST_EDGE : LATERAL_LIMIT, // fallback only: lateralMaxAt (below) is what runs
+      lineScale: LATERAL_MAX, // unused by spikeRivals v2 (kept for the type); lines come from roadHalfWidthAt
+      // Drive Feel r1: width-aware line/grid/coin bounds, same steer limit + off-road rule as the player.
+      roadHalfWidthAt: roadW.at,
+      lateralMaxAt: (t: number) => roadW.at(t) + STEER_PAST_EDGE,
+      lateralRateMulAt: (t: number) => (roadW.variable ? Math.pow(Math.max(1, roadW.at(t) / 3.5), 0.8) : 1), // OPTION A: rivals get the same authority
+      offroad: (s: number, d: number, dt: number, b: boolean) => applyOffroad(s, d, dt, b, MAX_SPEED),
+      // DEV-only ?spikeAi=easy|normal|hard|legacy wins over the HUD pick (A/B checks); prod = Arcade HUD's aiDifficulty.
+      difficulty:
+        ((import.meta.env.DEV && typeof location !== "undefined"
+          ? new URLSearchParams(location.search).get("spikeAi")
+          : null) as RivalDifficulty | null) ??
+        opts.aiDifficulty ??
+        undefined,
+      // Coin Hunt: first live coin ≥ aheadM past t. coinLateralNear skips coins < 0.004 lap ahead, hence the offset.
+      seekCoinAhead:
+        spikeMode === "coins"
+          ? (t: number, aheadM: number) => pickups.coinLateralNear(t - 0.004 + aheadM / trackLength)
+          : undefined,
+      boostMult: BOOST_MULT,
+      boostDuration: BOOST_DURATION,
+      boostCooldown: BOOST_COOLDOWN,
+      driftMinSpeed: DRIFT_MIN_SPEED,
+      driftSpeedDrag: DRIFT_SPEED_DRAG,
+      driftChargeBlue: DRIFT_CHARGE_BLUE,
+      driftChargeOrange: DRIFT_CHARGE_ORANGE,
+      driftMtBlue: DRIFT_MT_BLUE,
+      driftMtOrange: DRIFT_MT_ORANGE,
+      driftMtMultBlue: DRIFT_MT_MULT_BLUE,
+      driftMtMultOrange: DRIFT_MT_MULT_ORANGE,
+      driftChargePink: DRIFT_CHARGE_PINK,
+      driftMtPink: DRIFT_MT_PINK,
+      driftMtMultPink: DRIFT_MT_MULT_PINK,
+      seekCoin:
+        spikeMode === "coins"
+          ? (t) => pickups.coinLateralNear(t)
+          : undefined,
+    },
+    RACER_IDS,
+  );
+  if (SPIKE_SHIPS_3D) for (const a of aiRacerGroups) for (const ch of a.group.children) if ((ch as THREE.Sprite).isSprite && ch.name !== "nameTag") { ch.position.set(0, RIVAL_MOUNT_Y, -1.15); ch.visible = RIVAL_BOOST_GLOW; } // Rocket Ships: rival boost glow sat at group +Z 0.9 (= ahead of the nose); move it behind the 3D stern
+  /** Rivals hold on the grid until the player first accelerates (until spikeTrack countdown lands). */
+  let rivalsRaceStarted = false;
+  // Drive Feel step: live lateral limits (debug can toggle the legacy ±1.21 clamp for A/B).
+  // r1 task 12: initial limits come from the spawn half-width too (2.3 / 2.054 only without width data);
+  // simStep re-derives them every frame from hwNow, so nothing clamps at 2.3 on a variable-width course.
+  let latWall = roadW.variable ? roadW.at(0) + SHOULDER_WALL_PAST_EDGE : LATERAL_WALL;
+  let latLimit = roadW.variable ? roadW.at(0) + STEER_PAST_EDGE : LATERAL_LIMIT;
+  let legacyLateral = false; // ?spikeDebug A/B only
+  // ?spikeDebug-only isolation toggles for deterministic feel tests (default off = normal game).
+  let debugNoDash = false;
+  let debugNoContact = false;
+  let rivalsPrevRaceState: string | null = null;
+  // Drive Feel rocket start (fed by spikeTrack's countdown).
+  const rocketStart = createRocketStart();
+  const countdownOf = createCountdownAdapter();
+  let rocketStallT = 0;
+  // Off-road edge: Track Mesh's shared trackEdgeInfo (spikeTrack.ts), half-width
+  // = buildKenneyTrack roadWidth / 2 ≈ 2.03. Idempotent; createSpikeTrack re-configures.
+  configureTrackEdge(trackCurve, TRACK_RADIUS * 3.0);
+
+  // Spike Art FX: init (item boxes + coins, edge speed lines, offroad ground)
+  const pickups = createPickups({ ...(spikeMode === "trial" ? { boxRows: [], coinLines: [] } : {}), scene, curve: trackCurve, ...(roadW.variable ? { lateralMaxAt: (t: number) => COIN_LAT_FRAC * roadW.at(t) } : { lateralMax: LATERAL_MAX }), roadHalfWidth: roadW.variable ? roadW.min : (TRACK_RADIUS * 3) / 2, pickupHints: (trackCurve as unknown as { userData?: { pickupHints?: number[] } }).userData?.pickupHints });
+  const speedFx = createSpeedFx(camera, scene);
+  const courseBox = new THREE.Box3().setFromPoints(trackCurve.getPoints(64));
+  const courseSpan = Math.max(courseBox.max.x - courseBox.min.x, courseBox.max.z - courseBox.min.z);
+  const courseCenter = courseBox.getCenter(new THREE.Vector3());
+  const offroad = createOffroad(scene, loader, {
+    curve: trackCurve,
+    radius: courseSpan * 0.75 + 80,
+    center: { x: courseCenter.x, z: courseCenter.z },
+  });
+  const itemRivalGroups = aiRacerGroups.map((a) => a.group); // Item Juice: rival visuals (allocated once)
+  const spikeItems = createSpikeItems({ scene, container, curve: trackCurve, trackLength, shipGroup, getPlayer: () => ({ t: tParam, lateral, speed }), requestBoost: (d, b) => startBoost(d, BOOST_MULT, b), nudgePlayerLateral: (d: number) => { if (legacyLateral) lateral += d; else fdPushRight(d); }, getRivals: () => itemRivalGroups, rivalNames: RACER_IDS, getPlace: () => ({ position: rivalField.playerPosition(), total: rivalField.total() }), aiItems: true, onRivalHit: (i: number) => rivalField.hitRival(i),
+    // Drive Feel R3: world-space writers + Item Juice hooks (I1 slowPlayer/onPlayerSpin, I3 boostRival, I4 heading/pull).
+    applyPlayerPull: (v: THREE.Vector3) => { if (legacyLateral) { const f = fdFrame(tParam); lateral += v.x * f.right.x + v.z * f.right.z; } else { fd.pushX += v.x; fd.pushZ += v.z; } },
+    getPlayerHeading: () => fdHeadingVec.set(Math.sin(fd.heading), 0, Math.cos(fd.heading)),
+    slowPlayer: (mul: number, lockSec: number) => { speed *= mul; fd.vx *= mul; fd.vz *= mul; fd.steerLockT = Math.max(fd.steerLockT, lockSec); fd.steerSm = 0; if (fd.driftActive) { fd.driftActive = false; fd.driftCancelled = true; driftCharge = 0; } },
+    onPlayerSpin: (phase: string) => { fd.spinPhase = phase; },
+    boostRival: (i: number, sec: number, m: number) => rivalField.boostRival(i, sec, m),
+    isRivalBoosting: (i: number) => rivalField.isRivalBoosting(i),
+    getRivalSpeed: (i: number) => rivalField.rivalSpeed(i),
+  }); // Item Juice (+ Drive Feel rival slowdown; r2: magnet nudgePlayerLateral)
+  const itemJuiceUnsubs = [pickups.onCoin((e) => spikeItems.onCoinCollected(e.pos)), pickups.onBox((e) => spikeItems.onBoxCollected(e.pos))]; // Item Juice: Spike Art pickup events
+
+  // --- Pass A drive state + Drive Feel v1 + MK-bar v2 drift/rubber ---
+  const keys = {
+    accel: false,
+    brake: false,
+    left: false,
+    right: false,
+    boost: false,
+    drift: false,
+  };
+  /** [mobile-analog] analog steer axis −1 (left) … +1 (right); null = use digital keys.left/right. */
+  let steerAxis: number | null = null;
+  // [drive-feel autodrift] begin — keys.drift = manual (Shift / ⚡ pad) OR the auto-drift hold. Writers set the manual part only.
+  const AUTO_DRIFT_HOLD_S = 0.35; // full steer held this long (s) …
+  const AUTO_DRIFT_MIN_V = 12; // … at ≥ this speed (m/s) while accelerating
+  const AUTO_DRIFT_RELEASE_S = 0.1; // opposite steer longer than this releases (neutral releases at once)
+  const autoDrift = {
+    on: (() => {
+      if (typeof opts.autoDrift === "boolean") return opts.autoDrift;
+      try {
+        const q = new URLSearchParams(window.location.search).get("autoDrift");
+        if (q === "1" || q === "0") return q === "1";
+        // [mobile-analog] touch default is now OFF; the touch settings toggle saves drr-touch-autodrift = "1" to opt in.
+        return localStorage.getItem("drr-touch-autodrift") === "1";
+      } catch {
+        return false;
+      }
+    })(),
+    held: false, dir: 0, side: 0, t: 0, offT: 0, starts: 0, releases: 0,
+    manual: (): boolean => false,
+  };
+  {
+    let manualDrift = false;
+    autoDrift.manual = () => manualDrift;
+    Object.defineProperty(keys, "drift", { get: () => manualDrift || autoDrift.held, set: (v: boolean) => { manualDrift = v; }, enumerable: true, configurable: true });
+  }
+  (window as unknown as { __driveFeelAutoDrift?: typeof autoDrift & { keys: typeof keys } }).__driveFeelAutoDrift = Object.assign(autoDrift, { keys }); // debug read-only view
+  // [drive-feel autodrift] end
+  let tParam = 0;
+  let speed = 0;
+  let lateral = 0;
+  // Drive Feel R3 D1: free-heading kart state (player only). World XZ position, heading ψ
+  // (nose = (sin ψ, 0, cos ψ); + right turn = ψ decreasing), planar velocity, smoothed steer,
+  // locked drift direction. tParam / lateral are now PROJECTIONS of pos (trackEdgeInfo).
+  const fd = {
+    px: 0, pz: 0, heading: 0, vx: 0, vz: 0,
+    yawRate: 0, // rad/s, + = nose turning right
+    steerSm: 0, driftActive: false, driftDir: 0, driftCancelled: false,
+    slip: 0, // rad, signed angle nose → velocity
+    knockT: 0, lowGripT: 0, steerLockT: 0, spinPhase: "" as string,
+    pushX: 0, pushZ: 0,
+    camYaw: 0,
+    offDist: 0, hw: 6, wallLat: 8,
+    wallHits: 0, lastWallEvtS: -99,
+    lastWall: null as null | { angleDeg: number; speedBefore: number; speedAfter: number; side: number; atS: number },
+    wallContact: false,
+    surfaceGap: 0, windowEdgeHits: 0, camClamps: 0 as number | undefined, camGroundClamps: 0 as number | undefined, camGroundGap: 0 as number | undefined,
+    // Addendum G state
+    zone: "road" as string, capMul: 1, driftSlipMag: 0, driftHard: 0.5, chargeMul: 1, steerDampT: 0,
+    wallClass: "" as string, deepDriftCancels: 0, boostCancels: 0, lastBoostCancel: "" as string,
+    wrongT: 0, // D6: seconds of travelling backwards with the nose backwards
+    // Rocket Ships R2 merge QA counters
+    rsContacts: 0, rsTouchFrames: 0, rsFreshHits: 0, rsBumpSfx: 0,
+    // R3 slope block: vertical state (D5/G7), drift hop (G1), camera FOV ease (G8)
+    py: 0, vy: 0, vInit: false, airborne: false, airT: 0, sinceLand: 99, pitchVis: 0,
+    launch: null as null | { x: number; z: number; t: number; deg: number; speed: number },
+    lastAir: null as null | { airS: number; airGapS: number; carryM: number; launchDeg: number; impactNormalV: number; planarBefore: number; planarAfter: number; tangentBefore: number; alongAfter: number; tLand: number },
+    airCount: 0, airOutsideKicker: 0, airGapT: -1, launchVh: 0,
+    hopT: -1, hopDir: 0, postHopT: -1, prevDriftKey: false, hopY: 0, hops: 0,
+    fovBoost: 0,
+  };
+  const fdKickers = ((trackCurve as unknown as { userData?: { kickers?: { t0: number; t1: number; tLip: number; tLand: number }[] } }).userData?.kickers ?? []).slice();
+  const fdInKicker = (t: number) => fdKickers.some((k) => (k.t0 <= k.t1 ? t >= k.t0 && t <= k.t1 : t >= k.t0 || t <= k.t1));
+  const fdEdge = {} as TrackEdgeInfo;
+  const fdP = new THREE.Vector3();
+  const fdHeadingVec = new THREE.Vector3();
+  const fdSurf = newSurfaceSample();
+  const fdCamSurf = newSurfaceSample(); // R3 slope block: surface under the camera (G8 ground clamp)
+  const fdFrameOut = newTrackFrame();
+  const fdSurfaceAt = surfaceAtOf(trackCurve);
+  const fdFrameAt = frameAtOf(trackCurve);
+  /** Player hull half-span (Rocket Ships R1: 1.168 m) — wall clearance. */
+  const PLAYER_HALF_W = getShipBounds(PLAYER_SHIP_ID).halfWidth;
+  const fdFrame = (t: number) => fdFrameAt((((t % 1) + 1) % 1), fdFrameOut);
+  const wrapPi = (a: number) => a - Math.round(a / (Math.PI * 2)) * Math.PI * 2;
+  const tangentHeading = (t: number) => { const f = fdFrame(t); return Math.atan2(f.tangent.x, f.tangent.z); };
+  /** Put the free kart at (t, lat), nose = tangent + relHeading, velocity along the nose at `speed`. */
+  const fdPlaceAt = (t: number, lat: number, relHeading = 0) => {
+    const f = fdFrame(t);
+    const rH = Math.hypot(f.right.x, f.right.z) || 1; // R3 slope: banked right → horizontal unit (lateral is horizontal)
+    fd.px = f.pos.x + (f.right.x / rH) * lat;
+    fd.pz = f.pos.z + (f.right.z / rH) * lat;
+    fd.vInit = false; fd.airborne = false; fd.hopT = -1; fd.postHopT = -1; fd.hopY = 0; fd.launch = null;
+    fd.heading = Math.atan2(f.tangent.x, f.tangent.z) + relHeading;
+    fd.vx = Math.sin(fd.heading) * speed;
+    fd.vz = Math.cos(fd.heading) * speed;
+    fd.yawRate = 0; fd.steerSm = 0; fd.knockT = 0; fd.slip = 0; fd.pushX = 0; fd.pushZ = 0;
+    fd.driftActive = false;
+    fd.lastWallEvtS = -99; // a warp/respawn starts a fresh contact history (wall-event cooldown)
+    fd.wallContact = false;
+    tParam = ((t % 1) + 1) % 1;
+    lateral = lat;
+  };
+  /** World-space push along the road's right vector at the player (rival contact, magnet fallback). */
+  const fdPushRight = (d: number) => { const f = fdFrame(tParam); const rH = Math.hypot(f.right.x, f.right.z) || 1; fd.pushX += (f.right.x / rH) * d; fd.pushZ += (f.right.z / rH) * d; };
+  fdPlaceAt(0, 0);
+  fd.camYaw = fd.heading;
+  let boostTimer = 0;
+  let boostCooldown = 0;
+  let boosting = false;
+  let boostMultActive = BOOST_MULT;
+  let boostDurationActive = BOOST_DURATION;
+  let driftCharge = 0;
+  let wasDrifting = false;
+  let bumpAmt = 0;
+  let lastBumpAt = -99;
+  let audioReady = false;
+  let lastTs = performance.now();
+  const up = new THREE.Vector3(0, 1, 0);
+  const right = new THREE.Vector3();
+  const tangent = new THREE.Vector3(); // R3: shared per-frame road tangent (rail + free model)
+  const lookAhead = new THREE.Vector3();
+  const camTarget = new THREE.Vector3();
+  const camPos = new THREE.Vector3();
+  const camPosSmooth = new THREE.Vector3(0, 4, -8);
+  const camLookSmooth = new THREE.Vector3(0, 1, 0);
+  const tmp = new THREE.Vector3();
+
+  const ensureSfx = () => {
+    if (audioReady) return;
+    audioReady = true;
+    Sfx.unlockAudio();
+  };
+
+  let themeIdx = 0;
+
+  const setTheme = (id: ThemeId) => {
+    currentTheme = id;
+    themeIdx = THEME_ORDER.indexOf(id);
+    loadSky(id);
+    loadRoad(id);
+    decorGen += 1;
+    rebuildDecor(id, decorGen);
+    pickups.setTheme(id); offroad.setTheme(id); // Spike Art FX: theme
+    updateHud();
+  };
+
+  /* Arcade HUD Pass 1 — Spike-first chrome (visual only; timing constants untouched). */
+  const HUD_GOLD = "#d08a32";
+  const HUD_GOLD_SOFT = "#f4d48a";
+  const HUD_FG = "#fff6e4";
+  const HUD_MUTED = "#9a9388";
+  const HUD_PLATE_BG = "linear-gradient(165deg, #1a1c26 0%, #0c0d14 55%, #090a10 100%)";
+  const HUD_PLATE_SHADOW =
+    "0 0 0 1px rgba(0,0,0,0.85), 0 6px 18px rgba(0,0,0,0.55), inset 0 1px 0 rgba(244,212,138,0.12)";
+  const HUD_OUTLINE =
+    "0 0 3px #000, 3px 3px 0 #000, -3px 3px 0 #000, 3px -3px 0 #000, -3px -3px 0 #000, 0 4px 0 #000, 0 8px 22px rgba(0,0,0,0.65)";
+  const hudInset = (side: "top" | "right" | "bottom" | "left") =>
+    side === "top" || side === "bottom"
+      ? `max(4.5vh, max(1.15rem, env(safe-area-inset-${side})))`
+      : `max(4.5vw, max(1.15rem, env(safe-area-inset-${side})))`;
+
+  const applyPlate = (el: HTMLElement, extra?: Partial<CSSStyleDeclaration>) => {
+    Object.assign(el.style, {
+      background: HUD_PLATE_BG,
+      border: `3px solid ${HUD_GOLD}`,
+      borderRadius: "6px",
+      boxShadow: HUD_PLATE_SHADOW,
+      color: HUD_FG,
+      fontFamily: '"Segoe UI", "Trebuchet MS", system-ui, sans-serif',
+      pointerEvents: "none",
+      ...extra,
+    } as CSSStyleDeclaration);
+  };
+
+  const hud = document.createElement("div");
+  hud.setAttribute("aria-hidden", "true");
+  Object.assign(hud.style, {
+    position: "absolute",
+    inset: "0",
+    zIndex: "2",
+    pointerEvents: "none",
+    paddingTop: hudInset("top"),
+    paddingRight: hudInset("right"),
+    paddingBottom: hudInset("bottom"),
+    paddingLeft: hudInset("left"),
+    boxSizing: "border-box",
+  } as CSSStyleDeclaration);
+
+  const hudTop = document.createElement("div");
+  Object.assign(hudTop.style, {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "flex-start",
+    gap: "0.75rem",
+  } as CSSStyleDeclaration);
+
+  const themePlate = document.createElement("div");
+  applyPlate(themePlate, {
+    minWidth: "7.5rem",
+    padding: "0.55rem 0.85rem 0.5rem",
+  });
+  const themeTitle = document.createElement("p");
+  Object.assign(themeTitle.style, {
+    margin: "0",
+    fontSize: "clamp(1.15rem, 3.2vw, 1.55rem)",
+    fontWeight: "800",
+    letterSpacing: "0.06em",
+    textTransform: "uppercase",
+    lineHeight: "0.95",
+    color: HUD_FG,
+    textShadow: "0 0 2px #000, 2px 2px 0 #000, -2px 2px 0 #000, 0 3px 10px rgba(0,0,0,0.75)",
+  } as CSSStyleDeclaration);
+  themeTitle.textContent = "3D SPIKE";
+  const themeSub = document.createElement("p");
+  Object.assign(themeSub.style, {
+    margin: "0.35rem 0 0",
+    fontSize: "0.72rem",
+    fontWeight: "700",
+    letterSpacing: "0.14em",
+    textTransform: "uppercase",
+    color: HUD_GOLD_SOFT,
+    textShadow: "0 1px 0 #000",
+  } as CSSStyleDeclaration);
+  const themeHint = document.createElement("p");
+  Object.assign(themeHint.style, {
+    margin: "0.2rem 0 0",
+    fontSize: "0.58rem",
+    letterSpacing: "0.1em",
+    textTransform: "uppercase",
+    color: HUD_MUTED,
+  } as CSSStyleDeclaration);
+  themeHint.textContent = "Preview drive";
+  themePlate.append(themeTitle, themeSub, themeHint);
+
+  const statusPlate = document.createElement("div");
+  applyPlate(statusPlate, {
+    minWidth: "6.75rem",
+    padding: "0.5rem 0.75rem 0.55rem",
+    textAlign: "right",
+  });
+  const spdLabel = document.createElement("p");
+  Object.assign(spdLabel.style, {
+    margin: "0",
+    fontSize: "0.58rem",
+    fontWeight: "700",
+    letterSpacing: "0.18em",
+    textTransform: "uppercase",
+    color: HUD_MUTED,
+  } as CSSStyleDeclaration);
+  spdLabel.textContent = "Speed";
+  const spdNum = document.createElement("p");
+  Object.assign(spdNum.style, {
+    margin: "0.15rem 0 0",
+    fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+    fontSize: "clamp(1.15rem, 3vw, 1.45rem)",
+    fontWeight: "800",
+    fontVariantNumeric: "tabular-nums",
+    color: HUD_FG,
+    textShadow: "0 1px 0 #000, 1px 1px 0 #000",
+  } as CSSStyleDeclaration);
+  const boostMeterLabel = document.createElement("p");
+  Object.assign(boostMeterLabel.style, {
+    margin: "0.4rem 0 0",
+    fontSize: "0.58rem",
+    fontWeight: "700",
+    letterSpacing: "0.16em",
+    textTransform: "uppercase",
+    color: HUD_MUTED,
+  } as CSSStyleDeclaration);
+  const boostMeter = document.createElement("div");
+  Object.assign(boostMeter.style, {
+    marginTop: "0.25rem",
+    height: "0.55rem",
+    overflow: "hidden",
+    borderRadius: "3px",
+    background: "#07080d",
+    border: "2px solid rgba(242,238,230,0.22)",
+    boxShadow: "inset 0 1px 3px rgba(0,0,0,0.65)",
+  } as CSSStyleDeclaration);
+  const boostFill = document.createElement("div");
+  Object.assign(boostFill.style, {
+    height: "100%",
+    width: "0%",
+    background: `linear-gradient(90deg, #a86820, ${HUD_GOLD_SOFT} 55%, #fff6d0)`,
+    boxShadow: "0 0 10px rgba(208,138,50,0.55)",
+  } as CSSStyleDeclaration);
+  boostMeter.appendChild(boostFill);
+  statusPlate.append(spdLabel, spdNum, boostMeterLabel, boostMeter);
+
+  hudTop.append(themePlate, statusPlate);
+
+  const hudBottom = document.createElement("div");
+  Object.assign(hudBottom.style, {
+    position: "absolute",
+    left: hudInset("left"),
+    right: hudInset("right"),
+    bottom: `max(5.6rem, calc(${hudInset("bottom")} + 3.2rem))`,
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "flex-end",
+    gap: "0.75rem",
+    pointerEvents: "none",
+  } as CSSStyleDeclaration);
+
+  const speedPlate = document.createElement("div");
+  applyPlate(speedPlate, {
+    width: "10rem",
+    padding: "0.45rem 0.65rem 0.55rem",
+  });
+  const speedHead = document.createElement("div");
+  Object.assign(speedHead.style, {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "baseline",
+    marginBottom: "0.3rem",
+    fontSize: "0.62rem",
+    fontWeight: "700",
+    letterSpacing: "0.16em",
+    textTransform: "uppercase",
+    color: HUD_MUTED,
+  } as CSSStyleDeclaration);
+  const speedHeadLabel = document.createElement("span");
+  speedHeadLabel.textContent = "Throttle";
+  const speedHeadNum = document.createElement("span");
+  Object.assign(speedHeadNum.style, {
+    fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+    fontSize: "0.95rem",
+    letterSpacing: "0",
+    color: HUD_FG,
+    textShadow: "0 1px 0 #000",
+  } as CSSStyleDeclaration);
+  speedHead.append(speedHeadLabel, speedHeadNum);
+  const speedBar = document.createElement("div");
+  Object.assign(speedBar.style, {
+    height: "0.7rem",
+    overflow: "hidden",
+    borderRadius: "3px",
+    background: "#07080d",
+    border: "2px solid rgba(242,238,230,0.22)",
+    boxShadow: "inset 0 1px 3px rgba(0,0,0,0.65)",
+  } as CSSStyleDeclaration);
+  const speedFill = document.createElement("div");
+  Object.assign(speedFill.style, {
+    height: "100%",
+    width: "0%",
+    background: "linear-gradient(90deg, #c8c2b6, #fff6e4)",
+  } as CSSStyleDeclaration);
+  speedBar.appendChild(speedFill);
+  speedPlate.append(speedHead, speedBar);
+
+  const controlsWhisper = document.createElement("p");
+  Object.assign(controlsWhisper.style, {
+    margin: "0",
+    maxWidth: "16rem",
+    textAlign: "right",
+    fontSize: "0.55rem",
+    fontWeight: "600",
+    letterSpacing: "0.12em",
+    textTransform: "uppercase",
+    color: "rgba(154,147,136,0.78)",
+    textShadow: "0 1px 6px rgba(0,0,0,0.7)",
+    lineHeight: "1.45",
+  } as CSSStyleDeclaration);
+  controlsWhisper.textContent =
+    "W accel · A/D steer · Shift drift · Space boost · H/O/B · Esc";
+
+  hudBottom.append(speedPlate, controlsWhisper);
+  hud.append(hudTop, hudBottom);
+
+  const boostBadge = document.createElement("div");
+  Object.assign(boostBadge.style, {
+    position: "absolute",
+    left: "50%",
+    top: "42%",
+    transform: "translate(-50%, -50%) scale(1)",
+    zIndex: "4",
+    pointerEvents: "none",
+    fontFamily: '"Segoe UI", "Trebuchet MS", system-ui, sans-serif',
+    fontSize: "clamp(2.1rem, 7vw, 3.4rem)",
+    fontWeight: "900",
+    letterSpacing: "0.08em",
+    textTransform: "uppercase",
+    color: "#ff9a3a",
+    textShadow: HUD_OUTLINE,
+    opacity: "0",
+    transition: "opacity 0.12s ease-out",
+  } as CSSStyleDeclaration);
+  boostBadge.style.setProperty("-webkit-text-stroke", "2px #0a0b10");
+  (boostBadge.style as CSSStyleDeclaration & { paintOrder?: string }).paintOrder = "stroke fill";
+  boostBadge.textContent = "BOOST";
+
+  const updateHud = () => {
+    const t = THEMES[currentTheme];
+    const spd = Math.round(Math.abs(speed) * 3.6);
+    const maxSpd = Math.round(MAX_SPEED * BOOST_MULT * 3.6);
+    const pct = Math.max(0, Math.min(100, (spd / Math.max(1, maxSpd)) * 100));
+    themeSub.textContent = t.label;
+    spdNum.textContent = `${spd}`;
+    speedHeadNum.textContent = `${spd}`;
+    speedFill.style.width = `${pct}%`;
+    if (boosting) {
+      speedFill.style.background = `linear-gradient(90deg, #a86820, ${HUD_GOLD_SOFT} 55%, #fff6d0)`;
+      speedFill.style.boxShadow = "0 0 10px rgba(208,138,50,0.55)";
+      boostMeterLabel.textContent = boostBadge.textContent || "BOOST";
+      boostMeterLabel.style.color = HUD_GOLD_SOFT;
+      const dur = Math.max(0.001, boostDurationActive);
+      const left = Math.max(0, Math.min(1, boostTimer / dur));
+      boostFill.style.width = `${left * 100}%`;
+      boostFill.style.opacity = "1";
+      boostFill.style.background = "linear-gradient(90deg, #c87820, #ffb040)";
+    } else if (driftCharge > 0 && keys.drift) {
+      speedFill.style.background = "linear-gradient(90deg, #c8c2b6, #fff6e4)";
+      speedFill.style.boxShadow = "none";
+      const pip =
+        driftCharge >= DRIFT_CHARGE_PINK
+          ? "MT ✦"
+          : driftCharge >= DRIFT_CHARGE_ORANGE
+            ? "MT ★"
+          : driftCharge >= DRIFT_CHARGE_BLUE
+            ? "MT •"
+            : "DRIFT ·";
+      boostMeterLabel.textContent = pip;
+      const blue = driftCharge >= DRIFT_CHARGE_BLUE;
+      const orange = driftCharge >= DRIFT_CHARGE_ORANGE;
+      const pink = driftCharge >= DRIFT_CHARGE_PINK;
+      boostMeterLabel.style.color = pink
+        ? "#ff5fd2"
+        : orange
+          ? "#ff9a3a"
+          : blue
+            ? "#4de8ff"
+            : HUD_GOLD_SOFT;
+      const fill = Math.max(0, Math.min(1, driftCharge / DRIFT_CHARGE_ORANGE));
+      boostFill.style.width = `${fill * 100}%`;
+      boostFill.style.opacity = "1";
+      boostFill.style.background = pink
+        ? "linear-gradient(90deg, #ff3fb8, #ffb0ec)"
+        : orange
+          ? "linear-gradient(90deg, #ff7a20, #ffc060)"
+        : blue
+          ? "linear-gradient(90deg, #2a9fff, #7ef0ff)"
+          : "linear-gradient(90deg, #6a7080, #a8b0c0)";
+    } else if (boostCooldown > 0) {
+      speedFill.style.background = "linear-gradient(90deg, #c8c2b6, #fff6e4)";
+      speedFill.style.boxShadow = "none";
+      boostMeterLabel.textContent = "BOOST CD";
+      boostMeterLabel.style.color = HUD_MUTED;
+      const left = Math.max(0, Math.min(1, 1 - boostCooldown / BOOST_COOLDOWN));
+      boostFill.style.width = `${left * 100}%`;
+      boostFill.style.opacity = "0.55";
+      boostFill.style.background = "linear-gradient(90deg, #c87820, #ffb040)";
+    } else {
+      speedFill.style.background = "linear-gradient(90deg, #c8c2b6, #fff6e4)";
+      speedFill.style.boxShadow = "none";
+      boostMeterLabel.textContent = "BOOST READY";
+      boostMeterLabel.style.color = HUD_GOLD_SOFT;
+      boostFill.style.width = "100%";
+      boostFill.style.opacity = "1";
+      boostFill.style.background = "linear-gradient(90deg, #c87820, #ffb040)";
+    }
+  };
+  updateHud();
+
+  const prevPos = container.style.position;
+  if (!prevPos || prevPos === "static") container.style.position = "relative";
+  container.appendChild(hud);
+  container.appendChild(boostBadge);
+  // Track Mesh (spikeTrack.ts): gate + 3-lap loop + countdown HUD, respawn, blob shadows,
+  // dash panels (→ startBoost; cooldown waived for panels), per-theme landmarks.
+  const spikeTrack = createSpikeTrack({
+    lap: { totalLaps: spikeMode === "coins" ? 99 : Math.max(1, Math.min(9, opts.laps ?? 3)) }, // Arcade HUD final: per-mode laps (Coin Hunt = timed)
+    scene, curve: trackCurve, roadWidth: TRACK_RADIUS * 3.0, container,
+    getTheme: () => currentTheme, canSfx: () => audioReady, hud: !raceMode, topSpeed: MAX_SPEED, // Track Mesh HUD only in free drive; race modes use spikeHud.ts
+    onDash: () => { if (debugNoDash) return false; if (!boosting) boostCooldown = 0; return startBoost(0.85, 1.6, "DASH!"); }, // Drive Feel: debugNoDash is ?spikeDebug-only
+  });
+  spikeTrack.addShadowCaster(shipGroup, { size: 1.5, stretch: 1.55 }); // Track Mesh: player blob shadow
+  for (const ai of aiRacerGroups) spikeTrack.addShadowCaster(ai.group, { size: 1.25, stretch: 1.2 }); // Track Mesh: rival blobs
+
+  const cycleBtn = document.createElement("button");
+  cycleBtn.type = "button";
+  cycleBtn.textContent = "Sky: H/O/B";
+  Object.assign(cycleBtn.style, {
+    position: "absolute",
+    right: "max(4.5vw, max(1.15rem, env(safe-area-inset-right)))",
+    bottom: "max(4.5vh, max(1.15rem, env(safe-area-inset-bottom)))",
+    zIndex: "3",
+    pointerEvents: "auto",
+    padding: "0.55rem 0.85rem",
+    borderRadius: "6px",
+    border: "3px solid #d08a32",
+    background: "linear-gradient(165deg, #1a1c26, #0c0d14)",
+    color: "#fff6e4",
+    fontSize: "12px",
+    fontWeight: "700",
+    letterSpacing: "0.1em",
+    textTransform: "uppercase",
+    boxShadow: "0 4px 12px rgba(0,0,0,0.45)",
+    cursor: "pointer",
+  } as CSSStyleDeclaration);
+  container.appendChild(cycleBtn);
+
+  const backBtn = document.createElement("button");
+  backBtn.type = "button";
+  backBtn.textContent = "Back";
+  Object.assign(backBtn.style, {
+    position: "absolute",
+    left: "max(4.5vw, max(1.15rem, env(safe-area-inset-left)))",
+    bottom: "max(4.5vh, max(1.15rem, env(safe-area-inset-bottom)))",
+    zIndex: "3",
+    pointerEvents: "auto",
+    padding: "0.55rem 1rem",
+    borderRadius: "6px",
+    border: "3px solid #d08a32",
+    background: "linear-gradient(165deg, #1a1c26, #0c0d14)",
+    color: "#fff6e4",
+    fontSize: "13px",
+    fontWeight: "700",
+    letterSpacing: "0.1em",
+    textTransform: "uppercase",
+    boxShadow: "0 4px 12px rgba(0,0,0,0.45)",
+    cursor: "pointer",
+  } as CSSStyleDeclaration);
+  container.appendChild(backBtn);
+
+  // [mobile-thumb r3c] Virtual pad bar removed. Mario Kart Tour-style thumb controls + landscape-only rotate prompt
+  // (spikeTouchControls.ts). Writes keys.left/right/accel/brake/drift only; DRIFT tap = hop, hold = drift via the
+  // normal keys.drift path, so auto-drift, drift tiers and boost cooldown are unchanged.
+  const touchControls = createSpikeTouchControls({ container, keys, setSteerAxis: (v: number | null) => { steerAxis = v; (window as unknown as { __spikeSteerAxis?: number | null }).__spikeSteerAxis = v; /* QA read-only mirror */ }, autoDrift: { get: () => autoDrift.on, set: (on: boolean) => { autoDrift.on = on; if (!on) { autoDrift.held = false; autoDrift.t = 0; } } }, onItem: () => spikeItems.useItem(), onFirstInput: () => ensureSfx(), isCountdownFinal: () => spikeTrack.lap.raceState === "countdown" && spikeTrack.lap.countdownLeft <= 3.2, countdownLeft: () => (spikeTrack.lap.raceState === "countdown" ? spikeTrack.lap.countdownLeft : null) });
+  // [mobile-thumb r3c] haptics (navigator.vibrate where supported): item pickup = roulette starts. Display-only hook.
+  touchControlsBuzz = touchControls.buzz;
+  let hapticRolling = false;
+  const hapticItemUnsub = onItemSlot((st) => { if (st.rolling && !hapticRolling) touchControls.buzz(25); hapticRolling = st.rolling; });
+  const syncTouchBar = () => touchControls.sync();
+
+  let disposed = false;
+  let raf = 0;
+
+  const onResize = () => {
+    if (disposed) return;
+    const w = container.clientWidth || 1;
+    const h = container.clientHeight || 1;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h, false);
+    syncTouchBar();
+  };
+  window.addEventListener("resize", onResize);
+  onResize();
+
+  const exitEvent = () => {
+    container.dispatchEvent(new CustomEvent("spike3d-exit"));
+  };
+  backBtn.addEventListener("click", exitEvent);
+
+  const cycleTheme = () => {
+    themeIdx = (themeIdx + 1) % THEME_ORDER.length;
+    setTheme(THEME_ORDER[themeIdx]!);
+  };
+  cycleBtn.addEventListener("click", cycleTheme);
+
+  const setKeyFromCode = (code: string, down: boolean) => {
+    switch (code) {
+      case "KeyW":
+      case "ArrowUp":
+        keys.accel = down;
+        if (down) ensureSfx();
+        return true;
+      case "KeyS":
+      case "ArrowDown":
+        keys.brake = down;
+        return true;
+      case "KeyA":
+      case "ArrowLeft":
+        keys.left = down;
+        return true;
+      case "KeyD":
+      case "ArrowRight":
+        keys.right = down;
+        return true;
+      case "Space":
+        keys.boost = down;
+        if (down) ensureSfx();
+        return true;
+      case "ShiftLeft":
+      case "ShiftRight":
+        keys.drift = down;
+        if (down) ensureSfx();
+        return true;
+      default:
+        return false;
+    }
+  };
+
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (disposed) return;
+    // Arcade HUD final: race modes — Esc/P pause, theme fixed per race, no input on results.
+    if (race) {
+      if (e.code === "Escape" || e.code === "KeyP") {
+        e.preventDefault();
+        if (race.phase !== "done") setRacePaused(!racePaused);
+        return;
+      }
+      if (racePaused || race.phase === "done") return;
+      const kk = e.key.toLowerCase();
+      if (kk === "h" || kk === "o" || kk === "b") return;
+    }
+    if (e.code === "Escape") {
+      e.preventDefault();
+      exitEvent();
+      return;
+    }
+    const k = e.key.toLowerCase();
+    if (k === "h") { e.preventDefault(); setTheme("highway"); return; }
+    if (k === "o") { e.preventDefault(); setTheme("olympus"); return; }
+    if (k === "b") { e.preventDefault(); setTheme("belt"); return; }
+    if (setKeyFromCode(e.code, true)) e.preventDefault();
+  };
+  const onKeyUp = (e: KeyboardEvent) => {
+    if (disposed) return;
+    if (setKeyFromCode(e.code, false)) e.preventDefault();
+  };
+  const clearDriveKeys = () => {
+    keys.accel = false;
+    keys.brake = false;
+    keys.left = false;
+    keys.right = false;
+    keys.boost = false;
+    keys.drift = false;
+  };
+
+  const onPointerFocus = () => {
+    if (disposed) return;
+    try {
+      container.focus({ preventScroll: true });
+    } catch {
+      container.focus();
+    }
+  };
+  container.addEventListener("pointerdown", onPointerFocus);
+  renderer.domElement.addEventListener("pointerdown", onPointerFocus);
+
+  const onBlurClear = () => {
+    if (disposed) return;
+    clearDriveKeys();
+  };
+  container.addEventListener("blur", onBlurClear);
+
+  // Capture on document so keys still land if a child button briefly holds focus.
+  document.addEventListener("keydown", onKeyDown, true);
+  document.addEventListener("keyup", onKeyUp, true);
+
+  // ---- Arcade HUD final pass: race session + final chrome (race modes only) ----
+  const coarsePointer =
+    typeof window.matchMedia === "function" &&
+    (window.matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0);
+  let coinsDropped = 0;
+  const unsubCoinDrop = onCoinsDropped((n) => {
+    coinsDropped += n;
+  });
+  let racePaused = false;
+  let raceReported = false;
+  let raceHud: SpikeRaceHud | null = null;
+  let mtUnsub: (() => void) | null = null;
+  if (!raceMode) {
+    // Arcade HUD final b: explicit free drive keeps Track Mesh's lap plate top-centre; park the
+    // Item Juice TEMP slot bottom-right so the two never overlap.
+    const freeCss = document.createElement("style");
+    freeCss.dataset.spikeFreeLayout = "";
+    freeCss.textContent = `[data-item-juice="temp-item-slot"]{top:auto!important;left:auto!important;right:max(4.5vw,1.15rem)!important;bottom:calc(max(4.5vh,1.15rem) + 1.6rem)!important}`;
+    container.appendChild(freeCss);
+  }
+  const race: SpikeRace | null = raceMode
+    ? createSpikeRace({
+        mode: raceMode,
+        trackLength,
+        lap: spikeTrack.lap,
+        rivals: () => rivalField.getRivalStates(),
+        coins: () => pickups.getCoins() - coinsDropped,
+        rivalCoins: () => pickups.getRivalCoins(),
+        slot: () => spikeItems.getItemSlot(),
+        giveItem: (id) => spikeItems.giveItem(id),
+        // Arcade HUD final b: POS from Drive Feel's getRacePositions (same progress basis as LapTracker).
+        position: () => {
+          const p = spikeTrack.lap.progress;
+          return rivalField.getRacePositions(Math.floor(p) + 1, p, 1);
+        },
+        // spikePickups default: 8 coin lines x 5 per lap, 8 s respawn. Pace ref = 80% of Drive Feel top speed.
+        // [arcade-hud r2] coins per lap = the real layout spikePickups built for this course (760 m -> 12 lines x 5), not the 104 m loop's 40.
+        coinTarget: coinTargetFor({ trackLength, refSpeed: MAX_SPEED * 0.8, coinsPerLap: Number((pickups.group.userData.pickupLayout as { coins?: number } | undefined)?.coins) || 40, coinRespawnS: 8 }),
+        playerName: opts.playerName || "Dogelon",
+        onEvent: (e) => {
+          if (race) raceHud?.event(e, race.snap());
+          if (e.kind === "timeup") pickups.freezeCoins?.(); // Drive Feel D6: coins freeze, stay visible, untouchable
+          // Track Mesh runs with hud:false in race modes, which also mutes its callout sfx — play them here.
+          if (!audioReady) return;
+          if (e.kind === "count") Sfx.sfxCountdown();
+          else if (e.kind === "go") Sfx.sfxGo();
+          else if (e.kind === "lap") Sfx.sfxLap();
+          else if (e.kind === "finish" || e.kind === "timeup") Sfx.sfxFinish();
+        },
+      })
+    : null;
+  const setRacePaused = (on: boolean) => {
+    racePaused = on;
+    raceHud?.setPaused(on);
+    if (on) clearDriveKeys();
+  };
+  if (race && raceMode) {
+    raceHud = createSpikeRaceHud(container, {
+      mode: raceMode,
+      themeLabel: THEMES[opts.theme ?? "highway"].label,
+      cupLabel: opts.cupLabel,
+      coarse: coarsePointer,
+      onPauseToggle: () => setRacePaused(!racePaused),
+      onRestart: () => opts.onRestart?.(),
+      onQuit: () => exitEvent(),
+      onItem: () => spikeItems.useItem(),
+    });
+    raceHud.ready();
+    boostBadge.style.top = "44%"; // Arcade HUD final b: clear of the 26% race slam at any height
+    // Arcade HUD final b: tiered MINI TURBO popup (display only). Hide the pass-1 text badge for MTs
+    // so the two never stack; the badge's text is still set by startBoost for FX tier detection.
+    mtUnsub = onMiniTurbo((tier) => {
+      boostBadge.style.opacity = "0";
+      raceHud?.miniTurbo(tier);
+    });
+    // Pass-1 plates re-laid for racing: theme plate/throttle/Sky/Back give way to
+    // POS·LAP (TL), TIME·coins (TR), SPEED·BOOST (BL), ITEM (BR).
+    themePlate.style.display = "none";
+    speedPlate.style.display = "none";
+    controlsWhisper.style.display = "none";
+    cycleBtn.style.display = "none";
+    backBtn.style.display = "none";
+    statusPlate.style.textAlign = "left";
+    statusPlate.style.minWidth = "9.5rem";
+    hudBottom.insertBefore(statusPlate, hudBottom.firstChild);
+    hudBottom.style.bottom = hudInset("bottom");
+    if (coarsePointer) {
+      // [mobile-analog] touch: SPEED·BOOST becomes one compact line + thin bar, top-right under the timer; bottom centre clear.
+      hud.appendChild(statusPlate);
+      Object.assign(statusPlate.style, {
+        position: "absolute",
+        right: hudInset("right"),
+        top: "calc(max(4.5vh, max(1.15rem, env(safe-area-inset-top))) + 7.1rem)",
+        minWidth: "0",
+        width: "9.5rem",
+        padding: "0.3rem 0.55rem 0.35rem",
+        textAlign: "left",
+        display: "grid",
+        gridTemplateColumns: "auto auto 1fr",
+        alignItems: "baseline",
+        columnGap: "0.4rem",
+      } as Partial<CSSStyleDeclaration>);
+      statusPlate.dataset.hudCompact = "speed";
+      spdNum.style.margin = "0";
+      spdNum.style.fontSize = "0.95rem";
+      boostMeterLabel.style.margin = "0";
+      boostMeterLabel.style.justifySelf = "end";
+      boostMeterLabel.style.fontSize = "0.52rem";
+      Object.assign(boostMeter.style, { gridColumn: "1 / -1", marginTop: "0.2rem", height: "0.28rem", borderWidth: "1px" } as Partial<CSSStyleDeclaration>);
+    }
+  }
+  const spikeDebug =
+    import.meta.env.DEV && typeof location !== "undefined" && new URLSearchParams(location.search).has("spikeDebug");
+  let debugWarpM = 0;
+  if (spikeDebug && race) {
+    // DEV-ONLY QA hook (?spikeDebug): jump to just before the next start line.
+    (window as unknown as { __spikeDebug?: object }).__spikeDebug = {
+      snap: () => race.snap(),
+      trackLength,
+      miniTurbo: (tier: "blue" | "orange" | "pink") => raceHud?.miniTurbo(tier),
+      giveItem: (id: Parameters<typeof spikeItems.giveItem>[0]) => spikeItems.giveItem(id),
+      // Spike Art FX: pickup counts for the QA harness
+      pickups: () => ({ coins: pickups.getCoins(), boxes: pickups.getBoxes() }),
+      // [arcade-hud r2] QA only: next live coin lateral ahead (harness steers the player through real coins).
+      coinAhead: () => pickups.coinLateralNear(tParam),
+      // [arcade-hud r3] begin — QA: force the WRONG WAY banner (D6 will write wrongWayBanner)
+      wrongWay: (on: boolean) => { wrongWayBanner = on; },
+      // [arcade-hud r3] end
+      warpToNextLine: (beforeM = 2.5) => {
+        const p = spikeTrack.lap.progress;
+        debugWarpM = Math.max(0, (Math.floor(p) + 1 - p) * trackLength - beforeM);
+      },
+    };
+  }
+  // Track Mesh (DEV-ONLY, ?spikeDebug): laps keep counting but never finish / lock input; respawn + lap readout.
+  if (spikeDebug) Object.assign(((window as unknown as { __spikeDebug?: Record<string, unknown> }).__spikeDebug ??= {}), { setNoFinish: (on: boolean) => spikeTrack.lap.setNoFinish(on), requestRespawn: (why?: string) => spikeTrack.requestRespawn(why), trackLap: () => ({ lap: spikeTrack.lap.lap, lapsCompleted: spikeTrack.lap.lapsCompleted, raceState: spikeTrack.lap.raceState, lapTimes: spikeTrack.lap.lapTimes, noFinish: spikeTrack.lap.noFinish, lastRespawn: spikeTrack.lastRespawn }) });
+
+  setTheme(opts.theme ?? "highway");
+
+  {
+    const p0 = trackCurve.getPointAt(0);
+    const t0 = trackCurve.getTangentAt(0).normalize();
+    camPosSmooth.copy(p0).addScaledVector(t0, -CAM_BACK).add(tmp.set(0, CAM_HEIGHT, 0));
+    camLookSmooth.copy(p0).addScaledVector(t0, CAM_LOOK).add(tmp.set(0, CAM_LOOK_Y, 0));
+    camera.position.copy(camPosSmooth);
+    camera.lookAt(camLookSmooth);
+  }
+
+  let hudAcc = 0;
+  // [arcade-hud r3] begin — H3: D6 (Drive Feel) sets this true once wrong-way has lasted 1 s (D6 owns the timer).
+  let wrongWayBanner = false;
+  // [arcade-hud r3] end
+
+  /** Space hop or drift-release MT. Never calls sfxBoost/sfxMiniTurbo — engine rev only. */
+  const startBoost = (duration: number, mult: number, badge: string) => {
+    if (boosting || boostCooldown > 0) return false;
+    if (speed < 2) return false;
+    boosting = true;
+    boostTimer = duration;
+    boostDurationActive = duration;
+    boostMultActive = mult;
+    boostBadge.textContent = badge;
+    boostBadge.style.opacity = "1";
+    boostBadge.animate?.(
+      [{ transform: "translate(-50%, -50%) scale(1.7)" }, { transform: "translate(-50%, -50%) scale(0.94)", offset: 0.6 }, { transform: "translate(-50%, -50%) scale(1)" }],
+      { duration: 220, easing: "ease-out" },
+    ); // Arcade HUD final: slam-in consistent with race popups
+    return true;
+  };
+
+  const tryStartBoost = () => {
+    if (!keys.boost) return;
+    startBoost(BOOST_DURATION, BOOST_MULT, "BOOST");
+  };
+
+  // Drive Feel debug step: the sim update is a function of (dt, now); rAF `tick` and
+  // ?spikeDebug `stepFixed` both call it. Realtime behaviour is unchanged.
+  let debugStepping = false;
+  let debugInput: Partial<Record<keyof typeof keys, boolean>> | null = null;
+  let mtDbgUnsub: (() => void) | null = null;
+  const simStep = (dt: number, now: number, render: boolean) => {
+    if (debugInput) Object.assign(keys, debugInput);
+    // Arcade HUD final: pause freezes the sim (render only).
+    if (racePaused) {
+      Sfx.setEngine(0, false, "asphalt");
+      if (render) renderer.render(scene, camera);
+      return;
+    }
+    // Track Mesh: countdown / finish / respawn-fade lock drive input (keys restored before render).
+    const heldKeys = { ...keys, drift: autoDrift.manual() }; // [drive-feel autodrift] snapshot only the manual drift (the auto hold is re-derived each step)
+    // Drive Feel rocket start: accel in the final beat → launch boost; held too early → stall.
+    {
+      const rs = rocketStart.update(countdownOf(spikeTrack.lap), heldKeys.accel);
+      if (rs?.kind === "boost") {
+        speed = Math.max(speed, 3); // startBoost needs speed ≥ 2 — launch push
+        startBoost(rs.duration, rs.mult, rs.badge);
+      } else if (rs?.kind === "stall") {
+        rocketStallT = rs.seconds;
+      }
+      if (rocketStallT > 0) {
+        rocketStallT = Math.max(0, rocketStallT - dt);
+        keys.accel = false;
+      }
+    }
+    if (spikeTrack.inputLocked) keys.accel = keys.brake = keys.left = keys.right = keys.boost = keys.drift = false;
+    if (race?.locked()) keys.accel = keys.brake = keys.left = keys.right = keys.boost = keys.drift = false; // Arcade HUD final: Coin Hunt time-up
+    if (debugStepping && debugInput) Object.assign(keys, debugInput);
+
+    tryStartBoost();
+    if (boosting) {
+      boostTimer -= dt;
+      if (boostTimer <= 0) {
+        boosting = false;
+        boostTimer = 0;
+        boostCooldown = BOOST_COOLDOWN;
+        boostMultActive = BOOST_MULT;
+        boostDurationActive = BOOST_DURATION;
+        boostBadge.style.opacity = "0";
+        boostBadge.textContent = "BOOST";
+      }
+    } else if (boostCooldown > 0) {
+      boostCooldown = Math.max(0, boostCooldown - dt);
+    }
+
+    const boostFactor = boosting ? boostMultActive : 1;
+    const maxFwd = MAX_SPEED * boostFactor;
+
+    if (!legacyLateral && fd.airborne) {
+      // G7: no engine / coast drag in the air (air steer costs a little speed in the free-drive block); no landing bonus.
+    } else if (keys.accel) {
+      // G4 (free kart, no boost): front-loaded a(v) = A0·√(1 − v/top) → ≈3 s to 26 m/s. Boosts keep the old punch.
+      if (!legacyLateral && !boosting && speed >= 0 && speed < MAX_SPEED) {
+        const KG = FREE_DRIVE_KNOBS;
+        speed += Math.max(KG.ACCEL_FLOOR, KG.ACCEL_A0 * Math.sqrt(Math.max(0, 1 - speed / MAX_SPEED))) * dt;
+      } else speed += ACCEL * boostFactor * dt;
+    } else if (keys.brake) {
+      if (speed > 0.15) speed -= BRAKE * dt;
+      else speed -= ACCEL * 0.55 * dt;
+    } else {
+      if (speed > 0) speed = Math.max(0, speed - COAST_DRAG * dt);
+      else if (speed < 0) speed = Math.min(0, speed + COAST_DRAG * dt);
+    }
+    if (speed > maxFwd) speed = maxFwd;
+    if (speed < -REVERSE_MAX) speed = -REVERSE_MAX;
+
+    let steerInput = 0;
+    if (keys.left) steerInput -= 1;
+    if (keys.right) steerInput += 1;
+    // [mobile-analog] optional analog steer axis (−1…1, touch slide/stick/tilt). null → digital keys above.
+    // Same input lock as the keys; no tuning constant changes.
+    if (steerAxis !== null && Number.isFinite(steerAxis)) {
+      steerInput = spikeTrack.inputLocked || race?.locked() ? 0 : THREE.MathUtils.clamp(steerAxis, -1, 1);
+    }
+    // Drive Feel R3 (I1 hook): spin-out / bark steering lock.
+    if (fd.steerLockT > 0) {
+      fd.steerLockT = Math.max(0, fd.steerLockT - dt);
+      if (!legacyLateral) steerInput = 0;
+    }
+    // G5: head-on wall hit damps steering briefly.
+    if (fd.steerDampT > 0) {
+      fd.steerDampT = Math.max(0, fd.steerDampT - dt);
+      if (!legacyLateral) steerInput *= FREE_DRIVE_KNOBS.WALL_STEER_DAMP_MUL;
+    }
+    // [drive-feel autodrift] begin — hold a full turn ≥ AUTO_DRIFT_HOLD_S → drift on that side via the normal hop/drift path.
+    if (autoDrift.on && !legacyLateral) {
+      const side = keys.left !== keys.right ? (keys.right ? 1 : -1) : 0;
+      const locked = spikeTrack.inputLocked || !!race?.locked();
+      if (!autoDrift.held) {
+        const ok = !locked && keys.accel && !fd.airborne && fd.zone !== "deep" && Math.abs(speed) >= AUTO_DRIFT_MIN_V;
+        autoDrift.t = side !== 0 && side === autoDrift.side && ok ? autoDrift.t + dt : 0;
+        autoDrift.side = side;
+        if (autoDrift.t >= AUTO_DRIFT_HOLD_S) { autoDrift.held = true; autoDrift.dir = side; autoDrift.offT = 0; autoDrift.starts++; }
+      } else {
+        autoDrift.offT = side === autoDrift.dir ? 0 : autoDrift.offT + dt;
+        if (locked || side === 0 || autoDrift.offT > AUTO_DRIFT_RELEASE_S) { autoDrift.held = false; autoDrift.t = 0; autoDrift.side = side; autoDrift.releases++; }
+      }
+    }
+    // [drive-feel autodrift] end
+
+    // Drift start rule unchanged (Shift + |v| ≥ DRIFT_MIN_SPEED + steer ≠ 0). R3 D2b (Unity 2026-10-09):
+    // free model locks driftDir at start and the drift holds while Shift is held, even with A/D released;
+    // it ends only on Shift release or |v| < DRIFT_MIN_SPEED. Legacy rail keeps the old rule.
+    let drifting: boolean;
+    if (legacyLateral) {
+      drifting = keys.drift && Math.abs(speed) >= DRIFT_MIN_SPEED && steerInput !== 0;
+    } else {
+      // G6: zone under the kart (surfaceAt at the last projection).
+      fdSurfaceAt(tParam, lateral, fdSurf);
+      fd.zone = fdSurf.zone;
+      // G1 drift hop: Shift press on the ground starts a HOP_S hop; the drift direction is the first steer in the hop
+      // (or ≤ HOP_COMMIT_S after touchdown); the drift (and its charge) starts on touchdown if Shift is still held.
+      const KH = FREE_DRIVE_KNOBS;
+      const driftPressed = keys.drift && !fd.prevDriftKey;
+      fd.prevDriftKey = keys.drift;
+      if (fd.hopT >= 0) {
+        if (fd.hopDir === 0 && steerInput !== 0) fd.hopDir = Math.sign(steerInput);
+        fd.hopT += dt;
+        if (fd.hopT >= KH.HOP_S) { fd.hopT = -1; fd.hopY = 0; fd.postHopT = 0; } // touchdown
+        else { const u = fd.hopT / KH.HOP_S; fd.hopY = 4 * KH.HOP_H * u * (1 - u); }
+      } else if (fd.postHopT >= 0) {
+        fd.postHopT += dt;
+        if (fd.postHopT > KH.HOP_COMMIT_S + 1e-6) fd.postHopT = -1;
+      }
+      if (!fd.driftActive) {
+        if (driftPressed && !fd.airborne && fd.hopT < 0) { fd.hopT = 0; fd.hopDir = Math.sign(steerInput); fd.hopY = 0; fd.postHopT = -1; fd.hops++; }
+        if (fd.postHopT >= 0 && fd.hopDir === 0 && steerInput !== 0) fd.hopDir = Math.sign(steerInput);
+        if (fd.postHopT >= 0 && fd.hopDir !== 0 && keys.drift && Math.abs(speed) >= DRIFT_MIN_SPEED && fd.steerLockT <= 0 && fd.zone !== "deep" && !fd.airborne) {
+          fd.driftActive = true;
+          fd.driftDir = fd.hopDir;
+          fd.postHopT = -1;
+          fd.driftSlipMag = Math.max(0, -fd.driftDir * fd.slip); // G2: start from the current slide
+        }
+      } else if (!keys.drift || Math.abs(speed) < DRIFT_MIN_SPEED) {
+        fd.driftActive = false;
+      } else if (fd.zone === "deep") {
+        // G6: deep off-road cancels the drift (no mini-turbo).
+        fd.driftActive = false;
+        fd.driftCancelled = true;
+        driftCharge = 0;
+        fd.deepDriftCancels++;
+      }
+      drifting = fd.driftActive;
+      // G2: hard-zone charge bonus on top of plain dt (neutral / soft = x1 exactly; tiers 0.55/1.15/1.85 untouched).
+      const KG = FREE_DRIVE_KNOBS;
+      // [drive-feel analog] touch steerAxis: |axis| ≥ 0.7 into the drift counts as a full steer-in for the charge bonus only (steerSm / |axis| → 1). Keyboard (axis null) unchanged.
+      const axAbs = steerAxis !== null && Number.isFinite(steerAxis) ? Math.abs(steerAxis) : 0;
+      const steerForCharge = axAbs >= 0.7 && Math.sign(steerAxis as number) === fd.driftDir ? fd.steerSm / axAbs : fd.steerSm; // [drive-feel analog]
+      const hNow = (THREE.MathUtils.clamp(steerForCharge * fd.driftDir, -1, 1) + 1) / 2; // [drive-feel analog] was fd.steerSm
+      fd.chargeMul = drifting ? 1 + KG.DRIFT_HARD_CHARGE_BONUS * THREE.MathUtils.clamp((hNow - KG.DRIFT_HARD_FROM) / (1 - KG.DRIFT_HARD_FROM), 0, 1) : 1;
+    }
+    if (drifting) {
+      driftCharge += dt * (legacyLateral ? 1 : fd.chargeMul);
+      if (!legacyLateral && keys.brake) driftCharge = 0; // G9: braking in a drift drops the charge
+      speed = Math.max(0, speed - DRIFT_SPEED_DRAG * dt);
+    } else if (wasDrifting) {
+      // Drift release this frame → mini-turbo tiers (engine rev only; no whoosh)
+      if (driftCharge >= DRIFT_CHARGE_PINK) {
+        // Drive Feel: pink Ultra MT (third tier) — same boost path, engine rev only.
+        if (startBoost(DRIFT_MT_PINK, DRIFT_MT_MULT_PINK, DRIFT_MT_PINK_BADGE)) emitMiniTurbo("pink");
+      } else if (driftCharge >= DRIFT_CHARGE_ORANGE) {
+        if (startBoost(DRIFT_MT_ORANGE, DRIFT_MT_MULT_ORANGE, "MINI-TURBO")) emitMiniTurbo("orange");
+      } else if (driftCharge >= DRIFT_CHARGE_BLUE) {
+        if (startBoost(DRIFT_MT_BLUE, DRIFT_MT_MULT_BLUE, "MINI-TURBO")) emitMiniTurbo("blue");
+      }
+      driftCharge = 0;
+    } else {
+      driftCharge = Math.max(0, driftCharge - dt * 3.5);
+    }
+    wasDrifting = drifting;
+
+    if (legacyLateral) {
+      // A/B only (?spikeDebug setLegacyLateral(true)): the r2 spline rail, unchanged.
+      const steerScale = THREE.MathUtils.clamp(Math.abs(speed) / 10, 0.42, 1);
+      const speed01Rubber = THREE.MathUtils.clamp(Math.abs(speed) / MAX_SPEED, 0, 1);
+      const steerMul = drifting ? DRIFT_STEER_MUL : 1;
+      // Drive Feel r1: steer limit / soft wall follow the local road half-width (identical at the 2.03 fallback).
+      const hwNow = roadW.at(((tParam % 1) + 1) % 1);
+      if (!legacyLateral) {
+        latLimit = hwNow + STEER_PAST_EDGE;
+        latWall = hwNow + (roadW.variable ? SHOULDER_WALL_PAST_EDGE : WALL_PAST_EDGE);
+      }
+      // Drive Feel r1: a held drift arcs along the asphalt edge instead of grinding the wall/shoulder.
+      // Edge hold looks ~0.4 s ahead so a narrowing road (4.5 → 3.0 tapers) is met before the wall, not after.
+      const hwEdge = trackLength > 0.001 ? Math.min(hwNow, roadW.at((((tParam + (Math.abs(speed) * 0.4) / trackLength) % 1) + 1) % 1)) : hwNow;
+      const edgeMul = drifting && !legacyLateral ? driftEdgeSteerMul(lateral, steerInput, hwEdge) : 1;
+      // Rubber: grip scales steer response; slip lean while steering hard
+      // OPTION A (Drive Feel r1, APPLIED 2026-10-03 per Unity): wide-road steer authority, sub-linear in the local half-width.
+      // ×1 up to 3.5 m half-width (2.03 fallback identical), (hw/3.5)^0.8 above: ×1.54 at 6.0, ×1.88 at 7.7.
+      const wideSteer = roadW.variable ? Math.pow(Math.max(1, hwNow / 3.5), 0.8) : 1;
+      lateral += steerInput * STEER_RATE * steerMul * steerScale * RUBBER_GRIP * dt * edgeMul * wideSteer;
+      if (steerInput !== 0) {
+        lateral += Math.sign(steerInput) * RUBBER_SLIP * speed01Rubber * dt * 2.4 * edgeMul * wideSteer;
+      }
+      const spring = drifting ? LATERAL_SPRING * 0.55 : LATERAL_SPRING;
+      if (steerInput === 0) lateral -= lateral * spring * dt;
+      if (lateral > latWall) lateral = THREE.MathUtils.lerp(lateral, latWall, 0.35);
+      if (lateral < -latWall) lateral = THREE.MathUtils.lerp(lateral, -latWall, 0.35);
+
+      const hitWall =
+        Math.abs(lateral) >= latWall &&
+        Math.sign(steerInput) === Math.sign(lateral) &&
+        Math.abs(steerInput) > 0 &&
+        Math.abs(speed) > 3;
+      if (hitWall && now / 1000 - lastBumpAt > BUMP_COOLDOWN) {
+        lastBumpAt = now / 1000;
+        bumpAmt = BUMP_PUNCH;
+        // r1 task 12: on variable-width roads the kick is the v1 distance (22% of the 2.054 wall ≈ 0.45 m),
+        // not 22% of a 6–8 m offset (≈1.3–1.7 m), so the barrier feels the same at every width.
+        lateral = roadW.variable ? lateral - Math.sign(lateral) * (1 - BUMP_LAT_MUL) * LATERAL_WALL : lateral * BUMP_LAT_MUL;
+        speed *= BUMP_SPEED_MUL;
+        Sfx.sfxBump();
+      }
+      lateral = THREE.MathUtils.clamp(lateral, -latLimit, latLimit);
+      bumpAmt = Math.max(0, bumpAmt - BUMP_DECAY * dt);
+
+      if (trackLength > 0.001) {
+        tParam = (tParam + (speed * dt) / trackLength) % 1;
+        if (tParam < 0) tParam += 1;
+      }
+
+    } else {
+      // ---------------- R3 D1–D3: free-heading kart ----------------
+      const K = FREE_DRIVE_KNOBS;
+      fd.steerSm += (steerInput - fd.steerSm) * (1 - Math.exp(-dt / K.STEER_RAMP_S));
+      if (Math.abs(fd.steerSm) < 1e-4 && steerInput === 0) fd.steerSm = 0;
+      let nX: number;
+      let nZ: number;
+      if (drifting) {
+        // G2: kinematic drift. Travel direction turns at |v|/R; the nose sits `slip` inside it.
+        // h = 0 steer-out (soft 28 deg, R 18 m) ... 1 steer-in (hard 46 deg, R 15 m); neutral = midway.
+        const h = (THREE.MathUtils.clamp(fd.steerSm * fd.driftDir, -1, 1) + 1) / 2;
+        fd.driftHard = h;
+        const slipT = THREE.MathUtils.degToRad(h <= 0.5 ? THREE.MathUtils.lerp(K.DRIFT_SLIP_SOFT_DEG, K.DRIFT_SLIP_MID_DEG, h * 2) : THREE.MathUtils.lerp(K.DRIFT_SLIP_MID_DEG, K.DRIFT_SLIP_HARD_DEG, (h - 0.5) * 2));
+        const R = THREE.MathUtils.lerp(K.DRIFT_R_SOFT_M, K.DRIFT_R_HARD_M, h);
+        const vM = Math.hypot(fd.vx, fd.vz);
+        let psiV = vM > 0.5 ? Math.atan2(fd.vx, fd.vz) : fd.heading;
+        psiV = wrapPi(psiV - fd.driftDir * (Math.abs(speed) / R) * dt);
+        fd.driftSlipMag += (slipT - fd.driftSlipMag) * (1 - Math.exp(-K.DRIFT_SLIP_RATE * dt));
+        const prevH = fd.heading;
+        fd.heading = wrapPi(psiV - fd.driftDir * fd.driftSlipMag);
+        fd.yawRate = dt > 0 ? -wrapPi(fd.heading - prevH) / dt : 0;
+        fd.vx = Math.sin(psiV) * speed;
+        fd.vz = Math.cos(psiV) * speed;
+        nX = Math.sin(fd.heading);
+        nZ = Math.cos(fd.heading);
+        fd.knockT = Math.max(0, fd.knockT - dt);
+        fd.lowGripT = Math.max(0, fd.lowGripT - dt);
+      } else {
+        fd.driftSlipMag = 0;
+        // G3 yaw: 0 below 3 m/s, ~110 deg/s near 10, ~50 deg/s at 26 (freeYawMax).
+        fd.yawRate = fd.steerSm * freeYawMax(speed) * Math.sign(speed);
+        // D5: turning toward the low side of a bank adds grip (bankRad + = right edge up → a left turn leans in).
+        fd.yawRate *= 1 + K.BANK_GRIP * Math.max(0, -fd.steerSm * Math.sin(fdSurf.bankRad));
+        // G7 / G1: little steering in the air (costs speed); ~none during the drift hop.
+        if (fd.airborne) { fd.yawRate *= K.AIR_STEER_MUL; speed -= K.AIR_STEER_DRAG * Math.abs(fd.steerSm) * dt; }
+        else if (fd.hopT >= 0) fd.yawRate *= K.HOP_STEER_MUL;
+        fd.heading = wrapPi(fd.heading - fd.yawRate * dt);
+        nX = Math.sin(fd.heading);
+        nZ = Math.cos(fd.heading);
+        // Grip: velocity turns toward nose*speed (travel lags the nose = mild understeer); wall knock / contact = low grip.
+        const grip = fd.knockT > 0 ? K.WALL_KNOCK_GRIP : fd.lowGripT > 0 ? K.DRIFT_GRIP_RATE : K.GRIP_RATE;
+        fd.lowGripT = Math.max(0, fd.lowGripT - dt);
+        fd.knockT = Math.max(0, fd.knockT - dt);
+        const g = 1 - Math.exp(-grip * dt);
+        fd.vx += (nX * speed - fd.vx) * g;
+        fd.vz += (nZ * speed - fd.vz) * g;
+      }
+      const vMag = Math.hypot(fd.vx, fd.vz);
+      if (vMag > 0.5) {
+        const sgn = speed >= 0 ? 1 : -1;
+        // signed nose->velocity angle (+ = velocity to the right of the nose)
+        fd.slip = Math.atan2(-(nX * fd.vz - nZ * fd.vx) * sgn, (nX * fd.vx + nZ * fd.vz) * sgn);
+        if (!drifting) speed -= K.SCRUB * Math.abs(Math.sin(fd.slip)) * speed * dt;
+      } else fd.slip = 0;
+      // Integrate (+ queued world pushes: magnet pull, item tugs).
+      fd.px += fd.vx * dt + fd.pushX;
+      fd.pz += fd.vz * dt + fd.pushZ;
+      fd.pushX = 0;
+      fd.pushZ = 0;
+      // Project onto the spine near the last t (can't jump sections / the infield).
+      fdP.set(fd.px, 0, fd.pz);
+      trackEdgeInfo(fdP, { hintT: tParam, maxDt: K.PROJECT_MAX_DT, out: fdEdge });
+      if (fdEdge.windowEdge) fd.windowEdgeHits++;
+      tParam = fdEdge.t;
+      lateral = fdEdge.lateral;
+      fd.hw = roadW.at(tParam);
+      // R3 D6 wrong-way: banner after 1 s of travelling backwards with the nose backwards; clears once the nose
+      // faces forwards again. (Track Mesh's lap tracker respawns on wrongWaySeconds of backward progress.)
+      {
+        const fw = fdFrame(tParam);
+        const vAlong = fd.vx * fw.tangent.x + fd.vz * fw.tangent.z;
+        const noseAlong = Math.sin(fd.heading) * fw.tangent.x + Math.cos(fd.heading) * fw.tangent.z;
+        if (vAlong < -1 && noseAlong < 0) fd.wrongT += dt;
+        else if (noseAlong > 0.2 || Math.abs(vAlong) < 0.5) fd.wrongT = 0;
+        wrongWayBanner = fd.wrongT >= 1;
+      }
+      // R3 slope: the barrier sits at (hw + 5) along the BANKED right → (hw + 5)·cos(bank) horizontally (lateral is horizontal).
+      latLimit = (fd.hw + K.OFFROAD_BAND_M) * Math.cos(fdSurf.bankRad) - PLAYER_HALF_W;
+      latWall = latLimit;
+      fd.wallLat = latLimit;
+      // D3 hard wall at hw + OFFROAD_BAND_M (hull edge), centre clamp = that − hull half-span.
+      const touching = Math.abs(lateral) > fd.wallLat - 0.02;
+      if (!touching) fd.wallContact = false;
+      if (Math.abs(lateral) > fd.wallLat) {
+        const side = Math.sign(lateral);
+        const f = fdFrame(tParam);
+        const outX = f.right.x * side;
+        const outZ = f.right.z * side;
+        const over = Math.abs(lateral) - fd.wallLat;
+        fd.px -= outX * over;
+        fd.pz -= outZ * over;
+        lateral = side * fd.wallLat;
+        const vn = fd.vx * outX + fd.vz * outZ;
+        const vm = Math.hypot(fd.vx, fd.vz);
+        if (vn > 0 && vm > 1e-3) {
+          const sinT = Math.min(1, vn / vm);
+          const angle = Math.asin(sinT);
+          const speedBefore = speed;
+          // G5: by impact angle. Tangential part kept x keep; normal part replaced by the push-off / bounce.
+          const tX = fd.vx - vn * outX;
+          const tZ = fd.vz - vn * outZ;
+          const deg = angle * (180 / Math.PI);
+          if (!fd.wallContact) {
+            let keep: number;
+            let push: number;
+            if (deg < K.WALL_SLIDE_MAX_DEG) { keep = K.WALL_SLIDE_KEEP; push = 0; fd.wallClass = "slide"; }
+            else if (deg < K.WALL_HEAD_MIN_DEG) { keep = K.WALL_MID_KEEP; push = K.WALL_MID_PUSH; fd.wallClass = "push"; }
+            else {
+              keep = K.WALL_HEAD_KEEP; push = K.WALL_HEAD_BOUNCE; fd.wallClass = "head";
+              fd.steerDampT = K.WALL_HEAD_STEER_DAMP_S;
+              if (fd.driftActive) { fd.driftActive = false; fd.driftCancelled = true; driftCharge = 0; } // MK: head-on wall ends the drift
+            }
+            fd.vx = tX * keep - outX * push;
+            fd.vz = tZ * keep - outZ * push;
+            speed *= keep;
+          } else {
+            // continued contact: slide along the wall, no extra loss
+            fd.vx = tX;
+            fd.vz = tZ;
+            // [opt A] Grok deep-wall push-back: while grinding, ease the nose back to the travel line so the ship can drive out (no pinning in deep dirt).
+            if (Math.hypot(tX, tZ) > 2) fd.heading = wrapPi(fd.heading + wrapPi(Math.atan2(tX, tZ) - fd.heading) * Math.min(1, 4 * dt));
+          }
+          fd.wallContact = true;
+          // glance off (slide / push-off): turn the nose part of the way to the wall tangent
+          const noseIn = nX * outX + nZ * outZ;
+          if (fd.wallClass !== "head" && speed > 0 && noseIn > 0) fd.heading = wrapPi(fd.heading + side * K.WALL_DEFLECT * Math.asin(Math.min(1, noseIn)));
+          if (angle * (180 / Math.PI) >= K.WALL_KNOCK_MIN_DEG) {
+            fd.knockT = K.WALL_KNOCK_S;
+            bumpAmt = Math.max(bumpAmt, BUMP_PUNCH * sinT);
+          }
+          const nowS = now / 1000;
+          if (vm > 3 && nowS - fd.lastWallEvtS > K.WALL_EVENT_COOLDOWN) {
+            fd.lastWallEvtS = nowS;
+            fd.wallHits++;
+            fd.lastWall = { angleDeg: angle * (180 / Math.PI), speedBefore, speedAfter: speed, side, atS: nowS };
+            if (angle * (180 / Math.PI) >= 2) Sfx.sfxBump(); // pure scrape (≈0°) = sparks only, no bump spam
+            emitWallHit({ angle, pos: new THREE.Vector3(fd.px, shipGroup.position.y, fd.pz), side, speedBefore, speedAfter: speed });
+          }
+        }
+      }
+      // Off-road band: OFFROAD_KNOBS cap 0.50 (mk8-bar) / drag 40 (boost punches through).
+      fd.offDist = Math.max(0, Math.abs(lateral) - fd.hw);
+      // G6: caps by surfaceAt zone 0.70 / 0.50 / 0.30, reached over 0.15 s; MT / slipstream boosts are cancelled
+      // off-road; item (star / mushroom), dash and rocket boosts punch through as before.
+      fdSurfaceAt(tParam, lateral, fdSurf);
+      fd.zone = fdSurf.zone;
+      const capT = fd.zone === "shoulder" ? K.OFFROAD_CAP_SHOULDER : fd.zone === "medium" ? K.OFFROAD_CAP_MEDIUM : fd.zone === "deep" ? K.OFFROAD_CAP_DEEP : 1;
+      fd.capMul = capT >= fd.capMul ? capT : Math.max(capT, fd.capMul - dt / K.OFFROAD_CAP_RAMP_S);
+      if (fd.zone !== "road" && boosting) {
+        const b = boostBadge.textContent ?? "";
+        if (b === "MINI-TURBO" || b === DRIFT_MT_PINK_BADGE || b === "SLIPSTREAM") {
+          boosting = false;
+          boostTimer = 0;
+          boostCooldown = BOOST_COOLDOWN;
+          boostMultActive = BOOST_MULT;
+          boostDurationActive = BOOST_DURATION;
+          boostBadge.style.opacity = "0";
+          boostBadge.textContent = "BOOST";
+          fd.boostCancels++;
+          fd.lastBoostCancel = b;
+        }
+      }
+      if (!boosting && !fd.airborne) {
+        const cap = MAX_SPEED * fd.capMul;
+        if (speed > cap) speed = Math.max(cap, speed - K.OFFROAD_CAP_DRAG * dt);
+      }
+      bumpAmt = Math.max(0, bumpAmt - BUMP_DECAY * dt);
+      // ---- R3 slope block: vertical state. D5: glued to surfaceAt; G7: ballistic off kicker lips only. ----
+      {
+        const ys = fdSurf.y; // surfaceAt(tParam, lateral) from the off-road step above
+        const g = K.GRAVITY;
+        fd.sinceLand += dt;
+        if (!fd.vInit) { fd.py = ys; fd.vy = 0; fd.vInit = true; fd.airborne = false; }
+        else if (!fd.airborne) {
+          const ballistic = fd.py + fd.vy * dt - 0.5 * g * dt * dt;
+          if (fdInKicker(tParam) && fd.vy > 0.5 && ys < ballistic - K.AIR_LAUNCH_EPS) {
+            fd.airborne = true;
+            fd.airT = dt;
+            fd.airCount++;
+            const vh = Math.hypot(fd.vx, fd.vz);
+            // launch from the surface with the mid-step slope (previous step's vs this step's), i.e. the lip tangent here
+            fd.vy = 0.5 * (fd.vy + (ys - fd.py) / dt);
+            fd.py = ys;
+            // `speed` is the kart's along-surface speed: launch with |v| = speed along the lip tangent (no free 3D gain).
+            if (vh > 0.1) {
+              const th = Math.atan2(fd.vy, vh);
+              const vh2 = Math.abs(speed) * Math.cos(th);
+              fd.vx *= vh2 / vh; fd.vz *= vh2 / vh;
+              fd.vy = Math.abs(speed) * Math.sin(th);
+              speed = Math.sign(speed) * vh2;
+              fd.launchVh = vh2;
+            }
+            fd.launch = { x: fd.px, z: fd.pz, t: tParam, deg: (Math.atan2(fd.vy, fd.launchVh) * 180) / Math.PI, speed: fd.launchVh };
+            fd.airGapT = -1;
+          } else {
+            fd.vy = dt > 0 ? (ys - fd.py) / dt : 0; // surface-following vertical speed (launch velocity source)
+            fd.py = ys;
+          }
+        } else {
+          fd.airT += dt;
+          fd.py += fd.vy * dt - 0.5 * g * dt * dt;
+          fd.vy -= g * dt;
+          if (fd.airGapT >= 0) fd.airGapT += dt;
+          else if (fd.py - ys > 0.005) fd.airGapT = 0; // Track Mesh's clock: air counted from a 5 mm gap
+          if (fd.py <= ys) {
+            // touchdown: keep the planar (forward) speed, kill the normal component, no bounce, no bonus.
+            const n = fdSurf.normal;
+            const vh = Math.hypot(fd.vx, fd.vz);
+            const vn = fd.vx * n.x + fd.vy * n.y + fd.vz * n.z;
+            const tx = fd.vx - vn * n.x, ty = fd.vy - vn * n.y, tz = fd.vz - vn * n.z;
+            const tangentBefore = Math.hypot(tx, ty, tz);
+            const L0 = fd.launch;
+            fd.lastAir = {
+              airS: fd.airT,
+              airGapS: Math.max(0, fd.airGapT),
+              carryM: L0 ? Math.hypot(fd.px - L0.x, fd.pz - L0.z) : 0,
+              launchDeg: L0 ? L0.deg : 0,
+              impactNormalV: -vn,
+              planarBefore: vh,
+              planarAfter: vh,
+              tangentBefore,
+              alongAfter: 0,
+              tLand: tParam,
+            };
+            // keep the surface-tangent speed: planar = |v_t|·cos(grade) (n.y = cos of the landing slope); normal part dropped.
+            if (vh > 0.1) {
+              const vh2 = tangentBefore * Math.max(0.5, n.y);
+              fd.vx *= vh2 / vh; fd.vz *= vh2 / vh;
+              speed = Math.sign(speed || 1) * vh2;
+              fd.lastAir.planarAfter = vh2;
+            }
+            fd.py = ys;
+            fd.vy = 0;
+            fd.airborne = false;
+            fd.sinceLand = 0;
+            // kicker landing with Shift held → drift can start like a hop touchdown (direction = current steer)
+            if (keys.drift && !fd.driftActive) { fd.postHopT = 0; fd.hopDir = Math.sign(steerInput); }
+          }
+        }
+        if (fd.airborne && !fdInKicker(tParam)) fd.airOutsideKicker++;
+        if (fd.lastAir && fd.sinceLand > 0.05 && fd.lastAir.alongAfter === 0) {
+          // forward speed along the surface ~3 frames after touchdown (planar speed / cos(grade))
+          const vh = Math.hypot(fd.vx, fd.vz);
+          fd.lastAir.planarAfter = vh;
+          fd.lastAir.alongAfter = Math.sqrt(vh * vh + fd.vy * fd.vy);
+        }
+      }
+    }
+
+    // Drive Feel rivals v1: AI step + rival↔player contact (shared bump feel) + slipstream.
+    {
+      // Rivals launch on GO (Track Mesh countdown); restart → back to the grid.
+      const rsNow = spikeTrack.lap.raceState;
+      if (rsNow === "countdown" && rivalsPrevRaceState !== null && rivalsPrevRaceState !== "countdown") {
+        rivalField.reset();
+      }
+      rivalsPrevRaceState = rsNow;
+      rivalsRaceStarted = rsNow !== "countdown";
+    }
+    {
+      const rf = rivalField.update(
+        dt,
+        now / 1000,
+        { t: ((tParam % 1) + 1) % 1, speed, lateral, world: { x: fd.px, z: fd.pz, yaw: fd.heading, vx: fd.vx, vz: fd.vz } },
+        rivalsRaceStarted,
+      );
+      fd.rsContacts += (rf as { contacts?: unknown[] }).contacts?.length ?? 0;
+      if (rf.hit && !debugNoContact) {
+        fd.rsTouchFrames++;
+        if (rf.hit.punchFrac > 0) fd.rsFreshHits++;
+        if (legacyLateral) {
+          lateral = THREE.MathUtils.clamp(lateral + rf.hit.lateralNudge, -latLimit, latLimit);
+        } else {
+          // R3: world-space shove; the wall resolves it next step. R2 hook: explicit push/dv win over lateralNudge.
+          const h = rf.hit;
+          if (h.push) {
+            fd.px += h.push.x;
+            fd.pz += h.push.z;
+          } else {
+            const f = fdFrame(tParam);
+            fd.px += f.right.x * h.lateralNudge;
+            fd.pz += f.right.z * h.lateralNudge;
+            lateral += h.lateralNudge;
+          }
+          fd.vx *= h.speedMul;
+          fd.vz *= h.speedMul;
+          if (h.dv) {
+            fd.vx += h.dv.x;
+            fd.vz += h.dv.z;
+            speed += h.dv.x * Math.sin(fd.heading) + h.dv.z * Math.cos(fd.heading);
+          }
+          fd.lowGripT = FREE_DRIVE_KNOBS.HIT_LOW_GRIP_S;
+        }
+        speed *= rf.hit.speedMul;
+        // Rocket Ships R2 merge: bump only on a FRESH contact (punchFrac > 0); continued touching doesn't re-fire every BUMP_COOLDOWN.
+        if (rf.hit.punchFrac > 0 && now / 1000 - lastBumpAt > BUMP_COOLDOWN) {
+          lastBumpAt = now / 1000;
+          fd.rsBumpSfx++;
+          bumpAmt = Math.max(bumpAmt, BUMP_PUNCH * rf.hit.punchFrac);
+          Sfx.sfxBump();
+        }
+      }
+      // Slipstream pop rides the existing boost path (engine rev only).
+      if (
+        rf.slipstreamReady &&
+        startBoost(RIVAL_KNOBS.SLIP_POP_DURATION, RIVAL_KNOBS.SLIP_POP_MULT, "SLIPSTREAM")
+      ) {
+        rivalField.consumeSlipstream();
+      }
+    }
+
+    if (legacyLateral) {
+      const tSafe = ((tParam % 1) + 1) % 1;
+      const pos = trackCurve.getPointAt(tSafe);
+      tangent.copy(trackCurve.getTangentAt(tSafe)).normalize();
+      right.crossVectors(tangent, up);
+      if (right.lengthSq() < 1e-6) right.set(1, 0, 0);
+      else right.normalize();
+
+      shipGroup.position.copy(pos).addScaledVector(right, lateral);
+      // Drive Feel off-road slowdown (drag + cap past the road edge; boosts punch through).
+      speed = applyOffroad(speed, offroadDistance(shipGroup.position, roadW.variable ? roadW.at : undefined), dt, boosting, MAX_SPEED);
+      shipGroup.position.y += 0.55;
+      lookAhead
+        .copy(pos)
+        .addScaledVector(tangent, speed >= 0 ? 1 : -1)
+        .addScaledVector(right, lateral);
+      lookAhead.y += 0.55; // Drive Feel r1 task 8: same lift as the ship → nose follows the track slope (was ~29° nose-down)
+      shipGroup.up.copy(up);
+      // Drive Feel r1 task 8: stable frame. Heading + pitch from the travel direction, bank as the innermost LOCAL roll
+      // about the nose (Euler order YXZ). Old code did lookAt() then overwrote rotation.z on an XYZ Euler: on the
+      // x≈π/z≈π branch lookAt picks for ~half the headings that dropped a π roll → upside-down group.
+      // Same as lookAt(lookAhead) + rotateZ(bank), but rotation.z now always equals the bank (Exhaust FX reads it).
+      {
+        const fx = lookAhead.x - shipGroup.position.x;
+        const fy = lookAhead.y - shipGroup.position.y;
+        const fz = lookAhead.z - shipGroup.position.z;
+        const fl = Math.hypot(fx, fy, fz) || 1;
+        const bankLat = drifting ? WEIGHT_BANK : BANK_LAT;
+        // lateral normalised to the reference half-width (identical at the 2.03 fallback) so wide roads don't over-bank
+        const latN = roadW.variable ? lateral * (ROAD_HALF_WIDTH / Math.max(0.5, roadW.at(((tParam % 1) + 1) % 1))) : lateral;
+        const bank = THREE.MathUtils.clamp(-latN * bankLat - steerInput * BANK_STEER, -BANK_MAX_RAD, BANK_MAX_RAD);
+        shipGroup.rotation.set(-Math.asin(THREE.MathUtils.clamp(fy / fl, -1, 1)), Math.atan2(fx, fz), bank, "YXZ");
+        shipGroup.userData.bank = bank;
+      }
+
+    } else {
+      // R3 D1 pose: y from surfaceAt(t, lateral), hull up = surface normal, yaw = ψ, visual roll from yawRate·speed.
+      const f = fdFrame(tParam);
+      tangent.copy(f.tangent);
+      right.copy(f.right);
+      fdSurfaceAt(tParam, lateral, fdSurf);
+      // R3 slope block: y from the vertical state (D5 glued / G7 ballistic) + the G1 hop arc.
+      const yBase = fd.vInit ? fd.py : fdSurf.y;
+      shipGroup.position.set(fd.px, yBase + 0.55 + fd.hopY, fd.pz);
+      fd.surfaceGap = yBase - fdSurf.y;
+      const n = fd.airborne ? up : fdSurf.normal;
+      const nX = Math.sin(fd.heading);
+      const nZ = Math.cos(fd.heading);
+      // nose projected onto the surface plane
+      const nd = nX * n.x + nZ * n.z;
+      let fx = nX - n.x * nd;
+      let fy = -n.y * nd;
+      let fz = nZ - n.z * nd;
+      const fl = Math.hypot(fx, fy, fz) || 1;
+      fx /= fl; fy /= fl; fz /= fl;
+      lookAhead.copy(shipGroup.position).add(tmp.set(fx, fy, fz));
+      shipGroup.up.copy(up);
+      // surface roll: local +X of the yaw frame is (cos ψ, 0, −sin ψ); bank so local up = normal.
+      const surfRoll = -Math.asin(THREE.MathUtils.clamp(n.x * Math.cos(fd.heading) - n.z * Math.sin(fd.heading), -1, 1));
+      // visual lean from lateral acceleration (same sign convention as the rail: right turn → negative)
+      const latAcc = fd.yawRate * Math.abs(speed);
+      const lean = THREE.MathUtils.clamp(-latAcc * FREE_DRIVE_KNOBS.ROLL_PER_ACC, -BANK_MAX_RAD, BANK_MAX_RAD);
+      const bank = surfRoll + lean;
+      // pitch: surface pitch on the ground; in the air ease toward the flight path, ease back for LAND_PITCH_S after touchdown.
+      const pitchSurf = -Math.asin(THREE.MathUtils.clamp(fy, -1, 1));
+      const KP = FREE_DRIVE_KNOBS;
+      if (fd.airborne) {
+        const vhP = Math.hypot(fd.vx, fd.vz) || 1;
+        const pitchAir = -Math.atan2(fd.vy, vhP) * 0.6;
+        fd.pitchVis += (pitchAir - fd.pitchVis) * (1 - Math.exp(-KP.AIR_PITCH_RATE * dt));
+      } else if (fd.sinceLand < KP.LAND_PITCH_S) {
+        fd.pitchVis += (pitchSurf - fd.pitchVis) * (1 - Math.exp(-KP.LAND_PITCH_RATE * dt));
+      } else fd.pitchVis = pitchSurf;
+      shipGroup.rotation.set(fd.pitchVis, fd.heading, bank, "YXZ");
+      shipGroup.userData.bank = bank;
+    }
+
+    // Rival placement now happens inside rivalField.update (spikeRivals.ts).
+    // Track Mesh: laps / respawn (applied here, ship re-placed next frame under the fade) / dash / shadows.
+    if (debugWarpM > 0) {
+      // DEV-ONLY (?spikeDebug): chunked so every unwrap (laps, rivals) sees < 0.5 lap per frame.
+      const step = Math.min(debugWarpM, trackLength * 0.3);
+      debugWarpM -= step;
+      if (legacyLateral) tParam = (tParam + step / trackLength) % 1;
+      else {
+        const rel = wrapPi(fd.heading - tangentHeading(tParam));
+        fdPlaceAt(tParam + step / trackLength, lateral, rel);
+        fd.camYaw = fd.heading;
+      }
+    }
+    const trk = spikeTrack.update(dt, { t: tParam, lateral, speed, y: shipGroup.position.y, accelHeld: heldKeys.accel, pos: shipGroup.position });
+    if (trk.respawn) {
+      tParam = trk.respawn.t; lateral = trk.respawn.lateral; speed = trk.respawn.speed;
+      // R3: free kart drops in on the road facing the tangent, rolling along it.
+      if (!legacyLateral) { fdPlaceAt(trk.respawn.t, trk.respawn.lateral, 0); fd.camYaw = fd.heading; driftCharge = 0; }
+    }
+
+    const followRate = boosting ? CAM_BOOST_FOLLOW : CAM_FOLLOW;
+    const camLerp = 1 - Math.exp(-followRate * dt);
+    if (legacyLateral) {
+      const behind = speed >= -0.5 ? -CAM_BACK : 6.2;
+      const lookDist = speed >= -0.5 ? CAM_LOOK : -4;
+      camPos.copy(shipGroup.position).addScaledVector(tangent, behind).add(tmp.set(0, CAM_HEIGHT, 0));
+      camPos.addScaledVector(right, -Math.sign(lateral || 1) * bumpAmt * 0.85);
+      camTarget
+        .copy(shipGroup.position)
+        .addScaledVector(tangent, lookDist)
+        .add(tmp.set(0, CAM_LOOK_Y, 0));
+      camPosSmooth.lerp(camPos, camLerp);
+      camLookSmooth.lerp(camTarget, camLerp);
+    } else {
+      // R3 D4: chase cam behind the NOSE. ψcam follows ψ at CAM_YAW_FOLLOW; while drifting it
+      // leans ~30% toward the velocity heading. Same CAM_BACK / HEIGHT / LOOK / LOOK_Y / FOV.
+      const K = FREE_DRIVE_KNOBS;
+      // G8: look along the direction of travel (velocity) blended with the nose (drift keeps its own, smaller blend).
+      let camGoal = fd.heading;
+      if (Math.hypot(fd.vx, fd.vz) > 1 && speed >= 0) camGoal = fd.heading + (fd.driftActive ? K.CAM_DRIFT_VEL_BLEND : K.CAM_VEL_BLEND) * wrapPi(Math.atan2(fd.vx, fd.vz) - fd.heading);
+      fd.camYaw = wrapPi(fd.camYaw + wrapPi(camGoal - fd.camYaw) * (1 - Math.exp(-K.CAM_YAW_FOLLOW * dt)));
+      const cfx = Math.sin(fd.camYaw);
+      const cfz = Math.cos(fd.camYaw);
+      camPos.copy(shipGroup.position).add(tmp.set(-cfx * CAM_BACK, CAM_HEIGHT, -cfz * CAM_BACK));
+      camPos.addScaledVector(right, -Math.sign(lateral || 1) * bumpAmt * 0.85);
+      camTarget.copy(shipGroup.position).add(tmp.set(cfx * CAM_LOOK, CAM_LOOK_Y, cfz * CAM_LOOK));
+      camPosSmooth.lerp(camPos, camLerp);
+      camLookSmooth.lerp(camTarget, camLerp);
+      // never put the lens past the wall line (low T4 barriers / hairpin infield)
+      fdP.set(camPosSmooth.x, 0, camPosSmooth.z);
+      const ce = trackEdgeInfo(fdP, { hintT: tParam, maxDt: 0.03 });
+      fdSurfaceAt(ce.t, ce.lateral, fdCamSurf);
+      const camLim = (roadW.at(ce.t) + K.OFFROAD_BAND_M) * Math.cos(fdCamSurf.bankRad) - K.CAM_WALL_MARGIN;
+      // G8: never below the surface under the lens (+ margin) — hills, crests, kickers.
+      const camFloor = fdCamSurf.y + K.CAM_GROUND_MARGIN;
+      if (camPosSmooth.y < camFloor) { camPosSmooth.y = camFloor; fd.camGroundClamps = (fd.camGroundClamps ?? 0) + 1; }
+      fd.camGroundGap = camPosSmooth.y - fdCamSurf.y;
+      if (Math.abs(ce.lateral) > camLim) {
+        const cf = fdFrame(ce.t);
+        const pull = Math.abs(ce.lateral) - camLim;
+        camPosSmooth.x -= cf.right.x * Math.sign(ce.lateral) * pull;
+        camPosSmooth.z -= cf.right.z * Math.sign(ce.lateral) * pull;
+        fd.camClamps = (fd.camClamps ?? 0) + 1;
+      }
+    }
+    camera.position.copy(camPosSmooth);
+    camera.lookAt(camLookSmooth);
+
+    let nextFov = boosting ? CAM_BOOST_FOV : CAM_FOV;
+    if (!legacyLateral) {
+      // G8: eased +10° FOV boost kick (was a 3.5° step).
+      const KF = FREE_DRIVE_KNOBS;
+      const goal = boosting ? 1 : 0;
+      fd.fovBoost += (goal - fd.fovBoost) * (1 - Math.exp(-(goal > fd.fovBoost ? KF.CAM_FOV_RATE_UP : KF.CAM_FOV_RATE_DOWN) * dt));
+      nextFov = Math.round((CAM_FOV + KF.CAM_BOOST_FOV_KICK * fd.fovBoost) * 100) / 100;
+    }
+    if (nextFov !== lastFov) {
+      lastFov = nextFov;
+      camera.fov = nextFov;
+      camera.updateProjectionMatrix();
+    }
+
+    skydomeTex.position.copy(camera.position);
+    skydomeProc.position.copy(camera.position);
+
+    const speed01 = THREE.MathUtils.clamp(Math.abs(speed) / (MAX_SPEED * BOOST_MULT), 0, 1);
+    Sfx.setEngine(speed01, boosting, legacyLateral ? "asphalt" : fdSurf.zone); // R3 D3: real surface (Arcade HUD H2 branch) [arcade-hud r3] surface = surfaceAt zone (road/shoulder/medium/deep)
+    updateExhaustFx(dt, speed01, boosting);
+    // Spike Art FX: per-frame (pickups use ship world pos; MT flare on badge edge)
+    pickups.update(dt, shipGroup.position, now / 1000, rivalField.getRivalStates());
+    speedFx.update(dt, speed01, boosting, false, rivalField.slipstreamActive); // Spike Art FX: MT flare now via onMiniTurbo(tier)
+
+    hudAcc += dt;
+    if (hudAcc >= 0.12) {
+      hudAcc = 0;
+      updateHud();
+    }
+
+    if (race && raceHud) {
+      // Arcade HUD final: session rules + chrome; results hand-off to React after FINISH hold.
+      race.update(dt);
+      raceHud.update(race.snap());
+      // [arcade-hud r3] begin — H3 WRONG WAY + Addendum G off-road depth (display only)
+      raceHud.setWrongWay(wrongWayBanner && race.phase === "race");
+      raceHud.setSurface(race.phase === "race" && !legacyLateral ? fdSurf.zone : "road");
+      // [arcade-hud r3] end
+      const core = race.result();
+      if (core && !raceReported && raceMode) {
+        raceReported = true;
+        raceHud.fadeOut();
+        hud.style.transition = "opacity 0.45s ease";
+        hud.style.opacity = "0";
+        const theme = opts.theme ?? "highway";
+        opts.onFinish?.({ ...core, mode: raceMode, theme, themeLabel: THEMES[theme].label, laps: race.laps });
+      }
+    }
+    spikeItems.update(dt); // Item Juice: after ship/cam placement (visual-only spin on top)
+    Object.assign(keys, heldKeys); // Track Mesh: restore physically-held keys after the input lock
+    if (render) renderer.render(scene, camera);
+  };
+
+  const tick = (now: number) => {
+    if (disposed) return;
+    raf = requestAnimationFrame(tick);
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
+    lastTs = now;
+    if (debugStepping) return; // ?spikeDebug stepFixed owns the sim until resumeRealtime()
+    simStep(dt, now, true);
+  };
+
+  if (spikeDebug) {
+    // Drive Feel (DEV-ONLY, ?spikeDebug): fixed-timestep stepping. Extends the existing object.
+    type DbgInput = { accel?: boolean; brake?: boolean; left?: boolean; right?: boolean; drift?: boolean; boost?: boolean };
+    const w = window as unknown as { __spikeDebug?: Record<string, unknown> };
+    const dbg = (w.__spikeDebug ??= {});
+    const mtAll: string[] = [];
+    let mtCall: string[] | null = null;
+    mtDbgUnsub = onMiniTurbo((tier) => {
+      mtAll.push(tier);
+      mtCall?.push(tier);
+    });
+    const inputKeys = ["accel", "brake", "left", "right", "drift", "boost"] as const;
+    let simNow = 0;
+    Object.assign(dbg, {
+      setSteerAxis: (v: number | null) => { steerAxis = v; }, // [drive-feel analog] QA harness only: drive Mobile Controls' steerAxis
+      setInput: (partial: DbgInput | null) => {
+        if (partial === null) {
+          debugInput = null;
+          for (const k of inputKeys) keys[k] = false;
+          return;
+        }
+        // Full state each call. Omitted keys are off, so a recover of { accel: true }
+        // drops drift/steer instead of merging them into the next hold.
+        const next: Partial<Record<keyof typeof keys, boolean>> = {};
+        for (const k of inputKeys) next[k] = partial[k] === true;
+        debugInput = next;
+        Object.assign(keys, debugInput);
+      },
+      stepFixed: (ms: number, dtMs = 16.667) => {
+        if (!debugStepping) {
+          debugStepping = true;
+          simNow = lastTs;
+        }
+        const n = Math.max(1, Math.round(ms / dtMs));
+        const events: string[] = [];
+        mtCall = events;
+        for (let i = 0; i < n; i++) {
+          simNow += dtMs;
+          simStep(dtMs / 1000, simNow, i === n - 1);
+        }
+        mtCall = null;
+        return {
+          speed,
+          lateral,
+          driftCharge,
+          boosting,
+          badge: boosting ? boostBadge.textContent || "" : "",
+          mtEvents: events,
+        };
+      },
+      /** Like stepFixed but returns one sample per fixed step (renders once at the end). */
+      traceFixed: (ms: number, dtMs = 16.667) => {
+        if (!debugStepping) {
+          debugStepping = true;
+          simNow = lastTs;
+        }
+        const n = Math.max(1, Math.round(ms / dtMs));
+        const out: { speed: number; lateral: number; driftCharge: number; boosting: boolean; boostMult: number; boostTimer: number; mt: string[] }[] = [];
+        for (let i = 0; i < n; i++) {
+          const events: string[] = [];
+          mtCall = events;
+          simNow += dtMs;
+          simStep(dtMs / 1000, simNow, i === n - 1);
+          out.push({ speed, lateral, driftCharge, boosting, boostMult: boosting ? boostMultActive : 1, boostTimer, mt: events });
+        }
+        mtCall = null;
+        return out;
+      },
+      resumeRealtime: () => {
+        debugStepping = false;
+        lastTs = performance.now();
+      },
+      mtLog: () => mtAll.slice(),
+      // Drive Feel r1 (DEV-only QA): rival internals, Coin Hunt rival coins, width source, course features, warp.
+      rivals: () => rivalField.debugStates(),
+      /** Drive Feel r1 task 8: shipGroup pose (tick output, BEFORE Exhaust FX's leveller) + hullRoot world pose (after it). */
+      shipPose: () => {
+        shipGroup.updateMatrixWorld(true);
+        const gq = shipGroup.getWorldQuaternion(new THREE.Quaternion());
+        const fwd = new THREE.Vector3(0, 0, 1).applyQuaternion(gq); // lookAt frame: +Z = nose
+        const upv = new THREE.Vector3(0, 1, 0).applyQuaternion(gq);
+        const rgt = new THREE.Vector3(1, 0, 0).applyQuaternion(gq);
+        const tSafe = ((tParam % 1) + 1) % 1;
+        const tan = trackCurve.getTangentAt(tSafe).normalize().multiplyScalar(speed >= 0 ? 1 : -1);
+        // roll about the nose: angle of local up vs the "no-roll" up (world up re-orthogonalised to fwd)
+        const flatUp = new THREE.Vector3(0, 1, 0).addScaledVector(fwd, -fwd.y).normalize();
+        const rollSigned = Math.atan2(new THREE.Vector3().crossVectors(flatUp, upv).dot(fwd), flatUp.dot(upv));
+        const hq = hullRoot.getWorldQuaternion(new THREE.Quaternion());
+        const conv = gq.clone().multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI)); // -Z-nose model in a +Z-nose group
+        const hullNose = new THREE.Vector3(0, 0, -1).applyQuaternion(hq);
+        const hullUp = new THREE.Vector3(0, 1, 0).applyQuaternion(hq);
+        const deg = 180 / Math.PI;
+        return {
+          t: tSafe, speed, lateral, driftCharge, boosting,
+          bankIntended: typeof shipGroup.userData.bank === "number" ? (shipGroup.userData.bank as number) : shipGroup.rotation.z,
+          euler: { x: shipGroup.rotation.x, y: shipGroup.rotation.y, z: shipGroup.rotation.z, order: shipGroup.rotation.order },
+          pos: shipGroup.position.toArray(),
+          groupPitchDeg: Math.asin(THREE.MathUtils.clamp(fwd.y, -1, 1)) * deg,
+          trackSlopeDeg: Math.asin(THREE.MathUtils.clamp(tan.y, -1, 1)) * deg,
+          groupRollRad: rollSigned,
+          groupUpY: upv.y,
+          groupRightY: rgt.y,
+          yawErrDeg: Math.atan2(new THREE.Vector3().crossVectors(new THREE.Vector3(tan.x, 0, tan.z).normalize(), new THREE.Vector3(fwd.x, 0, fwd.z).normalize()).y, new THREE.Vector3(tan.x, 0, tan.z).normalize().dot(new THREE.Vector3(fwd.x, 0, fwd.z).normalize())) * deg,
+          hullPitchDeg: Math.asin(THREE.MathUtils.clamp(hullNose.y, -1, 1)) * deg,
+          hullUpY: hullUp.y,
+          levellerCorrectionDeg: 2 * Math.acos(Math.min(1, Math.abs(conv.dot(hq)))) * deg,
+          // R3 D1/D2/D4 readouts
+          freeDrive: !legacyLateral,
+          headingDeg: fd.heading * deg,
+          slipDeg: fd.slip * deg,
+          yawRateDeg: fd.yawRate * deg,
+          steerSmoothed: fd.steerSm,
+          driftActive: fd.driftActive,
+          driftDir: fd.driftDir,
+          camYawErrDeg: (() => {
+            camera.updateMatrixWorld(true);
+            const cd = camera.getWorldDirection(new THREE.Vector3());
+            return Math.atan2(cd.x * fwd.z - cd.z * fwd.x, cd.x * fwd.x + cd.z * fwd.z) * deg;
+          })(),
+          camPos: camera.position.toArray(),
+          surfaceGap: (() => { const sf = fdSurfaceAt(tSafe, lateral, newSurfaceSample()); return shipGroup.position.y - 0.55 - sf.y; })(),
+          // R3 (Track Mesh height query): lowest visible mesh vertex of the player ship minus surfaceAt.y (ride height).
+          hullClearance: (() => {
+            const sf = fdSurfaceAt(tSafe, lateral, newSurfaceSample());
+            const bb = new THREE.Box3();
+            shipGroup.traverseVisible((o) => { const m = o as THREE.Mesh; if (m.isMesh && !(m.material as THREE.Material)?.transparent) bb.expandByObject(m); });
+            // R3 slope: min distance of any visible hull vertex to the (banked) road plane under the ship, along the normal.
+            let minN = Infinity;
+            const vtx = new THREE.Vector3();
+            const P0 = new THREE.Vector3(shipGroup.position.x, sf.y, shipGroup.position.z);
+            shipGroup.traverseVisible((o) => {
+              const m = o as THREE.Mesh;
+              if (!m.isMesh || (m.material as THREE.Material)?.transparent) return;
+              const pa = m.geometry?.attributes?.position as THREE.BufferAttribute | undefined;
+              if (!pa) return;
+              const step = Math.max(1, Math.floor(pa.count / 4000));
+              for (let i = 0; i < pa.count; i += step) { vtx.fromBufferAttribute(pa, i).applyMatrix4(m.matrixWorld); minN = Math.min(minN, vtx.sub(P0).dot(sf.normal)); }
+            });
+            return bb.isEmpty() ? null : { minY: bb.min.y - sf.y, maxY: bb.max.y - sf.y, groupY: shipGroup.position.y - sf.y, minNormal: minN, bankDeg: (sf.bankRad * 180) / Math.PI };
+          })(),
+        };
+      },
+      rivalCoins: () => pickups.getRivalCoins(),
+      roadWidth: () => ({ source: roadW.source, variable: roadW.variable, base: roadW.base, min: roadW.min, max: roadW.max }),
+      course: () => {
+        const meta = (trackCurve as unknown as { userData?: { course?: { features?: { hairpin?: { t0: number; t1: number; radius: number } } } } }).userData?.course;
+        const hp = meta?.features?.hairpin;
+        const line = rivalField.racingLine;
+        const kAt = (t: number) => line.kCenter[Math.floor((((t % 1) + 1) % 1) * line.n) % line.n] ?? 0;
+        return { trackLength, hairpin: hp ? { ...hp, dir: Math.sign(kAt((hp.t0 + hp.t1) / 2)) } : null, corners: line.corners };
+      },
+      warpToT: (t: number, lat = 0, relHeadingDeg = 0) => {
+        tParam = ((t % 1) + 1) % 1;
+        lateral = lat;
+        // R3: free kart lands at (t, lat) facing the tangent (+ optional offset), velocity along the nose.
+        if (!legacyLateral) {
+          fdPlaceAt(tParam, lat, (relHeadingDeg * Math.PI) / 180);
+          fd.camYaw = fd.heading;
+          fdSurfaceAt(tParam, lat, fdSurf);
+          shipGroup.position.set(fd.px, fdSurf.y + 0.55, fd.pz);
+          // QA warp: snap the chase cam too (no 100 m camera fly-in)
+          camPosSmooth.copy(shipGroup.position).add(tmp.set(-Math.sin(fd.heading) * CAM_BACK, CAM_HEIGHT, -Math.cos(fd.heading) * CAM_BACK));
+          camLookSmooth.copy(shipGroup.position).add(tmp.set(Math.sin(fd.heading) * CAM_LOOK, CAM_LOOK_Y, Math.cos(fd.heading) * CAM_LOOK));
+        }
+      },
+      /** R3 QA: road frame at t (centre pos, tangent, right) — for test bots. */
+      frameAt: (t: number) => { const f = fdFrame(t); return { pos: [f.pos.x, f.pos.y, f.pos.z], tangent: [f.tangent.x, f.tangent.z], right: [f.right.x, f.right.z], hw: roadW.at(((t % 1) + 1) % 1) }; },
+      /** R3 QA: hinted projection of a world XZ point (camera / wall checks). */
+      edgeAt: (x: number, z: number, hintT: number) => { const e = trackEdgeInfo(new THREE.Vector3(x, 0, z), { hintT, maxDt: 0.04 }); return { t: e.t, lateral: e.lateral, hw: roadW.at(e.t) }; },
+      /** R3 QA: set the speed (nose) and velocity together (e.g. 20 m/s into a wall test). */
+      setSpeed: (v: number) => {
+        speed = v;
+        fd.vx = Math.sin(fd.heading) * v;
+        fd.vz = Math.cos(fd.heading) * v;
+      },
+      clearMtLog: () => {
+        mtAll.length = 0;
+      },
+      /** Isolation for feel tests: disable dash-panel boosts / rival↔player contact. */
+      setIsolation: (o: { dash?: boolean; contact?: boolean }) => {
+        if (typeof o.dash === "boolean") debugNoDash = !o.dash;
+        if (typeof o.contact === "boolean") debugNoContact = !o.contact;
+      },
+      /** A/B only: true = legacy ±LATERAL_MAX·1.12 clamp (wall at LATERAL_MAX). */
+      setLegacyLateral: (on: boolean) => {
+        // R3: true = the r2 spline rail (A/B); false = the free-heading kart (default).
+        const was = legacyLateral;
+        legacyLateral = on;
+        latWall = on ? LATERAL_MAX : LATERAL_WALL;
+        latLimit = on ? LATERAL_MAX * 1.12 : LATERAL_LIMIT;
+        if (was && !on) { fdPlaceAt(tParam, lateral, 0); fd.camYaw = fd.heading; }
+      },
+      driveState: () => ({
+        speed,
+        lateral,
+        driftCharge,
+        boosting,
+        boostTimer,
+        boostMult: boostMultActive,
+        boostDuration: boostDurationActive,
+        boostCooldown,
+        tParam,
+        raceState: spikeTrack.lap.raceState,
+        countdownLeft: spikeTrack.lap.countdownLeft,
+        respawning: spikeTrack.respawning,
+        lap: spikeTrack.lap.lap,
+        lapsCompleted: spikeTrack.lap.lapsCompleted,
+        totalLaps: spikeTrack.lap.totalLaps,
+        inputLocked: spikeTrack.inputLocked,
+        raceLocked: race?.locked() ?? false,
+        offroad: offroadDistance(shipGroup.position, roadW.variable ? roadW.at : undefined),
+        halfWidth: roadW.at(((tParam % 1) + 1) % 1),
+        latWall,
+        latLimit,
+        // R3 free-drive state
+        freeDrive: !legacyLateral,
+        pos: [fd.px, fd.pz],
+        heading: fd.heading,
+        vel: [fd.vx, fd.vz],
+        velMag: Math.hypot(fd.vx, fd.vz),
+        slipDeg: (fd.slip * 180) / Math.PI,
+        yawRate: fd.yawRate,
+        steerSm: fd.steerSm,
+        driftActive: fd.driftActive,
+        driftDir: fd.driftDir,
+        steerLockT: fd.steerLockT,
+        spinPhase: fd.spinPhase,
+        knockT: fd.knockT,
+        offroadBand: FREE_DRIVE_KNOBS.OFFROAD_BAND_M,
+        wallLat: fd.wallLat,
+        surface: fd.offDist > 0 ? "offroad" : "asphalt",
+        wrongWay: { t: fd.wrongT, banner: wrongWayBanner },
+        slope: { py: fd.py, vy: fd.vy, airborne: fd.airborne, airT: fd.airT, lastAir: fd.lastAir, airCount: fd.airCount, airOutsideKicker: fd.airOutsideKicker, surfaceGap: fd.surfaceGap, hopT: fd.hopT, hopY: fd.hopY, hops: fd.hops, pitchVisDeg: (fd.pitchVis * 180) / Math.PI, bankDeg: (fdSurf.bankRad * 180) / Math.PI, fov: camera.fov, camGroundGap: fd.camGroundGap ?? null, camGroundClamps: fd.camGroundClamps ?? 0, inKicker: fdInKicker(((tParam % 1) + 1) % 1), kickers: fdKickers,
+          rivalYErrMax: (() => { let m = 0; const ss = newSurfaceSample(); for (const r of rivalField.getRivalStates()) { const u = ((r.progress % 1) + 1) % 1; fdSurfaceAt(u, r.lateral, ss); m = Math.max(m, Math.abs(r.position.y - 0.55 - ss.y)); } return m; })() },
+        rs: { contacts: fd.rsContacts, touchFrames: fd.rsTouchFrames, freshHits: fd.rsFreshHits, bumpSfx: fd.rsBumpSfx },
+        g: { zone: fd.zone, capMul: fd.capMul, driftHard: fd.driftHard, driftSlipMagDeg: (fd.driftSlipMag * 180) / Math.PI, chargeMul: fd.chargeMul, steerDampT: fd.steerDampT, wallClass: fd.wallClass, deepDriftCancels: fd.deepDriftCancels, boostCancels: fd.boostCancels, lastBoostCancel: fd.lastBoostCancel, boostBadge: boostBadge.textContent },
+        wallHits: fd.wallHits,
+        lastWall: fd.lastWall,
+        windowEdgeHits: fd.windowEdgeHits,
+        camClamps: fd.camClamps ?? 0,
+        playerHalfW: PLAYER_HALF_W,
+      }),
+    });
+  }
+  raf = requestAnimationFrame(tick);
+
+  return {
+    rivals: rivalField,
+    dispose: () => {
+      if (disposed) return;
+      disposed = true;
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", onResize);
+      document.removeEventListener("keydown", onKeyDown, true);
+      document.removeEventListener("keyup", onKeyUp, true);
+      container.removeEventListener("pointerdown", onPointerFocus);
+      renderer.domElement.removeEventListener("pointerdown", onPointerFocus);
+      container.removeEventListener("blur", onBlurClear);
+      backBtn.removeEventListener("click", exitEvent);
+      cycleBtn.removeEventListener("click", cycleTheme);
+      Sfx.stopEngine();
+      if (fxSpinUnsub) {
+        try {
+          fxSpinUnsub();
+        } catch {
+          /* ignore */
+        }
+        fxSpinUnsub = null;
+      }
+      if (fxShieldUnsub) {
+        try {
+          fxShieldUnsub();
+        } catch {
+          /* ignore */
+        }
+        fxShieldUnsub = null;
+      }
+      disposeExhaustFx(); // Exhaust FX Grok r1: rival plume materials
+      hud.remove();
+      boostBadge.remove();
+      backBtn.remove();
+      cycleBtn.remove();
+      touchControls.dispose(); hapticItemUnsub();
+      if (renderer.domElement.parentElement === container) {
+        container.removeChild(renderer.domElement);
+      }
+      if (kenneyTrack) {
+        kenneyTrack.traverse((obj) => {
+          const mesh = obj as THREE.Mesh;
+          if (!mesh.isMesh) return;
+          mesh.geometry?.dispose();
+          const m = mesh.material;
+          if (Array.isArray(m)) m.forEach((x) => x.dispose());
+          else m?.dispose();
+        });
+        scene.remove(kenneyTrack);
+        kenneyTrack = null;
+      }
+      skyGeo.dispose();
+      skyMat.dispose();
+      skyTexGeo.dispose();
+      skyTexMat.map = null;
+      skyTexMat.dispose();
+      clearDecor();
+      decorGroup.clear();
+      rivalField.dispose();
+      mtDbgUnsub?.(); // Drive Feel debug step
+      race?.dispose(); raceHud?.dispose(); unsubCoinDrop(); mtUnsub?.(); container.querySelector("style[data-spike-free-layout]")?.remove(); // Arcade HUD final
+      spikeTrack.dispose(); // Track Mesh
+      itemJuiceUnsubs.forEach((u) => u()); spikeItems.dispose(); // Item Juice: dispose
+      pickups.dispose(); speedFx.dispose(); offroad.dispose(); // Spike Art FX: dispose
+      for (const ai of aiRacerGroups) {
+        ai.group.traverse((obj) => {
+          const spr = obj as THREE.Sprite;
+          if (spr.isSprite) {
+            const m = spr.material;
+            m.map = null;
+            m.dispose();
+          }
+        });
+        scene.remove(ai.group);
+      }
+      aiRacerGroups.length = 0;
+      disposeSpikeShips(); // Rocket Ships: shared ship geometries / materials / decal textures
+      {
+        const freed = new Set<THREE.Material>();
+        const freeMat = (m: THREE.Material | THREE.Material[] | undefined | null) => {
+          if (!m) return;
+          const list = Array.isArray(m) ? m : [m];
+          for (const mat of list) {
+            if (freed.has(mat)) continue;
+            freed.add(mat);
+            const withMap = mat as THREE.Material & { map?: THREE.Texture | null };
+            if (withMap.map) withMap.map = null;
+            mat.dispose();
+          }
+        };
+        shipGroup.traverse((obj) => {
+          const mesh = obj as THREE.Mesh;
+          if (mesh.isMesh) {
+            mesh.geometry?.dispose();
+            freeMat(mesh.material as THREE.Material | THREE.Material[]);
+          }
+          const spr = obj as THREE.Sprite;
+          if (spr.isSprite) freeMat(spr.material);
+          const pts = obj as THREE.Points;
+          if (pts.isPoints) {
+            pts.geometry?.dispose();
+            freeMat(pts.material as THREE.Material | THREE.Material[]);
+          }
+        });
+        // Geos already disposed via traverse; clear tracking only
+        ownedGeos.length = 0;
+      }
+      for (const tex of ownedTextures) tex.dispose();
+      ownedTextures.length = 0;
+      renderer.dispose();
+      if (!prevPos) container.style.position = "";
+    },
+  };
+}

@@ -1,0 +1,1253 @@
+{
+ "board": "robinhood",
+ "violations": 0,
+ "detail": [],
+ "feet": {
+  "robinhood-city-m001.glb": {
+   "ymin": -0.735,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.8,
+   "p5": 0.005,
+   "p10": 0.173,
+   "p25": 1.046,
+   "below1": 0.246,
+   "below6": 0.496
+  },
+  "robinhood-city-m013.glb": {
+   "ymin": -0.721,
+   "footPlane": 0.001,
+   "cellsOnGround": 0.915,
+   "p5": 0.019,
+   "p10": 0.193,
+   "p25": 1.229,
+   "below1": 0.226,
+   "below6": 0.374
+  },
+  "robinhood-city-m015.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.002,
+   "cellsOnGround": 0.889,
+   "p5": 0.01,
+   "p10": 0.046,
+   "p25": 0.722,
+   "below1": 0.298,
+   "below6": 0.709
+  },
+  "robinhood-city-m019.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.01,
+   "cellsOnGround": 0.859,
+   "p5": 0.114,
+   "p10": 0.311,
+   "p25": 1.276,
+   "below1": 0.216,
+   "below6": 0.52
+  },
+  "robinhood-city-m021.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.005,
+   "cellsOnGround": 0.897,
+   "p5": 0.031,
+   "p10": 0.213,
+   "p25": 1.191,
+   "below1": 0.208,
+   "below6": 0.455
+  },
+  "robinhood-city-m024.glb": {
+   "ymin": -0.687,
+   "footPlane": 0.045,
+   "cellsOnGround": 0.877,
+   "p5": 0.062,
+   "p10": 0.237,
+   "p25": 0.895,
+   "below1": 0.26,
+   "below6": 0.512
+  },
+  "robinhood-city-m029.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.012,
+   "cellsOnGround": 0.841,
+   "p5": 0.028,
+   "p10": 0.137,
+   "p25": 0.661,
+   "below1": 0.358,
+   "below6": 0.721
+  },
+  "robinhood-city-m031.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.027,
+   "cellsOnGround": 0.808,
+   "p5": 0.063,
+   "p10": 0.22,
+   "p25": 0.896,
+   "below1": 0.263,
+   "below6": 0.612
+  },
+  "robinhood-city-m047.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.399,
+   "cellsOnGround": 0.027,
+   "p5": 1.678,
+   "p10": 2.061,
+   "p25": 2.835,
+   "below1": 0.016,
+   "below6": 0.586
+  },
+  "robinhood-city-m056.glb": {
+   "ymin": -0.172,
+   "footPlane": 0.222,
+   "cellsOnGround": 0.24,
+   "p5": 0.556,
+   "p10": 0.775,
+   "p25": 2.296,
+   "below1": 0.139,
+   "below6": 0.335
+  },
+  "robinhood-city-m057.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.301,
+   "cellsOnGround": 0.184,
+   "p5": 0.301,
+   "p10": 0.461,
+   "p25": 0.977,
+   "below1": 0.259,
+   "below6": 0.674
+  },
+  "robinhood-city-m060.glb": {
+   "ymin": -0.172,
+   "footPlane": 0.548,
+   "cellsOnGround": 0.103,
+   "p5": 1.103,
+   "p10": 1.513,
+   "p25": 2.631,
+   "below1": 0.045,
+   "below6": 0.518
+  },
+  "robinhood-city-m063.glb": {
+   "ymin": -0.116,
+   "footPlane": 0.264,
+   "cellsOnGround": 0.26,
+   "p5": 0.496,
+   "p10": 0.698,
+   "p25": 1.397,
+   "below1": 0.156,
+   "below6": 0.507
+  },
+  "robinhood-city-m068.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.284,
+   "cellsOnGround": 0.2,
+   "p5": 0.825,
+   "p10": 2.447,
+   "p25": 13.94,
+   "below1": 0.066,
+   "below6": 0.12
+  },
+  "robinhood-city-m071.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.782,
+   "cellsOnGround": 0.046,
+   "p5": 1.453,
+   "p10": 1.945,
+   "p25": 3.153,
+   "below1": 0.029,
+   "below6": 0.404
+  },
+  "robinhood-city-m073.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.04,
+   "cellsOnGround": 0.288,
+   "p5": 0.537,
+   "p10": 0.834,
+   "p25": 1.645,
+   "below1": 0.115,
+   "below6": 0.587
+  },
+  "robinhood-city-m076.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.003,
+   "cellsOnGround": 0.763,
+   "p5": 0.01,
+   "p10": 0.16,
+   "p25": 0.803,
+   "below1": 0.316,
+   "below6": 0.598
+  },
+  "robinhood-city-m079.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.031,
+   "cellsOnGround": 0.913,
+   "p5": 0.163,
+   "p10": 0.32,
+   "p25": 2.324,
+   "below1": 0.163,
+   "below6": 0.332
+  },
+  "robinhood-city-m080.glb": {
+   "ymin": -0.371,
+   "footPlane": 0.322,
+   "cellsOnGround": 0.122,
+   "p5": 0.636,
+   "p10": 1.428,
+   "p25": 2.493,
+   "below1": 0.071,
+   "below6": 0.439
+  },
+  "robinhood-city-m062.glb": {
+   "ymin": -0.87,
+   "footPlane": 0.03,
+   "cellsOnGround": 0.449,
+   "p5": 0.305,
+   "p10": 0.63,
+   "p25": 2.163,
+   "below1": 0.149,
+   "below6": 0.368
+  },
+  "robinhood-city-m000.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.809,
+   "p5": 0.005,
+   "p10": 0.14,
+   "p25": 0.805,
+   "below1": 0.283,
+   "below6": 0.616
+  },
+  "robinhood-city-m002.glb": {
+   "ymin": -0.735,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.795,
+   "p5": 0.005,
+   "p10": 0.091,
+   "p25": 0.746,
+   "below1": 0.296,
+   "below6": 0.608
+  },
+  "robinhood-city-m003.glb": {
+   "ymin": -0.735,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.809,
+   "p5": 0.011,
+   "p10": 0.173,
+   "p25": 0.75,
+   "below1": 0.3,
+   "below6": 0.604
+  },
+  "robinhood-city-m004.glb": {
+   "ymin": -0.735,
+   "footPlane": 0.005,
+   "cellsOnGround": 0.772,
+   "p5": 0.005,
+   "p10": 0.015,
+   "p25": 0.497,
+   "below1": 0.38,
+   "below6": 0.683
+  },
+  "robinhood-city-m005.glb": {
+   "ymin": -0.74,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.667,
+   "p5": 0.0,
+   "p10": 0.08,
+   "p25": 0.622,
+   "below1": 0.332,
+   "below6": 0.684
+  },
+  "robinhood-city-m006.glb": {
+   "ymin": -0.74,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.771,
+   "p5": 0.0,
+   "p10": 0.01,
+   "p25": 0.5,
+   "below1": 0.375,
+   "below6": 0.694
+  },
+  "robinhood-city-m007.glb": {
+   "ymin": -0.74,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.713,
+   "p5": 0.0,
+   "p10": 0.01,
+   "p25": 0.596,
+   "below1": 0.352,
+   "below6": 0.679
+  },
+  "robinhood-city-m008.glb": {
+   "ymin": -0.704,
+   "footPlane": 0.036,
+   "cellsOnGround": 0.631,
+   "p5": 0.036,
+   "p10": 0.216,
+   "p25": 0.734,
+   "below1": 0.302,
+   "below6": 0.538
+  },
+  "robinhood-city-m009.glb": {
+   "ymin": -0.695,
+   "footPlane": 0.454,
+   "cellsOnGround": 0.149,
+   "p5": 0.413,
+   "p10": 0.701,
+   "p25": 1.034,
+   "below1": 0.223,
+   "below6": 0.88
+  },
+  "robinhood-city-m010.glb": {
+   "ymin": -0.679,
+   "footPlane": 0.042,
+   "cellsOnGround": 0.762,
+   "p5": 0.056,
+   "p10": 0.091,
+   "p25": 0.486,
+   "below1": 0.452,
+   "below6": 0.882
+  },
+  "robinhood-city-m011.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.005,
+   "cellsOnGround": 0.636,
+   "p5": 0.01,
+   "p10": 0.18,
+   "p25": 0.613,
+   "below1": 0.426,
+   "below6": 0.919
+  },
+  "robinhood-city-m012.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.001,
+   "cellsOnGround": 0.677,
+   "p5": 0.007,
+   "p10": 0.183,
+   "p25": 0.68,
+   "below1": 0.398,
+   "below6": 0.84
+  },
+  "robinhood-city-m014.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.005,
+   "cellsOnGround": 1.0,
+   "p5": 0.083,
+   "p10": 0.178,
+   "p25": 0.485,
+   "below1": 0.452,
+   "below6": 1.0
+  },
+  "robinhood-city-m016.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.619,
+   "p5": 0.01,
+   "p10": 0.184,
+   "p25": 0.626,
+   "below1": 0.34,
+   "below6": 0.906
+  },
+  "robinhood-city-m017.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.593,
+   "p5": 0.01,
+   "p10": 0.18,
+   "p25": 0.873,
+   "below1": 0.267,
+   "below6": 0.855
+  },
+  "robinhood-city-m018.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.002,
+   "cellsOnGround": 0.674,
+   "p5": 0.002,
+   "p10": 0.012,
+   "p25": 0.609,
+   "below1": 0.362,
+   "below6": 0.847
+  },
+  "robinhood-city-m020.glb": {
+   "ymin": -0.737,
+   "footPlane": 0.001,
+   "cellsOnGround": 0.706,
+   "p5": 0.003,
+   "p10": 0.013,
+   "p25": 0.381,
+   "below1": 0.495,
+   "below6": 0.871
+  },
+  "robinhood-city-m022.glb": {
+   "ymin": -0.74,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.82,
+   "p5": 0.003,
+   "p10": 0.18,
+   "p25": 0.675,
+   "below1": 0.322,
+   "below6": 0.598
+  },
+  "robinhood-city-m023.glb": {
+   "ymin": -0.735,
+   "footPlane": 0.008,
+   "cellsOnGround": 0.706,
+   "p5": 0.03,
+   "p10": 0.253,
+   "p25": 1.139,
+   "below1": 0.229,
+   "below6": 0.486
+  },
+  "robinhood-city-m025.glb": {
+   "ymin": -0.727,
+   "footPlane": 0.005,
+   "cellsOnGround": 0.857,
+   "p5": 0.003,
+   "p10": 0.025,
+   "p25": 0.236,
+   "below1": 0.418,
+   "below6": 0.811
+  },
+  "robinhood-city-m026.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.005,
+   "cellsOnGround": 0.5,
+   "p5": 0.137,
+   "p10": 0.745,
+   "p25": 1.066,
+   "below1": 0.226,
+   "below6": 0.488
+  },
+  "robinhood-city-m027.glb": {
+   "ymin": -0.739,
+   "footPlane": 0.001,
+   "cellsOnGround": 0.581,
+   "p5": 0.001,
+   "p10": 0.181,
+   "p25": 0.9,
+   "below1": 0.265,
+   "below6": 0.904
+  },
+  "robinhood-city-m028.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.761,
+   "p5": 0.002,
+   "p10": 0.025,
+   "p25": 0.583,
+   "below1": 0.436,
+   "below6": 0.903
+  },
+  "robinhood-city-m030.glb": {
+   "ymin": -0.73,
+   "footPlane": 0.002,
+   "cellsOnGround": 0.792,
+   "p5": 0.002,
+   "p10": 0.015,
+   "p25": 0.306,
+   "below1": 0.54,
+   "below6": 0.881
+  },
+  "robinhood-city-m032.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.002,
+   "cellsOnGround": 0.745,
+   "p5": 0.208,
+   "p10": 1.125,
+   "p25": 4.983,
+   "below1": 0.095,
+   "below6": 0.255
+  },
+  "robinhood-city-m033.glb": {
+   "ymin": -0.741,
+   "footPlane": 0.002,
+   "cellsOnGround": 0.711,
+   "p5": -0.117,
+   "p10": 0.009,
+   "p25": 0.516,
+   "below1": 0.38,
+   "below6": 0.826
+  },
+  "robinhood-city-m034.glb": {
+   "ymin": -0.334,
+   "footPlane": 0.177,
+   "cellsOnGround": 0.279,
+   "p5": 0.297,
+   "p10": 0.839,
+   "p25": 1.583,
+   "below1": 0.146,
+   "below6": 0.586
+  },
+  "robinhood-city-m035.glb": {
+   "ymin": -0.74,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.384,
+   "p5": 0.001,
+   "p10": 0.18,
+   "p25": 0.8,
+   "below1": 0.336,
+   "below6": 0.783
+  },
+  "robinhood-city-m036.glb": {
+   "ymin": -0.558,
+   "footPlane": 0.146,
+   "cellsOnGround": 0.735,
+   "p5": 0.182,
+   "p10": 0.252,
+   "p25": 0.854,
+   "below1": 0.285,
+   "below6": 0.626
+  },
+  "robinhood-city-m037.glb": {
+   "ymin": -0.728,
+   "footPlane": 0.012,
+   "cellsOnGround": 0.788,
+   "p5": 0.012,
+   "p10": 0.078,
+   "p25": 0.677,
+   "below1": 0.313,
+   "below6": 0.636
+  },
+  "robinhood-city-m038.glb": {
+   "ymin": -0.717,
+   "footPlane": 0.015,
+   "cellsOnGround": 0.774,
+   "p5": 0.023,
+   "p10": 0.057,
+   "p25": 0.818,
+   "below1": 0.283,
+   "below6": 0.579
+  },
+  "robinhood-city-m039.glb": {
+   "ymin": -0.727,
+   "footPlane": 0.013,
+   "cellsOnGround": 0.812,
+   "p5": 0.019,
+   "p10": 0.063,
+   "p25": 0.644,
+   "below1": 0.31,
+   "below6": 0.643
+  },
+  "robinhood-city-m040.glb": {
+   "ymin": -0.704,
+   "footPlane": 0.022,
+   "cellsOnGround": 0.821,
+   "p5": 0.045,
+   "p10": 0.216,
+   "p25": 1.012,
+   "below1": 0.249,
+   "below6": 0.503
+  },
+  "robinhood-city-m041.glb": {
+   "ymin": -0.729,
+   "footPlane": 0.011,
+   "cellsOnGround": 0.78,
+   "p5": 0.021,
+   "p10": 0.111,
+   "p25": 0.645,
+   "below1": 0.313,
+   "below6": 0.6
+  },
+  "robinhood-city-m042.glb": {
+   "ymin": -0.738,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.828,
+   "p5": 0.002,
+   "p10": 0.021,
+   "p25": 0.602,
+   "below1": 0.341,
+   "below6": 0.752
+  },
+  "robinhood-city-m043.glb": {
+   "ymin": -0.74,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.762,
+   "p5": 0.0,
+   "p10": 0.0,
+   "p25": 0.332,
+   "below1": 0.463,
+   "below6": 0.887
+  },
+  "robinhood-city-m044.glb": {
+   "ymin": -0.74,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.749,
+   "p5": 0.0,
+   "p10": 0.01,
+   "p25": 0.5,
+   "below1": 0.365,
+   "below6": 0.684
+  },
+  "robinhood-city-m045.glb": {
+   "ymin": -0.704,
+   "footPlane": 0.036,
+   "cellsOnGround": 0.665,
+   "p5": 0.036,
+   "p10": 0.097,
+   "p25": 0.697,
+   "below1": 0.316,
+   "below6": 0.646
+  },
+  "robinhood-city-m046.glb": {
+   "ymin": -0.74,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.687,
+   "p5": 0.0,
+   "p10": 0.025,
+   "p25": 0.606,
+   "below1": 0.347,
+   "below6": 0.623
+  },
+  "robinhood-city-m048.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.268,
+   "cellsOnGround": 0.178,
+   "p5": 0.559,
+   "p10": 0.87,
+   "p25": 1.511,
+   "below1": 0.113,
+   "below6": 0.905
+  },
+  "robinhood-city-m049.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.155,
+   "cellsOnGround": 0.382,
+   "p5": 0.288,
+   "p10": 0.476,
+   "p25": 0.805,
+   "below1": 0.322,
+   "below6": 0.897
+  },
+  "robinhood-city-m050.glb": {
+   "ymin": -0.144,
+   "footPlane": 0.14,
+   "cellsOnGround": 0.426,
+   "p5": 0.638,
+   "p10": 1.276,
+   "p25": 4.855,
+   "below1": 0.083,
+   "below6": 0.354
+  },
+  "robinhood-city-m051.glb": {
+   "ymin": -0.623,
+   "footPlane": 0.073,
+   "cellsOnGround": 0.543,
+   "p5": 0.268,
+   "p10": 0.449,
+   "p25": 1.419,
+   "below1": 0.199,
+   "below6": 0.761
+  },
+  "robinhood-city-m052.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.681,
+   "cellsOnGround": 0.136,
+   "p5": 0.853,
+   "p10": 1.166,
+   "p25": 1.889,
+   "below1": 0.064,
+   "below6": 0.787
+  },
+  "robinhood-city-m053.glb": {
+   "ymin": -0.194,
+   "footPlane": 0.669,
+   "cellsOnGround": 0.083,
+   "p5": 0.697,
+   "p10": 1.099,
+   "p25": 2.059,
+   "below1": 0.087,
+   "below6": 0.622
+  },
+  "robinhood-city-m054.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.076,
+   "cellsOnGround": 0.125,
+   "p5": 1.839,
+   "p10": 2.501,
+   "p25": 7.403,
+   "below1": 0.015,
+   "below6": 0.226
+  },
+  "robinhood-city-m055.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.185,
+   "cellsOnGround": 0.36,
+   "p5": 0.413,
+   "p10": 0.683,
+   "p25": 1.216,
+   "below1": 0.185,
+   "below6": 0.542
+  },
+  "robinhood-city-m058.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.815,
+   "cellsOnGround": 0.111,
+   "p5": 1.086,
+   "p10": 1.655,
+   "p25": 2.328,
+   "below1": 0.037,
+   "below6": 0.842
+  },
+  "robinhood-city-m059.glb": {
+   "ymin": -0.262,
+   "footPlane": 0.225,
+   "cellsOnGround": 0.25,
+   "p5": 0.248,
+   "p10": 0.554,
+   "p25": 0.969,
+   "below1": 0.26,
+   "below6": 0.886
+  },
+  "robinhood-city-m061.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.304,
+   "cellsOnGround": 0.111,
+   "p5": 0.881,
+   "p10": 1.182,
+   "p25": 1.97,
+   "below1": 0.064,
+   "below6": 0.916
+  },
+  "robinhood-city-m064.glb": {
+   "ymin": -0.318,
+   "footPlane": 0.147,
+   "cellsOnGround": 0.308,
+   "p5": 0.371,
+   "p10": 0.655,
+   "p25": 1.486,
+   "below1": 0.164,
+   "below6": 0.525
+  },
+  "robinhood-city-m065.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.732,
+   "cellsOnGround": 0.111,
+   "p5": 1.99,
+   "p10": 2.924,
+   "p25": 8.346,
+   "below1": 0.012,
+   "below6": 0.195
+  },
+  "robinhood-city-m066.glb": {
+   "ymin": -0.873,
+   "footPlane": 0.092,
+   "cellsOnGround": 0.805,
+   "p5": 0.092,
+   "p10": 0.184,
+   "p25": 0.527,
+   "below1": 0.391,
+   "below6": 0.988
+  },
+  "robinhood-city-m067.glb": {
+   "ymin": -0.03,
+   "footPlane": 0.233,
+   "cellsOnGround": 0.241,
+   "p5": 0.433,
+   "p10": 0.753,
+   "p25": 1.033,
+   "below1": 0.245,
+   "below6": 0.859
+  },
+  "robinhood-city-m069.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.312,
+   "cellsOnGround": 0.037,
+   "p5": 0.978,
+   "p10": 1.399,
+   "p25": 2.232,
+   "below1": 0.051,
+   "below6": 0.598
+  },
+  "robinhood-city-m070.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.485,
+   "cellsOnGround": 0.056,
+   "p5": 0.802,
+   "p10": 0.996,
+   "p25": 1.634,
+   "below1": 0.126,
+   "below6": 0.863
+  },
+  "robinhood-city-m072.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.265,
+   "cellsOnGround": 0.105,
+   "p5": 0.843,
+   "p10": 1.276,
+   "p25": 2.017,
+   "below1": 0.066,
+   "below6": 0.6
+  },
+  "robinhood-city-m074.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.278,
+   "cellsOnGround": 0.088,
+   "p5": 2.658,
+   "p10": 3.372,
+   "p25": 4.859,
+   "below1": 0.012,
+   "below6": 0.351
+  },
+  "robinhood-city-m075.glb": {
+   "ymin": -0.063,
+   "footPlane": 0.655,
+   "cellsOnGround": 0.065,
+   "p5": 0.715,
+   "p10": 0.761,
+   "p25": 1.2,
+   "below1": 0.201,
+   "below6": 0.645
+  },
+  "robinhood-city-m077.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.096,
+   "cellsOnGround": 0.24,
+   "p5": 0.8,
+   "p10": 1.334,
+   "p25": 2.238,
+   "below1": 0.059,
+   "below6": 0.443
+  },
+  "robinhood-city-m078.glb": {
+   "ymin": -0.557,
+   "footPlane": 0.002,
+   "cellsOnGround": 0.816,
+   "p5": 0.003,
+   "p10": 0.008,
+   "p25": 0.302,
+   "below1": 0.541,
+   "below6": 0.877
+  },
+  "props/01-giant-feather-sculpture.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.19,
+   "p10": 0.231,
+   "p25": 0.333,
+   "below1": 0.397,
+   "below6": 0.724
+  },
+  "props/02-frozen-arrow-volley.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.5,
+   "p5": 0.06,
+   "p10": 0.06,
+   "p25": 0.239,
+   "below1": 0.47,
+   "below6": 1.0
+  },
+  "props/03-up-chart-light-ribbons.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.142,
+   "p10": 0.296,
+   "p25": 0.327,
+   "below1": 0.631,
+   "below6": 0.991
+  },
+  "props/04-sherwood-hover-tree.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.06,
+   "p10": 0.06,
+   "p25": 0.24,
+   "below1": 0.432,
+   "below6": 0.833
+  },
+  "props/05-archery-target-rings.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.24,
+   "p10": 0.296,
+   "p25": 0.621,
+   "below1": 0.489,
+   "below6": 1.0
+  },
+  "props/06-quiver-tower.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.487,
+   "p10": 0.5,
+   "p25": 1.268,
+   "below1": 0.142,
+   "below6": 0.95
+  },
+  "props/07-leaf-boost-pad.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.314,
+   "p10": 1.226,
+   "p25": 2.19,
+   "below1": 0.075,
+   "below6": 0.896
+  },
+  "props/08-hover-longbow-arch.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.5,
+   "p5": 0.417,
+   "p10": 0.432,
+   "p25": 0.478,
+   "below1": 0.683,
+   "below6": 0.785
+  },
+  "props/09-stock-candle-pillars.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.4,
+   "p10": 0.874,
+   "p25": 1.372,
+   "below1": 0.121,
+   "below6": 0.855
+  },
+  "props/11-robinhood-feather-monument.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.562,
+   "p10": 0.582,
+   "p25": 1.688,
+   "below1": 0.208,
+   "below6": 0.919
+  },
+  "props/10-feather-drone-flock.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.333,
+   "p5": 0.183,
+   "p10": 0.719,
+   "p25": 4.021,
+   "below1": 0.149,
+   "below6": 0.256
+  }
+ },
+ "audit": {
+  "board": "robinhood",
+  "track": "hyperlane",
+  "chunks": 81,
+  "maxKB": 1599,
+  "totalMB": 46.9,
+  "totalTris": 532286,
+  "over2MB": 0,
+  "violations": 0,
+  "terrainContact": {
+   "max": 3.361,
+   "p95": 0.174,
+   "p50": 0.057,
+   "layoutMax": 0.844,
+   "layoutP95": 0.0
+  },
+  "slopeGap": {
+   "max": 1.121,
+   "p95": 0.792,
+   "note": "raw terrain variation inside 4 m cells (informational)"
+  },
+  "unfilledSlopeGap": {
+   "max": 0.404,
+   "p95": 0.134
+  },
+  "surfaceContact": {
+   "n": 8736,
+   "absP95": 0.2,
+   "absMax": 5.408,
+   "hoverP95": 0.0,
+   "hoverMax": 5.408,
+   "embedP95": 0.16,
+   "structAbsP95": 0.088,
+   "structAbsMax": 5.408,
+   "rockCells": 439,
+   "note": "struct = all non-rock/crystal cells (abs error); rocks/crystals are half-sunk by design, judged on hover only"
+  },
+  "roadIntersections": 0,
+  "bendClimbRoadHits": 0,
+  "floating": {
+   "count": 28,
+   "worst": 0.844
+  },
+  "buried": {
+   "count": 0,
+   "worst": 0
+  },
+  "pieceOverlaps": 0,
+  "landmarks": {
+   "count": 11,
+   "facingOk": 11,
+   "nearJump": 0,
+   "detail": [
+    {
+     "x": -210.55,
+     "z": 392.74,
+     "yaw": 157.1,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.778
+    },
+    {
+     "x": -123.78,
+     "z": 67.11,
+     "yaw": 32.2,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.93
+    },
+    {
+     "x": 871.99,
+     "z": 171.25,
+     "yaw": -149.6,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.336
+    },
+    {
+     "x": 408.77,
+     "z": 188.15,
+     "yaw": 58.5,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.515
+    },
+    {
+     "x": -28.77,
+     "z": 393.84,
+     "yaw": -108.2,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.817
+    },
+    {
+     "x": 710.79,
+     "z": -49.9,
+     "yaw": -64.7,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.248
+    },
+    {
+     "x": 688.73,
+     "z": 192.89,
+     "yaw": 74.4,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.405
+    },
+    {
+     "x": -102.29,
+     "z": 308.55,
+     "yaw": -23.3,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.834
+    },
+    {
+     "x": 6.07,
+     "z": 294.88,
+     "yaw": 113.8,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.673
+    },
+    {
+     "x": 643.89,
+     "z": -50.99,
+     "yaw": -63.2,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.224
+    },
+    {
+     "x": 658.74,
+     "z": 188.4,
+     "yaw": 64.4,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.416
+    }
+   ]
+  },
+  "skyline": {
+   "nearN": 60,
+   "farN": 85,
+   "nearMedian": 5.25,
+   "farMedian": 5.53,
+   "layered": true
+  },
+  "missingModels": [],
+  "props": [
+   {
+    "file": "props/01-giant-feather-sculpture.glb",
+    "footR": 3.94,
+    "declared": 3.94,
+    "scaleOk": true,
+    "yErr": 0.529,
+    "ymin": 0.0,
+    "pos": [
+     -79.91,
+     0.639,
+     30.25
+    ]
+   },
+   {
+    "file": "props/02-frozen-arrow-volley.glb",
+    "footR": 4.7,
+    "declared": 4.7,
+    "scaleOk": true,
+    "yErr": 0.0,
+    "ymin": 0.0,
+    "pos": [
+     116.83,
+     -2.05,
+     50.66
+    ]
+   },
+   {
+    "file": "props/03-up-chart-light-ribbons.glb",
+    "footR": 4.33,
+    "declared": 4.33,
+    "scaleOk": true,
+    "yErr": 0.421,
+    "ymin": 0.0,
+    "pos": [
+     215.12,
+     -1.177,
+     26.21
+    ]
+   },
+   {
+    "file": "props/04-sherwood-hover-tree.glb",
+    "footR": 3.05,
+    "declared": 3.05,
+    "scaleOk": true,
+    "yErr": 0.0,
+    "ymin": 0.0,
+    "pos": [
+     260.76,
+     -2.05,
+     61.82
+    ]
+   },
+   {
+    "file": "props/05-archery-target-rings.glb",
+    "footR": 3.63,
+    "declared": 3.63,
+    "scaleOk": true,
+    "yErr": 0.0,
+    "ymin": 0.0,
+    "pos": [
+     219.51,
+     -2.05,
+     60.94
+    ]
+   },
+   {
+    "file": "props/06-quiver-tower.glb",
+    "footR": 1.62,
+    "declared": 1.62,
+    "scaleOk": true,
+    "yErr": 0.0,
+    "ymin": 0.0,
+    "pos": [
+     145.12,
+     -2.05,
+     188.01
+    ]
+   },
+   {
+    "file": "props/07-leaf-boost-pad.glb",
+    "footR": 2.1,
+    "declared": 2.1,
+    "scaleOk": true,
+    "yErr": 0.008,
+    "ymin": 0.0,
+    "pos": [
+     1.45,
+     1.57,
+     124.55
+    ]
+   },
+   {
+    "file": "props/08-hover-longbow-arch.glb",
+    "footR": 6.26,
+    "declared": 6.26,
+    "scaleOk": true,
+    "yErr": 1.106,
+    "ymin": 0.0,
+    "pos": [
+     -32.33,
+     -1.648,
+     69.1
+    ]
+   },
+   {
+    "file": "props/09-stock-candle-pillars.glb",
+    "footR": 3.68,
+    "declared": 3.68,
+    "scaleOk": true,
+    "yErr": 0.003,
+    "ymin": 0.0,
+    "pos": [
+     -118.03,
+     -0.367,
+     31.68
+    ]
+   },
+   {
+    "file": "props/11-robinhood-feather-monument.glb",
+    "footR": 3.34,
+    "declared": 3.34,
+    "scaleOk": true,
+    "yErr": 0.0,
+    "ymin": 0.0,
+    "pos": [
+     35.44,
+     -2.05,
+     46.11
+    ]
+   },
+   {
+    "file": "props/10-feather-drone-flock.glb",
+    "footR": 12.13,
+    "declared": 12.13,
+    "scaleOk": true,
+    "yErr": 0.0,
+    "ymin": 0.0,
+    "pos": [
+     397.17,
+     -2.05,
+     61.63
+    ]
+   }
+  ],
+  "trackBarrierDecor": true,
+  "pass": true,
+  "failReasons": [],
+  "strictPass": false,
+  "strictFail": [
+   "floating 28"
+  ],
+  "unverifiedAtRuntime": [
+   "Grok Preview seating",
+   "full-lap drive-through",
+   "LOD swap",
+   "barrier mesh ownership beyond r4 decor files"
+  ],
+  "loadBudget": {
+   "chunks": 81,
+   "glbFiles": 162,
+   "totalKB": 47993,
+   "totalMB": 46.87,
+   "maxKB": 1597,
+   "totalTris": 532010,
+   "streamOrder": [
+    "district",
+    "signs",
+    "filler"
+   ],
+   "source": "merge.py (lite)"
+  },
+  "glbCount": 162,
+  "startStrip": 38
+ }
+}

@@ -1,0 +1,329 @@
+{
+ "board": "vesta",
+ "track": "vesta",
+ "chunks": 140,
+ "maxKB": 1244,
+ "totalMB": 48.62,
+ "totalTris": 456994,
+ "over2MB": 0,
+ "violations": 0,
+ "terrainContact": {
+  "max": 5.012,
+  "p95": 0.167,
+  "p50": 0.053,
+  "layoutMax": 1.138,
+  "layoutP95": 0.0
+ },
+ "slopeGap": {
+  "max": 3.167,
+  "p95": 1.026,
+  "note": "raw terrain variation inside 4 m cells (informational)"
+ },
+ "unfilledSlopeGap": {
+  "max": 1.486,
+  "p95": 0.229
+ },
+ "surfaceContact": {
+  "n": 7871,
+  "absP95": 0.308,
+  "absMax": 5.507,
+  "hoverP95": 0.018,
+  "hoverMax": 5.507,
+  "embedP95": 0.221,
+  "structAbsP95": 0.143,
+  "structAbsMax": 5.507,
+  "rockCells": 432,
+  "note": "struct = all non-rock/crystal cells (abs error); rocks/crystals are half-sunk by design, judged on hover only"
+ },
+ "roadIntersections": 0,
+ "bendClimbRoadHits": 0,
+ "floating": {
+  "count": 22,
+  "worst": 1.138
+ },
+ "buried": {
+  "count": 0,
+  "worst": 0
+ },
+ "pieceOverlaps": 0,
+ "landmarks": {
+  "count": 13,
+  "facingOk": 13,
+  "nearJump": 0,
+  "detail": [
+   {
+    "x": 286.59,
+    "z": 166.97,
+    "yaw": 83.4,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.308
+   },
+   {
+    "x": -56.05,
+    "z": 140.67,
+    "yaw": -37.6,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.844
+   },
+   {
+    "x": 156.94,
+    "z": 279.09,
+    "yaw": 5.9,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.565
+   },
+   {
+    "x": 306.0,
+    "z": -65.92,
+    "yaw": -53.0,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.127
+   },
+   {
+    "x": 177.77,
+    "z": 53.3,
+    "yaw": -125.7,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.071
+   },
+   {
+    "x": 209.84,
+    "z": 492.41,
+    "yaw": 130.8,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.484
+   },
+   {
+    "x": 366.83,
+    "z": 441.25,
+    "yaw": -168.9,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.416
+   },
+   {
+    "x": -235.54,
+    "z": 324.99,
+    "yaw": 72.0,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.752
+   },
+   {
+    "x": 485.56,
+    "z": 118.91,
+    "yaw": -122.9,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.231
+   },
+   {
+    "x": -40.81,
+    "z": 461.2,
+    "yaw": 153.1,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.668
+   },
+   {
+    "x": -128.7,
+    "z": -18.0,
+    "yaw": -6.9,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.927
+   },
+   {
+    "x": 103.64,
+    "z": -56.16,
+    "yaw": -55.6,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.034
+   },
+   {
+    "x": -26.73,
+    "z": 72.06,
+    "yaw": -108.3,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.96
+   }
+  ]
+ },
+ "skyline": {
+  "nearN": 67,
+  "farN": 72,
+  "nearMedian": 4.72,
+  "farMedian": 5.54,
+  "layered": true
+ },
+ "missingModels": [],
+ "props": [
+  {
+   "file": "props/01-corkscrew-sculpture.glb",
+   "footR": 2.4,
+   "declared": 2.4,
+   "scaleOk": true,
+   "yErr": 0.21,
+   "ymin": 0.0,
+   "pos": [
+    -46.05,
+    -0.636,
+    39.93
+   ]
+  },
+  {
+   "file": "props/02-mag-coil-ring.glb",
+   "footR": 3.62,
+   "declared": 3.62,
+   "scaleOk": true,
+   "yErr": 0.322,
+   "ymin": 0.0,
+   "pos": [
+    116.33,
+    -0.983,
+    -25.61
+   ]
+  },
+  {
+   "file": "props/03-gyroscope-core.glb",
+   "footR": 2.74,
+   "declared": 2.74,
+   "scaleOk": true,
+   "yErr": 0.27,
+   "ymin": 0.0,
+   "pos": [
+    211.27,
+    3.417,
+    28.36
+   ]
+  },
+  {
+   "file": "props/04-terraced-quarry-rig.glb",
+   "footR": 5.32,
+   "declared": 5.32,
+   "scaleOk": true,
+   "yErr": 0.029,
+   "ymin": 0.0,
+   "pos": [
+    266.1,
+    -1.36,
+    54.68
+   ]
+  },
+  {
+   "file": "props/05-spare-tube-frame.glb",
+   "footR": 3.75,
+   "declared": 3.75,
+   "scaleOk": true,
+   "yErr": 0.275,
+   "ymin": 0.0,
+   "pos": [
+    149.15,
+    -1.267,
+    50.07
+   ]
+  },
+  {
+   "file": "props/06-spiral-stair-tower.glb",
+   "footR": 2.0,
+   "declared": 2.0,
+   "scaleOk": true,
+   "yErr": 0.0,
+   "ymin": 0.0,
+   "pos": [
+    76.58,
+    -2.05,
+    60.78
+   ]
+  },
+  {
+   "file": "props/07-capacitor-bank.glb",
+   "footR": 3.24,
+   "declared": 3.24,
+   "scaleOk": true,
+   "yErr": 0.115,
+   "ymin": 0.0,
+   "pos": [
+    -44.28,
+    -1.407,
+    127.45
+   ]
+  },
+  {
+   "file": "props/08-basalt-columns.glb",
+   "footR": 3.4,
+   "declared": 3.4,
+   "scaleOk": true,
+   "yErr": 0.475,
+   "ymin": 0.0,
+   "pos": [
+    -128.42,
+    -1.155,
+    160.61
+   ]
+  },
+  {
+   "file": "props/09-tethered-asteroid.glb",
+   "footR": 4.16,
+   "declared": 4.16,
+   "scaleOk": true,
+   "yErr": 0.498,
+   "ymin": 0.0,
+   "pos": [
+    -74.65,
+    -1.548,
+    53.29
+   ]
+  },
+  {
+   "file": "props/10-twist-obelisk.glb",
+   "footR": 1.6,
+   "declared": 1.6,
+   "scaleOk": true,
+   "yErr": 0.0,
+   "ymin": 0.0,
+   "pos": [
+    75.44,
+    -0.312,
+    -26.58
+   ]
+  }
+ ],
+ "trackBarrierDecor": true,
+ "pass": true,
+ "failReasons": [],
+ "strictPass": false,
+ "strictFail": [
+  "floating 22"
+ ],
+ "unverifiedAtRuntime": [
+  "Grok Preview seating",
+  "full-lap drive-through",
+  "LOD swap",
+  "barrier mesh ownership beyond r4 decor files"
+ ],
+ "loadBudget": {
+  "chunks": 140,
+  "glbFiles": 280,
+  "totalKB": 49729,
+  "totalMB": 48.56,
+  "maxKB": 1244,
+  "totalTris": 456418,
+  "streamOrder": [
+   "district",
+   "signs",
+   "filler"
+  ],
+  "source": "merge.py (lite)"
+ },
+ "glbCount": 280,
+ "startStrip": 30
+}

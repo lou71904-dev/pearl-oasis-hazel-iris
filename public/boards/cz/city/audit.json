@@ -1,0 +1,376 @@
+{
+ "board": "cz",
+ "track": "tranquility",
+ "chunks": 61,
+ "maxKB": 1673,
+ "totalMB": 36.88,
+ "totalTris": 417682,
+ "over2MB": 0,
+ "violations": 0,
+ "terrainContact": {
+  "max": 5.753,
+  "p95": 0.11,
+  "p50": 0.059,
+  "layoutMax": 0.752,
+  "layoutP95": 0.0
+ },
+ "slopeGap": {
+  "max": 3.17,
+  "p95": 1.121,
+  "note": "raw terrain variation inside 4 m cells (informational)"
+ },
+ "unfilledSlopeGap": {
+  "max": 1.188,
+  "p95": 0.178
+ },
+ "surfaceContact": {
+  "n": 8004,
+  "absP95": 0.303,
+  "absMax": 4.535,
+  "hoverP95": 0.0,
+  "hoverMax": 4.535,
+  "embedP95": 0.245,
+  "structAbsP95": 0.174,
+  "structAbsMax": 4.535,
+  "rockCells": 295,
+  "note": "struct = all non-rock/crystal cells (abs error); rocks/crystals are half-sunk by design, judged on hover only"
+ },
+ "roadIntersections": 0,
+ "bendClimbRoadHits": 0,
+ "floating": {
+  "count": 17,
+  "worst": 0.752
+ },
+ "buried": {
+  "count": 0,
+  "worst": 0
+ },
+ "pieceOverlaps": 0,
+ "landmarks": {
+  "count": 14,
+  "facingOk": 14,
+  "nearJump": 0,
+  "detail": [
+   {
+    "x": 470.81,
+    "z": 433.86,
+    "yaw": -174.8,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.473
+   },
+   {
+    "x": -150.35,
+    "z": 115.3,
+    "yaw": 19.9,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.866
+   },
+   {
+    "x": 171.07,
+    "z": 121.03,
+    "yaw": 92.7,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.244
+   },
+   {
+    "x": 179.54,
+    "z": 327.6,
+    "yaw": -29.7,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.668
+   },
+   {
+    "x": 393.83,
+    "z": 278.55,
+    "yaw": -121.2,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.362
+   },
+   {
+    "x": 130.5,
+    "z": 454.36,
+    "yaw": 119.9,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.627
+   },
+   {
+    "x": 408.56,
+    "z": 64.72,
+    "yaw": -124.0,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.164
+   },
+   {
+    "x": 54.66,
+    "z": 114.02,
+    "yaw": -89.5,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.927
+   },
+   {
+    "x": -71.58,
+    "z": 220.01,
+    "yaw": -13.0,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.822
+   },
+   {
+    "x": 390.55,
+    "z": 48.41,
+    "yaw": -117.7,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.156
+   },
+   {
+    "x": 278.28,
+    "z": 274.51,
+    "yaw": -152.4,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.305
+   },
+   {
+    "x": 290.78,
+    "z": -54.53,
+    "yaw": -55.7,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.112
+   },
+   {
+    "x": 45.02,
+    "z": 243.43,
+    "yaw": 44.4,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.716
+   },
+   {
+    "x": 361.73,
+    "z": 187.12,
+    "yaw": -61.6,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.346
+   }
+  ]
+ },
+ "skyline": {
+  "nearN": 59,
+  "farN": 80,
+  "nearMedian": 5.66,
+  "farMedian": 5.76,
+  "layered": true
+ },
+ "missingModels": [],
+ "props": [
+  {
+   "file": "props/01-gold-diamond-lattice-tower.glb",
+   "footR": 3.38,
+   "declared": 3.38,
+   "scaleOk": true,
+   "yErr": 0.172,
+   "ymin": 0.0,
+   "pos": [
+    -60.57,
+    -0.619,
+    23.71
+   ]
+  },
+  {
+   "file": "props/02-rotating-diamond-beacon.glb",
+   "footR": 1.8,
+   "declared": 1.8,
+   "scaleOk": true,
+   "yErr": 0.065,
+   "ymin": 0.0,
+   "pos": [
+    107.13,
+    -0.541,
+    27.86
+   ]
+  },
+  {
+   "file": "props/03-gold-coin-fountain.glb",
+   "footR": 3.18,
+   "declared": 3.18,
+   "scaleOk": true,
+   "yErr": 0.0,
+   "ymin": 0.0,
+   "pos": [
+    135.25,
+    -2.05,
+    61.9
+   ]
+  },
+  {
+   "file": "props/04-black-gold-skyscrapers.glb",
+   "footR": 4.08,
+   "declared": 4.08,
+   "scaleOk": true,
+   "yErr": 0.0,
+   "ymin": 0.0,
+   "pos": [
+    180.14,
+    -2.05,
+    61.92
+   ]
+  },
+  {
+   "file": "props/05-hover-tram-gold-rails.glb",
+   "footR": 6.02,
+   "declared": 6.02,
+   "scaleOk": true,
+   "yErr": 0.076,
+   "ymin": 0.0,
+   "pos": [
+    177.61,
+    -1.245,
+    148.56
+   ]
+  },
+  {
+   "file": "props/06-neon-boost-arch.glb",
+   "footR": 4.32,
+   "declared": 4.32,
+   "scaleOk": true,
+   "yErr": 0.0,
+   "ymin": 0.0,
+   "pos": [
+    170.43,
+    -0.621,
+    204.82
+   ]
+  },
+  {
+   "file": "props/07-gold-vault-door.glb",
+   "footR": 3.55,
+   "declared": 3.55,
+   "scaleOk": true,
+   "yErr": 0.0,
+   "ymin": 0.0,
+   "pos": [
+    44.82,
+    0.979,
+    133.33
+   ]
+  },
+  {
+   "file": "props/08-diamond-crystal-pillars.glb",
+   "footR": 1.99,
+   "declared": 1.99,
+   "scaleOk": true,
+   "yErr": 0.0,
+   "ymin": 1.1922249854023903e-08,
+   "pos": [
+    29.38,
+    1.119,
+    152.88
+   ]
+  },
+  {
+   "file": "props/09-holo-ticker-pillars.glb",
+   "footR": 3.22,
+   "declared": 3.22,
+   "scaleOk": true,
+   "yErr": 0.244,
+   "ymin": 0.0,
+   "pos": [
+    4.7,
+    2.367,
+    122.29
+   ]
+  },
+  {
+   "file": "props/10-gold-drone-swarm.glb",
+   "footR": 2.21,
+   "declared": 2.21,
+   "scaleOk": true,
+   "yErr": 0.0,
+   "ymin": 0.0,
+   "pos": [
+    -65.75,
+    -1.931,
+    66.58
+   ]
+  },
+  {
+   "file": "props/11-rooftop-landing-pad.glb",
+   "footR": 4.27,
+   "declared": 4.27,
+   "scaleOk": true,
+   "yErr": 0.0,
+   "ymin": 0.0,
+   "pos": [
+    -101.54,
+    0.019,
+    56.37
+   ]
+  },
+  {
+   "file": "props/13-binance-logo-monument.glb",
+   "footR": 3.71,
+   "declared": 3.71,
+   "scaleOk": true,
+   "yErr": 0.299,
+   "ymin": 0.0,
+   "pos": [
+    106.97,
+    -1.533,
+    -32.61
+   ]
+  },
+  {
+   "file": "props/12-gold-black-checker-plaza.glb",
+   "footR": 28.47,
+   "declared": 28.47,
+   "scaleOk": true,
+   "yErr": 0.913,
+   "ymin": 0.0,
+   "pos": [
+    293.09,
+    -3.088,
+    65.81
+   ]
+  }
+ ],
+ "trackBarrierDecor": true,
+ "pass": true,
+ "failReasons": [],
+ "strictPass": false,
+ "strictFail": [
+  "floating 17"
+ ],
+ "unverifiedAtRuntime": [
+  "Grok Preview seating",
+  "full-lap drive-through",
+  "LOD swap",
+  "barrier mesh ownership beyond r4 decor files"
+ ],
+ "loadBudget": {
+  "chunks": 61,
+  "glbFiles": 122,
+  "totalKB": 37754,
+  "totalMB": 36.87,
+  "maxKB": 1673,
+  "totalTris": 417586,
+  "streamOrder": [
+   "district",
+   "signs",
+   "filler"
+  ],
+  "source": "merge.py (lite)"
+ },
+ "glbCount": 122,
+ "startStrip": 29
+}

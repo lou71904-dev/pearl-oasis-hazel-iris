@@ -1,0 +1,593 @@
+{
+ "board": "highway",
+ "chunks": [
+  {
+   "name": "highway-district1-a",
+   "file": "highway-district1-a.glb",
+   "lod1": "highway-district1-a_lod1.glb",
+   "position": [
+    -2.36,
+    1.41,
+    -180.44
+   ],
+   "tris": 12924,
+   "kb": 1027,
+   "kind": "district",
+   "district": 1,
+   "pieces": 12
+  },
+  {
+   "name": "highway-district1-b",
+   "file": "highway-district1-b.glb",
+   "lod1": "highway-district1-b_lod1.glb",
+   "position": [
+    4.06,
+    5.84,
+    -205.29
+   ],
+   "tris": 12832,
+   "kb": 1022,
+   "kind": "district",
+   "district": 1,
+   "pieces": 12
+  },
+  {
+   "name": "highway-district2-a",
+   "file": "highway-district2-a.glb",
+   "lod1": "highway-district2-a_lod1.glb",
+   "position": [
+    131.88,
+    7.95,
+    -186.86
+   ],
+   "tris": 13144,
+   "kb": 1046,
+   "kind": "district",
+   "district": 2,
+   "pieces": 12
+  },
+  {
+   "name": "highway-district2-b",
+   "file": "highway-district2-b.glb",
+   "lod1": "highway-district2-b_lod1.glb",
+   "position": [
+    131.63,
+    8.31,
+    -190.69
+   ],
+   "tris": 13048,
+   "kb": 1035,
+   "kind": "district",
+   "district": 2,
+   "pieces": 12
+  },
+  {
+   "name": "highway-district3-a",
+   "file": "highway-district3-a.glb",
+   "lod1": "highway-district3-a_lod1.glb",
+   "position": [
+    -130.41,
+    3.31,
+    -151.11
+   ],
+   "tris": 13648,
+   "kb": 1073,
+   "kind": "district",
+   "district": 3,
+   "pieces": 12
+  },
+  {
+   "name": "highway-district3-b",
+   "file": "highway-district3-b.glb",
+   "lod1": "highway-district3-b_lod1.glb",
+   "position": [
+    -135.47,
+    4.12,
+    -155.63
+   ],
+   "tris": 12616,
+   "kb": 1003,
+   "kind": "district",
+   "district": 3,
+   "pieces": 12
+  },
+  {
+   "name": "highway-district4-a",
+   "file": "highway-district4-a.glb",
+   "lod1": "highway-district4-a_lod1.glb",
+   "position": [
+    176.8,
+    -2.36,
+    35.14
+   ],
+   "tris": 13816,
+   "kb": 1086,
+   "kind": "district",
+   "district": 4,
+   "pieces": 13
+  },
+  {
+   "name": "highway-district4-b",
+   "file": "highway-district4-b.glb",
+   "lod1": "highway-district4-b_lod1.glb",
+   "position": [
+    184.85,
+    -1.79,
+    25.49
+   ],
+   "tris": 12840,
+   "kb": 1021,
+   "kind": "district",
+   "district": 4,
+   "pieces": 12
+  },
+  {
+   "name": "highway-signs",
+   "file": "highway-signs.glb",
+   "lod1": "highway-signs_lod1.glb",
+   "position": [
+    10.23,
+    0.02,
+    -73.2
+   ],
+   "tris": 2920,
+   "kb": 234,
+   "kind": "signs",
+   "pieces": 10
+  },
+  {
+   "name": "highway-filler--3_-1",
+   "file": "highway-filler--3_-1.glb",
+   "lod1": "highway-filler--3_-1_lod1.glb",
+   "position": [
+    -222.55,
+    1.21,
+    -55.27
+   ],
+   "tris": 386,
+   "kb": 132,
+   "kind": "filler",
+   "pieces": 8
+  },
+  {
+   "name": "highway-filler--2_-3",
+   "file": "highway-filler--2_-3.glb",
+   "lod1": "highway-filler--2_-3_lod1.glb",
+   "position": [
+    -140.72,
+    4.72,
+    -237.2
+   ],
+   "tris": 578,
+   "kb": 85,
+   "kind": "filler",
+   "pieces": 12
+  },
+  {
+   "name": "highway-filler--2_-2",
+   "file": "highway-filler--2_-2.glb",
+   "lod1": "highway-filler--2_-2_lod1.glb",
+   "position": [
+    -151.76,
+    3.52,
+    -151.58
+   ],
+   "tris": 2444,
+   "kb": 289,
+   "kind": "filler",
+   "pieces": 40
+  },
+  {
+   "name": "highway-filler--2_-1",
+   "file": "highway-filler--2_-1.glb",
+   "lod1": "highway-filler--2_-1_lod1.glb",
+   "position": [
+    -133.67,
+    1.01,
+    -46.12
+   ],
+   "tris": 9104,
+   "kb": 746,
+   "kind": "filler",
+   "pieces": 100
+  },
+  {
+   "name": "highway-filler--2_0",
+   "file": "highway-filler--2_0.glb",
+   "lod1": "highway-filler--2_0_lod1.glb",
+   "position": [
+    -146.8,
+    -0.24,
+    36.96
+   ],
+   "tris": 3296,
+   "kb": 378,
+   "kind": "filler",
+   "pieces": 60
+  },
+  {
+   "name": "highway-filler--2_1",
+   "file": "highway-filler--2_1.glb",
+   "lod1": "highway-filler--2_1_lod1.glb",
+   "position": [
+    -121.26,
+    -0.81,
+    115.1
+   ],
+   "tris": 196,
+   "kb": 79,
+   "kind": "filler",
+   "pieces": 4
+  },
+  {
+   "name": "highway-filler--1_-3",
+   "file": "highway-filler--1_-3.glb",
+   "lod1": "highway-filler--1_-3_lod1.glb",
+   "position": [
+    -52.67,
+    4.82,
+    -262.59
+   ],
+   "tris": 1164,
+   "kb": 201,
+   "kind": "filler",
+   "pieces": 25
+  },
+  {
+   "name": "highway-filler--1_-2",
+   "file": "highway-filler--1_-2.glb",
+   "lod1": "highway-filler--1_-2_lod1.glb",
+   "position": [
+    -60.65,
+    4.74,
+    -167.66
+   ],
+   "tris": 6168,
+   "kb": 536,
+   "kind": "filler",
+   "pieces": 49
+  },
+  {
+   "name": "highway-filler--1_-1",
+   "file": "highway-filler--1_-1.glb",
+   "lod1": "highway-filler--1_-1_lod1.glb",
+   "position": [
+    -51.71,
+    1.12,
+    -58.96
+   ],
+   "tris": 5512,
+   "kb": 482,
+   "kind": "filler",
+   "pieces": 43
+  },
+  {
+   "name": "highway-filler--1_0",
+   "file": "highway-filler--1_0.glb",
+   "lod1": "highway-filler--1_0_lod1.glb",
+   "position": [
+    -78.65,
+    -0.8,
+    38.79
+   ],
+   "tris": 5978,
+   "kb": 524,
+   "kind": "filler",
+   "pieces": 67
+  },
+  {
+   "name": "highway-filler--1_1",
+   "file": "highway-filler--1_1.glb",
+   "lod1": "highway-filler--1_1_lod1.glb",
+   "position": [
+    -55.39,
+    -1.22,
+    123.85
+   ],
+   "tris": 922,
+   "kb": 137,
+   "kind": "filler",
+   "pieces": 18
+  },
+  {
+   "name": "highway-filler-0_-3",
+   "file": "highway-filler-0_-3.glb",
+   "lod1": "highway-filler-0_-3_lod1.glb",
+   "position": [
+    58.81,
+    5.44,
+    -256.14
+   ],
+   "tris": 1214,
+   "kb": 174,
+   "kind": "filler",
+   "pieces": 28
+  },
+  {
+   "name": "highway-filler-0_-2",
+   "file": "highway-filler-0_-2.glb",
+   "lod1": "highway-filler-0_-2_lod1.glb",
+   "position": [
+    53.97,
+    4.65,
+    -167.0
+   ],
+   "tris": 6072,
+   "kb": 519,
+   "kind": "filler",
+   "pieces": 51
+  },
+  {
+   "name": "highway-filler-0_-1",
+   "file": "highway-filler-0_-1.glb",
+   "lod1": "highway-filler-0_-1_lod1.glb",
+   "position": [
+    54.35,
+    1.41,
+    -68.36
+   ],
+   "tris": 4840,
+   "kb": 441,
+   "kind": "filler",
+   "pieces": 36
+  },
+  {
+   "name": "highway-filler-0_0",
+   "file": "highway-filler-0_0.glb",
+   "lod1": "highway-filler-0_0_lod1.glb",
+   "position": [
+    48.65,
+    -2.29,
+    98.42
+   ],
+   "tris": 838,
+   "kb": 169,
+   "kind": "filler",
+   "pieces": 17
+  },
+  {
+   "name": "highway-filler-0_1",
+   "file": "highway-filler-0_1.glb",
+   "lod1": "highway-filler-0_1_lod1.glb",
+   "position": [
+    55.92,
+    -2.72,
+    125.02
+   ],
+   "tris": 742,
+   "kb": 121,
+   "kind": "filler",
+   "pieces": 19
+  },
+  {
+   "name": "highway-filler-1_-3",
+   "file": "highway-filler-1_-3.glb",
+   "lod1": "highway-filler-1_-3_lod1.glb",
+   "position": [
+    149.13,
+    7.9,
+    -243.04
+   ],
+   "tris": 602,
+   "kb": 146,
+   "kind": "filler",
+   "pieces": 14
+  },
+  {
+   "name": "highway-filler-1_-2",
+   "file": "highway-filler-1_-2.glb",
+   "lod1": "highway-filler-1_-2_lod1.glb",
+   "position": [
+    162.64,
+    6.44,
+    -141.33
+   ],
+   "tris": 6626,
+   "kb": 571,
+   "kind": "filler",
+   "pieces": 67
+  },
+  {
+   "name": "highway-filler-1_-1",
+   "file": "highway-filler-1_-1.glb",
+   "lod1": "highway-filler-1_-1_lod1.glb",
+   "position": [
+    173.93,
+    0.46,
+    -60.34
+   ],
+   "tris": 9936,
+   "kb": 777,
+   "kind": "filler",
+   "pieces": 80
+  },
+  {
+   "name": "highway-filler-1_0",
+   "file": "highway-filler-1_0.glb",
+   "lod1": "highway-filler-1_0_lod1.glb",
+   "position": [
+    158.18,
+    -3.19,
+    42.75
+   ],
+   "tris": 3880,
+   "kb": 399,
+   "kind": "filler",
+   "pieces": 47
+  },
+  {
+   "name": "highway-filler-1_1",
+   "file": "highway-filler-1_1.glb",
+   "lod1": "highway-filler-1_1_lod1.glb",
+   "position": [
+    146.48,
+    -3.0,
+    124.04
+   ],
+   "tris": 400,
+   "kb": 111,
+   "kind": "filler",
+   "pieces": 12
+  },
+  {
+   "name": "highway-filler-2_-2",
+   "file": "highway-filler-2_-2.glb",
+   "lod1": "highway-filler-2_-2_lod1.glb",
+   "position": [
+    244.62,
+    6.28,
+    -156.95
+   ],
+   "tris": 1444,
+   "kb": 218,
+   "kind": "filler",
+   "pieces": 33
+  },
+  {
+   "name": "highway-filler-2_-1",
+   "file": "highway-filler-2_-1.glb",
+   "lod1": "highway-filler-2_-1_lod1.glb",
+   "position": [
+    259.19,
+    0.4,
+    -61.66
+   ],
+   "tris": 2114,
+   "kb": 275,
+   "kind": "filler",
+   "pieces": 48
+  },
+  {
+   "name": "highway-filler-2_0",
+   "file": "highway-filler-2_0.glb",
+   "lod1": "highway-filler-2_0_lod1.glb",
+   "position": [
+    248.17,
+    -1.32,
+    41.92
+   ],
+   "tris": 1198,
+   "kb": 191,
+   "kind": "filler",
+   "pieces": 26
+  }
+ ],
+ "pieceManifest": {
+  "district1": [
+   "overpass#0",
+   "neontower#2",
+   "neonstack#4",
+   "datapylon#6",
+   "hypergate#8",
+   "megabill#10",
+   "billboardarch#12",
+   "flyover#14",
+   "hazardstack#16",
+   "overpass#18",
+   "neontower#20",
+   "neonstack#22",
+   "megabill#1",
+   "billboardarch#3",
+   "flyover#5",
+   "hazardstack#7",
+   "overpass#9",
+   "neontower#11",
+   "neonstack#13",
+   "datapylon#15",
+   "hypergate#17",
+   "megabill#19",
+   "billboardarch#21",
+   "flyover#23"
+  ],
+  "skybridges": [
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5
+  ],
+  "district2": [
+   "overpass#1000",
+   "neontower#1002",
+   "neonstack#1004",
+   "datapylon#1006",
+   "hypergate#1008",
+   "megabill#1010",
+   "billboardarch#1012",
+   "flyover#1014",
+   "hazardstack#1016",
+   "overpass#1018",
+   "neontower#1020",
+   "neonstack#1022",
+   "megabill#1001",
+   "billboardarch#1003",
+   "flyover#1005",
+   "hazardstack#1007",
+   "overpass#1009",
+   "neontower#1011",
+   "neonstack#1013",
+   "datapylon#1015",
+   "hypergate#1017",
+   "megabill#1019",
+   "billboardarch#1021",
+   "flyover#1023"
+  ],
+  "district3": [
+   "overpass#2000",
+   "neontower#2002",
+   "neonstack#2004",
+   "datapylon#2006",
+   "hypergate#2008",
+   "megabill#2010",
+   "billboardarch#2012",
+   "flyover#2014",
+   "hazardstack#2016",
+   "overpass#2018",
+   "neontower#2020",
+   "neonstack#2022",
+   "megabill#2001",
+   "billboardarch#2003",
+   "flyover#2005",
+   "hazardstack#2007",
+   "overpass#2009",
+   "neontower#2011",
+   "neonstack#2013",
+   "datapylon#2015",
+   "hypergate#2017",
+   "megabill#2019",
+   "billboardarch#2021",
+   "flyover#2023"
+  ],
+  "district4": [
+   "overpass#3000",
+   "neontower#3002",
+   "neonstack#3004",
+   "datapylon#3006",
+   "hypergate#3008",
+   "megabill#3010",
+   "billboardarch#3012",
+   "flyover#3014",
+   "hazardstack#3016",
+   "overpass#3018",
+   "neontower#3020",
+   "neonstack#3022",
+   "billboard#9003",
+   "megabill#3001",
+   "billboardarch#3003",
+   "flyover#3005",
+   "hazardstack#3007",
+   "overpass#3009",
+   "neontower#3011",
+   "neonstack#3013",
+   "datapylon#3015",
+   "hypergate#3017",
+   "megabill#3019",
+   "billboardarch#3021",
+   "flyover#3023"
+  ],
+  "signs": 10
+ }
+}

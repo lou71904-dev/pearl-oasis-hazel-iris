@@ -1,0 +1,124 @@
+{
+  "desktop": {
+    "menuButtons": [
+      "Grand Prix",
+      "Time Trial",
+      "Coin Hunt",
+      "Dogelon",
+      "Elon",
+      "Saylor",
+      "Vitalik",
+      "Jelly",
+      "Crab",
+      "Moth",
+      "Cactus",
+      "Start cup",
+      "How to play",
+      "Leaderboard",
+      "Multiplayer",
+      "Items on",
+      "Asteroids on",
+      "3 laps",
+      "AI normal",
+      "Sound on"
+    ],
+    "optionsAfter": [
+      "Items off",
+      "Asteroids off",
+      "5 laps",
+      "AI hard"
+    ],
+    "steer": {
+      "x0": -0.2794786787783256,
+      "xA": -0.7262860825695435,
+      "xD": -0.47698663525879953,
+      "aLeft": true,
+      "dRight": true
+    },
+    "gp": {
+      "mode": "race",
+      "speed": 8074.838709677429,
+      "place": {
+        "id": "you",
+        "name": "Dogelon",
+        "x": -0.4769240142910576,
+        "z": 9188.38709677418,
+        "coins": 2,
+        "burst": "",
+        "boostT": 0,
+        "hyperT": 0,
+        "spinout": 0,
+        "magnetT": 0,
+        "magnetId": null,
+        "isPlayer": true,
+        "speed": 8010.967741935493,
+        "item": null
+      },
+      "pack": [
+        {
+          "id": "you",
+          "coins": 2,
+          "item": null,
+          "speed": 8011
+        },
+        {
+          "id": "elon",
+          "coins": 0,
+          "item": null,
+          "speed": 11880
+        },
+        {
+          "id": "saylor",
+          "coins": 4,
+          "item": null,
+          "speed": 12360
+        },
+        {
+          "id": "vitalik",
+          "coins": 0,
+          "item": null,
+          "speed": 11880
+        },
+        {
+          "id": "jelly",
+          "coins": 0,
+          "item": null,
+          "speed": 11880
+        },
+        {
+          "id": "crab",
+          "coins": 0,
+          "item": null,
+          "speed": 11880
+        },
+        {
+          "id": "moth",
+          "coins": 0,
+          "item": null,
+          "speed": 11880
+        },
+        {
+          "id": "cactus",
+          "coins": 59,
+          "item": null,
+          "speed": 13320
+        }
+      ]
+    },
+    "trial": {
+      "mode": "race",
+      "speed": 12366
+    },
+    "coins": {
+      "you": 14,
+      "aiMax": 123,
+      "speed": 7539
+    }
+  },
+  "mobile": {
+    "titleTap": "ok",
+    "itemBox": 1,
+    "steerLayer": 1
+  },
+  "errors": []
+}

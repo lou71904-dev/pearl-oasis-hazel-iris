@@ -1,0 +1,200 @@
+{
+ "board": "cz",
+ "track": "tranquility",
+ "units": "m",
+ "up": "+Y",
+ "coords": "same as track.json points [x,y,z]; y = track centreline height at that t",
+ "propForward": "+Z (rotate yaw so +Z faces the road)",
+ "props": [
+  {
+   "file": "props/01-gold-diamond-lattice-tower.glb",
+   "t": 0.9246,
+   "side": "right",
+   "position": [
+    -60.57,
+    -0.619,
+    23.71
+   ],
+   "rotationYDeg": -174.2,
+   "scale": 1,
+   "footprintRadiusM": 3.38,
+   "zone": "approach (outside start clear zone)"
+  },
+  {
+   "file": "props/02-rotating-diamond-beacon.glb",
+   "t": 0.122,
+   "side": "right",
+   "position": [
+    107.13,
+    -0.541,
+    27.86
+   ],
+   "rotationYDeg": 146.9,
+   "scale": 1,
+   "footprintRadiusM": 1.8,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/03-gold-coin-fountain.glb",
+   "t": 0.206,
+   "side": "left",
+   "position": [
+    135.25,
+    -2.05,
+    61.9
+   ],
+   "rotationYDeg": -69.5,
+   "scale": 1,
+   "footprintRadiusM": 3.18,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/04-black-gold-skyscrapers.glb",
+   "t": 0.29,
+   "side": "left",
+   "position": [
+    180.14,
+    -2.05,
+    61.92
+   ],
+   "rotationYDeg": -4.7,
+   "scale": 1,
+   "footprintRadiusM": 4.08,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/05-hover-tram-gold-rails.glb",
+   "t": 0.374,
+   "side": "right",
+   "position": [
+    177.61,
+    -1.245,
+    148.56
+   ],
+   "rotationYDeg": 89.9,
+   "scale": 1,
+   "footprintRadiusM": 6.02,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/06-neon-boost-arch.glb",
+   "t": 0.458,
+   "side": "left",
+   "position": [
+    170.43,
+    -0.621,
+    204.82
+   ],
+   "rotationYDeg": -180,
+   "scale": 1,
+   "footprintRadiusM": 4.32,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/07-gold-vault-door.glb",
+   "t": 0.542,
+   "side": "right",
+   "position": [
+    44.82,
+    2.5719690735512613,
+    133.33
+   ],
+   "rotationYDeg": 0,
+   "scale": 1,
+   "footprintRadiusM": 3.55,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/08-diamond-crystal-pillars.glb",
+   "t": 0.626,
+   "side": "right",
+   "position": [
+    29.38,
+    0.6256659501175326,
+    152.88
+   ],
+   "rotationYDeg": -67.8,
+   "scale": 1,
+   "footprintRadiusM": 1.99,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/09-holo-ticker-pillars.glb",
+   "t": 0.71,
+   "side": "left",
+   "position": [
+    6.624695998239117,
+    4.22475435003353,
+    125.3678323207696
+   ],
+   "rotationYDeg": 141.6,
+   "scale": 1,
+   "footprintRadiusM": 3.22,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/10-gold-drone-swarm.glb",
+   "t": 0.794,
+   "side": "right",
+   "position": [
+    -65.75,
+    -1.931,
+    66.58
+   ],
+   "rotationYDeg": -4.7,
+   "scale": 1,
+   "footprintRadiusM": 2.21,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/11-rooftop-landing-pad.glb",
+   "t": 0.878,
+   "side": "left",
+   "position": [
+    -101.54,
+    0.019,
+    56.37
+   ],
+   "rotationYDeg": 88.7,
+   "scale": 1,
+   "footprintRadiusM": 4.27,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/13-binance-logo-monument.glb",
+   "t": 0.0812,
+   "side": "left",
+   "position": [
+    106.97,
+    -1.533,
+    -32.61
+   ],
+   "rotationYDeg": 0,
+   "scale": 1,
+   "footprintRadiusM": 3.71,
+   "zone": "monument (outside start clear zone)"
+  },
+  {
+   "file": "props/12-gold-black-checker-plaza.glb",
+   "t": null,
+   "side": "skyline",
+   "position": [
+    293.09,
+    -2.2638466427743946,
+    65.81
+   ],
+   "rotationYDeg": -90,
+   "scale": 3,
+   "footprintRadiusM": 28.47,
+   "zone": "skyline backdrop"
+  }
+ ],
+ "rules": {
+  "roadClearance": "footprint edge >= road half-width + 5 m off-road band + 4 m margin from every road sample (main loop, branches, overpasses)",
+  "startFinishClearZoneM": 40,
+  "jumpWindows": "no props beside jump/gap/kicker take-off or landing",
+  "archClearanceMinM": 8,
+  "ground": "y = road/band height at the nearest road point (props sit on the ground beside the road)",
+  "validated": "tools/validate_placements.py -> 0 violations"
+ }
+}

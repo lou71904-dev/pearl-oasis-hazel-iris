@@ -1,0 +1,305 @@
+{
+ "board": "elon",
+ "track": "station",
+ "chunks": 83,
+ "maxKB": 1046,
+ "totalMB": 26.24,
+ "totalTris": 233874,
+ "over2MB": 0,
+ "violations": 2,
+ "terrainContact": {
+  "max": 5.025,
+  "p95": 0.209,
+  "p50": 0.05,
+  "layoutMax": 0.869,
+  "layoutP95": 0.0
+ },
+ "slopeGap": {
+  "max": 35.923,
+  "p95": 0.947,
+  "note": "raw terrain variation inside 4 m cells (informational)"
+ },
+ "unfilledSlopeGap": {
+  "max": 0.416,
+  "p95": 0.1
+ },
+ "surfaceContact": {
+  "n": 3353,
+  "absP95": 0.213,
+  "absMax": 5.154,
+  "hoverP95": 0.012,
+  "hoverMax": 5.154,
+  "embedP95": 0.078,
+  "structAbsP95": 0.08,
+  "structAbsMax": 5.154,
+  "rockCells": 115,
+  "note": "struct = all non-rock/crystal cells (abs error); rocks/crystals are half-sunk by design, judged on hover only"
+ },
+ "roadIntersections": 0,
+ "bendClimbRoadHits": 0,
+ "floating": {
+  "count": 15,
+  "worst": 0.869
+ },
+ "buried": {
+  "count": 0,
+  "worst": 0
+ },
+ "pieceOverlaps": 0,
+ "landmarks": {
+  "count": 6,
+  "facingOk": 6,
+  "nearJump": 0,
+  "detail": [
+   {
+    "x": -275.05,
+    "z": -224.33,
+    "yaw": 13.6,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.688
+   },
+   {
+    "x": -283.39,
+    "z": -29.88,
+    "yaw": 84.0,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.619
+   },
+   {
+    "x": 41.75,
+    "z": -192.75,
+    "yaw": -122.8,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.83
+   },
+   {
+    "x": 166.04,
+    "z": 31.35,
+    "yaw": -149.7,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.959
+   },
+   {
+    "x": -207.27,
+    "z": -90.2,
+    "yaw": 10.9,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.631
+   },
+   {
+    "x": 63.95,
+    "z": -165.3,
+    "yaw": -170.7,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.868
+   }
+  ]
+ },
+ "skyline": {
+  "nearN": 47,
+  "farN": 53,
+  "nearMedian": 3.84,
+  "farMedian": 3.13,
+  "layered": false
+ },
+ "missingModels": [],
+ "props": [
+  {
+   "file": "props/01-starship-orbital-dock.glb",
+   "footR": 4.25,
+   "declared": 4.25,
+   "scaleOk": true,
+   "yErr": 0.6,
+   "ymin": 0.0,
+   "pos": [
+    -120.06,
+    7.515,
+    48.02
+   ]
+  },
+  {
+   "file": "props/02-falcon-booster-legs.glb",
+   "footR": 3.24,
+   "declared": 3.24,
+   "scaleOk": true,
+   "yErr": 0.317,
+   "ymin": 0.0,
+   "pos": [
+    126.94,
+    0.912,
+    37.55
+   ]
+  },
+  {
+   "file": "props/03-starlink-train.glb",
+   "footR": 3.7,
+   "declared": 3.7,
+   "scaleOk": true,
+   "yErr": 0.003,
+   "ymin": 0.0,
+   "pos": [
+    164.51,
+    -0.353,
+    49.48
+   ]
+  },
+  {
+   "file": "props/04-dragon-capsule.glb",
+   "footR": 1.98,
+   "declared": 1.98,
+   "scaleOk": true,
+   "yErr": 0.141,
+   "ymin": 0.0,
+   "pos": [
+    115.7,
+    1.204,
+    82.79
+   ]
+  },
+  {
+   "file": "props/05-mechazilla-tower.glb",
+   "footR": 7.36,
+   "declared": 7.36,
+   "scaleOk": true,
+   "yErr": 0.162,
+   "ymin": 0.0,
+   "pos": [
+    39.69,
+    2.685,
+    162.04
+   ]
+  },
+  {
+   "file": "props/06-raptor-cluster.glb",
+   "footR": 4.11,
+   "declared": 4.11,
+   "scaleOk": true,
+   "yErr": 0.0,
+   "ymin": 0.0,
+   "pos": [
+    20.74,
+    3.174,
+    169.14
+   ]
+  },
+  {
+   "file": "props/07-wedge-hover-rover.glb",
+   "footR": 2.56,
+   "declared": 2.56,
+   "scaleOk": true,
+   "yErr": 0.003,
+   "ymin": 3.3084646133829665e-14,
+   "pos": [
+    -29.91,
+    3.796,
+    168.83
+   ]
+  },
+  {
+   "file": "props/08-solar-panel-wings.glb",
+   "footR": 4.46,
+   "declared": 4.46,
+   "scaleOk": true,
+   "yErr": 0.001,
+   "ymin": 0.0,
+   "pos": [
+    -48.32,
+    4.191,
+    150.96
+   ]
+  },
+  {
+   "file": "props/09-docking-port-arch.glb",
+   "footR": 5.05,
+   "declared": 5.05,
+   "scaleOk": true,
+   "yErr": 0.004,
+   "ymin": 2.4335933129782106e-09,
+   "pos": [
+    -105.89,
+    5.755,
+    94.81
+   ]
+  },
+  {
+   "file": "props/10-orbital-roadster.glb",
+   "footR": 3.04,
+   "declared": 3.04,
+   "scaleOk": true,
+   "yErr": 0.385,
+   "ymin": 0.0,
+   "pos": [
+    -111.11,
+    7.538,
+    65.0
+   ]
+  },
+  {
+   "file": "props/12-elon-x-monument.glb",
+   "footR": 3.34,
+   "declared": 3.34,
+   "scaleOk": true,
+   "yErr": 0.051,
+   "ymin": 0.0,
+   "pos": [
+    28.22,
+    14.582,
+    2.28
+   ]
+  },
+  {
+   "file": "props/11-fuel-depot-sphere.glb",
+   "footR": 11.29,
+   "declared": 11.29,
+   "scaleOk": true,
+   "yErr": 0.003,
+   "ymin": -1.5817099892345698e-07,
+   "pos": [
+    149.96,
+    0.054,
+    70.38
+   ]
+  }
+ ],
+ "trackBarrierDecor": true,
+ "residuals": [
+  "seating residuals 1"
+ ],
+ "pass": false,
+ "failReasons": [
+  "skyline not layered"
+ ],
+ "strictPass": false,
+ "strictFail": [
+  "floating 15",
+  "skyline"
+ ],
+ "unverifiedAtRuntime": [
+  "Grok Preview seating",
+  "full-lap drive-through",
+  "LOD swap",
+  "barrier mesh ownership beyond r4 decor files"
+ ],
+ "loadBudget": {
+  "chunks": 83,
+  "glbFiles": 166,
+  "totalKB": 26823,
+  "totalMB": 26.19,
+  "maxKB": 1044,
+  "totalTris": 233502,
+  "streamOrder": [
+   "district",
+   "signs",
+   "filler"
+  ],
+  "source": "merge.py (lite)"
+ },
+ "glbCount": 166,
+ "startStrip": 12
+}

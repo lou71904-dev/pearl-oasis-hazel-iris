@@ -1,0 +1,352 @@
+{
+ "board": "kraken",
+ "track": "horizon",
+ "chunks": 123,
+ "maxKB": 1446,
+ "totalMB": 49.22,
+ "totalTris": 494696,
+ "over2MB": 0,
+ "violations": 0,
+ "terrainContact": {
+  "max": 6.231,
+  "p95": 0.113,
+  "p50": 0.051,
+  "layoutMax": 1.097,
+  "layoutP95": 0.0
+ },
+ "slopeGap": {
+  "max": 8.228,
+  "p95": 0.87,
+  "note": "raw terrain variation inside 4 m cells (informational)"
+ },
+ "unfilledSlopeGap": {
+  "max": 1.386,
+  "p95": 0.182
+ },
+ "surfaceContact": {
+  "n": 8446,
+  "absP95": 0.143,
+  "absMax": 5.416,
+  "hoverP95": 0.0,
+  "hoverMax": 5.416,
+  "embedP95": 0.097,
+  "structAbsP95": 0.078,
+  "structAbsMax": 5.416,
+  "rockCells": 306,
+  "note": "struct = all non-rock/crystal cells (abs error); rocks/crystals are half-sunk by design, judged on hover only"
+ },
+ "roadIntersections": 0,
+ "bendClimbRoadHits": 0,
+ "floating": {
+  "count": 29,
+  "worst": 1.097
+ },
+ "buried": {
+  "count": 0,
+  "worst": 0
+ },
+ "pieceOverlaps": 0,
+ "landmarks": {
+  "count": 11,
+  "facingOk": 11,
+  "nearJump": 0,
+  "detail": [
+   {
+    "x": -167.26,
+    "z": 494.21,
+    "yaw": 147.8,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.811
+   },
+   {
+    "x": 138.13,
+    "z": 4.26,
+    "yaw": 152.9,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.293
+   },
+   {
+    "x": -142.5,
+    "z": 84.02,
+    "yaw": 63.8,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.448
+   },
+   {
+    "x": -189.41,
+    "z": -232.62,
+    "yaw": -11.9,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.083
+   },
+   {
+    "x": -11.24,
+    "z": 13.74,
+    "yaw": 93.4,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.635
+   },
+   {
+    "x": 75.53,
+    "z": -95.37,
+    "yaw": -85.4,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.562
+   },
+   {
+    "x": -32.04,
+    "z": -37.53,
+    "yaw": -69.5,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.519
+   },
+   {
+    "x": 12.86,
+    "z": 209.08,
+    "yaw": 131.7,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.387
+   },
+   {
+    "x": 66.66,
+    "z": 78.02,
+    "yaw": -177.9,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.612
+   },
+   {
+    "x": 217.42,
+    "z": 65.24,
+    "yaw": -166.2,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.306
+   },
+   {
+    "x": 140.46,
+    "z": -50.65,
+    "yaw": 174.6,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.263
+   }
+  ]
+ },
+ "skyline": {
+  "nearN": 54,
+  "farN": 81,
+  "nearMedian": 5.05,
+  "farMedian": 5.72,
+  "layered": true
+ },
+ "missingModels": [],
+ "props": [
+  {
+   "file": "props/01-giant-tentacles.glb",
+   "footR": 2.65,
+   "declared": 2.65,
+   "scaleOk": true,
+   "yErr": 0.001,
+   "ymin": 2.5712587614634685e-08,
+   "pos": [
+    -81.09,
+    -7.114,
+    1.96
+   ]
+  },
+  {
+   "file": "props/02-kraken-eye-orb.glb",
+   "footR": 1.35,
+   "declared": 1.35,
+   "scaleOk": true,
+   "yErr": 0.003,
+   "ymin": 1.4305115314527939e-08,
+   "pos": [
+    83.43,
+    -12.337,
+    45.98
+   ]
+  },
+  {
+   "file": "props/03-sunken-ship-hull.glb",
+   "footR": 4.55,
+   "declared": 4.55,
+   "scaleOk": true,
+   "yErr": 0.6,
+   "ymin": 0.0,
+   "pos": [
+    161.52,
+    -0.006,
+    112.78
+   ]
+  },
+  {
+   "file": "props/04-jellyfish-lantern.glb",
+   "footR": 1.1,
+   "declared": 1.1,
+   "scaleOk": true,
+   "yErr": 0.0,
+   "ymin": 0.0,
+   "pos": [
+    77.77,
+    -0.104,
+    163.68
+   ]
+  },
+  {
+   "file": "props/05-coral-spires.glb",
+   "footR": 3.18,
+   "declared": 3.18,
+   "scaleOk": true,
+   "yErr": 0.004,
+   "ymin": 1.2464388632338341e-08,
+   "pos": [
+    13.85,
+    -2.316,
+    184.6
+   ]
+  },
+  {
+   "file": "props/06-suction-cup-arch.glb",
+   "footR": 6.24,
+   "declared": 6.24,
+   "scaleOk": true,
+   "yErr": 0.003,
+   "ymin": -1.1629136764668146e-08,
+   "pos": [
+    -108.51,
+    -3.461,
+    142.89
+   ]
+  },
+  {
+   "file": "props/07-anchor-chain-debris.glb",
+   "footR": 4.32,
+   "declared": 4.32,
+   "scaleOk": true,
+   "yErr": 0.562,
+   "ymin": 2.5144513748909247e-08,
+   "pos": [
+    -116.79,
+    -3.461,
+    101.84
+   ]
+  },
+  {
+   "file": "props/09-treasure-chest.glb",
+   "footR": 1.53,
+   "declared": 1.53,
+   "scaleOk": true,
+   "yErr": 0.002,
+   "ymin": 0.0,
+   "pos": [
+    -7.28,
+    -13.316,
+    34.14
+   ]
+  },
+  {
+   "file": "props/10-sea-mine.glb",
+   "footR": 1.48,
+   "declared": 1.48,
+   "scaleOk": true,
+   "yErr": 0.003,
+   "ymin": 0.0,
+   "pos": [
+    -2.81,
+    -1.648,
+    123.26
+   ]
+  },
+  {
+   "file": "props/11-bubble-stream.glb",
+   "footR": 1.2,
+   "declared": 1.2,
+   "scaleOk": true,
+   "yErr": 0.001,
+   "ymin": 0.0,
+   "pos": [
+    -85.63,
+    -6.268,
+    22.33
+   ]
+  },
+  {
+   "file": "props/13-kraken-logo-monument.glb",
+   "footR": 3.34,
+   "declared": 3.34,
+   "scaleOk": true,
+   "yErr": 0.456,
+   "ymin": 0.0,
+   "pos": [
+    79.67,
+    -11.562,
+    38.57
+   ]
+  },
+  {
+   "file": "props/08-ink-cloud-nebula.glb",
+   "footR": 22.76,
+   "declared": 22.76,
+   "scaleOk": true,
+   "yErr": 0.391,
+   "ymin": 0.0,
+   "pos": [
+    191.98,
+    0.0,
+    96.12
+   ]
+  },
+  {
+   "file": "props/12-tentacle-horizon-ring.glb",
+   "footR": 13.05,
+   "declared": 13.05,
+   "scaleOk": true,
+   "yErr": 0.002,
+   "ymin": 0.0,
+   "pos": [
+    -165.62,
+    0.47,
+    230.29
+   ]
+  }
+ ],
+ "trackBarrierDecor": true,
+ "pass": true,
+ "failReasons": [],
+ "strictPass": false,
+ "strictFail": [
+  "floating 29"
+ ],
+ "unverifiedAtRuntime": [
+  "Grok Preview seating",
+  "full-lap drive-through",
+  "LOD swap",
+  "barrier mesh ownership beyond r4 decor files"
+ ],
+ "loadBudget": {
+  "chunks": 123,
+  "glbFiles": 246,
+  "totalKB": 50357,
+  "totalMB": 49.18,
+  "maxKB": 1446,
+  "totalTris": 494300,
+  "streamOrder": [
+   "district",
+   "signs",
+   "filler"
+  ],
+  "source": "merge.py (lite)"
+ },
+ "glbCount": 246,
+ "startStrip": 31
+}

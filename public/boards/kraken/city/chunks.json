@@ -1,0 +1,5999 @@
+{
+ "board": "kraken",
+ "chunks": [
+  {
+   "name": "kraken-city-m004",
+   "file": "kraken-city-m004.glb",
+   "lod1": "kraken-city-m004_lod1.glb",
+   "position": [
+    -263.14,
+    2.86,
+    -121.29
+   ],
+   "footY": 0,
+   "groundYRange": [
+    2.91,
+    4.78
+   ],
+   "tris": 7600,
+   "kb": 691,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 4,
+   "pieces": 26,
+   "merged": [
+    "kraken-district4-w",
+    "kraken-filler--3_-2_y6_1",
+    "kraken-signs-y5-s-1-0",
+    "kraken-filler--2_-2_y6_24"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 22
+   },
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -263.14,
+     2.86,
+     -121.29
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m008",
+   "file": "kraken-city-m008.glb",
+   "lod1": "kraken-city-m008_lod1.glb",
+   "position": [
+    -259.75,
+    3.14,
+    -179.23
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.19,
+    4.57
+   ],
+   "tris": 4572,
+   "kb": 476,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 21,
+   "merged": [
+    "kraken-district4-v",
+    "kraken-filler--2_-2_y6_30"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -259.75,
+     3.14,
+     -179.23
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m013",
+   "file": "kraken-city-m013.glb",
+   "lod1": "kraken-city-m013_lod1.glb",
+   "position": [
+    -214.57,
+    3.37,
+    -208.43
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.42,
+    4.96
+   ],
+   "tris": 5932,
+   "kb": 533,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 9,
+   "merged": [
+    "kraken-district4-y",
+    "kraken-filler--2_-2_y7_40"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -214.57,
+     3.37,
+     -208.43
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m014",
+   "file": "kraken-city-m014.glb",
+   "lod1": "kraken-city-m014_lod1.glb",
+   "position": [
+    -130.94,
+    3.3,
+    -132.69
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.36,
+    5.3
+   ],
+   "tris": 6636,
+   "kb": 588,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 21,
+   "merged": [
+    "kraken-filler--2_-2_y7_44",
+    "kraken-district4-D"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -130.94,
+     3.3,
+     -132.69
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m021",
+   "file": "kraken-city-m021.glb",
+   "lod1": "kraken-city-m021_lod1.glb",
+   "position": [
+    -136.09,
+    3.73,
+    -275.69
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.78,
+    5.54
+   ],
+   "tris": 3208,
+   "kb": 392,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "signs"
+   ],
+   "district": 4,
+   "pieces": 3,
+   "merged": [
+    "kraken-district4-A",
+    "kraken-signs-y7-s-1-0"
+   ],
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -136.09,
+     3.73,
+     -275.69
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m054",
+   "file": "kraken-city-m054.glb",
+   "lod1": "kraken-city-m054_lod1.glb",
+   "position": [
+    53.62,
+    -2.033,
+    99.88
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.99,
+    0
+   ],
+   "tris": 2462,
+   "kb": 298,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 7,
+   "merged": [
+    "kraken-district2-m",
+    "kraken-district2-n",
+    "kraken-filler-0_0_y-3_358"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     -0.073,
+     0
+    ],
+    "pos0": [
+     53.62,
+     -1.96,
+     99.88
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m059",
+   "file": "kraken-city-m059.glb",
+   "lod1": "kraken-city-m059_lod1.glb",
+   "position": [
+    6.48,
+    -2.405,
+    206.08
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.35,
+    -2.29
+   ],
+   "tris": 1784,
+   "kb": 224,
+   "kind": "district",
+   "kinds": [
+    "district"
+   ],
+   "district": 4,
+   "pieces": 1,
+   "merged": [
+    "kraken-district4-i"
+   ],
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.315,
+     0
+    ],
+    "pos0": [
+     6.48,
+     -2.72,
+     206.08
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m061",
+   "file": "kraken-city-m061.glb",
+   "lod1": "kraken-city-m061_lod1.glb",
+   "position": [
+    -138.66,
+    -4.011,
+    110.553
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.97,
+    -2.19
+   ],
+   "tris": 2994,
+   "kb": 359,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 3,
+   "pieces": 8,
+   "merged": [
+    "kraken-district3-n",
+    "kraken-district2-l",
+    "kraken-filler--2_0_y-9_58",
+    "kraken-filler--1_0_y-9_177"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     2.14,
+     0.719,
+     -1.487
+    ],
+    "pos0": [
+     -140.8,
+     -4.73,
+     112.04
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m062",
+   "file": "kraken-city-m062.glb",
+   "lod1": "kraken-city-m062_lod1.glb",
+   "position": [
+    -142.62,
+    -4.379,
+    77.89
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -4.35,
+    -2.64
+   ],
+   "tris": 6182,
+   "kb": 560,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 18,
+   "merged": [
+    "kraken-signs-y-11-s-1-0",
+    "kraken-district3-m",
+    "kraken-filler--2_0_y-10_57"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.751,
+     0
+    ],
+    "pos0": [
+     -142.62,
+     -5.13,
+     77.89
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m066",
+   "file": "kraken-city-m066.glb",
+   "lod1": "kraken-city-m066_lod1.glb",
+   "position": [
+    -137.114,
+    -6.343,
+    -70.27
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -6.29,
+    -4.34
+   ],
+   "tris": 5390,
+   "kb": 494,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 3,
+   "pieces": 24,
+   "merged": [
+    "kraken-district3-h",
+    "kraken-filler--2_-1_y-14_50"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 19
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     9.906,
+     0.907,
+     6.19
+    ],
+    "pos0": [
+     -147.02,
+     -7.25,
+     -76.46
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m070",
+   "file": "kraken-city-m070.glb",
+   "lod1": "kraken-city-m070_lod1.glb",
+   "position": [
+    -86.219,
+    -7.369,
+    -129.665
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -7.31,
+    -5.65
+   ],
+   "tris": 5098,
+   "kb": 492,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 3,
+   "pieces": 14,
+   "merged": [
+    "kraken-district3-f",
+    "kraken-district4-e",
+    "kraken-filler--1_-1_y-16_150",
+    "kraken-filler--1_-1_y-16_151",
+    "kraken-filler--1_-1_y-16_152",
+    "kraken-filler--1_-1_y-17_145",
+    "kraken-filler--1_-1_y-17_146"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     7.061,
+     0.951,
+     8.475
+    ],
+    "pos0": [
+     -93.28,
+     -8.32,
+     -138.14
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m084",
+   "file": "kraken-city-m084.glb",
+   "lod1": "kraken-city-m084_lod1.glb",
+   "position": [
+    61.16,
+    -13.663,
+    80.98
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -13.6,
+    -13.34
+   ],
+   "tris": 1294,
+   "kb": 212,
+   "kind": "district",
+   "kinds": [
+    "district"
+   ],
+   "district": 4,
+   "pieces": 1,
+   "merged": [
+    "kraken-district4-j"
+   ],
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     1.567,
+     0
+    ],
+    "pos0": [
+     61.16,
+     -15.23,
+     80.98
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m109",
+   "file": "kraken-city-m109.glb",
+   "lod1": "kraken-city-m109_lod1.glb",
+   "position": [
+    -237.9718458250255,
+    -0.786,
+    408.9644060222855
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.73,
+    0.93
+   ],
+   "tris": 3126,
+   "kb": 377,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 1,
+   "pieces": 12,
+   "merged": [
+    "kraken-district1-l",
+    "kraken-filler--2_3_y-2_116"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -27.558,
+     0.314,
+     -31.794
+    ],
+    "pos0": [
+     -208.05,
+     -1.1,
+     439.75
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m001",
+   "file": "kraken-city-m001.glb",
+   "lod1": "kraken-city-m001_lod1.glb",
+   "position": [
+    -193.053,
+    2.745,
+    -55.511
+   ],
+   "footY": 0,
+   "groundYRange": [
+    2.69,
+    4.39
+   ],
+   "tris": 1392,
+   "kb": 139,
+   "kind": "signs",
+   "kinds": [
+    "signs"
+   ],
+   "district": null,
+   "pieces": 1,
+   "merged": [
+    "kraken-signs-y5-s1-0"
+   ],
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     9.627,
+     0.115,
+     4.419
+    ],
+    "pos0": [
+     -202.68,
+     2.63,
+     -59.93
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m012",
+   "file": "kraken-city-m012.glb",
+   "lod1": "kraken-city-m012_lod1.glb",
+   "position": [
+    -148.373,
+    3.534,
+    -162.229
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.49,
+    4.98
+   ],
+   "tris": 1392,
+   "kb": 143,
+   "kind": "signs",
+   "kinds": [
+    "signs"
+   ],
+   "district": null,
+   "pieces": 1,
+   "merged": [
+    "kraken-signs-y6-s1-0"
+   ],
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     6.437,
+     0.084,
+     6.291
+    ],
+    "pos0": [
+     -154.81,
+     3.45,
+     -168.52
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m121",
+   "file": "kraken-city-m121.glb",
+   "lod1": "kraken-city-m121_lod1.glb",
+   "position": [
+    -207.76,
+    1.697,
+    84.962
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.65,
+    3.48
+   ],
+   "tris": 2784,
+   "kb": 242,
+   "kind": "signs",
+   "kinds": [
+    "signs"
+   ],
+   "district": null,
+   "pieces": 2,
+   "merged": [
+    "kraken-signs-y3-s1-0"
+   ],
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     9.42,
+     0.087,
+     1.262
+    ],
+    "pos0": [
+     -217.18,
+     1.61,
+     83.7
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m000",
+   "file": "kraken-city-m000.glb",
+   "lod1": "kraken-city-m000_lod1.glb",
+   "position": [
+    -273.73,
+    2.59,
+    -76.86
+   ],
+   "footY": 0,
+   "groundYRange": [
+    2.64,
+    4.4
+   ],
+   "tris": 5270,
+   "kb": 493,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 4,
+   "pieces": 24,
+   "merged": [
+    "kraken-district4-u",
+    "kraken-filler--3_-1_y5_2",
+    "kraken-signs-y5-s-1-1",
+    "kraken-filler--3_-1_y5_5"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -273.73,
+     2.59,
+     -76.86
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m002",
+   "file": "kraken-city-m002.glb",
+   "lod1": "kraken-city-m002_lod1.glb",
+   "position": [
+    -257.681,
+    2.775,
+    -103.401
+   ],
+   "footY": 0,
+   "groundYRange": [
+    2.82,
+    4.34
+   ],
+   "tris": 1618,
+   "kb": 234,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 15,
+   "merged": [
+    "kraken-filler--3_-2_y5_0",
+    "kraken-filler--3_-1_y5_4",
+    "kraken-filler--3_-1_y5_3"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -6.921,
+     0.045,
+     -9.331
+    ],
+    "pos0": [
+     -250.76,
+     2.73,
+     -94.07
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m003",
+   "file": "kraken-city-m003.glb",
+   "lod1": "kraken-city-m003_lod1.glb",
+   "position": [
+    -187.63,
+    2.6,
+    -57.59
+   ],
+   "footY": 0,
+   "groundYRange": [
+    2.65,
+    4.8
+   ],
+   "tris": 3892,
+   "kb": 394,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 31,
+   "merged": [
+    "kraken-filler--2_-1_y5_52",
+    "kraken-district3-s"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 19
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -187.63,
+     2.6,
+     -57.59
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m005",
+   "file": "kraken-city-m005.glb",
+   "lod1": "kraken-city-m005_lod1.glb",
+   "position": [
+    -169.17,
+    2.91,
+    -96
+   ],
+   "footY": 0,
+   "groundYRange": [
+    2.89,
+    4.62
+   ],
+   "tris": 2440,
+   "kb": 299,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 10,
+   "merged": [
+    "kraken-filler--2_-2_y6_27",
+    "kraken-filler--2_-1_y6_53",
+    "kraken-district4-x"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -169.17,
+     2.91,
+     -96
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m006",
+   "file": "kraken-city-m006.glb",
+   "lod1": "kraken-city-m006_lod1.glb",
+   "position": [
+    -146.54,
+    3.06,
+    -108.31
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.12,
+    5.04
+   ],
+   "tris": 3352,
+   "kb": 359,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 26,
+   "merged": [
+    "kraken-filler--2_-2_y6_28",
+    "kraken-filler--2_-2_y6_32",
+    "kraken-filler--2_-2_y6_29",
+    "kraken-filler--2_-2_y6_34",
+    "kraken-district3-t"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -146.54,
+     3.06,
+     -108.31
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m007",
+   "file": "kraken-city-m007.glb",
+   "lod1": "kraken-city-m007_lod1.glb",
+   "position": [
+    -238.11,
+    3.096,
+    -157.436
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.14,
+    4.79
+   ],
+   "tris": 1484,
+   "kb": 225,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 12,
+   "merged": [
+    "kraken-filler--2_-2_y6_23",
+    "kraken-filler--2_-2_y6_25",
+    "kraken-filler--2_-2_y6_26"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -8.23,
+     0.006,
+     -4.336
+    ],
+    "pos0": [
+     -229.88,
+     3.09,
+     -153.1
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m009",
+   "file": "kraken-city-m009.glb",
+   "lod1": "kraken-city-m009_lod1.glb",
+   "position": [
+    -150.484,
+    3.289,
+    -142.589
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.33,
+    5.02
+   ],
+   "tris": 1796,
+   "kb": 231,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "kraken-filler--2_-2_y6_33",
+    "kraken-filler--2_-2_y6_37",
+    "kraken-filler--2_-2_y6_38"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     15.116,
+     0.069,
+     -0.899
+    ],
+    "pos0": [
+     -165.6,
+     3.22,
+     -141.69
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m010",
+   "file": "kraken-city-m010.glb",
+   "lod1": "kraken-city-m010_lod1.glb",
+   "position": [
+    -218.843,
+    3.299,
+    -191.555
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.34,
+    5.11
+   ],
+   "tris": 566,
+   "kb": 159,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 5,
+   "merged": [
+    "kraken-filler--2_-2_y6_36",
+    "kraken-filler--2_-2_y6_31"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -7.483,
+     0.019,
+     -8.825
+    ],
+    "pos0": [
+     -211.36,
+     3.28,
+     -182.73
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m011",
+   "file": "kraken-city-m011.glb",
+   "lod1": "kraken-city-m011_lod1.glb",
+   "position": [
+    -214.7,
+    3.319,
+    -194.25
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.36,
+    4.76
+   ],
+   "tris": 2036,
+   "kb": 270,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 17,
+   "merged": [
+    "kraken-filler--2_-2_y6_35",
+    "kraken-filler--2_-2_y7_39"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     -0.001,
+     0
+    ],
+    "pos0": [
+     -214.7,
+     3.32,
+     -194.25
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m015",
+   "file": "kraken-city-m015.glb",
+   "lod1": "kraken-city-m015_lod1.glb",
+   "position": [
+    -174.654,
+    3.6,
+    -237.889
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.65,
+    5.37
+   ],
+   "tris": 852,
+   "kb": 181,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 7,
+   "merged": [
+    "kraken-filler--2_-2_y7_42",
+    "kraken-filler--2_-2_y7_41",
+    "kraken-filler--2_-2_y7_46"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     4.156,
+     0.07,
+     -8.159
+    ],
+    "pos0": [
+     -178.81,
+     3.53,
+     -229.73
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m016",
+   "file": "kraken-city-m016.glb",
+   "lod1": "kraken-city-m016_lod1.glb",
+   "position": [
+    -125.176,
+    3.546,
+    -181.381
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.59,
+    5.13
+   ],
+   "tris": 1022,
+   "kb": 193,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "kraken-filler--2_-2_y7_43",
+    "kraken-filler--2_-2_y7_48",
+    "kraken-filler--2_-2_y7_47"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     13.424,
+     0.016,
+     1.939
+    ],
+    "pos0": [
+     -138.6,
+     3.53,
+     -183.32
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m017",
+   "file": "kraken-city-m017.glb",
+   "lod1": "kraken-city-m017_lod1.glb",
+   "position": [
+    -183.07,
+    3.56,
+    -243.51
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.55,
+    5.36
+   ],
+   "tris": 2694,
+   "kb": 314,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 24,
+   "merged": [
+    "kraken-filler--2_-3_y7_18",
+    "kraken-filler--2_-2_y7_45",
+    "kraken-filler--2_-3_y7_20"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 17
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -183.07,
+     3.56,
+     -243.51
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m018",
+   "file": "kraken-city-m018.glb",
+   "lod1": "kraken-city-m018_lod1.glb",
+   "position": [
+    -168.57,
+    3.61,
+    -248.87
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.7,
+    5.52
+   ],
+   "tris": 4332,
+   "kb": 422,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 20,
+   "merged": [
+    "kraken-district4-z",
+    "kraken-filler--2_-3_y7_21",
+    "kraken-filler--2_-3_y7_19",
+    "kraken-filler--2_-3_y7_22"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 13
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -168.57,
+     3.61,
+     -248.87
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m019",
+   "file": "kraken-city-m019.glb",
+   "lod1": "kraken-city-m019_lod1.glb",
+   "position": [
+    -118.502,
+    3.588,
+    -182.789
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.6,
+    5.48
+   ],
+   "tris": 2444,
+   "kb": 292,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 22,
+   "merged": [
+    "kraken-filler--1_-2_y7_127",
+    "kraken-filler--1_-2_y7_130"
+   ],
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -10.772,
+     -0.002,
+     -24.819
+    ],
+    "pos0": [
+     -107.73,
+     3.59,
+     -157.97
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m020",
+   "file": "kraken-city-m020.glb",
+   "lod1": "kraken-city-m020_lod1.glb",
+   "position": [
+    30.58,
+    3.36,
+    -168.74
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.42,
+    5.64
+   ],
+   "tris": 8268,
+   "kb": 741,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 40,
+   "merged": [
+    "kraken-filler--1_-2_y7_128",
+    "kraken-filler--1_-2_y7_129",
+    "kraken-district4-E",
+    "kraken-filler-0_-2_y7_293",
+    "kraken-district2-s"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 23
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     30.58,
+     3.36,
+     -168.74
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m022",
+   "file": "kraken-city-m022.glb",
+   "lod1": "kraken-city-m022_lod1.glb",
+   "position": [
+    23.438,
+    3.724,
+    -275.121
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.78,
+    5.58
+   ],
+   "tris": 15552,
+   "kb": 1278,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 98,
+   "merged": [
+    "kraken-filler--1_-3_y7_121",
+    "kraken-district4-B",
+    "kraken-filler--1_-3_y7_122",
+    "kraken-filler--1_-3_y7_123",
+    "kraken-filler-0_-3_y7_273"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 54
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -3.072,
+     0.044,
+     -10.991
+    ],
+    "pos0": [
+     26.51,
+     3.68,
+     -264.13
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m023",
+   "file": "kraken-city-m023.glb",
+   "lod1": "kraken-city-m023_lod1.glb",
+   "position": [
+    2.57,
+    3.72,
+    -177.11
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.76,
+    5.54
+   ],
+   "tris": 9008,
+   "kb": 807,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 57,
+   "merged": [
+    "kraken-filler--1_-2_y7_131",
+    "kraken-signs-y7-s1-0",
+    "kraken-filler--1_-2_y7_132",
+    "kraken-district4-F"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 29
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     2.57,
+     3.72,
+     -177.11
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m024",
+   "file": "kraken-city-m024.glb",
+   "lod1": "kraken-city-m024_lod1.glb",
+   "position": [
+    49.653,
+    3.523,
+    -269.436
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.58,
+    5.1
+   ],
+   "tris": 2818,
+   "kb": 324,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 19,
+   "merged": [
+    "kraken-district4-C",
+    "kraken-filler-0_-3_y7_274"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0.193,
+     0.023,
+     -9.186
+    ],
+    "pos0": [
+     49.46,
+     3.5,
+     -260.25
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m025",
+   "file": "kraken-city-m025.glb",
+   "lod1": "kraken-city-m025_lod1.glb",
+   "position": [
+    82.48,
+    3.23,
+    -252.22
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.29,
+    5.06
+   ],
+   "tris": 2174,
+   "kb": 280,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 22,
+   "merged": [
+    "kraken-filler-0_-3_y7_275",
+    "kraken-filler-0_-3_y6_270",
+    "kraken-filler-0_-3_y6_269"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     82.48,
+     3.23,
+     -252.22
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m026",
+   "file": "kraken-city-m026.glb",
+   "lod1": "kraken-city-m026_lod1.glb",
+   "position": [
+    116.71,
+    2.97,
+    -243.2
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.02,
+    5.08
+   ],
+   "tris": 3422,
+   "kb": 371,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 21,
+   "merged": [
+    "kraken-signs-y6-s-1-0",
+    "kraken-filler-0_-3_y6_271",
+    "kraken-filler-0_-3_y6_272"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     116.71,
+     2.97,
+     -243.2
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m027",
+   "file": "kraken-city-m027.glb",
+   "lod1": "kraken-city-m027_lod1.glb",
+   "position": [
+    61.54,
+    3.206,
+    -182.75
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.25,
+    4.65
+   ],
+   "tris": 1024,
+   "kb": 194,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "kraken-filler-0_-2_y6_284"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.086,
+     0
+    ],
+    "pos0": [
+     61.54,
+     3.12,
+     -182.75
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m028",
+   "file": "kraken-city-m028.glb",
+   "lod1": "kraken-city-m028_lod1.glb",
+   "position": [
+    74.72,
+    2.74,
+    -147.16
+   ],
+   "footY": 0,
+   "groundYRange": [
+    2.8,
+    4.62
+   ],
+   "tris": 2784,
+   "kb": 345,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 25,
+   "merged": [
+    "kraken-filler-0_-2_y6_289",
+    "kraken-filler-0_-2_y6_288",
+    "kraken-district2-r",
+    "kraken-filler-0_-2_y6_292",
+    "kraken-filler-0_-2_y5_280"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     74.72,
+     2.74,
+     -147.16
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m029",
+   "file": "kraken-city-m029.glb",
+   "lod1": "kraken-city-m029_lod1.glb",
+   "position": [
+    118.745,
+    2.909,
+    -233.023
+   ],
+   "footY": 0,
+   "groundYRange": [
+    2.96,
+    4.62
+   ],
+   "tris": 1288,
+   "kb": 211,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 12,
+   "merged": [
+    "kraken-filler-0_-2_y6_286",
+    "kraken-filler-0_-2_y6_287",
+    "kraken-filler-0_-2_y6_285",
+    "kraken-filler-0_-2_y6_290",
+    "kraken-filler-1_-3_y6_375"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     1.905,
+     -0.001,
+     -2.803
+    ],
+    "pos0": [
+     116.84,
+     2.91,
+     -230.22
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m030",
+   "file": "kraken-city-m030.glb",
+   "lod1": "kraken-city-m030_lod1.glb",
+   "position": [
+    138.53,
+    2.71,
+    -219.74
+   ],
+   "footY": 0,
+   "groundYRange": [
+    2.76,
+    4.41
+   ],
+   "tris": 2004,
+   "kb": 270,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 18,
+   "merged": [
+    "kraken-filler-0_-2_y6_291",
+    "kraken-filler-0_-2_y5_279",
+    "kraken-filler-1_-2_y5_387",
+    "kraken-filler-1_-2_y5_388",
+    "kraken-filler-1_-3_y5_374"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     138.53,
+     2.71,
+     -219.74
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m031",
+   "file": "kraken-city-m031.glb",
+   "lod1": "kraken-city-m031_lod1.glb",
+   "position": [
+    82.149,
+    2.82,
+    -166.392
+   ],
+   "footY": 0,
+   "groundYRange": [
+    2.87,
+    4.34
+   ],
+   "tris": 912,
+   "kb": 185,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 8,
+   "merged": [
+    "kraken-filler-0_-2_y5_281",
+    "kraken-filler-0_-2_y5_282"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -19.811,
+     0.19,
+     -1.572
+    ],
+    "pos0": [
+     101.96,
+     2.63,
+     -164.82
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m032",
+   "file": "kraken-city-m032.glb",
+   "lod1": "kraken-city-m032_lod1.glb",
+   "position": [
+    135.888,
+    2.878,
+    -214.198
+   ],
+   "footY": 0,
+   "groundYRange": [
+    2.93,
+    4.37
+   ],
+   "tris": 320,
+   "kb": 119,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 3,
+   "merged": [
+    "kraken-filler-1_-2_y5_390",
+    "kraken-filler-1_-2_y5_389"
+   ],
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     2.748,
+     0.188,
+     -3.298
+    ],
+    "pos0": [
+     133.14,
+     2.69,
+     -210.9
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m033",
+   "file": "kraken-city-m033.glb",
+   "lod1": "kraken-city-m033_lod1.glb",
+   "position": [
+    154.653,
+    2.516,
+    -201.985
+   ],
+   "footY": 0,
+   "groundYRange": [
+    2.57,
+    4.29
+   ],
+   "tris": 1816,
+   "kb": 254,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 20,
+   "merged": [
+    "kraken-filler-1_-2_y5_391",
+    "kraken-filler-1_-2_y5_392"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     3.193,
+     0.016,
+     -5.175
+    ],
+    "pos0": [
+     151.46,
+     2.5,
+     -196.81
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m034",
+   "file": "kraken-city-m034.glb",
+   "lod1": "kraken-city-m034_lod1.glb",
+   "position": [
+    117.22,
+    2.15,
+    -123.43
+   ],
+   "footY": 0,
+   "groundYRange": [
+    2.21,
+    4.06
+   ],
+   "tris": 4790,
+   "kb": 458,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 19,
+   "merged": [
+    "kraken-filler-0_-2_y5_283",
+    "kraken-district2-q",
+    "kraken-signs-y5-s1-1",
+    "kraken-filler-0_-2_y4_278"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     117.22,
+     2.15,
+     -123.43
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m035",
+   "file": "kraken-city-m035.glb",
+   "lod1": "kraken-city-m035_lod1.glb",
+   "position": [
+    165.684,
+    2.405,
+    -193.573
+   ],
+   "footY": 0,
+   "groundYRange": [
+    2.45,
+    3.99
+   ],
+   "tris": 848,
+   "kb": 185,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "kraken-filler-1_-2_y5_393"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 1
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     3.114,
+     0.005,
+     -2.873
+    ],
+    "pos0": [
+     162.57,
+     2.4,
+     -190.7
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m036",
+   "file": "kraken-city-m036.glb",
+   "lod1": "kraken-city-m036_lod1.glb",
+   "position": [
+    173.46,
+    2.283,
+    -179.34
+   ],
+   "footY": 0,
+   "groundYRange": [
+    2.33,
+    3.97
+   ],
+   "tris": 1162,
+   "kb": 202,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 10,
+   "merged": [
+    "kraken-filler-1_-2_y4_378",
+    "kraken-filler-1_-2_y4_377"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.013,
+     0
+    ],
+    "pos0": [
+     173.46,
+     2.27,
+     -179.34
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m037",
+   "file": "kraken-city-m037.glb",
+   "lod1": "kraken-city-m037_lod1.glb",
+   "position": [
+    189.31,
+    2.08,
+    -164.17
+   ],
+   "footY": 0,
+   "groundYRange": [
+    2.14,
+    3.67
+   ],
+   "tris": 2076,
+   "kb": 267,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 20,
+   "merged": [
+    "kraken-filler-1_-2_y4_380",
+    "kraken-filler-1_-2_y4_382"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     189.31,
+     2.08,
+     -164.17
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m038",
+   "file": "kraken-city-m038.glb",
+   "lod1": "kraken-city-m038_lod1.glb",
+   "position": [
+    116.32,
+    1.92,
+    -101.02
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.83,
+    3.72
+   ],
+   "tris": 2270,
+   "kb": 282,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 13,
+   "merged": [
+    "kraken-district2-p",
+    "kraken-filler-0_-1_y3_325",
+    "kraken-filler-1_-2_y4_379",
+    "kraken-filler-1_-2_y4_381",
+    "kraken-filler-1_-1_y4_423",
+    "kraken-filler-1_-2_y4_383"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     116.32,
+     1.92,
+     -101.02
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m039",
+   "file": "kraken-city-m039.glb",
+   "lod1": "kraken-city-m039_lod1.glb",
+   "position": [
+    217.678,
+    1.943,
+    -160.518
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.99,
+    3.55
+   ],
+   "tris": 1730,
+   "kb": 241,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "kraken-filler-1_-2_y4_384",
+    "kraken-filler-1_-2_y4_385",
+    "kraken-filler-1_-2_y4_386"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     31.468,
+     0.023,
+     -19.988
+    ],
+    "pos0": [
+     186.21,
+     1.92,
+     -140.53
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m040",
+   "file": "kraken-city-m040.glb",
+   "lod1": "kraken-city-m040_lod1.glb",
+   "position": [
+    137.36,
+    -0.08,
+    32.07
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.04,
+    3.49
+   ],
+   "tris": 3678,
+   "kb": 386,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 33,
+   "merged": [
+    "kraken-filler-1_-1_y3_411",
+    "kraken-filler-1_0_y0_442",
+    "kraken-filler-1_-1_y3_418",
+    "kraken-filler-1_-1_y3_412",
+    "kraken-filler-1_0_y0_438",
+    "kraken-filler-1_0_y0_444",
+    "kraken-filler-1_-1_y3_413",
+    "kraken-filler-1_-1_y3_414",
+    "kraken-filler-1_-1_y3_419"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 21
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     137.36,
+     -0.08,
+     32.07
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m041",
+   "file": "kraken-city-m041.glb",
+   "lod1": "kraken-city-m041_lod1.glb",
+   "position": [
+    220.76,
+    1.65,
+    -122.79
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.7,
+    3.41
+   ],
+   "tris": 3670,
+   "kb": 389,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 23,
+   "merged": [
+    "kraken-signs-y3-s-1-0",
+    "kraken-filler-1_-2_y3_376"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     220.76,
+     1.65,
+     -122.79
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m042",
+   "file": "kraken-city-m042.glb",
+   "lod1": "kraken-city-m042_lod1.glb",
+   "position": [
+    227.89,
+    0.938,
+    -41.164
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.98,
+    2.93
+   ],
+   "tris": 7302,
+   "kb": 643,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 68,
+   "merged": [
+    "kraken-filler-1_-1_y3_415",
+    "kraken-filler-1_-1_y3_420",
+    "kraken-filler-1_-1_y2_402",
+    "kraken-filler-1_-1_y2_403",
+    "kraken-filler-1_-1_y3_421",
+    "kraken-filler-1_-1_y3_416",
+    "kraken-filler-1_-1_y2_404",
+    "kraken-filler-1_-1_y2_409",
+    "kraken-filler-1_-1_y3_417",
+    "kraken-filler-1_-1_y3_422",
+    "kraken-filler-1_-1_y2_405",
+    "kraken-filler-1_-1_y2_410",
+    "kraken-filler-2_-1_y3_456",
+    "kraken-filler-2_-1_y2_455"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 26
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     3.96,
+     0.008,
+     -0.284
+    ],
+    "pos0": [
+     223.93,
+     0.93,
+     -40.88
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m043",
+   "file": "kraken-city-m043.glb",
+   "lod1": "kraken-city-m043_lod1.glb",
+   "position": [
+    141.114,
+    0.047,
+    23.456
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.1,
+    2.83
+   ],
+   "tris": 10902,
+   "kb": 907,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 2,
+   "pieces": 49,
+   "merged": [
+    "kraken-district2-o",
+    "kraken-district4-q",
+    "kraken-filler-1_0_y0_433",
+    "kraken-filler-1_-1_y2_400",
+    "kraken-filler-1_-1_y1_394",
+    "kraken-filler-1_0_y0_439",
+    "kraken-filler-1_-1_y2_406",
+    "kraken-filler-1_-1_y1_399",
+    "kraken-filler-1_0_y0_434",
+    "kraken-signs-y1-s1-0",
+    "kraken-filler-1_-1_y2_407",
+    "kraken-filler-1_-1_y2_401",
+    "kraken-filler-1_-1_y1_395",
+    "kraken-filler-1_-1_y2_408"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 18
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -3.446,
+     -0.003,
+     -1.234
+    ],
+    "pos0": [
+     144.56,
+     0.05,
+     24.69
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m044",
+   "file": "kraken-city-m044.glb",
+   "lod1": "kraken-city-m044_lod1.glb",
+   "position": [
+    224.48,
+    0.06,
+    53.53
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.11,
+    2.27
+   ],
+   "tris": 6166,
+   "kb": 555,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 66,
+   "merged": [
+    "kraken-filler-1_0_y0_436",
+    "kraken-filler-1_-1_y1_396",
+    "kraken-filler-1_-1_y1_397",
+    "kraken-filler-1_0_y1_446",
+    "kraken-filler-1_0_y0_437",
+    "kraken-filler-1_-1_y1_398",
+    "kraken-filler-2_0_y1_458",
+    "kraken-filler-2_0_y0_457",
+    "kraken-filler-2_-1_y1_454"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 28
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     224.48,
+     0.06,
+     53.53
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m045",
+   "file": "kraken-city-m045.glb",
+   "lod1": "kraken-city-m045_lod1.glb",
+   "position": [
+    227.17,
+    -0.23,
+    90.84
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.18,
+    1.67
+   ],
+   "tris": 3096,
+   "kb": 336,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "kraken-filler-1_0_y0_445",
+    "kraken-filler-1_0_y0_440",
+    "kraken-filler-1_0_y-1_428",
+    "kraken-filler-1_0_y0_435",
+    "kraken-filler-1_0_y-1_431",
+    "kraken-filler-1_0_y0_441",
+    "kraken-district4-k"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     227.17,
+     -0.23,
+     90.84
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m046",
+   "file": "kraken-city-m046.glb",
+   "lod1": "kraken-city-m046_lod1.glb",
+   "position": [
+    127.69,
+    -0.27,
+    39.58
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.21,
+    1.32
+   ],
+   "tris": 2244,
+   "kb": 263,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "kraken-filler-1_0_y-1_429",
+    "kraken-signs-y-1-s1-0",
+    "kraken-filler-1_0_y0_443",
+    "kraken-filler-1_0_y-1_430"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     127.69,
+     -0.27,
+     39.58
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m047",
+   "file": "kraken-city-m047.glb",
+   "lod1": "kraken-city-m047_lod1.glb",
+   "position": [
+    114.658,
+    -0.642,
+    57.205
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.58,
+    1.01
+   ],
+   "tris": 2392,
+   "kb": 287,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 19,
+   "merged": [
+    "kraken-filler-0_0_y-1_362",
+    "kraken-filler-1_0_y-2_425",
+    "kraken-filler-1_0_y-2_424",
+    "kraken-filler-1_0_y-1_432"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 13
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -6.782,
+     0.098,
+     -14.925
+    ],
+    "pos0": [
+     121.44,
+     -0.74,
+     72.13
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m048",
+   "file": "kraken-city-m048.glb",
+   "lod1": "kraken-city-m048_lod1.glb",
+   "position": [
+    166.74,
+    -1.1,
+    165.56
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.04,
+    0.39
+   ],
+   "tris": 1204,
+   "kb": 215,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "kraken-filler-1_1_y-2_451",
+    "kraken-filler-1_0_y-2_427",
+    "kraken-filler-1_1_y-2_453"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     166.74,
+     -1.1,
+     165.56
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m049",
+   "file": "kraken-city-m049.glb",
+   "lod1": "kraken-city-m049_lod1.glb",
+   "position": [
+    98.05,
+    -1.08,
+    79.13
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.03,
+    0.92
+   ],
+   "tris": 1432,
+   "kb": 203,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 12,
+   "merged": [
+    "kraken-filler-0_0_y-2_361",
+    "kraken-filler-1_0_y-2_426"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     98.05,
+     -1.08,
+     79.13
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m050",
+   "file": "kraken-city-m050.glb",
+   "lod1": "kraken-city-m050_lod1.glb",
+   "position": [
+    141.24,
+    -1.21,
+    150.52
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.15,
+    0.59
+   ],
+   "tris": 1948,
+   "kb": 258,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "kraken-filler-1_1_y-3_448",
+    "kraken-filler-1_1_y-2_450",
+    "kraken-filler-1_1_y-2_452"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     141.24,
+     -1.21,
+     150.52
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m051",
+   "file": "kraken-city-m051.glb",
+   "lod1": "kraken-city-m051_lod1.glb",
+   "position": [
+    96.199,
+    -1.183,
+    88.04
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.13,
+    0.21
+   ],
+   "tris": 812,
+   "kb": 176,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 6,
+   "merged": [
+    "kraken-filler-0_0_y-3_360",
+    "kraken-filler-0_0_y-3_359"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     4.639,
+     0.227,
+     -16.57
+    ],
+    "pos0": [
+     91.56,
+     -1.41,
+     104.61
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m052",
+   "file": "kraken-city-m052.glb",
+   "lod1": "kraken-city-m052_lod1.glb",
+   "position": [
+    122.29,
+    -1.48,
+    169.05
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.33,
+    0.48
+   ],
+   "tris": 3042,
+   "kb": 351,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 21,
+   "merged": [
+    "kraken-signs-y-3-s-1-0",
+    "kraken-filler-1_1_y-3_447",
+    "kraken-filler-1_1_y-3_449"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     122.29,
+     -1.48,
+     169.05
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m053",
+   "file": "kraken-city-m053.glb",
+   "lod1": "kraken-city-m053_lod1.glb",
+   "position": [
+    117.616,
+    -1.572,
+    180.736
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.45,
+    -0.08
+   ],
+   "tris": 1224,
+   "kb": 188,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 10,
+   "merged": [
+    "kraken-filler-0_1_y-3_373"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     12.486,
+     0.028,
+     19.116
+    ],
+    "pos0": [
+     105.13,
+     -1.6,
+     161.62
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m055",
+   "file": "kraken-city-m055.glb",
+   "lod1": "kraken-city-m055_lod1.glb",
+   "position": [
+    70.785,
+    -2.018,
+    187.461
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.96,
+    -0.4
+   ],
+   "tris": 3564,
+   "kb": 381,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 35,
+   "merged": [
+    "kraken-filler-0_1_y-4_371",
+    "kraken-filler-0_1_y-4_372"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 24
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     5.135,
+     0.062,
+     2.861
+    ],
+    "pos0": [
+     65.65,
+     -2.08,
+     184.6
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m056",
+   "file": "kraken-city-m056.glb",
+   "lod1": "kraken-city-m056_lod1.glb",
+   "position": [
+    22.07,
+    -2.82,
+    112.01
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.77,
+    -0.34
+   ],
+   "tris": 2142,
+   "kb": 274,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 19,
+   "merged": [
+    "kraken-filler-0_0_y-5_356",
+    "kraken-filler-0_0_y-4_357"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 17
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     -0.24,
+     0
+    ],
+    "pos0": [
+     22.07,
+     -2.58,
+     112.01
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m057",
+   "file": "kraken-city-m057.glb",
+   "lod1": "kraken-city-m057_lod1.glb",
+   "position": [
+    -7.435,
+    -2.472,
+    182.737
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.43,
+    -0.37
+   ],
+   "tris": 10450,
+   "kb": 918,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 38,
+   "merged": [
+    "kraken-filler--1_1_y-6_205",
+    "kraken-signs-y-6-s-1-0",
+    "kraken-filler-0_1_y-6_365",
+    "kraken-filler-0_1_y-6_364",
+    "kraken-signs-y-5-s-1-0",
+    "kraken-district3-o",
+    "kraken-filler-0_1_y-5_369",
+    "kraken-filler-0_1_y-5_370",
+    "kraken-filler-0_1_y-5_368",
+    "kraken-filler-0_1_y-5_367",
+    "kraken-district3-p"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 18
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     6.105,
+     0.538,
+     12.177
+    ],
+    "pos0": [
+     -13.54,
+     -3.01,
+     170.56
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m058",
+   "file": "kraken-city-m058.glb",
+   "lod1": "kraken-city-m058_lod1.glb",
+   "position": [
+    2.088,
+    -3.404,
+    110.728
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.35,
+    -0.88
+   ],
+   "tris": 1120,
+   "kb": 201,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "kraken-filler--1_0_y-7_178",
+    "kraken-filler--1_0_y-6_179",
+    "kraken-filler-0_0_y-6_355",
+    "kraken-filler-0_1_y-6_363",
+    "kraken-filler-0_1_y-5_366"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     10.538,
+     -0.284,
+     -7.792
+    ],
+    "pos0": [
+     -8.45,
+     -3.12,
+     118.52
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m060",
+   "file": "kraken-city-m060.glb",
+   "lod1": "kraken-city-m060_lod1.glb",
+   "position": [
+    -116.258,
+    -3.754,
+    120.841
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.7,
+    -1.98
+   ],
+   "tris": 868,
+   "kb": 182,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "kraken-filler--2_1_y-9_63",
+    "kraken-filler--1_1_y-9_204"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     1.042,
+     0.726,
+     -0.849
+    ],
+    "pos0": [
+     -117.3,
+     -4.48,
+     121.69
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m063",
+   "file": "kraken-city-m063.glb",
+   "lod1": "kraken-city-m063_lod1.glb",
+   "position": [
+    -70.35,
+    -7.954,
+    -28.83
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -7.9,
+    -4.19
+   ],
+   "tris": 3724,
+   "kb": 374,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 19,
+   "merged": [
+    "kraken-filler--1_0_y-11_175",
+    "kraken-filler--1_0_y-10_176",
+    "kraken-filler--1_-1_y-14_161",
+    "kraken-filler--1_-1_y-15_158",
+    "kraken-district2-k"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 17
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     -0.654,
+     0
+    ],
+    "pos0": [
+     -70.35,
+     -7.3,
+     -28.83
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m064",
+   "file": "kraken-city-m064.glb",
+   "lod1": "kraken-city-m064_lod1.glb",
+   "position": [
+    -147.68,
+    -5.855,
+    -34.46
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -5.8,
+    -2.93
+   ],
+   "tris": 10896,
+   "kb": 893,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 3,
+   "pieces": 75,
+   "merged": [
+    "kraken-district3-l",
+    "kraken-district3-j",
+    "kraken-filler--2_0_y-12_55",
+    "kraken-filler--2_0_y-13_54",
+    "kraken-filler--2_-1_y-13_51",
+    "kraken-filler--2_0_y-11_56"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 43
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.835,
+     0
+    ],
+    "pos0": [
+     -147.68,
+     -6.69,
+     -34.46
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m065",
+   "file": "kraken-city-m065.glb",
+   "lod1": "kraken-city-m065_lod1.glb",
+   "position": [
+    -59.5,
+    -7.53,
+    -2.38
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -7.48,
+    -4.92
+   ],
+   "tris": 3142,
+   "kb": 358,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 11,
+   "merged": [
+    "kraken-filler--1_0_y-12_174",
+    "kraken-signs-y-14-s1-0",
+    "kraken-filler--1_0_y-13_173",
+    "kraken-district3-k"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0,
+     -0.85,
+     0
+    ],
+    "pos0": [
+     -59.5,
+     -6.68,
+     -2.38
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m067",
+   "file": "kraken-city-m067.glb",
+   "lod1": "kraken-city-m067_lod1.glb",
+   "position": [
+    -132.407,
+    -6.538,
+    -85.279
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -6.6,
+    -4.82
+   ],
+   "tris": 3004,
+   "kb": 362,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 16,
+   "merged": [
+    "kraken-district4-g",
+    "kraken-filler--2_-1_y-15_49",
+    "kraken-filler--1_-1_y-15_157",
+    "kraken-filler--1_-1_y-15_156"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -25.067,
+     0.972,
+     -12.879
+    ],
+    "pos0": [
+     -107.34,
+     -7.51,
+     -72.4
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m068",
+   "file": "kraken-city-m068.glb",
+   "lod1": "kraken-city-m068_lod1.glb",
+   "position": [
+    -47.544,
+    -9.007,
+    -42.177
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -8.96,
+    -6.74
+   ],
+   "tris": 3512,
+   "kb": 357,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 21,
+   "merged": [
+    "kraken-filler--1_-1_y-15_159",
+    "kraken-filler--1_-1_y-15_160",
+    "kraken-filler--1_-1_y-16_154",
+    "kraken-district3-i"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     0.976,
+     -0.947,
+     1.333
+    ],
+    "pos0": [
+     -48.52,
+     -8.06,
+     -43.51
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m069",
+   "file": "kraken-city-m069.glb",
+   "lod1": "kraken-city-m069_lod1.glb",
+   "position": [
+    -101.833,
+    -6.918,
+    -94.288
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -6.86,
+    -5.29
+   ],
+   "tris": 2566,
+   "kb": 324,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 3,
+   "pieces": 11,
+   "merged": [
+    "kraken-district3-g",
+    "kraken-filler--1_-1_y-15_155",
+    "kraken-filler--1_-1_y-16_149"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -1.253,
+     0.942,
+     -1.358
+    ],
+    "pos0": [
+     -100.58,
+     -7.86,
+     -92.93
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m071",
+   "file": "kraken-city-m071.glb",
+   "lod1": "kraken-city-m071_lod1.glb",
+   "position": [
+    11.064,
+    -13.238768588888728,
+    -52.047
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -11.44,
+    -7.92
+   ],
+   "tris": 8408,
+   "kb": 716,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 33,
+   "merged": [
+    "kraken-filler--1_-1_y-16_153",
+    "kraken-filler--1_-1_y-17_148",
+    "kraken-district4-f",
+    "kraken-filler--1_-1_y-18_143",
+    "kraken-filler--1_-1_y-18_142",
+    "kraken-filler--1_-1_y-19_137",
+    "kraken-district2-j",
+    "kraken-filler--1_-1_y-20_135",
+    "kraken-filler--1_-1_y-20_134",
+    "kraken-filler-0_-1_y-20_324",
+    "kraken-signs-y-21-s1-0",
+    "kraken-filler-0_-1_y-21_320"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 14
+   },
+   "heightAt": {
+    "posts": 3,
+    "reoriginShift": [
+     -8.126,
+     -0.831,
+     5.833
+    ],
+    "pos0": [
+     19.19,
+     -10.55,
+     -57.88
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m072",
+   "file": "kraken-city-m072.glb",
+   "lod1": "kraken-city-m072_lod1.glb",
+   "position": [
+    -61.089,
+    -7.657,
+    -126.656
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -7.61,
+    -5.77
+   ],
+   "tris": 3712,
+   "kb": 386,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 23,
+   "merged": [
+    "kraken-filler--1_-1_y-17_144",
+    "kraken-filler--1_-1_y-17_147",
+    "kraken-filler--1_-2_y-17_126",
+    "kraken-signs-y-17-s-1-0",
+    "kraken-filler--1_-1_y-18_141"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -17.239,
+     1.163,
+     -16.206
+    ],
+    "pos0": [
+     -43.85,
+     -8.82,
+     -110.45
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m073",
+   "file": "kraken-city-m073.glb",
+   "lod1": "kraken-city-m073_lod1.glb",
+   "position": [
+    59.19,
+    -9.378,
+    -133.44
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -9.33,
+    -6.39
+   ],
+   "tris": 8520,
+   "kb": 766,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 65,
+   "merged": [
+    "kraken-filler--1_-1_y-18_138",
+    "kraken-district4-d",
+    "kraken-filler--1_-2_y-18_125",
+    "kraken-filler--1_-1_y-18_140",
+    "kraken-filler--1_-1_y-18_139",
+    "kraken-filler--1_-1_y-19_136",
+    "kraken-filler--1_-2_y-19_124",
+    "kraken-district4-c",
+    "kraken-filler--1_-1_y-20_133",
+    "kraken-district2-i",
+    "kraken-filler-0_-1_y-20_322",
+    "kraken-filler-0_-1_y-20_323",
+    "kraken-filler-0_-2_y-20_277",
+    "kraken-filler-0_-2_y-21_276"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 27
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     1.062,
+     0
+    ],
+    "pos0": [
+     59.19,
+     -10.44,
+     -133.44
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m074",
+   "file": "kraken-city-m074.glb",
+   "lod1": "kraken-city-m074_lod1.glb",
+   "position": [
+    66.32,
+    -9.7,
+    -104.27
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -9.67,
+    -7.7
+   ],
+   "tris": 3624,
+   "kb": 403,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "kraken-filler-0_-1_y-21_318",
+    "kraken-filler-0_-1_y-21_317",
+    "kraken-district2-h"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     1.16,
+     0
+    ],
+    "pos0": [
+     66.32,
+     -10.86,
+     -104.27
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m075",
+   "file": "kraken-city-m075.glb",
+   "lod1": "kraken-city-m075_lod1.glb",
+   "position": [
+    32.87,
+    -13.393,
+    -22.88
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -13.34,
+    -10.75
+   ],
+   "tris": 3762,
+   "kb": 376,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 23,
+   "merged": [
+    "kraken-filler-0_-1_y-21_321",
+    "kraken-district2-g",
+    "kraken-filler-0_-1_y-22_314",
+    "kraken-filler-0_-1_y-22_316",
+    "kraken-filler-0_-1_y-24_304",
+    "kraken-filler-0_-1_y-23_311"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     -1.233,
+     0
+    ],
+    "pos0": [
+     32.87,
+     -12.16,
+     -22.88
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m076",
+   "file": "kraken-city-m076.glb",
+   "lod1": "kraken-city-m076_lod1.glb",
+   "position": [
+    67.187,
+    -9.765,
+    -99.606
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -9.72,
+    -7.91
+   ],
+   "tris": 1160,
+   "kb": 202,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 10,
+   "merged": [
+    "kraken-filler-0_-1_y-21_319",
+    "kraken-filler-0_-1_y-22_313"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -2.683,
+     1.165,
+     3.484
+    ],
+    "pos0": [
+     69.87,
+     -10.93,
+     -103.09
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m077",
+   "file": "kraken-city-m077.glb",
+   "lod1": "kraken-city-m077_lod1.glb",
+   "position": [
+    78.818,
+    -10.032,
+    -88.956
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -9.98,
+    -8.24
+   ],
+   "tris": 2384,
+   "kb": 281,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 7,
+   "merged": [
+    "kraken-filler-0_-1_y-22_315",
+    "kraken-filler-0_-1_y-23_310",
+    "kraken-district4-b"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     4.198,
+     1.268,
+     -11.416
+    ],
+    "pos0": [
+     74.62,
+     -11.3,
+     -77.54
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m078",
+   "file": "kraken-city-m078.glb",
+   "lod1": "kraken-city-m078_lod1.glb",
+   "position": [
+    92.754,
+    -10.403,
+    -70.779
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -10.38,
+    -9
+   ],
+   "tris": 2108,
+   "kb": 293,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 13,
+   "merged": [
+    "kraken-filler-0_-1_y-24_307",
+    "kraken-filler-0_-1_y-23_312",
+    "kraken-filler-0_-1_y-24_308",
+    "kraken-district2-f"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     3.994,
+     1.517,
+     -18.289
+    ],
+    "pos0": [
+     88.76,
+     -11.92,
+     -52.49
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m079",
+   "file": "kraken-city-m079.glb",
+   "lod1": "kraken-city-m079_lod1.glb",
+   "position": [
+    91.78,
+    -12.62,
+    42.8
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -12.57,
+    -9.58
+   ],
+   "tris": 10288,
+   "kb": 864,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 48,
+   "merged": [
+    "kraken-filler-0_0_y-28_349",
+    "kraken-filler-0_0_y-27_352",
+    "kraken-filler-0_-1_y-26_298",
+    "kraken-filler-0_-1_y-25_302",
+    "kraken-signs-y-26-s-1-0",
+    "kraken-filler-0_-1_y-24_309",
+    "kraken-filler-0_0_y-27_353",
+    "kraken-filler-0_-1_y-26_299",
+    "kraken-filler-0_0_y-26_354",
+    "kraken-filler-0_-1_y-25_303",
+    "kraken-district2-e",
+    "kraken-district2-c"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 34
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     1.44,
+     0
+    ],
+    "pos0": [
+     91.78,
+     -14.06,
+     42.8
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m080",
+   "file": "kraken-city-m080.glb",
+   "lod1": "kraken-city-m080_lod1.glb",
+   "position": [
+    21.71242361396602,
+    -16.201,
+    8.785187861588806
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -16.15,
+    -11.59
+   ],
+   "tris": 3590,
+   "kb": 369,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 25,
+   "merged": [
+    "kraken-district2-d",
+    "kraken-filler-0_0_y-28_347",
+    "kraken-filler-0_0_y-29_344",
+    "kraken-filler-0_0_y-27_351",
+    "kraken-filler-0_-1_y-25_300",
+    "kraken-filler-0_-1_y-24_305",
+    "kraken-filler-0_0_y-28_348",
+    "kraken-filler-0_-1_y-27_294",
+    "kraken-filler-0_-1_y-26_295",
+    "kraken-filler-0_-1_y-26_296",
+    "kraken-filler-0_-1_y-24_306",
+    "kraken-filler-0_-1_y-26_297",
+    "kraken-filler-0_-1_y-25_301"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0.945,
+     -1.451,
+     1.038
+    ],
+    "pos0": [
+     24.83,
+     -14.75,
+     12.31
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m081",
+   "file": "kraken-city-m081.glb",
+   "lod1": "kraken-city-m081_lod1.glb",
+   "position": [
+    84.76707353289922,
+    -13.067,
+    66.74133926442862
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -13.02,
+    -11.51
+   ],
+   "tris": 1894,
+   "kb": 252,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 17,
+   "merged": [
+    "kraken-filler-0_0_y-29_346",
+    "kraken-filler-0_0_y-28_350"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     3.734,
+     1.503,
+     3.637
+    ],
+    "pos0": [
+     76.15,
+     -14.57,
+     57.62
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m082",
+   "file": "kraken-city-m082.glb",
+   "lod1": "kraken-city-m082_lod1.glb",
+   "position": [
+    73.81884138838561,
+    -13.231,
+    68.21069782009268
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -13.18,
+    -11.63
+   ],
+   "tris": 1052,
+   "kb": 194,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 8,
+   "merged": [
+    "kraken-filler-0_0_y-30_342",
+    "kraken-filler-0_0_y-29_345"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     7.655,
+     1.719,
+     -2.091
+    ],
+    "pos0": [
+     63.42,
+     -14.95,
+     67.22
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m083",
+   "file": "kraken-city-m083.glb",
+   "lod1": "kraken-city-m083_lod1.glb",
+   "position": [
+    10.406313840878594,
+    -17.619,
+    9.336202437665394
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -17.58,
+    -10.89
+   ],
+   "tris": 10002,
+   "kb": 844,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 40,
+   "merged": [
+    "kraken-filler--1_0_y-34_166",
+    "kraken-filler--1_0_y-34_167",
+    "kraken-district2-a",
+    "kraken-district4-a",
+    "kraken-filler--1_0_y-33_170",
+    "kraken-district2-b",
+    "kraken-filler-0_0_y-33_327",
+    "kraken-filler-0_0_y-33_326",
+    "kraken-filler-0_0_y-32_331",
+    "kraken-signs-y-32-s1-0",
+    "kraken-filler-0_0_y-31_334",
+    "kraken-filler-0_0_y-29_343",
+    "kraken-filler-0_0_y-30_339",
+    "kraken-filler-0_0_y-30_338",
+    "kraken-filler-0_0_y-31_335",
+    "kraken-filler-0_0_y-30_340"
+   ],
+   "grokfix2": {
+    "posts": 0,
+    "vertEdits": 72,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 28
+   },
+   "heightAt": {
+    "posts": 7,
+    "reoriginShift": [
+     55.721,
+     -0.589,
+     -19.932
+    ],
+    "pos0": [
+     -44.31,
+     -17.03,
+     33.37
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m085",
+   "file": "kraken-city-m085.glb",
+   "lod1": "kraken-city-m085_lod1.glb",
+   "position": [
+    48.342953377108,
+    -13.951,
+    88.17464071872058
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -13.9,
+    -12.3
+   ],
+   "tris": 870,
+   "kb": 180,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "kraken-filler-0_0_y-31_336",
+    "kraken-filler-0_0_y-31_337",
+    "kraken-filler-0_0_y-30_341"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     4.298,
+     1.649,
+     5.16
+    ],
+    "pos0": [
+     42.16,
+     -15.6,
+     78.64
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m086",
+   "file": "kraken-city-m086.glb",
+   "lod1": "kraken-city-m086_lod1.glb",
+   "position": [
+    1.3334641262000577,
+    -3.4710538635367705,
+    102.58365842397481
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -19.48,
+    -12.73
+   ],
+   "tris": 4808,
+   "kb": 455,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 33,
+   "merged": [
+    "kraken-signs-y-35-s-1-0",
+    "kraken-filler--1_0_y-35_165",
+    "kraken-filler--1_0_y-34_169",
+    "kraken-filler--1_0_y-33_171",
+    "kraken-filler--1_0_y-33_172",
+    "kraken-filler-0_0_y-33_329",
+    "kraken-filler-0_0_y-33_330",
+    "kraken-filler-0_0_y-33_328",
+    "kraken-filler-0_0_y-32_332",
+    "kraken-filler-0_0_y-32_333"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 20
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     7.913,
+     -2.383,
+     2.906
+    ],
+    "pos0": [
+     -18.15,
+     -17.14,
+     87.96
+    ]
+   },
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m087",
+   "file": "kraken-city-m087.glb",
+   "lod1": "kraken-city-m087_lod1.glb",
+   "position": [
+    -72.33051227853244,
+    -6.660484141559366,
+    22.103219197626707
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -14.67,
+    -13.05
+   ],
+   "tris": 1782,
+   "kb": 236,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 3,
+   "pieces": 7,
+   "merged": [
+    "kraken-district3-a",
+    "kraken-filler--1_0_y-35_164",
+    "kraken-filler--1_0_y-35_163",
+    "kraken-filler--1_0_y-34_168"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -60.597,
+     -14.721,
+     33.986
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m088",
+   "file": "kraken-city-m088.glb",
+   "lod1": "kraken-city-m088_lod1.glb",
+   "position": [
+    -66.20623622829356,
+    -9.958627817730068,
+    34.952735752221415
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -14.69,
+    -13.29
+   ],
+   "tris": 504,
+   "kb": 137,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 4,
+   "merged": [
+    "kraken-filler--1_0_y-35_162"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -58.815,
+     -14.738,
+     42.438
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m089",
+   "file": "kraken-city-m089.glb",
+   "lod1": "kraken-city-m089_lod1.glb",
+   "position": [
+    -95.561,
+    -12.909,
+    164.343
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -12.86,
+    -9.48
+   ],
+   "tris": 3248,
+   "kb": 355,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 3,
+   "pieces": 15,
+   "merged": [
+    "kraken-district3-b",
+    "kraken-filler--1_1_y-22_187",
+    "kraken-filler--1_1_y-26_180",
+    "kraken-filler--1_1_y-24_182",
+    "kraken-filler--1_1_y-23_185",
+    "kraken-filler--1_1_y-22_188",
+    "kraken-filler--1_1_y-21_192",
+    "kraken-filler--1_1_y-25_181",
+    "kraken-filler--1_1_y-24_183"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -9.661,
+     0.401,
+     4.333
+    ],
+    "pos0": [
+     -85.9,
+     -13.31,
+     160.01
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m090",
+   "file": "kraken-city-m090.glb",
+   "lod1": "kraken-city-m090_lod1.glb",
+   "position": [
+    -25.693,
+    -11.737,
+    192.073
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -11.68,
+    -8.09
+   ],
+   "tris": 3580,
+   "kb": 395,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 18,
+   "merged": [
+    "kraken-filler--1_1_y-19_198",
+    "kraken-filler--1_1_y-20_195",
+    "kraken-filler--1_1_y-22_189",
+    "kraken-filler--1_1_y-21_193",
+    "kraken-filler--1_1_y-24_184",
+    "kraken-filler--1_1_y-23_186",
+    "kraken-filler--1_1_y-22_190",
+    "kraken-district3-c"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     6.497,
+     0.303,
+     4.923
+    ],
+    "pos0": [
+     -32.19,
+     -12.04,
+     187.15
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m091",
+   "file": "kraken-city-m091.glb",
+   "lod1": "kraken-city-m091_lod1.glb",
+   "position": [
+    -114.22,
+    -10.83,
+    192.17
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -10.78,
+    -6.96
+   ],
+   "tris": 4478,
+   "kb": 434,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 29,
+   "merged": [
+    "kraken-filler--2_1_y-18_61",
+    "kraken-filler--2_1_y-17_62",
+    "kraken-district3-d",
+    "kraken-filler--1_1_y-17_202",
+    "kraken-filler--1_1_y-19_196",
+    "kraken-filler--1_1_y-16_203",
+    "kraken-filler--1_1_y-18_200",
+    "kraken-filler--1_1_y-20_194",
+    "kraken-filler--1_1_y-21_191",
+    "kraken-filler--1_1_y-19_197"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 13
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -114.22,
+     -10.83,
+     192.17
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m092",
+   "file": "kraken-city-m092.glb",
+   "lod1": "kraken-city-m092_lod1.glb",
+   "position": [
+    1.32,
+    -9.8,
+    226.14
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -9.73,
+    -5.78
+   ],
+   "tris": 4978,
+   "kb": 511,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 30,
+   "merged": [
+    "kraken-signs-y-16-s-1-0",
+    "kraken-filler--1_2_y-16_208",
+    "kraken-filler--1_1_y-18_201",
+    "kraken-filler--1_2_y-17_206",
+    "kraken-filler--1_2_y-15_216",
+    "kraken-filler--1_1_y-19_199",
+    "kraken-filler--1_2_y-15_213",
+    "kraken-filler--1_2_y-16_209",
+    "kraken-filler--1_2_y-15_214",
+    "kraken-district3-e"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 16
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     1.32,
+     -9.8,
+     226.14
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m093",
+   "file": "kraken-city-m093.glb",
+   "lod1": "kraken-city-m093_lod1.glb",
+   "position": [
+    -107.153,
+    -7.859,
+    241.07
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -7.81,
+    -4.67
+   ],
+   "tris": 5398,
+   "kb": 538,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 33,
+   "merged": [
+    "kraken-district4-h",
+    "kraken-filler--2_2_y-12_72",
+    "kraken-filler--2_2_y-14_70",
+    "kraken-filler--2_2_y-15_69",
+    "kraken-filler--2_2_y-13_71",
+    "kraken-filler--1_2_y-16_210",
+    "kraken-filler--1_2_y-13_223",
+    "kraken-filler--1_2_y-15_215",
+    "kraken-filler--1_2_y-14_217",
+    "kraken-filler--1_2_y-12_228",
+    "kraken-filler--1_2_y-15_211",
+    "kraken-filler--1_2_y-13_224",
+    "kraken-filler--1_2_y-16_207",
+    "kraken-filler--1_2_y-14_218",
+    "kraken-filler--1_2_y-13_225",
+    "kraken-filler--1_2_y-14_219",
+    "kraken-filler--1_2_y-15_212"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 13
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     -5.203,
+     0.031,
+     -0.22
+    ],
+    "pos0": [
+     -101.95,
+     -7.89,
+     241.29
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m094",
+   "file": "kraken-city-m094.glb",
+   "lod1": "kraken-city-m094_lod1.glb",
+   "position": [
+    -31.381,
+    -9.199031878791747,
+    265.857
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -7.09,
+    -3.27
+   ],
+   "tris": 5456,
+   "kb": 534,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 28,
+   "merged": [
+    "kraken-filler--1_2_y-11_232",
+    "kraken-filler--1_2_y-13_226",
+    "kraken-filler--1_2_y-10_235",
+    "kraken-filler--1_2_y-12_229",
+    "kraken-filler--1_2_y-14_220",
+    "kraken-filler--1_2_y-11_233",
+    "kraken-filler--1_2_y-13_227",
+    "kraken-filler--1_2_y-14_222",
+    "kraken-filler--1_2_y-14_221",
+    "kraken-district1-a",
+    "kraken-district1-b"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 16
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     3.399,
+     0.002,
+     0.447
+    ],
+    "pos0": [
+     -34.78,
+     -7.14,
+     265.41
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m095",
+   "file": "kraken-city-m095.glb",
+   "lod1": "kraken-city-m095_lod1.glb",
+   "position": [
+    -124.636,
+    -5.693,
+    279.261
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -5.64,
+    -1.43
+   ],
+   "tris": 6340,
+   "kb": 576,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 1,
+   "pieces": 32,
+   "merged": [
+    "kraken-district1-d",
+    "kraken-filler--2_2_y-7_75",
+    "kraken-filler--2_2_y-8_74",
+    "kraken-filler--2_2_y-11_73",
+    "kraken-filler--1_2_y-7_245",
+    "kraken-filler--1_2_y-9_236",
+    "kraken-filler--1_2_y-8_240",
+    "kraken-filler--1_2_y-8_241",
+    "kraken-filler--1_2_y-11_230",
+    "kraken-signs-y-7-s1-0",
+    "kraken-filler--1_2_y-10_234",
+    "kraken-filler--1_2_y-8_242",
+    "kraken-filler--1_2_y-9_237",
+    "kraken-filler--1_2_y-11_231"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 15
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -10.516,
+     0.017,
+     -1.609
+    ],
+    "pos0": [
+     -114.12,
+     -5.71,
+     280.87
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m096",
+   "file": "kraken-city-m096.glb",
+   "lod1": "kraken-city-m096_lod1.glb",
+   "position": [
+    -26.68,
+    -5,
+    308.49
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -4.94,
+    -1.36
+   ],
+   "tris": 8274,
+   "kb": 730,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 31,
+   "merged": [
+    "kraken-filler--1_2_y-6_250",
+    "kraken-filler--1_2_y-7_246",
+    "kraken-filler--1_2_y-8_243",
+    "kraken-filler--1_2_y-5_254",
+    "kraken-filler--1_2_y-9_238",
+    "kraken-filler--1_2_y-9_239",
+    "kraken-filler--1_2_y-6_251",
+    "kraken-filler--1_2_y-7_247",
+    "kraken-filler--1_2_y-8_244",
+    "kraken-district1-f",
+    "kraken-district1-c",
+    "kraken-district1-e"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 15
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -26.68,
+     -5,
+     308.49
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m097",
+   "file": "kraken-city-m097.glb",
+   "lod1": "kraken-city-m097_lod1.glb",
+   "position": [
+    -130.032,
+    -3.257,
+    399.183
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.21,
+    -0.86
+   ],
+   "tris": 6154,
+   "kb": 559,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 1,
+   "pieces": 43,
+   "merged": [
+    "kraken-district1-k",
+    "kraken-filler--2_2_y-5_77",
+    "kraken-filler--2_3_y-5_94",
+    "kraken-filler--2_2_y-6_76",
+    "kraken-filler--2_3_y-4_95",
+    "kraken-filler--1_3_y-5_255",
+    "kraken-filler--1_2_y-5_252",
+    "kraken-filler--1_3_y-5_256",
+    "kraken-filler--1_2_y-6_248",
+    "kraken-filler--1_2_y-6_249",
+    "kraken-filler--1_2_y-5_253"
+   ],
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 37
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     -12.662,
+     -0.027,
+     67.973
+    ],
+    "pos0": [
+     -117.37,
+     -3.23,
+     331.21
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m098",
+   "file": "kraken-city-m098.glb",
+   "lod1": "kraken-city-m098_lod1.glb",
+   "position": [
+    -47.963,
+    -2.403,
+    365.123
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.34,
+    -0.2
+   ],
+   "tris": 3718,
+   "kb": 389,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 33,
+   "merged": [
+    "kraken-filler--1_3_y-5_257",
+    "kraken-filler--1_3_y-5_258",
+    "kraken-filler--1_3_y-5_261",
+    "kraken-filler--1_3_y-5_259",
+    "kraken-filler--1_3_y-5_260"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 16
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     4.877,
+     0.127,
+     5.583
+    ],
+    "pos0": [
+     -52.84,
+     -2.53,
+     359.54
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m099",
+   "file": "kraken-city-m099.glb",
+   "lod1": "kraken-city-m099_lod1.glb",
+   "position": [
+    -46.69,
+    -1.729,
+    404.37
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.68,
+    0.83
+   ],
+   "tris": 5652,
+   "kb": 531,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 29,
+   "merged": [
+    "kraken-filler--1_3_y-4_262",
+    "kraken-filler--1_3_y-4_264",
+    "kraken-district1-g"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.341,
+     0
+    ],
+    "pos0": [
+     -46.69,
+     -2.07,
+     404.37
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m100",
+   "file": "kraken-city-m100.glb",
+   "lod1": "kraken-city-m100_lod1.glb",
+   "position": [
+    -71.12,
+    -0.542,
+    435.99
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.49,
+    1.62
+   ],
+   "tris": 3088,
+   "kb": 351,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 17,
+   "merged": [
+    "kraken-filler--1_3_y-4_267",
+    "kraken-signs-y-4-s-1-0",
+    "kraken-filler--1_3_y-4_263"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     1.438,
+     0
+    ],
+    "pos0": [
+     -71.12,
+     -1.98,
+     435.99
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m101",
+   "file": "kraken-city-m101.glb",
+   "lod1": "kraken-city-m101_lod1.glb",
+   "position": [
+    -133.77487024726938,
+    -3.334,
+    410.0506321049419
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.29,
+    -0.53
+   ],
+   "tris": 2284,
+   "kb": 277,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "kraken-signs-y-3-s1-0",
+    "kraken-filler--2_3_y-3_108",
+    "kraken-filler--2_3_y-3_100",
+    "kraken-filler--2_3_y-3_102",
+    "kraken-filler--2_3_y-4_97",
+    "kraken-filler--2_3_y-4_96"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0.187,
+     -1.304,
+     16.963
+    ],
+    "pos0": [
+     -131.76,
+     -2.03,
+     395.64
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m102",
+   "file": "kraken-city-m102.glb",
+   "lod1": "kraken-city-m102_lod1.glb",
+   "position": [
+    -95.333,
+    5.123190728489721,
+    461.097
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.91,
+    2.74
+   ],
+   "tris": 602,
+   "kb": 143,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 6,
+   "merged": [
+    "kraken-filler--1_3_y-4_266"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -2.623,
+     2.754,
+     16.557
+    ],
+    "pos0": [
+     -92.71,
+     -1.89,
+     444.54
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m103",
+   "file": "kraken-city-m103.glb",
+   "lod1": "kraken-city-m103_lod1.glb",
+   "position": [
+    -63.766,
+    -0.244,
+    453.82
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.24,
+    3.57
+   ],
+   "tris": 12804,
+   "kb": 1090,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 1,
+   "pieces": 62,
+   "merged": [
+    "kraken-district1-j",
+    "kraken-filler--2_3_y-3_104",
+    "kraken-filler--2_4_y-3_120",
+    "kraken-filler--2_3_y-3_105",
+    "kraken-filler--2_3_y-4_98",
+    "kraken-filler--2_3_y-4_99",
+    "kraken-filler--2_4_y-4_119",
+    "kraken-filler--1_3_y-4_265",
+    "kraken-filler--1_4_y-4_268",
+    "kraken-district1-h"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 23
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -63.766,
+     -0.244,
+     453.82
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m104",
+   "file": "kraken-city-m104.glb",
+   "lod1": "kraken-city-m104_lod1.glb",
+   "position": [
+    -188.65058637481874,
+    0.275,
+    460.9622840838155
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.33,
+    2.35
+   ],
+   "tris": 624,
+   "kb": 147,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 6,
+   "merged": [
+    "kraken-filler--2_3_y-3_101",
+    "kraken-filler--2_3_y-3_103"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -23.125,
+     1.695,
+     2.067
+    ],
+    "pos0": [
+     -161.71,
+     -1.42,
+     454.89
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m105",
+   "file": "kraken-city-m105.glb",
+   "lod1": "kraken-city-m105_lod1.glb",
+   "position": [
+    -201.1457887953926,
+    -0.11,
+    434.1250725592102
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.06,
+    1.64
+   ],
+   "tris": 3976,
+   "kb": 400,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 1,
+   "pieces": 18,
+   "merged": [
+    "kraken-district1-i",
+    "kraken-filler--2_3_y-3_106",
+    "kraken-filler--2_3_y-3_107",
+    "kraken-filler--2_3_y-3_109"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -9.329,
+     1.2,
+     -34.206
+    ],
+    "pos0": [
+     -189.25,
+     -1.31,
+     466.76
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m106",
+   "file": "kraken-city-m106.glb",
+   "lod1": "kraken-city-m106_lod1.glb",
+   "position": [
+    -202.867,
+    -0.025,
+    409.932
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.03,
+    1.3
+   ],
+   "tris": 712,
+   "kb": 134,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 6,
+   "merged": [
+    "kraken-filler--2_3_y-2_111",
+    "kraken-filler--2_3_y-2_114"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -10.237,
+     1.045,
+     -16.378
+    ],
+    "pos0": [
+     -192.63,
+     -1.07,
+     426.31
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m107",
+   "file": "kraken-city-m107.glb",
+   "lod1": "kraken-city-m107_lod1.glb",
+   "position": [
+    -216.049,
+    -0.845,
+    407.391
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.75,
+    0.55
+   ],
+   "tris": 1588,
+   "kb": 233,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 18,
+   "merged": [
+    "kraken-filler--2_3_y-2_110"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -14.139,
+     0.205,
+     -21.389
+    ],
+    "pos0": [
+     -201.91,
+     -1.05,
+     428.78
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m108",
+   "file": "kraken-city-m108.glb",
+   "lod1": "kraken-city-m108_lod1.glb",
+   "position": [
+    -135.597,
+    -2.248,
+    378.488
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.2,
+    0.68
+   ],
+   "tris": 1176,
+   "kb": 188,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 12,
+   "merged": [
+    "kraken-filler--2_3_y-2_112",
+    "kraken-filler--2_3_y-2_113",
+    "kraken-filler--2_3_y-2_115"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -0.437,
+     -0.148,
+     2.038
+    ],
+    "pos0": [
+     -135.16,
+     -2.1,
+     376.45
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m110",
+   "file": "kraken-city-m110.glb",
+   "lod1": "kraken-city-m110_lod1.glb",
+   "position": [
+    -141.84,
+    -0.79,
+    367.69
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.74,
+    0.96
+   ],
+   "tris": 3862,
+   "kb": 400,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 32,
+   "merged": [
+    "kraken-filler--2_2_y-1_82",
+    "kraken-filler--2_3_y-2_117",
+    "kraken-filler--2_2_y-2_78"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 16
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -141.84,
+     -0.79,
+     367.69
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m111",
+   "file": "kraken-city-m111.glb",
+   "lod1": "kraken-city-m111_lod1.glb",
+   "position": [
+    -234.898,
+    -0.576,
+    379.448
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.52,
+    1.49
+   ],
+   "tris": 2868,
+   "kb": 341,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 18,
+   "merged": [
+    "kraken-filler--3_3_y-1_17",
+    "kraken-filler--2_3_y-1_118",
+    "kraken-signs-y-1-s-1-0",
+    "kraken-filler--2_2_y-1_80"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -18.908,
+     0.014,
+     5.678
+    ],
+    "pos0": [
+     -215.99,
+     -0.59,
+     373.77
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m112",
+   "file": "kraken-city-m112.glb",
+   "lod1": "kraken-city-m112_lod1.glb",
+   "position": [
+    -167.516,
+    -0.261,
+    316.133
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.21,
+    1.29
+   ],
+   "tris": 2686,
+   "kb": 314,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "kraken-filler--2_2_y-1_81",
+    "kraken-filler--2_2_y-1_86",
+    "kraken-district1-o"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     3.024,
+     0.199,
+     -25.037
+    ],
+    "pos0": [
+     -170.54,
+     -0.46,
+     341.17
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m113",
+   "file": "kraken-city-m113.glb",
+   "lod1": "kraken-city-m113_lod1.glb",
+   "position": [
+    -244.14,
+    -0.42,
+    360.87
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.36,
+    1.72
+   ],
+   "tris": 4448,
+   "kb": 472,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 1,
+   "pieces": 23,
+   "merged": [
+    "kraken-district1-n",
+    "kraken-district1-m",
+    "kraken-filler--3_2_y-1_13",
+    "kraken-filler--2_2_y0_88",
+    "kraken-filler--2_2_y0_89",
+    "kraken-filler--2_2_y-1_79",
+    "kraken-filler--2_2_y-1_83",
+    "kraken-filler--2_2_y-1_84"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -244.14,
+     -0.42,
+     360.87
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m114",
+   "file": "kraken-city-m114.glb",
+   "lod1": "kraken-city-m114_lod1.glb",
+   "position": [
+    -171.186,
+    -0.033,
+    288.928
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.02,
+    1.47
+   ],
+   "tris": 4364,
+   "kb": 433,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 27,
+   "merged": [
+    "kraken-filler--2_2_y0_90",
+    "kraken-filler--2_2_y0_91",
+    "kraken-filler--2_2_y-1_85",
+    "kraken-filler--2_2_y0_92",
+    "kraken-district4-m"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     12.374,
+     0.127,
+     -19.622
+    ],
+    "pos0": [
+     -183.56,
+     -0.16,
+     308.55
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m115",
+   "file": "kraken-city-m115.glb",
+   "lod1": "kraken-city-m115_lod1.glb",
+   "position": [
+    -243.52,
+    0.008,
+    315.625
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.06,
+    1.89
+   ],
+   "tris": 6688,
+   "kb": 616,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 49,
+   "merged": [
+    "kraken-district4-l",
+    "kraken-filler--3_2_y0_15",
+    "kraken-filler--3_2_y0_14"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 21
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -2.11,
+     0.098,
+     0.585
+    ],
+    "pos0": [
+     -241.41,
+     -0.09,
+     315.04
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m116",
+   "file": "kraken-city-m116.glb",
+   "lod1": "kraken-city-m116_lod1.glb",
+   "position": [
+    -181.171,
+    0.198,
+    262.896
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.24,
+    1.91
+   ],
+   "tris": 3454,
+   "kb": 373,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 19,
+   "merged": [
+    "kraken-signs-y0-s1-0",
+    "kraken-filler--2_1_y0_64",
+    "kraken-filler--2_2_y0_87",
+    "kraken-filler--2_2_y0_93"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     5.869,
+     0.038,
+     -6.054
+    ],
+    "pos0": [
+     -187.04,
+     0.16,
+     268.95
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m117",
+   "file": "kraken-city-m117.glb",
+   "lod1": "kraken-city-m117_lod1.glb",
+   "position": [
+    -280.94,
+    0.31,
+    267.76
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.36,
+    2.78
+   ],
+   "tris": 13936,
+   "kb": 1157,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 4,
+   "pieces": 58,
+   "merged": [
+    "kraken-district4-n",
+    "kraken-filler--3_1_y1_10",
+    "kraken-filler--3_1_y1_9",
+    "kraken-filler--3_2_y1_16",
+    "kraken-signs-y2-s-1-0"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 24
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -280.94,
+     0.31,
+     267.76
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m118",
+   "file": "kraken-city-m118.glb",
+   "lod1": "kraken-city-m118_lod1.glb",
+   "position": [
+    -188.03,
+    -0.6707891574483595,
+    234.21
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.48,
+    2.36
+   ],
+   "tris": 9596,
+   "kb": 813,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 47,
+   "merged": [
+    "kraken-filler--2_1_y1_66",
+    "kraken-filler--2_1_y1_65",
+    "kraken-district4-r",
+    "kraken-district4-o"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 21
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -188.03,
+     0.43,
+     234.21
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m119",
+   "file": "kraken-city-m119.glb",
+   "lod1": "kraken-city-m119_lod1.glb",
+   "position": [
+    -297.14,
+    0.9,
+    183.75
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.95,
+    3.13
+   ],
+   "tris": 18572,
+   "kb": 1446,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 102,
+   "merged": [
+    "kraken-district4-s",
+    "kraken-district4-p",
+    "kraken-filler--3_0_y3_7",
+    "kraken-filler--3_0_y2_6",
+    "kraken-filler--3_1_y2_12",
+    "kraken-filler--3_1_y2_11"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 46
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -297.14,
+     0.9,
+     183.75
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m120",
+   "file": "kraken-city-m120.glb",
+   "lod1": "kraken-city-m120_lod1.glb",
+   "position": [
+    -195.925,
+    0.927,
+    169.173
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.97,
+    3.35
+   ],
+   "tris": 14654,
+   "kb": 1133,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 91,
+   "merged": [
+    "kraken-filler--2_0_y3_60",
+    "kraken-filler--2_0_y2_59",
+    "kraken-filler--2_1_y2_68",
+    "kraken-filler--2_1_y2_67",
+    "kraken-district4-t",
+    "kraken-district3-r",
+    "kraken-district3-q"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 50
+   },
+   "heightAt": {
+    "posts": 4,
+    "reoriginShift": [
+     11.245,
+     0.007,
+     -2.137
+    ],
+    "pos0": [
+     -207.17,
+     0.92,
+     171.31
+    ]
+   }
+  },
+  {
+   "name": "kraken-city-m122",
+   "file": "kraken-city-m122.glb",
+   "lod1": "kraken-city-m122_lod1.glb",
+   "position": [
+    -287.66,
+    1.75,
+    55.03
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.81,
+    3.46
+   ],
+   "tris": 2960,
+   "kb": 349,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "kraken-filler--3_0_y3_8",
+    "kraken-signs-y3-s-1-1"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -287.66,
+     1.75,
+     55.03
+    ]
+   }
+  }
+ ],
+ "pieceManifest": {
+  "district1": [
+   "lighthouse#9",
+   "warehouse#11",
+   "lighthouse#0",
+   "tentacle#12",
+   "kelpfarm#7",
+   "crane#1",
+   "buoy#13",
+   "crane#19",
+   "dockingport#8",
+   "warehouse#20",
+   "warehouse#2",
+   "dock#5",
+   "kelpfarm#16",
+   "dock#23",
+   "tentacle#3",
+   "billboard#9000",
+   "dockingport#17",
+   "tentacle#21",
+   "submarinebay#15",
+   "crane#10",
+   "submarinebay#6",
+   "buoy#22",
+   "buoy#4",
+   "dock#14"
+  ],
+  "skybridges": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   2,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0
+  ],
+  "district2": [
+   "warehouse#1020",
+   "kelpfarm#1007",
+   "crane#1001",
+   "lighthouse#1009",
+   "buoy#1004",
+   "submarinebay#1006",
+   "tentacle#1012",
+   "warehouse#1011",
+   "tentacle#1003",
+   "buoy#1013",
+   "warehouse#1002",
+   "dock#1005",
+   "lighthouse#1000",
+   "tentacle#1021",
+   "crane#1010",
+   "dock#1023",
+   "buoy#1022",
+   "lighthouse#1018",
+   "billboard#9001",
+   "dockingport#1017",
+   "kelpfarm#1016",
+   "submarinebay#1015",
+   "dock#1014"
+  ],
+  "district3": [
+   "kelpfarm#2007",
+   "crane#2010",
+   "lighthouse#2009",
+   "dockingport#2017",
+   "submarinebay#2015",
+   "tentacle#2012",
+   "warehouse#2020",
+   "lighthouse#2000",
+   "tentacle#2021",
+   "dockingport#2008",
+   "tentacle#2003",
+   "buoy#2022",
+   "submarinebay#2006",
+   "dock#2005",
+   "buoy#2013",
+   "buoy#2004",
+   "billboard#9002",
+   "warehouse#2011",
+   "warehouse#2002",
+   "crane#2001",
+   "lighthouse#2018",
+   "crane#2019",
+   "kelpfarm#2016",
+   "dock#2023",
+   "dock#2014"
+  ],
+  "district4": [
+   "billboard#9004",
+   "billboard#9005",
+   "submarinebay#3015",
+   "buoy#3022",
+   "dockingport#3017",
+   "billboard#9006",
+   "lighthouse#80000",
+   "lighthouse#80009",
+   "billboard#9007",
+   "billboard#9008",
+   "billboard#9009",
+   "crane#80010",
+   "dockingport#80008",
+   "warehouse#80011",
+   "tentacle#80012",
+   "dock#80014",
+   "dockingport#80017",
+   "lighthouse#80018",
+   "buoy#80013",
+   "submarinebay#80015",
+   "kelpfarm#80016",
+   "warehouse#80020",
+   "tentacle#80021",
+   "buoy#80022",
+   "submarinebay#80024",
+   "kelpfarm#80025",
+   "billboard#9010",
+   "crane#80019",
+   "dock#80023",
+   "dockingport#80026",
+   "lighthouse#80027",
+   "warehouse#80029",
+   "crane#80028",
+   "tentacle#80030",
+   "kelpfarm#3007",
+   "crane#3001",
+   "warehouse#80002",
+   "warehouse#3020",
+   "crane#80001",
+   "lighthouse#3000",
+   "dockingport#3008",
+   "crane#3019",
+   "dock#3005",
+   "tentacle#80003",
+   "buoy#3013",
+   "billboard#9003",
+   "crane#3010",
+   "tentacle#3003",
+   "buoy#80004",
+   "submarinebay#80006",
+   "lighthouse#3018",
+   "warehouse#3002",
+   "buoy#3004",
+   "kelpfarm#3016",
+   "dock#3014",
+   "tentacle#3012",
+   "tentacle#3021",
+   "submarinebay#3006",
+   "dock#80005",
+   "kelpfarm#80007",
+   "lighthouse#3009",
+   "dock#3023",
+   "warehouse#3011"
+  ],
+  "signs": 31
+ },
+ "loadBudget": {
+  "chunks": 123,
+  "glbFiles": 246,
+  "totalKB": 50357,
+  "totalMB": 49.18,
+  "maxKB": 1446,
+  "totalTris": 494300,
+  "streamOrder": [
+   "district",
+   "signs",
+   "filler"
+  ],
+  "source": "merge.py (lite)"
+ },
+ "before": {
+  "chunks": 575,
+  "totalKB": 85863,
+  "totalMB": 83.85,
+  "maxKB": 593,
+  "totalTris": 494300,
+  "byKind": {
+   "district": 86,
+   "signs": 30,
+   "filler": 459
+  },
+  "streamOrder": [
+   "district",
+   "signs",
+   "filler"
+  ]
+ }
+}

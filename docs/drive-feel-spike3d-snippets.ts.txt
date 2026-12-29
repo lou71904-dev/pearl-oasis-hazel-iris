@@ -1,0 +1,179 @@
+// === Drive Feel snippets for Unity to merge into spike3d.ts (preview) ===
+// Place near other locals inside startSpike3d. Keep public API unchanged.
+
+import * as Sfx from "./audio";
+
+const FEEL = {
+  accel: 0.55,
+  brake: 0.9,
+  coast: 0.35,
+  maxSpeed: 0.22,
+  boostMult: 1.55,
+  steerRate: 4.2,
+  maxLateral: 1.05,
+  lateralSpring: 1.8,
+  camFollow: 0.16,
+  camBack: 7.2,
+  camHeight: 3.15,
+  camLook: 4.0,
+  camLookY: 1.15,
+  boostFovAdd: 3.5,
+  bumpPunch: 0.55,
+  bumpDecay: 8.0,
+  bumpCooldown: 0.28,
+} as const;
+
+const keys = { w: false, a: false, d: false, s: false, boost: false };
+let speed = 0;
+let lateral = 0;
+let touchSteer: number | null = null;
+let touchAccel = false;
+let bumpAmt = 0;
+let lastBumpAt = -99;
+let audioReady = false;
+let lastTs = performance.now();
+const _right = new THREE.Vector3();
+const _pos = new THREE.Vector3();
+const _tan = new THREE.Vector3();
+const _camPos = new THREE.Vector3();
+const _camTarget = new THREE.Vector3();
+const _lookAhead = new THREE.Vector3();
+const _bumpDir = new THREE.Vector3();
+
+const ensureSfx = () => {
+  if (audioReady) return;
+  audioReady = true;
+  Sfx.unlockAudio();
+};
+
+const onKeyDown = (e: KeyboardEvent) => {
+  if (disposed) return;
+  const k = e.key.toLowerCase();
+  if (k === "w" || k === "arrowup") { keys.w = true; ensureSfx(); e.preventDefault(); }
+  else if (k === "s" || k === "arrowdown") { keys.s = true; e.preventDefault(); }
+  else if (k === "a" || k === "arrowleft") { keys.a = true; e.preventDefault(); }
+  else if (k === "d" || k === "arrowright") { keys.d = true; e.preventDefault(); }
+  else if (k === "shift" || k === " ") { keys.boost = true; e.preventDefault(); }
+  else if (k === "h") { e.preventDefault(); setTheme("highway"); }
+  else if (k === "o") { e.preventDefault(); setTheme("olympus"); }
+  else if (k === "b") { e.preventDefault(); setTheme("belt"); }
+  else if (k === "escape") { e.preventDefault(); exitEvent(); }
+};
+
+const onKeyUp = (e: KeyboardEvent) => {
+  const k = e.key.toLowerCase();
+  if (k === "w" || k === "arrowup") keys.w = false;
+  else if (k === "s" || k === "arrowdown") keys.s = false;
+  else if (k === "a" || k === "arrowleft") keys.a = false;
+  else if (k === "d" || k === "arrowright") keys.d = false;
+  else if (k === "shift" || k === " ") keys.boost = false;
+};
+
+const pointerSteerFromEvent = (e: PointerEvent) => {
+  const rect = renderer.domElement.getBoundingClientRect();
+  const x = (e.clientX - rect.left) / Math.max(1, rect.width);
+  const y = (e.clientY - rect.top) / Math.max(1, rect.height);
+  if (x < 0.4) {
+    touchSteer = Math.max(-1, Math.min(1, (x / 0.4) * 2 - 1));
+    touchAccel = false;
+  } else {
+    touchSteer = null;
+    touchAccel = y < 0.85; // upper-right = accel; leave corner for UI
+  }
+  ensureSfx();
+};
+
+const onPointerDown = (e: PointerEvent) => {
+  renderer.domElement.setPointerCapture(e.pointerId);
+  pointerSteerFromEvent(e);
+};
+const onPointerMove = (e: PointerEvent) => {
+  if (e.buttons === 0 && !(e as PointerEvent & { pressure?: number }).pressure) return;
+  if (!renderer.domElement.hasPointerCapture(e.pointerId)) return;
+  pointerSteerFromEvent(e);
+};
+const onPointerUp = (e: PointerEvent) => {
+  touchSteer = null;
+  touchAccel = false;
+  try { renderer.domElement.releasePointerCapture(e.pointerId); } catch { /* */ }
+};
+
+window.addEventListener("keydown", onKeyDown);
+window.addEventListener("keyup", onKeyUp);
+renderer.domElement.addEventListener("pointerdown", onPointerDown);
+renderer.domElement.addEventListener("pointermove", onPointerMove);
+renderer.domElement.addEventListener("pointerup", onPointerUp);
+renderer.domElement.addEventListener("pointercancel", onPointerUp);
+
+// --- replace cinematic tick ---
+const tick = () => {
+  if (disposed) return;
+  raf = requestAnimationFrame(tick);
+  const now = performance.now();
+  const dt = Math.min(0.05, Math.max(0, (now - lastTs) / 1000));
+  lastTs = now;
+
+  const throttle = keys.w || touchAccel ? 1 : 0;
+  const braking = keys.s ? 1 : 0;
+  let steer = (keys.d ? 1 : 0) - (keys.a ? 1 : 0);
+  if (touchSteer != null) steer = touchSteer;
+
+  if (throttle) speed += FEEL.accel * dt;
+  else if (braking) speed -= FEEL.brake * dt;
+  else speed -= FEEL.coast * dt;
+
+  const boosting = keys.boost && speed > 0.02;
+  const cap = FEEL.maxSpeed * (boosting ? FEEL.boostMult : 1);
+  speed = Math.max(0, Math.min(cap, speed));
+
+  tParam = (tParam + speed * dt) % 1;
+
+  const targetLat = steer * FEEL.maxLateral;
+  const latRate = steer !== 0 || touchSteer != null ? FEEL.steerRate : FEEL.lateralSpring;
+  lateral += (targetLat - lateral) * Math.min(1, latRate * dt);
+
+  const hitWall = Math.abs(lateral) > FEEL.maxLateral - 0.02 && Math.sign(steer) === Math.sign(lateral) && Math.abs(steer) > 0.2;
+  if (hitWall && now / 1000 - lastBumpAt > FEEL.bumpCooldown) {
+    lastBumpAt = now / 1000;
+    bumpAmt = FEEL.bumpPunch;
+    lateral *= 0.82;
+    speed *= 0.88;
+    Sfx.sfxBump();
+  }
+  lateral = Math.max(-FEEL.maxLateral, Math.min(FEEL.maxLateral, lateral));
+  bumpAmt = Math.max(0, bumpAmt - FEEL.bumpDecay * dt);
+
+  trackCurve.getPointAt(tParam, _pos);
+  trackCurve.getTangentAt(tParam, _tan).normalize();
+  _right.crossVectors(_tan, up);
+  if (_right.lengthSq() < 1e-6) _right.set(1, 0, 0);
+  else _right.normalize();
+
+  shipGroup.position.copy(_pos).addScaledVector(_right, lateral);
+  shipGroup.position.y += 0.55;
+  _lookAhead.copy(_pos).addScaledVector(_tan, 1).addScaledVector(_right, lateral);
+  shipGroup.lookAt(_lookAhead);
+  shipGroup.up.copy(up);
+  shipGroup.rotation.z = -lateral * 0.12;
+
+  _camPos.copy(shipGroup.position).addScaledVector(_tan, -FEEL.camBack).addScaledVector(up, FEEL.camHeight);
+  _camPos.addScaledVector(_right, -bumpAmt * 0.8 * Math.sign(lateral || 1));
+  _camTarget.copy(shipGroup.position).addScaledVector(_tan, FEEL.camLook).addScaledVector(up, FEEL.camLookY);
+  camera.position.lerp(_camPos, FEEL.camFollow);
+  camera.lookAt(_camTarget);
+  camera.fov = 55 + (boosting ? FEEL.boostFovAdd : 0);
+  camera.updateProjectionMatrix();
+
+  skydomeTex.position.copy(camera.position);
+  skydomeProc.position.copy(camera.position);
+
+  const speed01 = Math.min(1, speed / (FEEL.maxSpeed * FEEL.boostMult));
+  Sfx.setEngine(speed01, boosting, "asphalt");
+
+  renderer.render(scene, camera);
+};
+
+// dispose extras:
+// window.removeEventListener("keydown", onKeyDown);
+// window.removeEventListener("keyup", onKeyUp);
+// pointer listeners off; Sfx.stopEngine();

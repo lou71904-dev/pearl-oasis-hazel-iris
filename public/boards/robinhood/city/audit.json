@@ -1,0 +1,326 @@
+{
+ "board": "robinhood",
+ "track": "hyperlane",
+ "chunks": 81,
+ "maxKB": 1599,
+ "totalMB": 46.9,
+ "totalTris": 532286,
+ "over2MB": 0,
+ "violations": 0,
+ "terrainContact": {
+  "max": 3.361,
+  "p95": 0.174,
+  "p50": 0.057,
+  "layoutMax": 0.844,
+  "layoutP95": 0.0
+ },
+ "slopeGap": {
+  "max": 1.121,
+  "p95": 0.792,
+  "note": "raw terrain variation inside 4 m cells (informational)"
+ },
+ "unfilledSlopeGap": {
+  "max": 0.404,
+  "p95": 0.134
+ },
+ "surfaceContact": {
+  "n": 8736,
+  "absP95": 0.2,
+  "absMax": 5.408,
+  "hoverP95": 0.0,
+  "hoverMax": 5.408,
+  "embedP95": 0.16,
+  "structAbsP95": 0.088,
+  "structAbsMax": 5.408,
+  "rockCells": 439,
+  "note": "struct = all non-rock/crystal cells (abs error); rocks/crystals are half-sunk by design, judged on hover only"
+ },
+ "roadIntersections": 0,
+ "bendClimbRoadHits": 0,
+ "floating": {
+  "count": 28,
+  "worst": 0.844
+ },
+ "buried": {
+  "count": 0,
+  "worst": 0
+ },
+ "pieceOverlaps": 0,
+ "landmarks": {
+  "count": 11,
+  "facingOk": 11,
+  "nearJump": 0,
+  "detail": [
+   {
+    "x": -210.55,
+    "z": 392.74,
+    "yaw": 157.1,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.778
+   },
+   {
+    "x": -123.78,
+    "z": 67.11,
+    "yaw": 32.2,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.93
+   },
+   {
+    "x": 871.99,
+    "z": 171.25,
+    "yaw": -149.6,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.336
+   },
+   {
+    "x": 408.77,
+    "z": 188.15,
+    "yaw": 58.5,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.515
+   },
+   {
+    "x": -28.77,
+    "z": 393.84,
+    "yaw": -108.2,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.817
+   },
+   {
+    "x": 710.79,
+    "z": -49.9,
+    "yaw": -64.7,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.248
+   },
+   {
+    "x": 688.73,
+    "z": 192.89,
+    "yaw": 74.4,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.405
+   },
+   {
+    "x": -102.29,
+    "z": 308.55,
+    "yaw": -23.3,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.834
+   },
+   {
+    "x": 6.07,
+    "z": 294.88,
+    "yaw": 113.8,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.673
+   },
+   {
+    "x": 643.89,
+    "z": -50.99,
+    "yaw": -63.2,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.224
+   },
+   {
+    "x": 658.74,
+    "z": 188.4,
+    "yaw": 64.4,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.416
+   }
+  ]
+ },
+ "skyline": {
+  "nearN": 60,
+  "farN": 85,
+  "nearMedian": 5.25,
+  "farMedian": 5.53,
+  "layered": true
+ },
+ "missingModels": [],
+ "props": [
+  {
+   "file": "props/01-giant-feather-sculpture.glb",
+   "footR": 3.94,
+   "declared": 3.94,
+   "scaleOk": true,
+   "yErr": 0.529,
+   "ymin": 0.0,
+   "pos": [
+    -79.91,
+    0.639,
+    30.25
+   ]
+  },
+  {
+   "file": "props/02-frozen-arrow-volley.glb",
+   "footR": 4.7,
+   "declared": 4.7,
+   "scaleOk": true,
+   "yErr": 0.0,
+   "ymin": 0.0,
+   "pos": [
+    116.83,
+    -2.05,
+    50.66
+   ]
+  },
+  {
+   "file": "props/03-up-chart-light-ribbons.glb",
+   "footR": 4.33,
+   "declared": 4.33,
+   "scaleOk": true,
+   "yErr": 0.421,
+   "ymin": 0.0,
+   "pos": [
+    215.12,
+    -1.177,
+    26.21
+   ]
+  },
+  {
+   "file": "props/04-sherwood-hover-tree.glb",
+   "footR": 3.05,
+   "declared": 3.05,
+   "scaleOk": true,
+   "yErr": 0.0,
+   "ymin": 0.0,
+   "pos": [
+    260.76,
+    -2.05,
+    61.82
+   ]
+  },
+  {
+   "file": "props/05-archery-target-rings.glb",
+   "footR": 3.63,
+   "declared": 3.63,
+   "scaleOk": true,
+   "yErr": 0.0,
+   "ymin": 0.0,
+   "pos": [
+    219.51,
+    -2.05,
+    60.94
+   ]
+  },
+  {
+   "file": "props/06-quiver-tower.glb",
+   "footR": 1.62,
+   "declared": 1.62,
+   "scaleOk": true,
+   "yErr": 0.0,
+   "ymin": 0.0,
+   "pos": [
+    145.12,
+    -2.05,
+    188.01
+   ]
+  },
+  {
+   "file": "props/07-leaf-boost-pad.glb",
+   "footR": 2.1,
+   "declared": 2.1,
+   "scaleOk": true,
+   "yErr": 0.008,
+   "ymin": 0.0,
+   "pos": [
+    1.45,
+    1.57,
+    124.55
+   ]
+  },
+  {
+   "file": "props/08-hover-longbow-arch.glb",
+   "footR": 6.26,
+   "declared": 6.26,
+   "scaleOk": true,
+   "yErr": 1.106,
+   "ymin": 0.0,
+   "pos": [
+    -32.33,
+    -1.648,
+    69.1
+   ]
+  },
+  {
+   "file": "props/09-stock-candle-pillars.glb",
+   "footR": 3.68,
+   "declared": 3.68,
+   "scaleOk": true,
+   "yErr": 0.003,
+   "ymin": 0.0,
+   "pos": [
+    -118.03,
+    -0.367,
+    31.68
+   ]
+  },
+  {
+   "file": "props/11-robinhood-feather-monument.glb",
+   "footR": 3.34,
+   "declared": 3.34,
+   "scaleOk": true,
+   "yErr": 0.0,
+   "ymin": 0.0,
+   "pos": [
+    35.44,
+    -2.05,
+    46.11
+   ]
+  },
+  {
+   "file": "props/10-feather-drone-flock.glb",
+   "footR": 12.13,
+   "declared": 12.13,
+   "scaleOk": true,
+   "yErr": 0.0,
+   "ymin": 0.0,
+   "pos": [
+    397.17,
+    -2.05,
+    61.63
+   ]
+  }
+ ],
+ "trackBarrierDecor": true,
+ "pass": true,
+ "failReasons": [],
+ "strictPass": false,
+ "strictFail": [
+  "floating 28"
+ ],
+ "unverifiedAtRuntime": [
+  "Grok Preview seating",
+  "full-lap drive-through",
+  "LOD swap",
+  "barrier mesh ownership beyond r4 decor files"
+ ],
+ "loadBudget": {
+  "chunks": 81,
+  "glbFiles": 162,
+  "totalKB": 47993,
+  "totalMB": 46.87,
+  "maxKB": 1597,
+  "totalTris": 532010,
+  "streamOrder": [
+   "district",
+   "signs",
+   "filler"
+  ],
+  "source": "merge.py (lite)"
+ },
+ "glbCount": 162,
+ "startStrip": 38
+}

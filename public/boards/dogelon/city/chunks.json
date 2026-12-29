@@ -1,0 +1,6791 @@
+{
+ "board": "dogelon",
+ "chunks": [
+  {
+   "name": "dogelon-city-m007",
+   "file": "dogelon-city-m007.glb",
+   "lod1": "dogelon-city-m007_lod1.glb",
+   "position": [
+    331.033,
+    -3.319,
+    -74.716
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.27,
+    0.02
+   ],
+   "tris": 4376,
+   "kb": 460,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 14,
+   "merged": [
+    "dogelon-filler-2_-1_y-5_204",
+    "dogelon-filler-2_-1_y-6_195",
+    "dogelon-filler-2_-1_y-6_194",
+    "dogelon-district4-A"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 3,
+    "reoriginShift": [
+     -5.067,
+     0.011,
+     7.864
+    ],
+    "pos0": [
+     336.1,
+     -3.33,
+     -82.58
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m013",
+   "file": "dogelon-city-m013.glb",
+   "lod1": "dogelon-city-m013_lod1.glb",
+   "position": [
+    380.887,
+    -5.703,
+    -50.735
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -5.85,
+    -2.84
+   ],
+   "tris": 6546,
+   "kb": 610,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 19,
+   "merged": [
+    "dogelon-signs-y-10-s-1-0",
+    "dogelon-filler-2_-1_y-10_187",
+    "dogelon-filler-2_-1_y-11_186",
+    "dogelon-filler-3_-1_y-10_270",
+    "dogelon-filler-3_-1_y-11_269",
+    "dogelon-district4-o",
+    "dogelon-district4-l"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     12.957,
+     0.037,
+     -23.285
+    ],
+    "pos0": [
+     367.93,
+     -5.74,
+     -27.45
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m014",
+   "file": "dogelon-city-m014.glb",
+   "lod1": "dogelon-city-m014_lod1.glb",
+   "position": [
+    328.83,
+    -6.09,
+    47.33
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -6.03,
+    -3.29
+   ],
+   "tris": 5356,
+   "kb": 527,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 19,
+   "merged": [
+    "dogelon-district4-q",
+    "dogelon-filler-2_0_y-10_224",
+    "dogelon-district4-m",
+    "dogelon-filler-2_0_y-11_223"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     328.83,
+     -6.09,
+     47.33
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m015",
+   "file": "dogelon-city-m015.glb",
+   "lod1": "dogelon-city-m015_lod1.glb",
+   "position": [
+    352.62,
+    -7.67,
+    68.08
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -7.62,
+    -4.58
+   ],
+   "tris": 5634,
+   "kb": 549,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 18,
+   "merged": [
+    "dogelon-filler-2_0_y-12_222",
+    "dogelon-district3-t",
+    "dogelon-filler-2_0_y-13_221",
+    "dogelon-district3-r",
+    "dogelon-filler-2_0_y-14_220",
+    "dogelon-filler-2_0_y-15_219"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 13
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     352.62,
+     -7.67,
+     68.08
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m016",
+   "file": "dogelon-city-m016.glb",
+   "lod1": "dogelon-city-m016_lod1.glb",
+   "position": [
+    413.64,
+    -7.72,
+    -27.66
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -7.65,
+    -4.74
+   ],
+   "tris": 4594,
+   "kb": 480,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 19,
+   "merged": [
+    "dogelon-filler-3_-1_y-12_268",
+    "dogelon-filler-3_-1_y-13_267",
+    "dogelon-district3-s",
+    "dogelon-filler-3_-1_y-14_266",
+    "dogelon-district3-q"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     413.64,
+     -7.72,
+     -27.66
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m020",
+   "file": "dogelon-city-m020.glb",
+   "lod1": "dogelon-city-m020_lod1.glb",
+   "position": [
+    396.96,
+    -10,
+    88.88
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -9.94,
+    -7.02
+   ],
+   "tris": 5896,
+   "kb": 563,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 3,
+   "pieces": 13,
+   "merged": [
+    "dogelon-district3-o",
+    "dogelon-signs-y-18-s1-0",
+    "dogelon-filler-3_0_y-18_301",
+    "dogelon-district3-l",
+    "dogelon-filler-3_0_y-18_300",
+    "dogelon-filler-3_0_y-19_297",
+    "dogelon-filler-3_0_y-19_296",
+    "dogelon-filler-3_0_y-20_291"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     396.96,
+     -10,
+     88.88
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m024",
+   "file": "dogelon-city-m024.glb",
+   "lod1": "dogelon-city-m024_lod1.glb",
+   "position": [
+    423.857,
+    -11.019,
+    98.167
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -10.87,
+    -9.23
+   ],
+   "tris": 6992,
+   "kb": 610,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 3,
+   "pieces": 12,
+   "merged": [
+    "dogelon-district3-g",
+    "dogelon-filler-3_0_y-22_285",
+    "dogelon-filler-3_0_y-22_284"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -11.643,
+     0.311,
+     -6.953
+    ],
+    "pos0": [
+     435.5,
+     -11.33,
+     105.12
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m034",
+   "file": "dogelon-city-m034.glb",
+   "lod1": "dogelon-city-m034_lod1.glb",
+   "position": [
+    620.86,
+    -7.64,
+    6.77
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -7.61,
+    -5.86
+   ],
+   "tris": 7258,
+   "kb": 662,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 1,
+   "pieces": 11,
+   "merged": [
+    "dogelon-district1-e",
+    "dogelon-filler-5_0_y-15_400",
+    "dogelon-signs-y-15-s-1-0",
+    "dogelon-filler-5_0_y-15_401",
+    "dogelon-filler-5_-1_y-14_380",
+    "dogelon-district1-h",
+    "dogelon-filler-5_0_y-14_404"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     620.86,
+     -7.64,
+     6.77
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m056",
+   "file": "dogelon-city-m056.glb",
+   "lod1": "dogelon-city-m056_lod1.glb",
+   "position": [
+    796.168,
+    -5.767,
+    345.644
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -5.72,
+    -4.21
+   ],
+   "tris": 4356,
+   "kb": 446,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 15,
+   "merged": [
+    "dogelon-filler-6_2_y-11_469",
+    "dogelon-district1-l"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     4.018,
+     0.003,
+     3.444
+    ],
+    "pos0": [
+     792.15,
+     -5.77,
+     342.2
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m061",
+   "file": "dogelon-city-m061.glb",
+   "lod1": "dogelon-city-m061_lod1.glb",
+   "position": [
+    769.297,
+    -6.522,
+    378.677
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -6.47,
+    -4.92
+   ],
+   "tris": 6756,
+   "kb": 622,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "dogelon-filler-6_3_y-14_479",
+    "dogelon-filler-6_3_y-13_482",
+    "dogelon-district4-g",
+    "dogelon-district1-i"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     2.407,
+     0.348,
+     -26.193
+    ],
+    "pos0": [
+     766.89,
+     -6.87,
+     404.87
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m066",
+   "file": "dogelon-city-m066.glb",
+   "lod1": "dogelon-city-m066_lod1.glb",
+   "position": [
+    691.43,
+    -6.386,
+    428.57
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -6.34,
+    -4.69
+   ],
+   "tris": 7016,
+   "kb": 656,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 8,
+   "merged": [
+    "dogelon-filler-5_3_y-15_428",
+    "dogelon-district1-c"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 1
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -0.82,
+     1.204,
+     -2.7
+    ],
+    "pos0": [
+     692.25,
+     -7.59,
+     431.27
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m067",
+   "file": "dogelon-city-m067.glb",
+   "lod1": "dogelon-city-m067_lod1.glb",
+   "position": [
+    594.28,
+    -8.038,
+    430.58
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -7.98,
+    -4.74
+   ],
+   "tris": 16536,
+   "kb": 1328,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 53,
+   "merged": [
+    "dogelon-filler-5_3_y-16_422",
+    "dogelon-district4-b",
+    "dogelon-filler-5_3_y-16_425",
+    "dogelon-filler-5_3_y-16_423",
+    "dogelon-district1-a",
+    "dogelon-filler-5_3_y-16_424",
+    "dogelon-filler-5_3_y-15_427",
+    "dogelon-filler-5_3_y-15_429"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 21
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     0,
+     0.032,
+     0
+    ],
+    "pos0": [
+     594.28,
+     -8.07,
+     430.58
+    ]
+   },
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m071",
+   "file": "dogelon-city-m071.glb",
+   "lod1": "dogelon-city-m071_lod1.glb",
+   "position": [
+    575.21,
+    -8.07,
+    408.89
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -8.03,
+    -6.36
+   ],
+   "tris": 4642,
+   "kb": 476,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 20,
+   "merged": [
+    "dogelon-district4-c",
+    "dogelon-filler-4_3_y-16_377"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     575.21,
+     -8.07,
+     408.89
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m073",
+   "file": "dogelon-city-m073.glb",
+   "lod1": "dogelon-city-m073_lod1.glb",
+   "position": [
+    613.96,
+    -8.07,
+    304.84
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -8.03,
+    -5.74
+   ],
+   "tris": 9600,
+   "kb": 854,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 32,
+   "merged": [
+    "dogelon-signs-y-16-s1-1",
+    "dogelon-district4-f",
+    "dogelon-filler-4_2_y-16_372",
+    "dogelon-filler-4_2_y-16_370",
+    "dogelon-district4-d"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 14
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     613.96,
+     -8.07,
+     304.84
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m078",
+   "file": "dogelon-city-m078.glb",
+   "lod1": "dogelon-city-m078_lod1.glb",
+   "position": [
+    508.52,
+    -7.22,
+    293.23
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -7.11,
+    -3.88
+   ],
+   "tris": 14914,
+   "kb": 1211,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 48,
+   "merged": [
+    "dogelon-filler-3_2_y-13_311",
+    "dogelon-filler-3_2_y-13_312",
+    "dogelon-filler-3_2_y-13_310",
+    "dogelon-district4-j",
+    "dogelon-filler-3_2_y-14_309",
+    "dogelon-filler-3_2_y-14_307",
+    "dogelon-filler-4_2_y-14_374",
+    "dogelon-district4-h"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 23
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     508.52,
+     -7.22,
+     293.23
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m085",
+   "file": "dogelon-city-m085.glb",
+   "lod1": "dogelon-city-m085_lod1.glb",
+   "position": [
+    391.51,
+    -4.63,
+    408.84
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -4.58,
+    -2.44
+   ],
+   "tris": 3766,
+   "kb": 433,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 17,
+   "merged": [
+    "dogelon-filler-2_3_y-8_239",
+    "dogelon-filler-2_3_y-9_237",
+    "dogelon-district4-u",
+    "dogelon-filler-3_3_y-9_332",
+    "dogelon-district4-s"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     391.51,
+     -4.63,
+     408.84
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m087",
+   "file": "dogelon-city-m087.glb",
+   "lod1": "dogelon-city-m087_lod1.glb",
+   "position": [
+    322.209,
+    -4.117,
+    325.544
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -4.07,
+    -2.12
+   ],
+   "tris": 5486,
+   "kb": 517,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 18,
+   "merged": [
+    "dogelon-district4-z",
+    "dogelon-filler-2_2_y-8_233"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -1.781,
+     0.003,
+     -3.466
+    ],
+    "pos0": [
+     323.99,
+     -4.12,
+     329.01
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m110",
+   "file": "dogelon-city-m110.glb",
+   "lod1": "dogelon-city-m110_lod1.glb",
+   "position": [
+    108.81,
+    -0.53,
+    314.76
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.47,
+    1.4
+   ],
+   "tris": 6982,
+   "kb": 640,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 8,
+   "merged": [
+    "dogelon-filler-0_2_y-1_64",
+    "dogelon-signs-y-1-s1-2",
+    "dogelon-filler-0_2_y-1_63",
+    "dogelon-filler-0_2_y-1_65",
+    "dogelon-district2-j"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     108.81,
+     -0.53,
+     314.76
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m114",
+   "file": "dogelon-city-m114.glb",
+   "lod1": "dogelon-city-m114_lod1.glb",
+   "position": [
+    7.72,
+    -0.34,
+    358.52
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.28,
+    1.15
+   ],
+   "tris": 1848,
+   "kb": 260,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 10,
+   "merged": [
+    "dogelon-district2-b",
+    "dogelon-filler-0_2_y-1_70"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 1
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     7.72,
+     -0.34,
+     358.52
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m118",
+   "file": "dogelon-city-m118.glb",
+   "lod1": "dogelon-city-m118_lod1.glb",
+   "position": [
+    10.95,
+    -1.65,
+    225.736
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.6,
+    0.8
+   ],
+   "tris": 2640,
+   "kb": 344,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 6,
+   "merged": [
+    "dogelon-filler-0_2_y-1_75",
+    "dogelon-district2-h"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -31.39,
+     -1.37,
+     -51.554
+    ],
+    "pos0": [
+     42.34,
+     -0.28,
+     277.29
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m119",
+   "file": "dogelon-city-m119.glb",
+   "lod1": "dogelon-city-m119_lod1.glb",
+   "position": [
+    -22.41,
+    -0.26,
+    342.17
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.21,
+    1.62
+   ],
+   "tris": 6108,
+   "kb": 571,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 2,
+   "pieces": 11,
+   "merged": [
+    "dogelon-district2-a",
+    "dogelon-filler--1_2_y-1_40",
+    "dogelon-signs-y-1-s-1-2"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 1
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -22.41,
+     -0.26,
+     342.17
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m123",
+   "file": "dogelon-city-m123.glb",
+   "lod1": "dogelon-city-m123_lod1.glb",
+   "position": [
+    -68.03,
+    0.745,
+    315.43
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.82,
+    2.78
+   ],
+   "tris": 5968,
+   "kb": 578,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 12,
+   "merged": [
+    "dogelon-district2-e",
+    "dogelon-filler--1_2_y-1_43"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.965,
+     0
+    ],
+    "pos0": [
+     -68.03,
+     -0.22,
+     315.43
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m128",
+   "file": "dogelon-city-m128.glb",
+   "lod1": "dogelon-city-m128_lod1.glb",
+   "position": [
+    -85.629,
+    -0.124,
+    149.961
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.07,
+    1.18
+   ],
+   "tris": 6786,
+   "kb": 621,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 19,
+   "merged": [
+    "dogelon-district2-f",
+    "dogelon-filler--1_1_y-1_31",
+    "dogelon-filler--1_1_y-1_26"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -17.959,
+     0.006,
+     -11.249
+    ],
+    "pos0": [
+     -67.67,
+     -0.13,
+     161.21
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m130",
+   "file": "dogelon-city-m130.glb",
+   "lod1": "dogelon-city-m130_lod1.glb",
+   "position": [
+    7.63,
+    -0.13,
+    193.19
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.11,
+    1.61
+   ],
+   "tris": 9490,
+   "kb": 796,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 27,
+   "merged": [
+    "dogelon-filler--1_0_y-1_10",
+    "dogelon-filler-0_0_y-1_53",
+    "dogelon-filler-0_1_y-1_59",
+    "dogelon-district4-S",
+    "dogelon-district2-k"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     7.63,
+     -0.13,
+     193.19
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m133",
+   "file": "dogelon-city-m133.glb",
+   "lod1": "dogelon-city-m133_lod1.glb",
+   "position": [
+    44.685,
+    -1.304,
+    50.955
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.25,
+    1.41
+   ],
+   "tris": 8288,
+   "kb": 698,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 22,
+   "merged": [
+    "dogelon-signs-y-1-s1-4",
+    "dogelon-filler-0_0_y-1_52",
+    "dogelon-district4-T"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     23.695,
+     -1.184,
+     -34.815
+    ],
+    "pos0": [
+     20.99,
+     -0.12,
+     85.77
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m134",
+   "file": "dogelon-city-m134.glb",
+   "lod1": "dogelon-city-m134_lod1.glb",
+   "position": [
+    -70.522,
+    -0.11,
+    60.823
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.06,
+    1.75
+   ],
+   "tris": 3748,
+   "kb": 408,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 20,
+   "merged": [
+    "dogelon-district4-Q",
+    "dogelon-filler--1_0_y-1_12"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -13.702,
+     0.01,
+     42.613
+    ],
+    "pos0": [
+     -56.82,
+     -0.12,
+     18.21
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m136",
+   "file": "dogelon-city-m136.glb",
+   "lod1": "dogelon-city-m136_lod1.glb",
+   "position": [
+    -44.445,
+    0.614,
+    37.29
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.67,
+    2.6
+   ],
+   "tris": 5638,
+   "kb": 446,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 19,
+   "merged": [
+    "dogelon-district4-P",
+    "dogelon-filler--1_0_y-1_11"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     1.955,
+     0.774,
+     31.47
+    ],
+    "pos0": [
+     -46.4,
+     -0.16,
+     5.82
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m059",
+   "file": "dogelon-city-m059.glb",
+   "lod1": "dogelon-city-m059_lod1.glb",
+   "position": [
+    777.138,
+    -6.23,
+    360.341
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -6.17,
+    -4.45
+   ],
+   "tris": 1596,
+   "kb": 192,
+   "kind": "signs",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 3,
+   "merged": [
+    "dogelon-signs-y-13-s-1-0",
+    "dogelon-filler-6_2_y-13_458"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 1
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     2.738,
+     0,
+     2.281
+    ],
+    "pos0": [
+     774.4,
+     -6.23,
+     358.06
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m102",
+   "file": "dogelon-city-m102.glb",
+   "lod1": "dogelon-city-m102_lod1.glb",
+   "position": [
+    103.4,
+    -0.792,
+    418.462
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.74,
+    0.93
+   ],
+   "tris": 1768,
+   "kb": 195,
+   "kind": "signs",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 4,
+   "merged": [
+    "dogelon-signs-y-2-s-1-0",
+    "dogelon-filler-0_3_y-2_81"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -13.99,
+     0.148,
+     -2.228
+    ],
+    "pos0": [
+     117.39,
+     -0.94,
+     420.69
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m139",
+   "file": "dogelon-city-m139.glb",
+   "lod1": "dogelon-city-m139_lod1.glb",
+   "position": [
+    43.204,
+    -1.268,
+    31.535
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.27,
+    0.24
+   ],
+   "tris": 1412,
+   "kb": 105,
+   "kind": "signs",
+   "kinds": [
+    "signs"
+   ],
+   "district": null,
+   "pieces": 1,
+   "merged": [
+    "dogelon-signs-y-1-s1-3"
+   ],
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     6.914,
+     -1.208,
+     8.025
+    ],
+    "pos0": [
+     36.29,
+     -0.06,
+     23.51
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m000",
+   "file": "dogelon-city-m000.glb",
+   "lod1": "dogelon-city-m000_lod1.glb",
+   "position": [
+    149.85,
+    -0.44,
+    -82.04
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.39,
+    1.51
+   ],
+   "tris": 4964,
+   "kb": 456,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 32,
+   "merged": [
+    "dogelon-signs-y-1-s-1-0",
+    "dogelon-filler-0_-1_y-1_50",
+    "dogelon-filler-1_-1_y-1_118",
+    "dogelon-filler-1_-1_y-1_115",
+    "dogelon-filler-1_-1_y-1_116",
+    "dogelon-filler-1_-1_y-1_117"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 24
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     149.85,
+     -0.44,
+     -82.04
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m001",
+   "file": "dogelon-city-m001.glb",
+   "lod1": "dogelon-city-m001_lod1.glb",
+   "position": [
+    189,
+    -0.57,
+    -0.34
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.52,
+    1.52
+   ],
+   "tris": 5342,
+   "kb": 500,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 35,
+   "merged": [
+    "dogelon-signs-y-1-s1-0",
+    "dogelon-filler-1_-1_y-1_120",
+    "dogelon-filler-1_0_y-1_130"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 14
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     189,
+     -0.57,
+     -0.34
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m002",
+   "file": "dogelon-city-m002.glb",
+   "lod1": "dogelon-city-m002_lod1.glb",
+   "position": [
+    258.3,
+    -3.019,
+    -9.26
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.97,
+    1.28
+   ],
+   "tris": 12114,
+   "kb": 1007,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 46,
+   "merged": [
+    "dogelon-filler-1_-1_y-1_119",
+    "dogelon-filler-1_-1_y-1_122",
+    "dogelon-district4-R",
+    "dogelon-filler-1_-1_y-1_124",
+    "dogelon-filler-1_-1_y-1_128",
+    "dogelon-filler-1_-1_y-1_127",
+    "dogelon-filler-1_-1_y-2_94",
+    "dogelon-filler-1_-1_y-2_97",
+    "dogelon-filler-1_-1_y-2_99",
+    "dogelon-district4-K",
+    "dogelon-filler-1_0_y-2_129",
+    "dogelon-filler-2_-1_y-4_212"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 17
+   },
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     -0.829,
+     0
+    ],
+    "pos0": [
+     258.3,
+     -2.19,
+     -9.26
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m003",
+   "file": "dogelon-city-m003.glb",
+   "lod1": "dogelon-city-m003_lod1.glb",
+   "position": [
+    177.65,
+    -0.674,
+    -90.673
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.62,
+    1.34
+   ],
+   "tris": 8970,
+   "kb": 777,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 4,
+   "pieces": 31,
+   "merged": [
+    "dogelon-district4-M",
+    "dogelon-filler-1_-1_y-1_121",
+    "dogelon-filler-1_-1_y-1_123",
+    "dogelon-signs-y-1-s-1-1",
+    "dogelon-filler-1_-1_y-1_125",
+    "dogelon-filler-1_-1_y-1_126",
+    "dogelon-filler-1_-1_y-2_93",
+    "dogelon-filler-1_-1_y-2_95",
+    "dogelon-filler-1_-1_y-2_96"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -5.6,
+     0.036,
+     -8.003
+    ],
+    "pos0": [
+     183.25,
+     -0.71,
+     -82.67
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m004",
+   "file": "dogelon-city-m004.glb",
+   "lod1": "dogelon-city-m004_lod1.glb",
+   "position": [
+    306.159,
+    -2.014,
+    -85.498
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.97,
+    1.4
+   ],
+   "tris": 10816,
+   "kb": 936,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 53,
+   "merged": [
+    "dogelon-filler-1_-1_y-2_98",
+    "dogelon-filler-1_-1_y-2_100",
+    "dogelon-filler-1_-1_y-2_101",
+    "dogelon-filler-1_-1_y-2_104",
+    "dogelon-filler-1_-1_y-2_108",
+    "dogelon-district4-J",
+    "dogelon-filler-1_-1_y-2_105",
+    "dogelon-filler-1_-1_y-2_103",
+    "dogelon-filler-1_-1_y-2_110",
+    "dogelon-filler-1_-1_y-2_111",
+    "dogelon-filler-1_-1_y-2_109",
+    "dogelon-filler-1_-1_y-3_89",
+    "dogelon-filler-1_-1_y-3_88",
+    "dogelon-district4-D"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 30
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -3.691,
+     0.586,
+     7.772
+    ],
+    "pos0": [
+     309.85,
+     -2.6,
+     -93.27
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m005",
+   "file": "dogelon-city-m005.glb",
+   "lod1": "dogelon-city-m005_lod1.glb",
+   "position": [
+    249.728,
+    -3.012,
+    12.487
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.96,
+    0.69
+   ],
+   "tris": 7282,
+   "kb": 662,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 39,
+   "merged": [
+    "dogelon-filler-1_-1_y-2_102",
+    "dogelon-filler-1_-1_y-2_107",
+    "dogelon-filler-1_-1_y-2_106",
+    "dogelon-filler-1_-1_y-2_113",
+    "dogelon-filler-1_-1_y-2_114",
+    "dogelon-filler-1_-1_y-2_112",
+    "dogelon-filler-1_-1_y-3_92",
+    "dogelon-filler-1_-1_y-3_90",
+    "dogelon-filler-1_-1_y-3_91",
+    "dogelon-district4-I",
+    "dogelon-filler-2_-1_y-3_217",
+    "dogelon-filler-2_-1_y-3_216",
+    "dogelon-district4-G",
+    "dogelon-signs-y-4-s1-0",
+    "dogelon-filler-2_-1_y-4_211",
+    "dogelon-filler-2_-1_y-4_210",
+    "dogelon-filler-2_-1_y-5_202"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 16
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -14.602,
+     -0.762,
+     32.547
+    ],
+    "pos0": [
+     264.33,
+     -2.25,
+     -20.06
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m006",
+   "file": "dogelon-city-m006.glb",
+   "lod1": "dogelon-city-m006_lod1.glb",
+   "position": [
+    304.55,
+    -2.198,
+    -74.23
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.15,
+    1.17
+   ],
+   "tris": 11886,
+   "kb": 988,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 52,
+   "merged": [
+    "dogelon-district4-H",
+    "dogelon-filler-2_-1_y-3_215",
+    "dogelon-filler-2_-1_y-3_214",
+    "dogelon-filler-2_-1_y-3_213",
+    "dogelon-filler-2_-1_y-4_208",
+    "dogelon-filler-2_-1_y-4_207",
+    "dogelon-filler-2_-1_y-4_209",
+    "dogelon-filler-2_-1_y-5_201",
+    "dogelon-filler-2_-1_y-5_200",
+    "dogelon-district4-F",
+    "dogelon-filler-2_-1_y-5_199",
+    "dogelon-filler-2_-1_y-5_203"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 29
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.442,
+     0
+    ],
+    "pos0": [
+     304.55,
+     -2.64,
+     -74.23
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m008",
+   "file": "dogelon-city-m008.glb",
+   "lod1": "dogelon-city-m008_lod1.glb",
+   "position": [
+    275.19,
+    -3.54,
+    25.61
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.48,
+    -1.4
+   ],
+   "tris": 3772,
+   "kb": 420,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 20,
+   "merged": [
+    "dogelon-district4-E",
+    "dogelon-filler-2_-1_y-5_206",
+    "dogelon-filler-2_0_y-5_229",
+    "dogelon-filler-2_-1_y-5_205",
+    "dogelon-district4-B",
+    "dogelon-filler-2_0_y-6_228",
+    "dogelon-filler-2_-1_y-6_198"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     275.19,
+     -3.54,
+     25.61
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m009",
+   "file": "dogelon-city-m009.glb",
+   "lod1": "dogelon-city-m009_lod1.glb",
+   "position": [
+    348.361,
+    -3.933,
+    -72.409
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.89,
+    -0.83
+   ],
+   "tris": 3948,
+   "kb": 412,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 20,
+   "merged": [
+    "dogelon-filler-2_-1_y-6_196",
+    "dogelon-filler-2_-1_y-6_197",
+    "dogelon-filler-2_-1_y-7_192",
+    "dogelon-filler-2_-1_y-7_191",
+    "dogelon-filler-2_-1_y-7_190",
+    "dogelon-district4-x"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0.081,
+     -0.003,
+     0.151
+    ],
+    "pos0": [
+     348.28,
+     -3.93,
+     -72.56
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m010",
+   "file": "dogelon-city-m010.glb",
+   "lod1": "dogelon-city-m010_lod1.glb",
+   "position": [
+    288.76,
+    -3.713,
+    12.31
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.65,
+    -1.7
+   ],
+   "tris": 944,
+   "kb": 194,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "dogelon-filler-2_0_y-7_227",
+    "dogelon-filler-2_-1_y-7_193"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -10.31,
+     0.017,
+     15.55
+    ],
+    "pos0": [
+     299.07,
+     -3.73,
+     -3.24
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m011",
+   "file": "dogelon-city-m011.glb",
+   "lod1": "dogelon-city-m011_lod1.glb",
+   "position": [
+    354.67,
+    -4.69,
+    -49.31
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -4.63,
+    -2.22
+   ],
+   "tris": 3020,
+   "kb": 370,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 19,
+   "merged": [
+    "dogelon-filler-2_-1_y-8_189",
+    "dogelon-filler-2_-1_y-9_188",
+    "dogelon-district4-t"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     354.67,
+     -4.69,
+     -49.31
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m012",
+   "file": "dogelon-city-m012.glb",
+   "lod1": "dogelon-city-m012_lod1.glb",
+   "position": [
+    309.08,
+    -4.65,
+    21.86
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -4.63,
+    -2.44
+   ],
+   "tris": 5622,
+   "kb": 526,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 22,
+   "merged": [
+    "dogelon-district4-v",
+    "dogelon-filler-2_0_y-8_226",
+    "dogelon-filler-2_0_y-9_225"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     309.08,
+     -4.65,
+     21.86
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m017",
+   "file": "dogelon-city-m017.glb",
+   "lod1": "dogelon-city-m017_lod1.glb",
+   "position": [
+    423.9,
+    -8.789,
+    -3.237
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -8.74,
+    -6.03
+   ],
+   "tris": 2188,
+   "kb": 282,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 20,
+   "merged": [
+    "dogelon-filler-3_-1_y-15_265",
+    "dogelon-filler-3_-1_y-16_264",
+    "dogelon-filler-3_-1_y-17_263"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     2.09,
+     0.001,
+     -3.437
+    ],
+    "pos0": [
+     421.81,
+     -8.79,
+     0.2
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m018",
+   "file": "dogelon-city-m018.glb",
+   "lod1": "dogelon-city-m018_lod1.glb",
+   "position": [
+    372.702,
+    -8.429,
+    65.047
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -8.38,
+    -5.94
+   ],
+   "tris": 1808,
+   "kb": 255,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 17,
+   "merged": [
+    "dogelon-filler-2_0_y-17_218",
+    "dogelon-filler-3_0_y-15_305",
+    "dogelon-filler-3_0_y-16_304",
+    "dogelon-filler-3_0_y-17_303"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     -9.938,
+     0.161,
+     10.007
+    ],
+    "pos0": [
+     382.64,
+     -8.59,
+     55.04
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m019",
+   "file": "dogelon-city-m019.glb",
+   "lod1": "dogelon-city-m019_lod1.glb",
+   "position": [
+    443.21,
+    -9.77,
+    4.8
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -9.71,
+    -7.21
+   ],
+   "tris": 2424,
+   "kb": 300,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 12,
+   "merged": [
+    "dogelon-filler-3_0_y-17_302",
+    "dogelon-filler-3_0_y-18_298",
+    "dogelon-filler-3_0_y-18_299",
+    "dogelon-filler-3_0_y-19_295",
+    "dogelon-filler-3_0_y-19_294",
+    "dogelon-filler-3_0_y-19_293",
+    "dogelon-district3-m"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     443.21,
+     -9.77,
+     4.8
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m021",
+   "file": "dogelon-city-m021.glb",
+   "lod1": "dogelon-city-m021_lod1.glb",
+   "position": [
+    448.548,
+    -10.203,
+    16.139
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -10.16,
+    -7.97
+   ],
+   "tris": 1016,
+   "kb": 197,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 10,
+   "merged": [
+    "dogelon-filler-3_0_y-20_289",
+    "dogelon-filler-3_0_y-20_290",
+    "dogelon-filler-3_0_y-20_288",
+    "dogelon-filler-3_-1_y-20_262"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     1.088,
+     0.017,
+     -1.761
+    ],
+    "pos0": [
+     447.46,
+     -10.22,
+     17.9
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m022",
+   "file": "dogelon-city-m022.glb",
+   "lod1": "dogelon-city-m022_lod1.glb",
+   "position": [
+    416.67,
+    -10.87,
+    99.71
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -10.76,
+    -8.93
+   ],
+   "tris": 2460,
+   "kb": 330,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 12,
+   "merged": [
+    "dogelon-filler-3_0_y-20_292",
+    "dogelon-district3-j",
+    "dogelon-filler-3_0_y-21_287"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     416.67,
+     -10.87,
+     99.71
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m023",
+   "file": "dogelon-city-m023.glb",
+   "lod1": "dogelon-city-m023_lod1.glb",
+   "position": [
+    484.529,
+    -12.01,
+    17.168
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -11.97,
+    -9.27
+   ],
+   "tris": 3186,
+   "kb": 379,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "dogelon-filler-3_0_y-21_286",
+    "dogelon-filler-3_0_y-22_282",
+    "dogelon-filler-3_0_y-22_280",
+    "dogelon-filler-3_0_y-22_283",
+    "dogelon-filler-3_0_y-22_281",
+    "dogelon-district3-f"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 4,
+    "reoriginShift": [
+     4.899,
+     -0.77,
+     0.138
+    ],
+    "pos0": [
+     479.63,
+     -11.24,
+     17.03
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m025",
+   "file": "dogelon-city-m025.glb",
+   "lod1": "dogelon-city-m025_lod1.glb",
+   "position": [
+    504.42,
+    -12.951,
+    39.172
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -12.89,
+    -9.21
+   ],
+   "tris": 7378,
+   "kb": 644,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 33,
+   "merged": [
+    "dogelon-filler-3_0_y-23_277",
+    "dogelon-filler-3_0_y-23_276",
+    "dogelon-filler-3_0_y-24_271",
+    "dogelon-filler-4_0_y-23_344",
+    "dogelon-signs-y-24-s-1-0",
+    "dogelon-district3-c",
+    "dogelon-filler-4_0_y-24_334",
+    "dogelon-filler-4_0_y-24_333",
+    "dogelon-filler-4_0_y-22_351"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 26
+   },
+   "heightAt": {
+    "posts": 3,
+    "reoriginShift": [
+     0.37,
+     -0.901,
+     -1.988
+    ],
+    "pos0": [
+     504.05,
+     -12.05,
+     41.16
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m026",
+   "file": "dogelon-city-m026.glb",
+   "lod1": "dogelon-city-m026_lod1.glb",
+   "position": [
+    430.988,
+    -10.922,
+    96.717
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -10.87,
+    -9.22
+   ],
+   "tris": 4566,
+   "kb": 478,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 3,
+   "pieces": 16,
+   "merged": [
+    "dogelon-district3-d",
+    "dogelon-filler-3_0_y-23_279",
+    "dogelon-filler-3_0_y-23_278",
+    "dogelon-filler-3_0_y-24_273",
+    "dogelon-filler-3_0_y-24_272"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -37.562,
+     0.908,
+     -3.603
+    ],
+    "pos0": [
+     468.55,
+     -11.83,
+     100.32
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m027",
+   "file": "dogelon-city-m027.glb",
+   "lod1": "dogelon-city-m027_lod1.glb",
+   "position": [
+    497.43,
+    -11.157,
+    139.144
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -11.11,
+    -9.48
+   ],
+   "tris": 12132,
+   "kb": 1018,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 64,
+   "merged": [
+    "dogelon-filler-3_1_y-24_306",
+    "dogelon-filler-3_0_y-24_274",
+    "dogelon-filler-3_0_y-24_275",
+    "dogelon-filler-4_0_y-24_337",
+    "dogelon-district3-b",
+    "dogelon-filler-4_0_y-24_338",
+    "dogelon-filler-4_1_y-24_367",
+    "dogelon-filler-4_0_y-24_342",
+    "dogelon-filler-4_0_y-24_343"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 29
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -0.68,
+     0.893,
+     14.414
+    ],
+    "pos0": [
+     498.11,
+     -12.05,
+     124.73
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m028",
+   "file": "dogelon-city-m028.glb",
+   "lod1": "dogelon-city-m028_lod1.glb",
+   "position": [
+    507.53,
+    -12.944,
+    30.004
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -12.89,
+    -9.55
+   ],
+   "tris": 3676,
+   "kb": 400,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 21,
+   "merged": [
+    "dogelon-filler-4_0_y-24_335",
+    "dogelon-filler-4_0_y-24_336",
+    "dogelon-district3-a",
+    "dogelon-filler-4_0_y-24_341",
+    "dogelon-filler-4_0_y-24_339",
+    "dogelon-filler-4_0_y-24_340",
+    "dogelon-filler-4_0_y-23_350",
+    "dogelon-filler-4_0_y-23_347",
+    "dogelon-filler-4_0_y-23_345",
+    "dogelon-filler-4_0_y-23_346",
+    "dogelon-district3-i",
+    "dogelon-filler-4_0_y-22_352"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     1.77,
+     -0.894,
+     -24.226
+    ],
+    "pos0": [
+     505.76,
+     -12.05,
+     54.23
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m029",
+   "file": "dogelon-city-m029.glb",
+   "lod1": "dogelon-city-m029_lod1.glb",
+   "position": [
+    567.997,
+    -11.028,
+    121.748
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -10.98,
+    -9.24
+   ],
+   "tris": 6416,
+   "kb": 601,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 21,
+   "merged": [
+    "dogelon-filler-4_0_y-23_349",
+    "dogelon-district3-e",
+    "dogelon-filler-4_0_y-23_348",
+    "dogelon-filler-4_1_y-23_368",
+    "dogelon-signs-y-23-s1-0",
+    "dogelon-filler-4_0_y-22_353",
+    "dogelon-district3-h",
+    "dogelon-filler-4_0_y-22_354",
+    "dogelon-filler-4_0_y-22_355"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     19.717,
+     0.682,
+     -10.802
+    ],
+    "pos0": [
+     548.28,
+     -11.71,
+     132.55
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m030",
+   "file": "dogelon-city-m030.glb",
+   "lod1": "dogelon-city-m030_lod1.glb",
+   "position": [
+    586.2,
+    -11.67592994092617,
+    103.12
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -10.6,
+    -8.32
+   ],
+   "tris": 4536,
+   "kb": 452,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 13,
+   "merged": [
+    "dogelon-filler-4_0_y-21_359",
+    "dogelon-filler-4_0_y-21_360",
+    "dogelon-filler-4_0_y-20_364",
+    "dogelon-district3-k",
+    "dogelon-filler-5_0_y-20_386",
+    "dogelon-district4-a"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     586.2,
+     -10.64,
+     103.12
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m031",
+   "file": "dogelon-city-m031.glb",
+   "lod1": "dogelon-city-m031_lod1.glb",
+   "position": [
+    559.941,
+    -10.613,
+    30.124
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -10.55,
+    -7.99
+   ],
+   "tris": 2124,
+   "kb": 287,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 21,
+   "merged": [
+    "dogelon-filler-4_0_y-21_356",
+    "dogelon-filler-4_0_y-21_358",
+    "dogelon-filler-4_0_y-21_357",
+    "dogelon-filler-4_0_y-20_362",
+    "dogelon-filler-4_0_y-20_361",
+    "dogelon-filler-4_0_y-20_363",
+    "dogelon-filler-4_0_y-19_365"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -0.509,
+     0.037,
+     -4.096
+    ],
+    "pos0": [
+     560.45,
+     -10.65,
+     34.22
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m032",
+   "file": "dogelon-city-m032.glb",
+   "lod1": "dogelon-city-m032_lod1.glb",
+   "position": [
+    606.55,
+    -9.477,
+    89.61
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -9.43,
+    -7.09
+   ],
+   "tris": 4918,
+   "kb": 484,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 27,
+   "merged": [
+    "dogelon-filler-5_0_y-19_387",
+    "dogelon-filler-5_0_y-18_389",
+    "dogelon-filler-5_0_y-18_390",
+    "dogelon-district3-p",
+    "dogelon-filler-5_0_y-17_392",
+    "dogelon-filler-5_0_y-16_394",
+    "dogelon-filler-5_0_y-16_397",
+    "dogelon-district1-d",
+    "dogelon-filler-5_0_y-15_402",
+    "dogelon-filler-5_0_y-16_395",
+    "dogelon-filler-5_0_y-15_399"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 22
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0,
+     0.203,
+     0
+    ],
+    "pos0": [
+     606.55,
+     -9.68,
+     89.61
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m033",
+   "file": "dogelon-city-m033.glb",
+   "lod1": "dogelon-city-m033_lod1.glb",
+   "position": [
+    579.22,
+    -9.5,
+    5.58
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -9.44,
+    -6.63
+   ],
+   "tris": 4216,
+   "kb": 427,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 3,
+   "pieces": 18,
+   "merged": [
+    "dogelon-district3-n",
+    "dogelon-filler-4_0_y-18_366",
+    "dogelon-filler-5_0_y-18_388",
+    "dogelon-filler-5_0_y-17_391",
+    "dogelon-filler-5_0_y-16_393",
+    "dogelon-filler-5_0_y-16_396",
+    "dogelon-filler-5_0_y-15_398"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     579.22,
+     -9.5,
+     5.58
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m035",
+   "file": "dogelon-city-m035.glb",
+   "lod1": "dogelon-city-m035_lod1.glb",
+   "position": [
+    650.03,
+    -7.7,
+    88.67
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -7.69,
+    -6.66
+   ],
+   "tris": 1248,
+   "kb": 217,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 10,
+   "merged": [
+    "dogelon-filler-5_0_y-15_403",
+    "dogelon-filler-5_0_y-14_405",
+    "dogelon-filler-5_0_y-14_406"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   }
+  },
+  {
+   "name": "dogelon-city-m036",
+   "file": "dogelon-city-m036.glb",
+   "lod1": "dogelon-city-m036_lod1.glb",
+   "position": [
+    636.98,
+    -6.7,
+    -3.15
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -7.08,
+    -5.52
+   ],
+   "tris": 1474,
+   "kb": 234,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 13,
+   "merged": [
+    "dogelon-filler-5_-1_y-13_381",
+    "dogelon-filler-5_-1_y-12_382"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   }
+  },
+  {
+   "name": "dogelon-city-m037",
+   "file": "dogelon-city-m037.glb",
+   "lod1": "dogelon-city-m037_lod1.glb",
+   "position": [
+    651.3,
+    -5.7,
+    -26.75
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -5.74,
+    -5.07
+   ],
+   "tris": 384,
+   "kb": 133,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 4,
+   "merged": [
+    "dogelon-filler-5_-1_y-11_383"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   }
+  },
+  {
+   "name": "dogelon-city-m038",
+   "file": "dogelon-city-m038.glb",
+   "lod1": "dogelon-city-m038_lod1.glb",
+   "position": [
+    659.13,
+    -5.24,
+    -35.06
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -5.17,
+    -4.06
+   ],
+   "tris": 752,
+   "kb": 162,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 6,
+   "merged": [
+    "dogelon-filler-5_-1_y-10_384"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     659.13,
+     -5.24,
+     -35.06
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m039",
+   "file": "dogelon-city-m039.glb",
+   "lod1": "dogelon-city-m039_lod1.glb",
+   "position": [
+    703.29,
+    -5.077,
+    61.58
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -5.03,
+    -4.97
+   ],
+   "tris": 140,
+   "kb": 91,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 1,
+   "merged": [
+    "dogelon-filler-5_0_y-10_407"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     -0.177,
+     0
+    ],
+    "pos0": [
+     703.29,
+     -4.9,
+     61.58
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m040",
+   "file": "dogelon-city-m040.glb",
+   "lod1": "dogelon-city-m040_lod1.glb",
+   "position": [
+    720.14,
+    -5.333,
+    72.413
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -5.25,
+    -2.38
+   ],
+   "tris": 2500,
+   "kb": 309,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 22,
+   "merged": [
+    "dogelon-filler-5_0_y-9_408",
+    "dogelon-filler-5_0_y-8_409",
+    "dogelon-filler-6_0_y-7_430",
+    "dogelon-filler-6_0_y-6_431",
+    "dogelon-filler-6_0_y-5_432"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 16
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     8.91,
+     -0.723,
+     4.443
+    ],
+    "pos0": [
+     711.23,
+     -4.61,
+     67.97
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m041",
+   "file": "dogelon-city-m041.glb",
+   "lod1": "dogelon-city-m041_lod1.glb",
+   "position": [
+    675.11,
+    -4.005,
+    -44.53
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.95,
+    -3.01
+   ],
+   "tris": 244,
+   "kb": 101,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 2,
+   "merged": [
+    "dogelon-filler-5_-1_y-9_385"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.565,
+     0
+    ],
+    "pos0": [
+     675.11,
+     -4.57,
+     -44.53
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m042",
+   "file": "dogelon-city-m042.glb",
+   "lod1": "dogelon-city-m042_lod1.glb",
+   "position": [
+    749.854,
+    -4.866722011149749,
+    65.639
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.92,
+    -0.47
+   ],
+   "tris": 3502,
+   "kb": 379,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 18,
+   "merged": [
+    "dogelon-filler-6_0_y-4_436",
+    "dogelon-filler-6_0_y-4_433",
+    "dogelon-filler-6_0_y-4_434",
+    "dogelon-signs-y-4-s1-1"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     25.664,
+     -0.823,
+     -20.151
+    ],
+    "pos0": [
+     724.19,
+     -2.15,
+     85.79
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m043",
+   "file": "dogelon-city-m043.glb",
+   "lod1": "dogelon-city-m043_lod1.glb",
+   "position": [
+    736.953,
+    -1.843,
+    102.092
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.8,
+    -0.38
+   ],
+   "tris": 2164,
+   "kb": 283,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 19,
+   "merged": [
+    "dogelon-filler-6_0_y-4_437",
+    "dogelon-filler-6_0_y-4_438",
+    "dogelon-filler-6_0_y-4_435"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -30.277,
+     0.007,
+     22.572
+    ],
+    "pos0": [
+     767.23,
+     -1.85,
+     79.52
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m044",
+   "file": "dogelon-city-m044.glb",
+   "lod1": "dogelon-city-m044_lod1.glb",
+   "position": [
+    779.16,
+    -1.77,
+    136.81
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.72,
+    -0.29
+   ],
+   "tris": 2104,
+   "kb": 278,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 19,
+   "merged": [
+    "dogelon-filler-6_1_y-4_449",
+    "dogelon-filler-6_1_y-4_450",
+    "dogelon-filler-6_0_y-4_439"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 14
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     779.16,
+     -1.77,
+     136.81
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m045",
+   "file": "dogelon-city-m045.glb",
+   "lod1": "dogelon-city-m045_lod1.glb",
+   "position": [
+    797.606,
+    -1.819,
+    137.685
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.77,
+    -0.4
+   ],
+   "tris": 1560,
+   "kb": 243,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 13,
+   "merged": [
+    "dogelon-filler-6_1_y-4_451",
+    "dogelon-filler-6_1_y-4_453"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -5.084,
+     0.031,
+     -2.425
+    ],
+    "pos0": [
+     802.69,
+     -1.85,
+     140.11
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m046",
+   "file": "dogelon-city-m046.glb",
+   "lod1": "dogelon-city-m046_lod1.glb",
+   "position": [
+    807.386,
+    -1.97,
+    153.024
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.92,
+    -0.08
+   ],
+   "tris": 2968,
+   "kb": 335,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 15,
+   "merged": [
+    "dogelon-filler-6_1_y-4_452",
+    "dogelon-filler-6_1_y-4_454",
+    "dogelon-signs-y-4-s1-2"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -6.434,
+     -0.02,
+     4.344
+    ],
+    "pos0": [
+     813.82,
+     -1.95,
+     148.68
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m047",
+   "file": "dogelon-city-m047.glb",
+   "lod1": "dogelon-city-m047_lod1.glb",
+   "position": [
+    816.454,
+    -4.66,
+    189.041
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -4.6,
+    -1.1
+   ],
+   "tris": 6730,
+   "kb": 599,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 29,
+   "merged": [
+    "dogelon-filler-6_1_y-7_443",
+    "dogelon-filler-6_1_y-4_455",
+    "dogelon-filler-6_1_y-5_448",
+    "dogelon-district1-q",
+    "dogelon-filler-6_1_y-6_447"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 17
+   },
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     19.374,
+     -1.16,
+     -7.999
+    ],
+    "pos0": [
+     797.08,
+     -3.5,
+     197.04
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m048",
+   "file": "dogelon-city-m048.glb",
+   "lod1": "dogelon-city-m048_lod1.glb",
+   "position": [
+    820.721,
+    -3.948,
+    199.909
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.9,
+    -1.98
+   ],
+   "tris": 1516,
+   "kb": 236,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 14,
+   "merged": [
+    "dogelon-filler-6_1_y-7_444",
+    "dogelon-filler-6_1_y-7_445",
+    "dogelon-filler-6_1_y-7_446"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     17.721,
+     -0.358,
+     -9.221
+    ],
+    "pos0": [
+     803,
+     -3.59,
+     209.13
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m049",
+   "file": "dogelon-city-m049.glb",
+   "lod1": "dogelon-city-m049_lod1.glb",
+   "position": [
+    888.08,
+    -3.367,
+    276.01
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.32,
+    -3.08
+   ],
+   "tris": 224,
+   "kb": 103,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 2,
+   "merged": [
+    "dogelon-filler-7_2_y-7_487"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.143,
+     0
+    ],
+    "pos0": [
+     888.08,
+     -3.51,
+     276.01
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m050",
+   "file": "dogelon-city-m050.glb",
+   "lod1": "dogelon-city-m050_lod1.glb",
+   "position": [
+    802.209,
+    -3.686,
+    214.034
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.64,
+    -2.3
+   ],
+   "tris": 520,
+   "kb": 145,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 4,
+   "merged": [
+    "dogelon-filler-6_1_y-8_442"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -4.331,
+     0.124,
+     -12.936
+    ],
+    "pos0": [
+     806.54,
+     -3.81,
+     226.97
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m051",
+   "file": "dogelon-city-m051.glb",
+   "lod1": "dogelon-city-m051_lod1.glb",
+   "position": [
+    841.07,
+    -4.43,
+    298.32
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -4.42,
+    -3.54
+   ],
+   "tris": 2814,
+   "kb": 331,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 23,
+   "merged": [
+    "dogelon-filler-7_2_y-9_485",
+    "dogelon-filler-7_2_y-8_486"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   }
+  },
+  {
+   "name": "dogelon-city-m052",
+   "file": "dogelon-city-m052.glb",
+   "lod1": "dogelon-city-m052_lod1.glb",
+   "position": [
+    833.1,
+    -5.12,
+    335.52
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -5.07,
+    -3.72
+   ],
+   "tris": 3820,
+   "kb": 399,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 15,
+   "merged": [
+    "dogelon-filler-6_2_y-10_475",
+    "dogelon-filler-6_2_y-9_476",
+    "dogelon-district1-p",
+    "dogelon-filler-7_2_y-10_484"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     833.1,
+     -5.12,
+     335.52
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m053",
+   "file": "dogelon-city-m053.glb",
+   "lod1": "dogelon-city-m053_lod1.glb",
+   "position": [
+    728.36,
+    -5.82,
+    291.38
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -5.77,
+    -4.43
+   ],
+   "tris": 4266,
+   "kb": 459,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 1,
+   "pieces": 15,
+   "merged": [
+    "dogelon-district1-m",
+    "dogelon-filler-6_2_y-11_465",
+    "dogelon-filler-6_1_y-10_440",
+    "dogelon-filler-6_1_y-9_441",
+    "dogelon-signs-y-9-s1-0"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     728.36,
+     -5.82,
+     291.38
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m054",
+   "file": "dogelon-city-m054.glb",
+   "lod1": "dogelon-city-m054_lod1.glb",
+   "position": [
+    750.18,
+    -5.305,
+    276.977
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -5.26,
+    -3.53
+   ],
+   "tris": 3594,
+   "kb": 411,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 1,
+   "pieces": 22,
+   "merged": [
+    "dogelon-district1-o",
+    "dogelon-filler-6_2_y-11_466",
+    "dogelon-filler-6_2_y-10_470",
+    "dogelon-filler-6_2_y-11_467",
+    "dogelon-filler-6_2_y-10_471"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -2.85,
+     0.095,
+     -8.403
+    ],
+    "pos0": [
+     753.03,
+     -5.4,
+     285.38
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m055",
+   "file": "dogelon-city-m055.glb",
+   "lod1": "dogelon-city-m055_lod1.glb",
+   "position": [
+    807.52,
+    -5.237,
+    321.74
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -5.19,
+    -3.27
+   ],
+   "tris": 3648,
+   "kb": 409,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 10,
+   "merged": [
+    "dogelon-filler-6_2_y-11_468",
+    "dogelon-filler-6_2_y-10_473",
+    "dogelon-filler-6_2_y-10_472",
+    "dogelon-filler-6_2_y-10_474",
+    "dogelon-district1-n"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.013,
+     0
+    ],
+    "pos0": [
+     807.52,
+     -5.25,
+     321.74
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m057",
+   "file": "dogelon-city-m057.glb",
+   "lod1": "dogelon-city-m057_lod1.glb",
+   "position": [
+    720.8,
+    -6.12,
+    304.79
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -6.07,
+    -4.04
+   ],
+   "tris": 1632,
+   "kb": 226,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 15,
+   "merged": [
+    "dogelon-filler-5_2_y-12_418",
+    "dogelon-filler-6_2_y-12_459",
+    "dogelon-filler-6_2_y-12_460",
+    "dogelon-filler-6_2_y-12_461"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     720.8,
+     -6.12,
+     304.79
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m058",
+   "file": "dogelon-city-m058.glb",
+   "lod1": "dogelon-city-m058_lod1.glb",
+   "position": [
+    781.4,
+    -6.24,
+    364.36
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -6.18,
+    -4.26
+   ],
+   "tris": 3850,
+   "kb": 404,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 12,
+   "merged": [
+    "dogelon-filler-6_2_y-12_464",
+    "dogelon-filler-6_2_y-12_462",
+    "dogelon-filler-6_2_y-12_463",
+    "dogelon-district1-k",
+    "dogelon-filler-6_3_y-12_483"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     781.4,
+     -6.24,
+     364.36
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m060",
+   "file": "dogelon-city-m060.glb",
+   "lod1": "dogelon-city-m060_lod1.glb",
+   "position": [
+    701.349,
+    -6.692,
+    322.251
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -6.65,
+    -4.88
+   ],
+   "tris": 3054,
+   "kb": 355,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 1,
+   "pieces": 16,
+   "merged": [
+    "dogelon-district1-j",
+    "dogelon-filler-5_2_y-13_417",
+    "dogelon-filler-6_2_y-13_456",
+    "dogelon-filler-6_2_y-13_457"
+   ],
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 3,
+    "reoriginShift": [
+     1.179,
+     -0.092,
+     1.021
+    ],
+    "pos0": [
+     700.17,
+     -6.6,
+     321.23
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m062",
+   "file": "dogelon-city-m062.glb",
+   "lod1": "dogelon-city-m062_lod1.glb",
+   "position": [
+    673.919,
+    -8.291,
+    319.887
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -8.24,
+    -5.33
+   ],
+   "tris": 2628,
+   "kb": 346,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 1,
+   "pieces": 14,
+   "merged": [
+    "dogelon-district1-g",
+    "dogelon-filler-5_2_y-14_414",
+    "dogelon-filler-5_2_y-14_413",
+    "dogelon-filler-5_2_y-14_415",
+    "dogelon-filler-5_2_y-14_416"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     -16.801,
+     -1.161,
+     -22.823
+    ],
+    "pos0": [
+     690.72,
+     -7.13,
+     342.71
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m063",
+   "file": "dogelon-city-m063.glb",
+   "lod1": "dogelon-city-m063_lod1.glb",
+   "position": [
+    758.221,
+    -6.444,
+    380.317
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -6.39,
+    -4.61
+   ],
+   "tris": 768,
+   "kb": 182,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 7,
+   "merged": [
+    "dogelon-filler-6_3_y-14_478",
+    "dogelon-filler-6_3_y-14_480"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 1
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     16.901,
+     0.456,
+     -0.543
+    ],
+    "pos0": [
+     741.32,
+     -6.9,
+     380.86
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m064",
+   "file": "dogelon-city-m064.glb",
+   "lod1": "dogelon-city-m064_lod1.glb",
+   "position": [
+    760.852,
+    -6.36,
+    389.55
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -6.3,
+    -4.45
+   ],
+   "tris": 3494,
+   "kb": 411,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 22,
+   "merged": [
+    "dogelon-filler-6_3_y-15_477",
+    "dogelon-filler-6_3_y-14_481",
+    "dogelon-district1-f"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 15
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     40.242,
+     0.88,
+     -16.31
+    ],
+    "pos0": [
+     720.61,
+     -7.24,
+     405.86
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m065",
+   "file": "dogelon-city-m065.glb",
+   "lod1": "dogelon-city-m065_lod1.glb",
+   "position": [
+    653.942,
+    -9.047,
+    351.28
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -9,
+    -6.56
+   ],
+   "tris": 8528,
+   "kb": 741,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 44,
+   "merged": [
+    "dogelon-filler-5_2_y-16_411",
+    "dogelon-district1-b",
+    "dogelon-filler-5_3_y-16_420",
+    "dogelon-filler-5_3_y-16_421",
+    "dogelon-signs-y-16-s1-0",
+    "dogelon-filler-5_2_y-15_412"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 24
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     26.712,
+     -0.977,
+     11.67
+    ],
+    "pos0": [
+     627.23,
+     -8.07,
+     339.61
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m068",
+   "file": "dogelon-city-m068.glb",
+   "lod1": "dogelon-city-m068_lod1.glb",
+   "position": [
+    598.622,
+    -8.056,
+    414.286
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -8,
+    -6.36
+   ],
+   "tris": 1930,
+   "kb": 266,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 18,
+   "merged": [
+    "dogelon-filler-5_3_y-17_419",
+    "dogelon-filler-5_3_y-16_426"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -5.368,
+     0.014,
+     8.126
+    ],
+    "pos0": [
+     603.99,
+     -8.07,
+     406.16
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m069",
+   "file": "dogelon-city-m069.glb",
+   "lod1": "dogelon-city-m069_lod1.glb",
+   "position": [
+    617.771,
+    -8.092,
+    339.534
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -8.04,
+    -6.78
+   ],
+   "tris": 2816,
+   "kb": 337,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 25,
+   "merged": [
+    "dogelon-filler-4_2_y-17_369",
+    "dogelon-filler-5_2_y-17_410"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     10.401,
+     -0.002,
+     3.954
+    ],
+    "pos0": [
+     607.37,
+     -8.09,
+     335.58
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m070",
+   "file": "dogelon-city-m070.glb",
+   "lod1": "dogelon-city-m070_lod1.glb",
+   "position": [
+    583.393,
+    -8.092,
+    407.571
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -8.03,
+    -6.29
+   ],
+   "tris": 2996,
+   "kb": 340,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "dogelon-filler-4_3_y-17_375",
+    "dogelon-signs-y-17-s-1-0"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -14.297,
+     -0.002,
+     7.651
+    ],
+    "pos0": [
+     597.69,
+     -8.09,
+     399.92
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m072",
+   "file": "dogelon-city-m072.glb",
+   "lod1": "dogelon-city-m072_lod1.glb",
+   "position": [
+    599.054,
+    -8.058,
+    323.174
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -8.01,
+    -6.43
+   ],
+   "tris": 2038,
+   "kb": 276,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 18,
+   "merged": [
+    "dogelon-filler-4_2_y-16_371"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     4.104,
+     0.002,
+     -14.326
+    ],
+    "pos0": [
+     594.95,
+     -8.06,
+     337.5
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m074",
+   "file": "dogelon-city-m074.glb",
+   "lod1": "dogelon-city-m074_lod1.glb",
+   "position": [
+    547.46,
+    -7.97,
+    398
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -7.95,
+    -6.38
+   ],
+   "tris": 1562,
+   "kb": 243,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 18,
+   "merged": [
+    "dogelon-filler-4_3_y-16_376"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     547.46,
+     -7.97,
+     398
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m075",
+   "file": "dogelon-city-m075.glb",
+   "lod1": "dogelon-city-m075_lod1.glb",
+   "position": [
+    526.117,
+    -7.822,
+    397.69
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -7.78,
+    -6.1
+   ],
+   "tris": 1508,
+   "kb": 234,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 15,
+   "merged": [
+    "dogelon-filler-4_3_y-16_378"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -7.953,
+     0.008,
+     18.49
+    ],
+    "pos0": [
+     534.07,
+     -7.83,
+     379.2
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m076",
+   "file": "dogelon-city-m076.glb",
+   "lod1": "dogelon-city-m076_lod1.glb",
+   "position": [
+    504.29,
+    -7.59,
+    386.75
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -7.54,
+    -5.96
+   ],
+   "tris": 3898,
+   "kb": 415,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 27,
+   "merged": [
+    "dogelon-filler-3_3_y-14_327",
+    "dogelon-district4-e",
+    "dogelon-filler-3_3_y-15_326",
+    "dogelon-filler-4_3_y-15_379"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 15
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     504.29,
+     -7.59,
+     386.75
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m077",
+   "file": "dogelon-city-m077.glb",
+   "lod1": "dogelon-city-m077_lod1.glb",
+   "position": [
+    534.5,
+    -7.6,
+    306.46
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -7.54,
+    -5.4
+   ],
+   "tris": 2160,
+   "kb": 285,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 19,
+   "merged": [
+    "dogelon-filler-4_2_y-15_373"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 17
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     534.5,
+     -7.6,
+     306.46
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m079",
+   "file": "dogelon-city-m079.glb",
+   "lod1": "dogelon-city-m079_lod1.glb",
+   "position": [
+    458.758,
+    -7.589,
+    377.884
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -7.54,
+    -4.08
+   ],
+   "tris": 6170,
+   "kb": 576,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 28,
+   "merged": [
+    "dogelon-filler-3_2_y-11_324",
+    "dogelon-filler-3_2_y-12_318",
+    "dogelon-filler-3_3_y-12_329",
+    "dogelon-filler-3_2_y-12_319",
+    "dogelon-signs-y-13-s-1-1",
+    "dogelon-filler-3_3_y-13_328",
+    "dogelon-filler-3_2_y-13_314",
+    "dogelon-district4-i",
+    "dogelon-filler-3_2_y-14_308"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 14
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     -19.492,
+     -0.489,
+     21.944
+    ],
+    "pos0": [
+     478.25,
+     -7.1,
+     355.94
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m080",
+   "file": "dogelon-city-m080.glb",
+   "lod1": "dogelon-city-m080_lod1.glb",
+   "position": [
+    434.425,
+    -5.347,
+    281.253
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -5.32,
+    -3.28
+   ],
+   "tris": 8656,
+   "kb": 780,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 36,
+   "merged": [
+    "dogelon-filler-3_2_y-11_320",
+    "dogelon-filler-3_2_y-11_321",
+    "dogelon-district4-n",
+    "dogelon-filler-3_2_y-12_317",
+    "dogelon-filler-3_2_y-12_316",
+    "dogelon-filler-3_2_y-12_315",
+    "dogelon-district4-k",
+    "dogelon-filler-3_2_y-13_313"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 20
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -10.245,
+     1.023,
+     -16.847
+    ],
+    "pos0": [
+     444.67,
+     -6.37,
+     298.1
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m081",
+   "file": "dogelon-city-m081.glb",
+   "lod1": "dogelon-city-m081_lod1.glb",
+   "position": [
+    422.241,
+    -6.456,
+    371.648
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -6.41,
+    -3.88
+   ],
+   "tris": 2408,
+   "kb": 304,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 13,
+   "merged": [
+    "dogelon-filler-3_3_y-11_330",
+    "dogelon-district4-p"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0.561,
+     -0.796,
+     1.628
+    ],
+    "pos0": [
+     421.68,
+     -5.66,
+     370.02
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m082",
+   "file": "dogelon-city-m082.glb",
+   "lod1": "dogelon-city-m082_lod1.glb",
+   "position": [
+    353.453,
+    -5.053,
+    276.74
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -5.01,
+    -3.56
+   ],
+   "tris": 3562,
+   "kb": 405,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 10,
+   "merged": [
+    "dogelon-filler-2_2_y-11_230",
+    "dogelon-filler-3_2_y-10_325",
+    "dogelon-district4-r",
+    "dogelon-filler-3_2_y-11_323",
+    "dogelon-filler-3_2_y-11_322"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -35.247,
+     0.427,
+     -29.84
+    ],
+    "pos0": [
+     388.7,
+     -5.48,
+     306.58
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m083",
+   "file": "dogelon-city-m083.glb",
+   "lod1": "dogelon-city-m083_lod1.glb",
+   "position": [
+    400.67,
+    -5.217,
+    371
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -5.17,
+    -3.18
+   ],
+   "tris": 2060,
+   "kb": 277,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 17,
+   "merged": [
+    "dogelon-filler-3_3_y-10_331"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 15
+   },
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0,
+     -0.057,
+     0
+    ],
+    "pos0": [
+     400.67,
+     -5.16,
+     371
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m084",
+   "file": "dogelon-city-m084.glb",
+   "lod1": "dogelon-city-m084_lod1.glb",
+   "position": [
+    357.66,
+    -4.94,
+    305.83
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -4.89,
+    -2.7
+   ],
+   "tris": 2964,
+   "kb": 320,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 15,
+   "merged": [
+    "dogelon-signs-y-9-s1-1",
+    "dogelon-filler-2_2_y-10_231"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     357.66,
+     -4.94,
+     305.83
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m086",
+   "file": "dogelon-city-m086.glb",
+   "lod1": "dogelon-city-m086_lod1.glb",
+   "position": [
+    336.22,
+    -4.65,
+    294.41
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -4.61,
+    -2.56
+   ],
+   "tris": 2138,
+   "kb": 307,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 14,
+   "merged": [
+    "dogelon-district4-w",
+    "dogelon-filler-2_2_y-9_232"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     336.22,
+     -4.65,
+     294.41
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m088",
+   "file": "dogelon-city-m088.glb",
+   "lod1": "dogelon-city-m088_lod1.glb",
+   "position": [
+    360.45,
+    -4.1,
+    403.75
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -4.06,
+    -2.03
+   ],
+   "tris": 2024,
+   "kb": 255,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 17,
+   "merged": [
+    "dogelon-filler-2_3_y-7_242",
+    "dogelon-filler-2_3_y-7_243",
+    "dogelon-filler-2_3_y-8_238",
+    "dogelon-filler-2_3_y-8_240"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     360.45,
+     -4.1,
+     403.75
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m089",
+   "file": "dogelon-city-m089.glb",
+   "lod1": "dogelon-city-m089_lod1.glb",
+   "position": [
+    298.35,
+    -3.588,
+    339.45
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.54,
+    -1.52
+   ],
+   "tris": 3500,
+   "kb": 387,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 31,
+   "merged": [
+    "dogelon-filler-2_2_y-6_235",
+    "dogelon-district4-C",
+    "dogelon-filler-2_3_y-7_241",
+    "dogelon-filler-2_2_y-7_234"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.002,
+     0
+    ],
+    "pos0": [
+     298.35,
+     -3.59,
+     339.45
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m090",
+   "file": "dogelon-city-m090.glb",
+   "lod1": "dogelon-city-m090_lod1.glb",
+   "position": [
+    343.78,
+    -3.6,
+    429.12
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.57,
+    -1.43
+   ],
+   "tris": 3782,
+   "kb": 421,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 18,
+   "merged": [
+    "dogelon-filler-2_3_y-7_244",
+    "dogelon-district4-y",
+    "dogelon-filler-2_3_y-7_245"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     343.78,
+     -3.6,
+     429.12
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m091",
+   "file": "dogelon-city-m091.glb",
+   "lod1": "dogelon-city-m091_lod1.glb",
+   "position": [
+    307.754,
+    -3.011,
+    416.004
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.96,
+    -1.06
+   ],
+   "tris": 1880,
+   "kb": 236,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 5,
+   "merged": [
+    "dogelon-signs-y-6-s-1-0",
+    "dogelon-filler-2_3_y-6_249",
+    "dogelon-filler-2_3_y-6_251"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0.694,
+     0.109,
+     1.424
+    ],
+    "pos0": [
+     307.06,
+     -3.12,
+     414.58
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m092",
+   "file": "dogelon-city-m092.glb",
+   "lod1": "dogelon-city-m092_lod1.glb",
+   "position": [
+    267.675,
+    -2.859,
+    358.257
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.81,
+    -1.18
+   ],
+   "tris": 1464,
+   "kb": 232,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 12,
+   "merged": [
+    "dogelon-filler-2_2_y-5_236",
+    "dogelon-filler-2_3_y-6_248",
+    "dogelon-filler-2_3_y-6_247",
+    "dogelon-filler-2_3_y-6_246"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -11.155,
+     0.211,
+     -4.513
+    ],
+    "pos0": [
+     278.83,
+     -3.07,
+     362.77
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m093",
+   "file": "dogelon-city-m093.glb",
+   "lod1": "dogelon-city-m093_lod1.glb",
+   "position": [
+    308.89,
+    -3.08,
+    422.85
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.02,
+    -1
+   ],
+   "tris": 2758,
+   "kb": 331,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 25,
+   "merged": [
+    "dogelon-filler-2_3_y-5_257",
+    "dogelon-filler-2_3_y-5_255",
+    "dogelon-filler-2_3_y-6_250",
+    "dogelon-filler-2_3_y-6_252"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     308.89,
+     -3.08,
+     422.85
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m094",
+   "file": "dogelon-city-m094.glb",
+   "lod1": "dogelon-city-m094_lod1.glb",
+   "position": [
+    250.51,
+    -2.63,
+    363.97
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.58,
+    -0.27
+   ],
+   "tris": 2768,
+   "kb": 327,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 27,
+   "merged": [
+    "dogelon-filler-1_3_y-2_182",
+    "dogelon-filler-1_2_y-5_131",
+    "dogelon-filler-1_3_y-5_135",
+    "dogelon-filler-2_3_y-5_253",
+    "dogelon-filler-2_3_y-5_254"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     250.51,
+     -2.63,
+     363.97
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m095",
+   "file": "dogelon-city-m095.glb",
+   "lod1": "dogelon-city-m095_lod1.glb",
+   "position": [
+    284.17,
+    -2.57,
+    440.75
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.51,
+    -0.7
+   ],
+   "tris": 2444,
+   "kb": 311,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 24,
+   "merged": [
+    "dogelon-filler-2_3_y-5_259",
+    "dogelon-filler-2_3_y-5_256",
+    "dogelon-filler-2_3_y-5_258"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     284.17,
+     -2.57,
+     440.75
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m096",
+   "file": "dogelon-city-m096.glb",
+   "lod1": "dogelon-city-m096_lod1.glb",
+   "position": [
+    251.831,
+    -1.59,
+    452.484
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.76,
+    1.17
+   ],
+   "tris": 5816,
+   "kb": 545,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 58,
+   "merged": [
+    "dogelon-filler-1_3_y-3_160",
+    "dogelon-filler-1_4_y-3_185",
+    "dogelon-filler-1_3_y-3_157",
+    "dogelon-filler-1_3_y-3_156",
+    "dogelon-filler-1_3_y-3_154",
+    "dogelon-filler-1_3_y-3_153",
+    "dogelon-filler-1_3_y-4_148",
+    "dogelon-filler-1_3_y-4_149",
+    "dogelon-filler-1_3_y-4_150",
+    "dogelon-filler-1_4_y-4_184",
+    "dogelon-filler-1_3_y-4_145",
+    "dogelon-filler-1_3_y-4_144",
+    "dogelon-filler-1_3_y-4_142",
+    "dogelon-filler-1_3_y-4_139",
+    "dogelon-filler-1_3_y-4_140",
+    "dogelon-filler-1_3_y-4_138",
+    "dogelon-filler-2_4_y-4_261",
+    "dogelon-filler-2_3_y-4_260"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 33
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     5.371,
+     0.5,
+     13.484
+    ],
+    "pos0": [
+     246.46,
+     -2.09,
+     439
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m097",
+   "file": "dogelon-city-m097.glb",
+   "lod1": "dogelon-city-m097_lod1.glb",
+   "position": [
+    205.334,
+    -2.945,
+    366.525
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.9,
+    -0.84
+   ],
+   "tris": 8664,
+   "kb": 729,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 38,
+   "merged": [
+    "dogelon-filler-1_3_y-3_170",
+    "dogelon-filler-1_3_y-3_169",
+    "dogelon-filler-1_3_y-3_173",
+    "dogelon-filler-1_3_y-3_165",
+    "dogelon-filler-1_3_y-3_164",
+    "dogelon-filler-1_3_y-3_159",
+    "dogelon-filler-1_3_y-3_158",
+    "dogelon-district4-L",
+    "dogelon-filler-1_3_y-3_155",
+    "dogelon-filler-1_3_y-3_152",
+    "dogelon-filler-1_3_y-3_151",
+    "dogelon-signs-y-4-s1-3",
+    "dogelon-filler-1_3_y-4_146",
+    "dogelon-filler-1_2_y-4_132",
+    "dogelon-filler-1_3_y-4_143",
+    "dogelon-filler-1_3_y-4_147",
+    "dogelon-filler-1_3_y-4_141",
+    "dogelon-filler-1_3_y-4_137",
+    "dogelon-filler-1_3_y-4_136"
+   ],
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 20
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -14.016,
+     -0.835,
+     -6.855
+    ],
+    "pos0": [
+     219.35,
+     -2.11,
+     373.38
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m098",
+   "file": "dogelon-city-m098.glb",
+   "lod1": "dogelon-city-m098_lod1.glb",
+   "position": [
+    180.527,
+    -0.254,
+    458.136
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.21,
+    1.38
+   ],
+   "tris": 3312,
+   "kb": 369,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 28,
+   "merged": [
+    "dogelon-filler-1_3_y-3_167",
+    "dogelon-filler-1_3_y-3_168",
+    "dogelon-filler-1_3_y-3_166",
+    "dogelon-filler-1_3_y-3_163",
+    "dogelon-filler-1_3_y-3_161",
+    "dogelon-filler-1_3_y-3_162"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 14
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -3.973,
+     1.216,
+     11.896
+    ],
+    "pos0": [
+     184.5,
+     -1.47,
+     446.24
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m099",
+   "file": "dogelon-city-m099.glb",
+   "lod1": "dogelon-city-m099_lod1.glb",
+   "position": [
+    130.636,
+    -0.222,
+    443.204
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.18,
+    1.25
+   ],
+   "tris": 1740,
+   "kb": 251,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "dogelon-filler-1_3_y-3_175",
+    "dogelon-filler-1_3_y-3_174",
+    "dogelon-filler-1_3_y-3_172",
+    "dogelon-filler-1_3_y-3_171"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -4.544,
+     0.988,
+     -29.336
+    ],
+    "pos0": [
+     135.18,
+     -1.21,
+     472.54
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m100",
+   "file": "dogelon-city-m100.glb",
+   "lod1": "dogelon-city-m100_lod1.glb",
+   "position": [
+    105.724,
+    -0.944,
+    437.98
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.83,
+    0.78
+   ],
+   "tris": 2632,
+   "kb": 324,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 27,
+   "merged": [
+    "dogelon-filler-0_3_y-2_82",
+    "dogelon-filler-1_3_y-2_181",
+    "dogelon-filler-1_3_y-2_183"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -29.226,
+     0.156,
+     2.24
+    ],
+    "pos0": [
+     134.95,
+     -1.1,
+     435.74
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m101",
+   "file": "dogelon-city-m101.glb",
+   "lod1": "dogelon-city-m101_lod1.glb",
+   "position": [
+    174.384,
+    -1.902,
+    368.544
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.85,
+    0.48
+   ],
+   "tris": 1496,
+   "kb": 231,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "dogelon-filler-1_3_y-2_177",
+    "dogelon-filler-1_3_y-2_180",
+    "dogelon-filler-1_3_y-2_178",
+    "dogelon-filler-1_3_y-2_179"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -1.066,
+     -0.812,
+     1.774
+    ],
+    "pos0": [
+     175.45,
+     -1.09,
+     366.77
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m103",
+   "file": "dogelon-city-m103.glb",
+   "lod1": "dogelon-city-m103_lod1.glb",
+   "position": [
+    102.76,
+    -0.86,
+    421.58
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.8,
+    0.83
+   ],
+   "tris": 1720,
+   "kb": 248,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 15,
+   "merged": [
+    "dogelon-filler-0_3_y-2_78",
+    "dogelon-filler-0_3_y-2_79",
+    "dogelon-filler-0_3_y-2_80"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     102.76,
+     -0.86,
+     421.58
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m104",
+   "file": "dogelon-city-m104.glb",
+   "lod1": "dogelon-city-m104_lod1.glb",
+   "position": [
+    139.097,
+    -0.331,
+    362.097
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.28,
+    0.94
+   ],
+   "tris": 248,
+   "kb": 101,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 3,
+   "merged": [
+    "dogelon-filler-1_3_y-2_176"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     2.737,
+     0.489,
+     -5.793
+    ],
+    "pos0": [
+     136.36,
+     -0.82,
+     367.89
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m105",
+   "file": "dogelon-city-m105.glb",
+   "lod1": "dogelon-city-m105_lod1.glb",
+   "position": [
+    156.53,
+    -0.89,
+    356.97
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.13,
+    0.45
+   ],
+   "tris": 2784,
+   "kb": 339,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 30,
+   "merged": [
+    "dogelon-filler-1_2_y-2_133"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     156.53,
+     -0.89,
+     356.97
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m106",
+   "file": "dogelon-city-m106.glb",
+   "lod1": "dogelon-city-m106_lod1.glb",
+   "position": [
+    79.08,
+    -0.69,
+    410.03
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.64,
+    1.06
+   ],
+   "tris": 2788,
+   "kb": 330,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 27,
+   "merged": [
+    "dogelon-filler-0_3_y-1_87",
+    "dogelon-filler-0_3_y-2_83"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 16
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     79.08,
+     -0.69,
+     410.03
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m107",
+   "file": "dogelon-city-m107.glb",
+   "lod1": "dogelon-city-m107_lod1.glb",
+   "position": [
+    119.724,
+    -0.637,
+    339.526
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.58,
+    0.87
+   ],
+   "tris": 1220,
+   "kb": 214,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 12,
+   "merged": [
+    "dogelon-filler-0_2_y-2_60",
+    "dogelon-filler-1_2_y-1_134"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     2.224,
+     0.033,
+     -13.004
+    ],
+    "pos0": [
+     117.5,
+     -0.67,
+     352.53
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m108",
+   "file": "dogelon-city-m108.glb",
+   "lod1": "dogelon-city-m108_lod1.glb",
+   "position": [
+    111.93,
+    -0.58,
+    328.28
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.52,
+    0.85
+   ],
+   "tris": 1612,
+   "kb": 227,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 18,
+   "merged": [
+    "dogelon-filler-0_2_y-1_66"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     111.93,
+     -0.58,
+     328.28
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m109",
+   "file": "dogelon-city-m109.glb",
+   "lod1": "dogelon-city-m109_lod1.glb",
+   "position": [
+    53.057,
+    -0.517,
+    384.206
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.46,
+    0.87
+   ],
+   "tris": 928,
+   "kb": 192,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 8,
+   "merged": [
+    "dogelon-filler-0_3_y-1_85",
+    "dogelon-filler-0_3_y-1_86"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -13.903,
+     0.043,
+     2.316
+    ],
+    "pos0": [
+     66.96,
+     -0.56,
+     381.89
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m111",
+   "file": "dogelon-city-m111.glb",
+   "lod1": "dogelon-city-m111_lod1.glb",
+   "position": [
+    46.01,
+    -0.55,
+    407.3
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.49,
+    1.21
+   ],
+   "tris": 5724,
+   "kb": 535,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 22,
+   "merged": [
+    "dogelon-district2-c",
+    "dogelon-filler-0_3_y-1_84",
+    "dogelon-filler-0_2_y-1_62"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 14
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     46.01,
+     -0.55,
+     407.3
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m112",
+   "file": "dogelon-city-m112.glb",
+   "lod1": "dogelon-city-m112_lod1.glb",
+   "position": [
+    89.38,
+    -0.45,
+    312.97
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.4,
+    1.28
+   ],
+   "tris": 4436,
+   "kb": 465,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 21,
+   "merged": [
+    "dogelon-district2-i",
+    "dogelon-filler-0_2_y-1_69",
+    "dogelon-filler-0_2_y-1_72",
+    "dogelon-filler-0_2_y-1_61"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     89.38,
+     -0.45,
+     312.97
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m113",
+   "file": "dogelon-city-m113.glb",
+   "lod1": "dogelon-city-m113_lod1.glb",
+   "position": [
+    15.982,
+    -0.346,
+    355.986
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.3,
+    1.14
+   ],
+   "tris": 988,
+   "kb": 183,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "dogelon-filler--1_3_y-1_49",
+    "dogelon-filler-0_2_y-1_71",
+    "dogelon-filler-0_2_y-1_73"
+   ],
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -8.258,
+     0.004,
+     5.516
+    ],
+    "pos0": [
+     24.24,
+     -0.35,
+     350.47
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m115",
+   "file": "dogelon-city-m115.glb",
+   "lod1": "dogelon-city-m115_lod1.glb",
+   "position": [
+    50.412,
+    -0.312,
+    286.935
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.26,
+    1.44
+   ],
+   "tris": 1048,
+   "kb": 177,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "dogelon-filler-0_2_y-1_67",
+    "dogelon-filler-0_2_y-1_68"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     2.392,
+     0.018,
+     -9.595
+    ],
+    "pos0": [
+     48.02,
+     -0.33,
+     296.53
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m116",
+   "file": "dogelon-city-m116.glb",
+   "lod1": "dogelon-city-m116_lod1.glb",
+   "position": [
+    -0.854,
+    -0.3,
+    343.179
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.25,
+    0.91
+   ],
+   "tris": 1878,
+   "kb": 263,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 17,
+   "merged": [
+    "dogelon-filler--1_2_y-1_41"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     2.206,
+     0,
+     -0.341
+    ],
+    "pos0": [
+     -3.06,
+     -0.3,
+     343.52
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m117",
+   "file": "dogelon-city-m117.glb",
+   "lod1": "dogelon-city-m117_lod1.glb",
+   "position": [
+    36.376,
+    -0.28,
+    277.803
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.23,
+    1.42
+   ],
+   "tris": 1796,
+   "kb": 260,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 18,
+   "merged": [
+    "dogelon-filler-0_2_y-1_76",
+    "dogelon-filler-0_2_y-1_77"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0.086,
+     0,
+     0.203
+    ],
+    "pos0": [
+     36.29,
+     -0.28,
+     277.6
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m120",
+   "file": "dogelon-city-m120.glb",
+   "lod1": "dogelon-city-m120_lod1.glb",
+   "position": [
+    -7.17,
+    -1.579,
+    241.537
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.53,
+    0.97
+   ],
+   "tris": 1918,
+   "kb": 262,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "dogelon-filler--1_2_y-1_44",
+    "dogelon-filler--1_2_y-1_46",
+    "dogelon-filler--1_2_y-1_37",
+    "dogelon-filler-0_2_y-1_74"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -20.21,
+     -1.349,
+     -18.423
+    ],
+    "pos0": [
+     13.04,
+     -0.23,
+     259.96
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m121",
+   "file": "dogelon-city-m121.glb",
+   "lod1": "dogelon-city-m121_lod1.glb",
+   "position": [
+    -46.972,
+    0.145,
+    312.037
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.21,
+    1.97
+   ],
+   "tris": 752,
+   "kb": 161,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 6,
+   "merged": [
+    "dogelon-filler--1_2_y-1_39",
+    "dogelon-filler--1_2_y-1_38"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -13.432,
+     0.365,
+     1.427
+    ],
+    "pos0": [
+     -33.54,
+     -0.22,
+     310.61
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m122",
+   "file": "dogelon-city-m122.glb",
+   "lod1": "dogelon-city-m122_lod1.glb",
+   "position": [
+    -52.227,
+    0.414,
+    310.21
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.47,
+    2.55
+   ],
+   "tris": 1114,
+   "kb": 204,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 11,
+   "merged": [
+    "dogelon-filler--1_2_y-1_45",
+    "dogelon-filler--1_2_y-1_47"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -3.927,
+     0.614,
+     13
+    ],
+    "pos0": [
+     -48.3,
+     -0.2,
+     297.21
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m124",
+   "file": "dogelon-city-m124.glb",
+   "lod1": "dogelon-city-m124_lod1.glb",
+   "position": [
+    -83.804,
+    1.353,
+    277.001
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.41,
+    2.88
+   ],
+   "tris": 2328,
+   "kb": 291,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 22,
+   "merged": [
+    "dogelon-filler--1_2_y-1_48",
+    "dogelon-filler--1_2_y-1_42"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -12.884,
+     1.523,
+     10.401
+    ],
+    "pos0": [
+     -70.92,
+     -0.17,
+     266.6
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m125",
+   "file": "dogelon-city-m125.glb",
+   "lod1": "dogelon-city-m125_lod1.glb",
+   "position": [
+    -2.966,
+    -1.706,
+    231.132
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.64,
+    1.09
+   ],
+   "tris": 3792,
+   "kb": 385,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 21,
+   "merged": [
+    "dogelon-filler--1_1_y-1_23",
+    "dogelon-filler--1_1_y-1_19",
+    "dogelon-signs-y-1-s1-1",
+    "dogelon-filler--1_1_y-1_24",
+    "dogelon-filler--1_1_y-1_27",
+    "dogelon-filler--1_1_y-1_15"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -3.776,
+     -1.516,
+     -7.048
+    ],
+    "pos0": [
+     0.81,
+     -0.19,
+     238.18
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m126",
+   "file": "dogelon-city-m126.glb",
+   "lod1": "dogelon-city-m126_lod1.glb",
+   "position": [
+    -102.111,
+    -0.135,
+    173.279
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.07,
+    2.79
+   ],
+   "tris": 7998,
+   "kb": 713,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 51,
+   "merged": [
+    "dogelon-district4-N",
+    "dogelon-district2-d",
+    "dogelon-filler--1_1_y-1_16",
+    "dogelon-filler--1_1_y-1_20",
+    "dogelon-filler--1_1_y-1_14",
+    "dogelon-filler--1_1_y-1_17",
+    "dogelon-filler--1_1_y-1_25",
+    "dogelon-filler--1_1_y-1_18",
+    "dogelon-filler--1_1_y-1_21",
+    "dogelon-filler--1_1_y-1_22"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 24
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -4.541,
+     0.025,
+     -80.751
+    ],
+    "pos0": [
+     -97.57,
+     -0.16,
+     254.03
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m127",
+   "file": "dogelon-city-m127.glb",
+   "lod1": "dogelon-city-m127_lod1.glb",
+   "position": [
+    4.53,
+    -1.68,
+    224.75
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.64,
+    1.52
+   ],
+   "tris": 6808,
+   "kb": 626,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 20,
+   "merged": [
+    "dogelon-filler--1_1_y-1_28",
+    "dogelon-filler--1_1_y-1_29",
+    "dogelon-filler--1_1_y-1_34",
+    "dogelon-filler--1_1_y-1_30",
+    "dogelon-district2-l"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     -1.53,
+     0
+    ],
+    "pos0": [
+     4.53,
+     -0.15,
+     224.75
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m129",
+   "file": "dogelon-city-m129.glb",
+   "lod1": "dogelon-city-m129_lod1.glb",
+   "position": [
+    5.98,
+    -0.13,
+    168.88
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.2,
+    1.56
+   ],
+   "tris": 3130,
+   "kb": 348,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 27,
+   "merged": [
+    "dogelon-filler--1_1_y-1_35",
+    "dogelon-filler--1_1_y-1_36",
+    "dogelon-filler-0_1_y-1_58"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 18
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     5.98,
+     -0.13,
+     168.88
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m131",
+   "file": "dogelon-city-m131.glb",
+   "lod1": "dogelon-city-m131_lod1.glb",
+   "position": [
+    -60.191,
+    -0.12,
+    81.522
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.06,
+    1.71
+   ],
+   "tris": 4872,
+   "kb": 458,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 31,
+   "merged": [
+    "dogelon-filler--1_0_y-1_4",
+    "dogelon-filler--1_1_y-1_32",
+    "dogelon-signs-y-1-s-1-3",
+    "dogelon-filler--1_1_y-1_33",
+    "dogelon-filler--1_0_y-1_5"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 25
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -2.901,
+     0,
+     -12.338
+    ],
+    "pos0": [
+     -57.29,
+     -0.12,
+     93.86
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m132",
+   "file": "dogelon-city-m132.glb",
+   "lod1": "dogelon-city-m132_lod1.glb",
+   "position": [
+    -78.36,
+    -0.13,
+    79.65
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.06,
+    1.58
+   ],
+   "tris": 3430,
+   "kb": 354,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 9,
+   "merged": [
+    "dogelon-district2-g",
+    "dogelon-filler--1_0_y-1_6",
+    "dogelon-filler--1_0_y-1_7",
+    "dogelon-filler--1_0_y-1_8",
+    "dogelon-filler--1_0_y-1_9"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -78.36,
+     -0.13,
+     79.65
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m135",
+   "file": "dogelon-city-m135.glb",
+   "lod1": "dogelon-city-m135_lod1.glb",
+   "position": [
+    41.321,
+    -1.309,
+    48.719
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.26,
+    0.29
+   ],
+   "tris": 2980,
+   "kb": 335,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 27,
+   "merged": [
+    "dogelon-filler-0_0_y-1_55",
+    "dogelon-filler-0_0_y-1_54",
+    "dogelon-filler-0_0_y-1_57",
+    "dogelon-filler-0_0_y-1_56"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 15
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -2.539,
+     -1.189,
+     0.169
+    ],
+    "pos0": [
+     43.86,
+     -0.12,
+     48.55
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m137",
+   "file": "dogelon-city-m137.glb",
+   "lod1": "dogelon-city-m137_lod1.glb",
+   "position": [
+    -43.402,
+    1.065,
+    -6.355
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.11,
+    2.07
+   ],
+   "tris": 3776,
+   "kb": 389,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 22,
+   "merged": [
+    "dogelon-district4-O",
+    "dogelon-filler--1_0_y-1_13",
+    "dogelon-filler--1_-1_y-1_0"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -10.972,
+     1.185,
+     11.995
+    ],
+    "pos0": [
+     -32.43,
+     -0.12,
+     -18.35
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m138",
+   "file": "dogelon-city-m138.glb",
+   "lod1": "dogelon-city-m138_lod1.glb",
+   "position": [
+    -14.128,
+    1.071,
+    -20.625
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.13,
+    2.63
+   ],
+   "tris": 1480,
+   "kb": 228,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "dogelon-filler--1_-1_y-1_3",
+    "dogelon-filler--1_-1_y-1_1",
+    "dogelon-filler--1_-1_y-1_2"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -4.218,
+     1.191,
+     -6.165
+    ],
+    "pos0": [
+     -9.91,
+     -0.12,
+     -14.46
+    ]
+   }
+  },
+  {
+   "name": "dogelon-city-m140",
+   "file": "dogelon-city-m140.glb",
+   "lod1": "dogelon-city-m140_lod1.glb",
+   "position": [
+    0.968,
+    1.102,
+    -34.043
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.16,
+    2.87
+   ],
+   "tris": 1932,
+   "kb": 186,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 5,
+   "merged": [
+    "dogelon-filler-0_-1_y-1_51",
+    "dogelon-signs-y-1-s-1-4"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -1.952,
+     1.222,
+     -17.193
+    ],
+    "pos0": [
+     2.92,
+     -0.12,
+     -16.85
+    ]
+   }
+  }
+ ],
+ "pieceManifest": {
+  "district1": [
+   "oxygenfarm#23",
+   "bunker#12",
+   "reddome#18",
+   "reddome#9",
+   "starshiploader#13",
+   "gantry#19",
+   "gantry#10",
+   "habstack#11",
+   "bunker#21",
+   "habstack#20",
+   "crewdragon#8",
+   "regolithplant#15",
+   "starshiploader#22",
+   "crewdragon#17",
+   "oxygenfarm#14",
+   "marsantenna#16",
+   "marsantenna#7",
+   "oxygenfarm#5",
+   "reddome#0",
+   "regolithplant#6",
+   "bunker#3",
+   "gantry#1",
+   "habstack#2",
+   "starshiploader#4",
+   "billboard#9000"
+  ],
+  "skybridges": [
+   0,
+   0,
+   3,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  "district2": [
+   "gantry#1001",
+   "reddome#1009",
+   "marsantenna#1007",
+   "starshiploader#1013",
+   "reddome#1000",
+   "bunker#1003",
+   "regolithplant#1006",
+   "regolithplant#1015",
+   "billboard#9001",
+   "oxygenfarm#1005",
+   "gantry#1010",
+   "bunker#1012",
+   "oxygenfarm#1014",
+   "starshiploader#1022",
+   "habstack#1020",
+   "crewdragon#1008",
+   "bunker#1021",
+   "habstack#1002",
+   "gantry#1019",
+   "marsantenna#1016",
+   "habstack#1011",
+   "reddome#1018",
+   "crewdragon#1017",
+   "oxygenfarm#1023",
+   "starshiploader#1004"
+  ],
+  "district3": [
+   "reddome#2000",
+   "regolithplant#2006",
+   "crewdragon#2017",
+   "starshiploader#2013",
+   "bunker#2021",
+   "starshiploader#2004",
+   "marsantenna#2016",
+   "gantry#2019",
+   "habstack#2020",
+   "gantry#2010",
+   "billboard#9002",
+   "starshiploader#2022",
+   "bunker#2003",
+   "bunker#2012",
+   "crewdragon#2008",
+   "reddome#2018",
+   "regolithplant#2015",
+   "reddome#2009",
+   "marsantenna#2007",
+   "habstack#2002",
+   "oxygenfarm#2005",
+   "habstack#2011",
+   "oxygenfarm#2014",
+   "oxygenfarm#2023",
+   "gantry#2001"
+  ],
+  "district4": [
+   "billboard#9010",
+   "billboard#9005",
+   "billboard#9009",
+   "marsantenna#3007",
+   "reddome#3018",
+   "bunker#3012",
+   "habstack#3002",
+   "crewdragon#3017",
+   "bunker#3003",
+   "marsantenna#3016",
+   "billboard#9011",
+   "crewdragon#3008",
+   "billboard#9003",
+   "regolithplant#3006",
+   "oxygenfarm#3005",
+   "gantry#3010",
+   "starshiploader#3022",
+   "gantry#3001",
+   "oxygenfarm#3023",
+   "gantry#80028",
+   "habstack#80029",
+   "starshiploader#3013",
+   "reddome#80027",
+   "oxygenfarm#3014",
+   "crewdragon#80026",
+   "gantry#3019",
+   "reddome#3000",
+   "regolithplant#80024",
+   "habstack#3011",
+   "starshiploader#80022",
+   "marsantenna#80025",
+   "regolithplant#3015",
+   "oxygenfarm#80023",
+   "habstack#3020",
+   "reddome#3009",
+   "starshiploader#3004",
+   "gantry#80019",
+   "bunker#80021",
+   "habstack#80020",
+   "bunker#3021",
+   "crewdragon#80017",
+   "reddome#80018",
+   "oxygenfarm#80014",
+   "marsantenna#80016",
+   "regolithplant#80015",
+   "habstack#80011",
+   "bunker#80012",
+   "starshiploader#80013",
+   "regolithplant#80006",
+   "marsantenna#80007",
+   "crewdragon#80008",
+   "gantry#80010",
+   "billboard#9008",
+   "reddome#80009",
+   "billboard#9006",
+   "gantry#80001",
+   "bunker#80003",
+   "oxygenfarm#80005",
+   "starshiploader#80031",
+   "starshiploader#80040",
+   "bunker#80039",
+   "billboard#9007",
+   "habstack#80038",
+   "crewdragon#80035",
+   "reddome#80000",
+   "habstack#80002",
+   "starshiploader#80004",
+   "bunker#80030",
+   "oxygenfarm#80032",
+   "regolithplant#80033",
+   "marsantenna#80034",
+   "reddome#80036",
+   "gantry#80037"
+  ],
+  "signs": 28
+ },
+ "loadBudget": {
+  "chunks": 141,
+  "glbFiles": 282,
+  "totalKB": 57896,
+  "totalMB": 56.54,
+  "maxKB": 1324,
+  "totalTris": 558004,
+  "streamOrder": [
+   "district",
+   "signs",
+   "filler"
+  ],
+  "source": "merge.py (lite)"
+ },
+ "before": {
+  "chunks": 611,
+  "totalKB": 97144,
+  "totalMB": 94.87,
+  "maxKB": 583,
+  "totalTris": 558004,
+  "byKind": {
+   "district": 95,
+   "signs": 28,
+   "filler": 488
+  },
+  "streamOrder": [
+   "district",
+   "signs",
+   "filler"
+  ]
+ }
+}

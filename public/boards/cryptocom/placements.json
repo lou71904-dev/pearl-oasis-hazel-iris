@@ -1,0 +1,172 @@
+{
+ "board": "cryptocom",
+ "track": "saturn",
+ "units": "m",
+ "up": "+Y",
+ "coords": "same as track.json points [x,y,z]; y = track centreline height at that t",
+ "propForward": "+Z (rotate yaw so +Z faces the road)",
+ "props": [
+  {
+   "file": "props/01-lion-crest-monument.glb",
+   "t": 0.9187,
+   "side": "left",
+   "position": [
+    31.25,
+    4.94993506983773,
+    -59.89
+   ],
+   "rotationYDeg": -36.8,
+   "scale": 1,
+   "footprintRadiusM": 3.76,
+   "zone": "approach (outside start clear zone)"
+  },
+  {
+   "file": "props/02-floating-metal-cards.glb",
+   "t": 0.1325,
+   "side": "left",
+   "position": [
+    83.20006136405834,
+    11.733628251140507,
+    -19.542240142437997
+   ],
+   "rotationYDeg": 33.9,
+   "scale": 1,
+   "footprintRadiusM": 3.24,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/03-shield-crest-arch.glb",
+   "t": 0.2055,
+   "side": "right",
+   "position": [
+    145.27,
+    3.627360259489583,
+    -70.35
+   ],
+   "rotationYDeg": -80,
+   "scale": 1,
+   "footprintRadiusM": 4.5,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/04-ring-ice-shard-field.glb",
+   "t": 0.3425,
+   "side": "left",
+   "position": [
+    99.15,
+    5.898620644430213,
+    -155.8
+   ],
+   "rotationYDeg": 114.8,
+   "scale": 1,
+   "footprintRadiusM": 3.3,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/05-navy-arena-stadium.glb",
+   "t": 0.4475,
+   "side": "left",
+   "position": [
+    17.95,
+    4.544420267321408,
+    -212.41
+   ],
+   "rotationYDeg": 123.2,
+   "scale": 1,
+   "footprintRadiusM": 4.36,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/06-orbital-station.glb",
+   "t": 0.5525,
+   "side": "right",
+   "position": [
+    -22.37,
+    1.87,
+    -250.3
+   ],
+   "rotationYDeg": 13.8,
+   "scale": 1,
+   "footprintRadiusM": 4.1,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/07-hex-light-gate.glb",
+   "t": 0.6255,
+   "side": "left",
+   "position": [
+    -25.83,
+    1.82,
+    -228.17
+   ],
+   "rotationYDeg": -100.6,
+   "scale": 1,
+   "footprintRadiusM": 4.07,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/08-card-billboard.glb",
+   "t": 0.8385,
+   "side": "left",
+   "position": [
+    -56.26,
+    1.29,
+    -129.03
+   ],
+   "rotationYDeg": -99.9,
+   "scale": 1,
+   "footprintRadiusM": 2.76,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/09-lion-paw-statue.glb",
+   "t": 0.8675,
+   "side": "right",
+   "position": [
+    -106.34,
+    0.19,
+    -133.03
+   ],
+   "rotationYDeg": 97.4,
+   "scale": 1,
+   "footprintRadiusM": 2.27,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/11-cryptocom-shield-monument.glb",
+   "t": 0.0876,
+   "side": "left",
+   "position": [
+    69.78,
+    10.546200035092387,
+    -26.17
+   ],
+   "rotationYDeg": 0.2,
+   "scale": 1,
+   "footprintRadiusM": 3.34,
+   "zone": "monument (outside start clear zone)"
+  },
+  {
+   "file": "props/10-ring-mining-barge.glb",
+   "t": null,
+   "side": "skyline",
+   "position": [
+    227.41,
+    1.858,
+    -72.02
+   ],
+   "rotationYDeg": -90,
+   "scale": 3,
+   "footprintRadiusM": 15.92,
+   "zone": "skyline backdrop"
+  }
+ ],
+ "rules": {
+  "roadClearance": "footprint edge >= road half-width + 5 m off-road band + 4 m margin from every road sample (main loop, branches, overpasses)",
+  "startFinishClearZoneM": 40,
+  "jumpWindows": "no props beside jump/gap/kicker take-off or landing",
+  "archClearanceMinM": 8,
+  "ground": "y = road/band height at the nearest road point (props sit on the ground beside the road)",
+  "validated": "tools/validate_placements.py -> 0 violations"
+ }
+}

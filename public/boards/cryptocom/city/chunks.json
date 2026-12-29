@@ -1,0 +1,5048 @@
+{
+ "board": "cryptocom",
+ "chunks": [
+  {
+   "name": "cryptocom-city-m001",
+   "file": "cryptocom-city-m001.glb",
+   "lod1": "cryptocom-city-m001_lod1.glb",
+   "position": [
+    -324.59,
+    -2.658,
+    -153.707
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.67,
+    -0.78
+   ],
+   "tris": 8730,
+   "kb": 771,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 20,
+   "merged": [
+    "cryptocom-filler--3_-2_y-3_118",
+    "cryptocom-district2-d",
+    "cryptocom-filler--3_-2_y-4_115",
+    "cryptocom-filler--3_-2_y-4_116",
+    "cryptocom-signs-y-4-s-1-0"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     1.65,
+     -0.888,
+     4.233
+    ],
+    "pos0": [
+     -326.24,
+     -1.77,
+     -157.94
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m015",
+   "file": "cryptocom-city-m015.glb",
+   "lod1": "cryptocom-city-m015_lod1.glb",
+   "position": [
+    -489.98,
+    0.73,
+    -124.25
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.79,
+    2.87
+   ],
+   "tris": 2554,
+   "kb": 305,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 5,
+   "merged": [
+    "cryptocom-district2-p",
+    "cryptocom-filler--4_-1_y2_54",
+    "cryptocom-filler--4_-1_y2_55"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -489.98,
+     0.73,
+     -124.25
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m018",
+   "file": "cryptocom-city-m018.glb",
+   "lod1": "cryptocom-city-m018_lod1.glb",
+   "position": [
+    -491.588,
+    1.365,
+    -84.954
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.44,
+    4.41
+   ],
+   "tris": 16628,
+   "kb": 1325,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 69,
+   "merged": [
+    "cryptocom-district4-B",
+    "cryptocom-district4-w",
+    "cryptocom-district2-t",
+    "cryptocom-district2-r",
+    "cryptocom-filler--5_-1_y4_3",
+    "cryptocom-filler--5_-1_y3_2",
+    "cryptocom-filler--4_-1_y3_60"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 37
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -11.208,
+     0.005,
+     -4.654
+    ],
+    "pos0": [
+     -480.38,
+     1.36,
+     -80.3
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m023",
+   "file": "cryptocom-city-m023.glb",
+   "lod1": "cryptocom-city-m023_lod1.glb",
+   "position": [
+    -491.617,
+    3.57,
+    76.483
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.65,
+    5.26
+   ],
+   "tris": 4532,
+   "kb": 445,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 4,
+   "merged": [
+    "cryptocom-district4-P",
+    "cryptocom-filler--4_0_y7_72"
+   ],
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0.943,
+     0.15,
+     19.523
+    ],
+    "pos0": [
+     -492.56,
+     3.42,
+     56.96
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m034",
+   "file": "cryptocom-city-m034.glb",
+   "lod1": "cryptocom-city-m034_lod1.glb",
+   "position": [
+    -408.73,
+    3.55,
+    205.94
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.59,
+    5.26
+   ],
+   "tris": 2794,
+   "kb": 329,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 4,
+   "merged": [
+    "cryptocom-district4-S",
+    "cryptocom-filler--4_1_y7_105"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 1
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -408.73,
+     3.55,
+     205.94
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m039",
+   "file": "cryptocom-city-m039.glb",
+   "lod1": "cryptocom-city-m039_lod1.glb",
+   "position": [
+    -295.79,
+    2.59,
+    140.99
+   ],
+   "footY": 0,
+   "groundYRange": [
+    2.63,
+    4.94
+   ],
+   "tris": 8482,
+   "kb": 733,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 24,
+   "merged": [
+    "cryptocom-filler--3_1_y6_161",
+    "cryptocom-filler--3_1_y6_162",
+    "cryptocom-district4-J"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 16
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -295.79,
+     2.59,
+     140.99
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m058",
+   "file": "cryptocom-city-m058.glb",
+   "lod1": "cryptocom-city-m058_lod1.glb",
+   "position": [
+    251.867,
+    -4.654,
+    -263.669
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -4.6,
+    0.38
+   ],
+   "tris": 12560,
+   "kb": 1038,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 3,
+   "pieces": 33,
+   "merged": [
+    "cryptocom-district3-h",
+    "cryptocom-signs-y-7-s1-0",
+    "cryptocom-district3-g",
+    "cryptocom-filler-1_-3_y-7_407",
+    "cryptocom-filler-1_-2_y-7_413",
+    "cryptocom-filler-1_-3_y-8_406",
+    "cryptocom-filler-1_-2_y-8_411",
+    "cryptocom-filler-2_-3_y-8_490",
+    "cryptocom-filler-2_-2_y-8_513",
+    "cryptocom-district3-f",
+    "cryptocom-filler-2_-3_y-9_489",
+    "cryptocom-filler-2_-2_y-10_508"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 16
+   },
+   "heightAt": {
+    "posts": 8,
+    "reoriginShift": [
+     -5.973,
+     0.306,
+     -25.529
+    ],
+    "pos0": [
+     257.84,
+     -4.96,
+     -238.14
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m059",
+   "file": "cryptocom-city-m059.glb",
+   "lod1": "cryptocom-city-m059_lod1.glb",
+   "position": [
+    225.76,
+    -7.875207506617212,
+    -249.48
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.13,
+    3.19
+   ],
+   "tris": 9284,
+   "kb": 799,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 26,
+   "merged": [
+    "cryptocom-filler-1_-3_y-4_410",
+    "cryptocom-district3-j",
+    "cryptocom-district3-i",
+    "cryptocom-filler-1_-2_y-5_418",
+    "cryptocom-filler-1_-3_y-5_409",
+    "cryptocom-filler-1_-2_y-6_415",
+    "cryptocom-filler-1_-2_y-6_416",
+    "cryptocom-filler-1_-3_y-6_408"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 14
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     225.76,
+     -2.176,
+     -249.48
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m077",
+   "file": "cryptocom-city-m077.glb",
+   "lod1": "cryptocom-city-m077_lod1.glb",
+   "position": [
+    138.19308282784317,
+    1.719,
+    -79.86329303292412
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.74,
+    5.74
+   ],
+   "tris": 5420,
+   "kb": 510,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "cryptocom-filler-0_-1_y7_394",
+    "cryptocom-filler-0_-1_y7_401",
+    "cryptocom-filler-0_-1_y7_395",
+    "cryptocom-district1-o"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -3.144,
+     -0.021,
+     22.221
+    ],
+    "pos0": [
+     137.72,
+     1.74,
+     -99.57
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m082",
+   "file": "cryptocom-city-m082.glb",
+   "lod1": "cryptocom-city-m082_lod1.glb",
+   "position": [
+    82.47129562826821,
+    6.055,
+    -247.308217710164
+   ],
+   "footY": 0,
+   "groundYRange": [
+    6.08,
+    8.2
+   ],
+   "tris": 5762,
+   "kb": 532,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 19,
+   "merged": [
+    "cryptocom-filler-0_-2_y6_350",
+    "cryptocom-district1-j"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     77.951,
+     6.055,
+     -237.861
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m000",
+   "file": "cryptocom-city-m000.glb",
+   "lod1": "cryptocom-city-m000_lod1.glb",
+   "position": [
+    -376.181,
+    -0.924,
+    -228.087
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.87,
+    0.8
+   ],
+   "tris": 7800,
+   "kb": 705,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 2,
+   "pieces": 29,
+   "merged": [
+    "cryptocom-district2-b",
+    "cryptocom-filler--4_-3_y-4_10",
+    "cryptocom-filler--4_-2_y-4_11",
+    "cryptocom-filler--3_-3_y-4_110",
+    "cryptocom-filler--3_-2_y-4_114",
+    "cryptocom-filler--3_-2_y-4_112",
+    "cryptocom-filler--3_-2_y-4_111",
+    "cryptocom-filler--3_-2_y-4_113",
+    "cryptocom-signs-y-4-s1-0"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 15
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -25.201,
+     0.886,
+     8.723
+    ],
+    "pos0": [
+     -350.98,
+     -1.81,
+     -236.81
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m002",
+   "file": "cryptocom-city-m002.glb",
+   "lod1": "cryptocom-city-m002_lod1.glb",
+   "position": [
+    -374.801,
+    -0.927,
+    -223.509
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.87,
+    0.83
+   ],
+   "tris": 7778,
+   "kb": 698,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 29,
+   "merged": [
+    "cryptocom-district2-f",
+    "cryptocom-filler--4_-2_y-3_13",
+    "cryptocom-filler--4_-2_y-3_12",
+    "cryptocom-filler--4_-2_y-3_14"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 14
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -8.171,
+     0.673,
+     -14.129
+    ],
+    "pos0": [
+     -366.63,
+     -1.6,
+     -209.38
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m003",
+   "file": "cryptocom-city-m003.glb",
+   "lod1": "cryptocom-city-m003_lod1.glb",
+   "position": [
+    -346.883,
+    -2.085,
+    -151.151
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.04,
+    -0.26
+   ],
+   "tris": 3560,
+   "kb": 392,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 17,
+   "merged": [
+    "cryptocom-signs-y-3-s-1-0",
+    "cryptocom-filler--4_-2_y-3_19",
+    "cryptocom-filler--3_-2_y-2_120",
+    "cryptocom-filler--3_-2_y-3_117",
+    "cryptocom-filler--3_-2_y-3_119"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 14
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     2.547,
+     -0.665,
+     3.729
+    ],
+    "pos0": [
+     -349.43,
+     -1.42,
+     -154.88
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m004",
+   "file": "cryptocom-city-m004.glb",
+   "lod1": "cryptocom-city-m004_lod1.glb",
+   "position": [
+    -398.391,
+    -0.531,
+    -203.088
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.49,
+    0.98
+   ],
+   "tris": 1712,
+   "kb": 250,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "cryptocom-filler--4_-2_y-3_20",
+    "cryptocom-filler--4_-2_y-3_18",
+    "cryptocom-filler--4_-2_y-3_15",
+    "cryptocom-filler--4_-2_y-3_17",
+    "cryptocom-filler--4_-2_y-3_16"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -10.591,
+     0.799,
+     -3.178
+    ],
+    "pos0": [
+     -387.8,
+     -1.33,
+     -199.91
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m005",
+   "file": "cryptocom-city-m005.glb",
+   "lod1": "cryptocom-city-m005_lod1.glb",
+   "position": [
+    -423.85,
+    -0.443,
+    -218.47
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.39,
+    1.59
+   ],
+   "tris": 4924,
+   "kb": 479,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 26,
+   "merged": [
+    "cryptocom-district2-i",
+    "cryptocom-filler--4_-2_y-2_21",
+    "cryptocom-filler--4_-2_y-2_22",
+    "cryptocom-filler--4_-2_y-2_23"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 18
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.727,
+     0
+    ],
+    "pos0": [
+     -423.85,
+     -1.17,
+     -218.47
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m006",
+   "file": "cryptocom-city-m006.glb",
+   "lod1": "cryptocom-city-m006_lod1.glb",
+   "position": [
+    -346.817,
+    -1.78,
+    -126.057
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.73,
+    0.07
+   ],
+   "tris": 3314,
+   "kb": 358,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 18,
+   "merged": [
+    "cryptocom-filler--4_-2_y-2_29",
+    "cryptocom-filler--4_-2_y-2_24",
+    "cryptocom-filler--4_-2_y-2_25",
+    "cryptocom-district2-h"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 14
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     16.493,
+     -0.65,
+     21.103
+    ],
+    "pos0": [
+     -363.31,
+     -1.13,
+     -147.16
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m007",
+   "file": "cryptocom-city-m007.glb",
+   "lod1": "cryptocom-city-m007_lod1.glb",
+   "position": [
+    -459.752,
+    -0.186,
+    -162.515
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.14,
+    1.26
+   ],
+   "tris": 3934,
+   "kb": 417,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 15,
+   "merged": [
+    "cryptocom-district2-j",
+    "cryptocom-filler--4_-2_y-2_26",
+    "cryptocom-filler--4_-2_y-1_32",
+    "cryptocom-filler--4_-2_y-2_27"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -34.052,
+     0.624,
+     18.195
+    ],
+    "pos0": [
+     -425.7,
+     -0.81,
+     -180.71
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m008",
+   "file": "cryptocom-city-m008.glb",
+   "lod1": "cryptocom-city-m008_lod1.glb",
+   "position": [
+    -365.16,
+    -1.31,
+    -122.422
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.26,
+    0.57
+   ],
+   "tris": 1458,
+   "kb": 230,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 12,
+   "merged": [
+    "cryptocom-filler--4_-2_y-2_28",
+    "cryptocom-filler--4_-2_y-1_34",
+    "cryptocom-filler--3_-1_y-1_121"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     10.72,
+     -0.54,
+     14.308
+    ],
+    "pos0": [
+     -375.88,
+     -0.77,
+     -136.73
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m009",
+   "file": "cryptocom-city-m009.glb",
+   "lod1": "cryptocom-city-m009_lod1.glb",
+   "position": [
+    -449.065,
+    -0.259,
+    -155.762
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.14,
+    1.49
+   ],
+   "tris": 5362,
+   "kb": 505,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 29,
+   "merged": [
+    "cryptocom-district2-l",
+    "cryptocom-filler--4_-2_y-1_35",
+    "cryptocom-filler--4_-2_y-1_30",
+    "cryptocom-filler--4_-2_y-1_31"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 16
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -15.655,
+     0.321,
+     12.638
+    ],
+    "pos0": [
+     -433.41,
+     -0.58,
+     -168.4
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m010",
+   "file": "cryptocom-city-m010.glb",
+   "lod1": "cryptocom-city-m010_lod1.glb",
+   "position": [
+    -363.51,
+    -0.952,
+    -114.98
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.9,
+    1.31
+   ],
+   "tris": 5294,
+   "kb": 497,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 31,
+   "merged": [
+    "cryptocom-filler--4_-2_y-1_33",
+    "cryptocom-filler--4_-1_y0_43",
+    "cryptocom-filler--4_-1_y-1_40",
+    "cryptocom-district2-k"
+   ],
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 16
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     0,
+     -0.422,
+     0
+    ],
+    "pos0": [
+     -363.51,
+     -0.53,
+     -114.98
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m011",
+   "file": "cryptocom-city-m011.glb",
+   "lod1": "cryptocom-city-m011_lod1.glb",
+   "position": [
+    -449.996,
+    -0.091,
+    -147.344
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.05,
+    1.87
+   ],
+   "tris": 6902,
+   "kb": 633,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 32,
+   "merged": [
+    "cryptocom-district2-n",
+    "cryptocom-filler--4_-2_y1_39",
+    "cryptocom-filler--4_-2_y0_36",
+    "cryptocom-filler--4_-2_y0_38",
+    "cryptocom-filler--4_-2_y0_37"
+   ],
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 19
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -6.566,
+     0.049,
+     -2.394
+    ],
+    "pos0": [
+     -443.43,
+     -0.14,
+     -144.95
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m012",
+   "file": "cryptocom-city-m012.glb",
+   "lod1": "cryptocom-city-m012_lod1.glb",
+   "position": [
+    -375.537,
+    0.061,
+    -92.978
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.12,
+    1.96
+   ],
+   "tris": 3464,
+   "kb": 374,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 30,
+   "merged": [
+    "cryptocom-filler--4_-1_y1_49",
+    "cryptocom-filler--4_-1_y0_42",
+    "cryptocom-filler--4_-1_y0_41",
+    "cryptocom-district2-m"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     18.723,
+     0.091,
+     16.332
+    ],
+    "pos0": [
+     -394.26,
+     -0.03,
+     -109.31
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m013",
+   "file": "cryptocom-city-m013.glb",
+   "lod1": "cryptocom-city-m013_lod1.glb",
+   "position": [
+    -492.21,
+    0.595,
+    -133.329
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.64,
+    2.66
+   ],
+   "tris": 3964,
+   "kb": 428,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 21,
+   "merged": [
+    "cryptocom-filler--5_-2_y1_0",
+    "cryptocom-filler--4_-1_y1_50",
+    "cryptocom-filler--4_-1_y1_44",
+    "cryptocom-filler--4_-1_y1_51",
+    "cryptocom-filler--4_-1_y1_45",
+    "cryptocom-filler--4_-1_y1_46",
+    "cryptocom-signs-y1-s1-0"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -40.44,
+     0.055,
+     -20.249
+    ],
+    "pos0": [
+     -451.77,
+     0.54,
+     -113.08
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m014",
+   "file": "cryptocom-city-m014.glb",
+   "lod1": "cryptocom-city-m014_lod1.glb",
+   "position": [
+    -394.569,
+    0.647,
+    -73.262
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.7,
+    2.49
+   ],
+   "tris": 3206,
+   "kb": 358,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 19,
+   "merged": [
+    "cryptocom-filler--4_-1_y1_47",
+    "cryptocom-filler--4_-1_y1_52",
+    "cryptocom-filler--4_-1_y1_48",
+    "cryptocom-filler--4_-1_y2_58",
+    "cryptocom-district2-o"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     12.171,
+     0.157,
+     15.768
+    ],
+    "pos0": [
+     -406.74,
+     0.49,
+     -89.03
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m016",
+   "file": "cryptocom-city-m016.glb",
+   "lod1": "cryptocom-city-m016_lod1.glb",
+   "position": [
+    -473.39,
+    0.872,
+    -107.17
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.92,
+    3.11
+   ],
+   "tris": 5568,
+   "kb": 532,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 30,
+   "merged": [
+    "cryptocom-district4-r",
+    "cryptocom-filler--5_-1_y2_1",
+    "cryptocom-filler--4_-1_y3_61",
+    "cryptocom-filler--4_-1_y3_62",
+    "cryptocom-filler--4_-1_y2_53"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.002,
+     0
+    ],
+    "pos0": [
+     -473.39,
+     0.87,
+     -107.17
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m017",
+   "file": "cryptocom-city-m017.glb",
+   "lod1": "cryptocom-city-m017_lod1.glb",
+   "position": [
+    -396.716,
+    1.105,
+    -54.209
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.15,
+    4.93
+   ],
+   "tris": 6214,
+   "kb": 572,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 44,
+   "merged": [
+    "cryptocom-filler--4_-1_y2_59",
+    "cryptocom-filler--4_0_y7_74",
+    "cryptocom-filler--4_-1_y2_56",
+    "cryptocom-filler--4_-1_y2_57",
+    "cryptocom-filler--4_-1_y3_65",
+    "cryptocom-filler--4_0_y7_75",
+    "cryptocom-district2-q"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 17
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     20.254,
+     0.215,
+     19.661
+    ],
+    "pos0": [
+     -416.97,
+     0.89,
+     -73.87
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m019",
+   "file": "cryptocom-city-m019.glb",
+   "lod1": "cryptocom-city-m019_lod1.glb",
+   "position": [
+    -399.542,
+    1.5,
+    -39.709
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.55,
+    5.04
+   ],
+   "tris": 6350,
+   "kb": 585,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 33,
+   "merged": [
+    "cryptocom-signs-y4-s-1-0",
+    "cryptocom-filler--4_-1_y3_63",
+    "cryptocom-filler--4_0_y7_73",
+    "cryptocom-filler--4_-1_y3_64",
+    "cryptocom-filler--4_-1_y4_66",
+    "cryptocom-district2-s",
+    "cryptocom-district4-z"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 18
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     24.148,
+     0.05,
+     12.901
+    ],
+    "pos0": [
+     -423.69,
+     1.45,
+     -52.61
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m020",
+   "file": "cryptocom-city-m020.glb",
+   "lod1": "cryptocom-city-m020_lod1.glb",
+   "position": [
+    -503.449,
+    2.626,
+    -23.834
+   ],
+   "footY": 0,
+   "groundYRange": [
+    2.68,
+    5.02
+   ],
+   "tris": 17128,
+   "kb": 1348,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 116,
+   "merged": [
+    "cryptocom-district4-G",
+    "cryptocom-district4-K",
+    "cryptocom-filler--5_-1_y5_5",
+    "cryptocom-filler--5_0_y5_6",
+    "cryptocom-filler--5_0_y6_7",
+    "cryptocom-filler--5_-1_y4_4",
+    "cryptocom-filler--5_0_y6_8"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 58
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -14.619,
+     0.326,
+     3.346
+    ],
+    "pos0": [
+     -488.83,
+     2.3,
+     -27.18
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m021",
+   "file": "cryptocom-city-m021.glb",
+   "lod1": "cryptocom-city-m021_lod1.glb",
+   "position": [
+    -412.59,
+    2.119,
+    -16.004
+   ],
+   "footY": 0,
+   "groundYRange": [
+    2.18,
+    4.68
+   ],
+   "tris": 10318,
+   "kb": 841,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 65,
+   "merged": [
+    "cryptocom-filler--4_0_y7_71",
+    "cryptocom-filler--4_-1_y5_67",
+    "cryptocom-filler--4_0_y5_68",
+    "cryptocom-filler--4_0_y6_69",
+    "cryptocom-district4-I",
+    "cryptocom-district4-E"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 28
+   },
+   "heightAt": {
+    "posts": 3,
+    "reoriginShift": [
+     12.97,
+     -0.241,
+     1.366
+    ],
+    "pos0": [
+     -425.56,
+     2.36,
+     -17.37
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m022",
+   "file": "cryptocom-city-m022.glb",
+   "lod1": "cryptocom-city-m022_lod1.glb",
+   "position": [
+    -487.454,
+    3.557,
+    73.997
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.66,
+    5.49
+   ],
+   "tris": 5202,
+   "kb": 509,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 32,
+   "merged": [
+    "cryptocom-filler--5_0_y7_9",
+    "cryptocom-filler--4_0_y7_70",
+    "cryptocom-signs-y7-s1-0"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -6.974,
+     0.147,
+     21.787
+    ],
+    "pos0": [
+     -480.48,
+     3.41,
+     52.21
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m024",
+   "file": "cryptocom-city-m024.glb",
+   "lod1": "cryptocom-city-m024_lod1.glb",
+   "position": [
+    -401.896,
+    3.585,
+    45.033
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.58,
+    5.29
+   ],
+   "tris": 4132,
+   "kb": 426,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 19,
+   "merged": [
+    "cryptocom-filler--4_0_y7_78",
+    "cryptocom-filler--4_0_y7_80",
+    "cryptocom-filler--4_0_y7_86",
+    "cryptocom-filler--4_0_y7_81",
+    "cryptocom-district4-N"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     -8.776,
+     -0.035,
+     7.053
+    ],
+    "pos0": [
+     -393.12,
+     3.62,
+     37.98
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m025",
+   "file": "cryptocom-city-m025.glb",
+   "lod1": "cryptocom-city-m025_lod1.glb",
+   "position": [
+    -480.391,
+    3.714,
+    93.542
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.79,
+    5.46
+   ],
+   "tris": 3426,
+   "kb": 369,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 30,
+   "merged": [
+    "cryptocom-filler--4_0_y7_76",
+    "cryptocom-filler--4_0_y7_82",
+    "cryptocom-filler--4_0_y7_77",
+    "cryptocom-filler--4_0_y7_79"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 17
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -2.521,
+     0.034,
+     7.332
+    ],
+    "pos0": [
+     -477.87,
+     3.68,
+     86.21
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m026",
+   "file": "cryptocom-city-m026.glb",
+   "lod1": "cryptocom-city-m026_lod1.glb",
+   "position": [
+    -478.188,
+    3.828,
+    121.442
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.88,
+    5.57
+   ],
+   "tris": 1426,
+   "kb": 228,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 8,
+   "merged": [
+    "cryptocom-district4-Q",
+    "cryptocom-filler--4_0_y7_83",
+    "cryptocom-filler--4_0_y7_84",
+    "cryptocom-filler--4_0_y7_85"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -21.078,
+     0.018,
+     19.652
+    ],
+    "pos0": [
+     -457.11,
+     3.81,
+     101.79
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m027",
+   "file": "cryptocom-city-m027.glb",
+   "lod1": "cryptocom-city-m027_lod1.glb",
+   "position": [
+    -393.61,
+    3.79,
+    57.34
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.84,
+    5.54
+   ],
+   "tris": 2042,
+   "kb": 273,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 18,
+   "merged": [
+    "cryptocom-filler--4_0_y7_87"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 14
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -393.61,
+     3.79,
+     57.34
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m028",
+   "file": "cryptocom-city-m028.glb",
+   "lod1": "cryptocom-city-m028_lod1.glb",
+   "position": [
+    -462.1,
+    3.85,
+    120.42
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.9,
+    5.59
+   ],
+   "tris": 3336,
+   "kb": 360,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 31,
+   "merged": [
+    "cryptocom-filler--4_1_y7_94",
+    "cryptocom-filler--4_0_y7_88",
+    "cryptocom-filler--4_1_y7_95"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -462.1,
+     3.85,
+     120.42
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m029",
+   "file": "cryptocom-city-m029.glb",
+   "lod1": "cryptocom-city-m029_lod1.glb",
+   "position": [
+    -389.65,
+    3.858,
+    77.441
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.92,
+    5.42
+   ],
+   "tris": 1580,
+   "kb": 238,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 14,
+   "merged": [
+    "cryptocom-filler--4_0_y7_89",
+    "cryptocom-filler--4_0_y7_90"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     9.64,
+     0.008,
+     -1.619
+    ],
+    "pos0": [
+     -399.29,
+     3.85,
+     79.06
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m030",
+   "file": "cryptocom-city-m030.glb",
+   "lod1": "cryptocom-city-m030_lod1.glb",
+   "position": [
+    -326.46,
+    3.48,
+    106.03
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.52,
+    5.47
+   ],
+   "tris": 8052,
+   "kb": 731,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 36,
+   "merged": [
+    "cryptocom-filler--4_0_y7_91",
+    "cryptocom-signs-y7-s-1-0",
+    "cryptocom-filler--4_0_y7_92",
+    "cryptocom-district4-O"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 19
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -326.46,
+     3.48,
+     106.03
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m031",
+   "file": "cryptocom-city-m031.glb",
+   "lod1": "cryptocom-city-m031_lod1.glb",
+   "position": [
+    -437.4,
+    3.76,
+    188.53
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.81,
+    5.34
+   ],
+   "tris": 6548,
+   "kb": 609,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 29,
+   "merged": [
+    "cryptocom-district4-R",
+    "cryptocom-filler--4_1_y7_96",
+    "cryptocom-filler--4_1_y7_97"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 16
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -437.4,
+     3.76,
+     188.53
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m032",
+   "file": "cryptocom-city-m032.glb",
+   "lod1": "cryptocom-city-m032_lod1.glb",
+   "position": [
+    -410.98,
+    3.71,
+    173.36
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.76,
+    5.28
+   ],
+   "tris": 1824,
+   "kb": 256,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "cryptocom-filler--4_1_y7_98",
+    "cryptocom-filler--4_1_y7_103",
+    "cryptocom-filler--4_1_y7_99",
+    "cryptocom-filler--4_1_y7_102"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 13
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -410.98,
+     3.71,
+     173.36
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m033",
+   "file": "cryptocom-city-m033.glb",
+   "lod1": "cryptocom-city-m033_lod1.glb",
+   "position": [
+    -342.01,
+    3.52,
+    121.13
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.57,
+    5.42
+   ],
+   "tris": 1962,
+   "kb": 271,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 19,
+   "merged": [
+    "cryptocom-filler--4_1_y7_100",
+    "cryptocom-filler--4_1_y7_101",
+    "cryptocom-filler--4_1_y7_104",
+    "cryptocom-filler--3_0_y7_123"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -342.01,
+     3.52,
+     121.13
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m035",
+   "file": "cryptocom-city-m035.glb",
+   "lod1": "cryptocom-city-m035_lod1.glb",
+   "position": [
+    -397.56,
+    3.53,
+    194.67
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.58,
+    5.18
+   ],
+   "tris": 3360,
+   "kb": 365,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 30,
+   "merged": [
+    "cryptocom-filler--4_1_y7_108",
+    "cryptocom-filler--4_1_y7_107",
+    "cryptocom-filler--4_1_y7_106"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -397.56,
+     3.53,
+     194.67
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m036",
+   "file": "cryptocom-city-m036.glb",
+   "lod1": "cryptocom-city-m036_lod1.glb",
+   "position": [
+    -335.36,
+    3.4,
+    127.61
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.23,
+    5.15
+   ],
+   "tris": 2600,
+   "kb": 318,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 24,
+   "merged": [
+    "cryptocom-filler--3_1_y7_169",
+    "cryptocom-filler--3_1_y7_170",
+    "cryptocom-filler--3_0_y6_122"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -335.36,
+     3.4,
+     127.61
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m037",
+   "file": "cryptocom-city-m037.glb",
+   "lod1": "cryptocom-city-m037_lod1.glb",
+   "position": [
+    -386.421,
+    3.418,
+    199.356
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.47,
+    5.03
+   ],
+   "tris": 1956,
+   "kb": 270,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 17,
+   "merged": [
+    "cryptocom-filler--4_1_y7_109"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -12.561,
+     0.048,
+     11.946
+    ],
+    "pos0": [
+     -373.86,
+     3.37,
+     187.41
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m038",
+   "file": "cryptocom-city-m038.glb",
+   "lod1": "cryptocom-city-m038_lod1.glb",
+   "position": [
+    -360.46,
+    3.111,
+    208.85
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.16,
+    4.84
+   ],
+   "tris": 2608,
+   "kb": 314,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 25,
+   "merged": [
+    "cryptocom-filler--4_1_y6_93"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 16
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.001,
+     0
+    ],
+    "pos0": [
+     -360.46,
+     3.11,
+     208.85
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m040",
+   "file": "cryptocom-city-m040.glb",
+   "lod1": "cryptocom-city-m040_lod1.glb",
+   "position": [
+    -345.05,
+    2.82,
+    228.73
+   ],
+   "footY": 0,
+   "groundYRange": [
+    2.86,
+    4.83
+   ],
+   "tris": 6412,
+   "kb": 605,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 4,
+   "pieces": 20,
+   "merged": [
+    "cryptocom-district4-L",
+    "cryptocom-filler--3_1_y6_165",
+    "cryptocom-filler--3_1_y6_166",
+    "cryptocom-filler--3_1_y6_164",
+    "cryptocom-filler--3_1_y6_168",
+    "cryptocom-signs-y5-s1-0"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -345.05,
+     2.82,
+     228.73
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m041",
+   "file": "cryptocom-city-m041.glb",
+   "lod1": "cryptocom-city-m041_lod1.glb",
+   "position": [
+    -276.277,
+    1.989,
+    160.627
+   ],
+   "footY": 0,
+   "groundYRange": [
+    2.04,
+    4.45
+   ],
+   "tris": 4890,
+   "kb": 479,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 37,
+   "merged": [
+    "cryptocom-filler--3_1_y6_163",
+    "cryptocom-filler--3_1_y6_167",
+    "cryptocom-filler--3_1_y5_146",
+    "cryptocom-filler--3_1_y5_145",
+    "cryptocom-filler--3_1_y5_149",
+    "cryptocom-filler--3_1_y5_153",
+    "cryptocom-filler--3_1_y5_158",
+    "cryptocom-filler--3_1_y5_152",
+    "cryptocom-filler--3_1_y5_157",
+    "cryptocom-filler--3_1_y5_156",
+    "cryptocom-filler--3_1_y4_138",
+    "cryptocom-district4-F"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 14
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -0.247,
+     0.009,
+     -1.873
+    ],
+    "pos0": [
+     -276.03,
+     1.98,
+     162.5
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m042",
+   "file": "cryptocom-city-m042.glb",
+   "lod1": "cryptocom-city-m042_lod1.glb",
+   "position": [
+    -312.1,
+    2.32,
+    237.25
+   ],
+   "footY": 0,
+   "groundYRange": [
+    2.35,
+    4.43
+   ],
+   "tris": 6834,
+   "kb": 614,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 31,
+   "merged": [
+    "cryptocom-filler--3_1_y5_148",
+    "cryptocom-filler--3_1_y5_147",
+    "cryptocom-filler--3_1_y5_151",
+    "cryptocom-district4-H",
+    "cryptocom-filler--3_1_y5_150",
+    "cryptocom-filler--3_1_y5_155",
+    "cryptocom-filler--3_1_y5_154",
+    "cryptocom-filler--3_1_y5_159"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 13
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -312.1,
+     2.32,
+     237.25
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m043",
+   "file": "cryptocom-city-m043.glb",
+   "lod1": "cryptocom-city-m043_lod1.glb",
+   "position": [
+    -281.937,
+    1.751,
+    244.932
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.81,
+    3.92
+   ],
+   "tris": 5598,
+   "kb": 536,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 36,
+   "merged": [
+    "cryptocom-filler--3_1_y5_160",
+    "cryptocom-filler--3_1_y4_141",
+    "cryptocom-filler--3_1_y4_142",
+    "cryptocom-district4-C",
+    "cryptocom-filler--3_1_y4_144",
+    "cryptocom-filler--3_1_y3_131"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -4.967,
+     0.021,
+     20.682
+    ],
+    "pos0": [
+     -276.97,
+     1.73,
+     224.25
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m044",
+   "file": "cryptocom-city-m044.glb",
+   "lod1": "cryptocom-city-m044_lod1.glb",
+   "position": [
+    -238.66,
+    1.14,
+    163.59
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.19,
+    3.75
+   ],
+   "tris": 9386,
+   "kb": 806,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 45,
+   "merged": [
+    "cryptocom-filler--3_1_y4_139",
+    "cryptocom-filler--3_1_y4_140",
+    "cryptocom-filler--3_1_y4_143",
+    "cryptocom-filler--3_1_y3_129",
+    "cryptocom-district4-A",
+    "cryptocom-filler--3_1_y3_128",
+    "cryptocom-filler--3_1_y3_130",
+    "cryptocom-filler--3_1_y3_135",
+    "cryptocom-filler--3_1_y3_134",
+    "cryptocom-district4-u",
+    "cryptocom-signs-y2-s-1-0",
+    "cryptocom-filler--3_1_y2_124",
+    "cryptocom-filler--3_1_y2_125"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 27
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -238.66,
+     1.14,
+     163.59
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m045",
+   "file": "cryptocom-city-m045.glb",
+   "lod1": "cryptocom-city-m045_lod1.glb",
+   "position": [
+    -230.968,
+    0.605,
+    262.536
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.67,
+    3.27
+   ],
+   "tris": 9146,
+   "kb": 773,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 62,
+   "merged": [
+    "cryptocom-filler--3_1_y3_133",
+    "cryptocom-filler--3_1_y3_132",
+    "cryptocom-filler--3_2_y3_172",
+    "cryptocom-filler--3_1_y3_136",
+    "cryptocom-filler--3_1_y3_137",
+    "cryptocom-district4-x",
+    "cryptocom-filler--3_1_y2_126",
+    "cryptocom-filler--3_2_y2_171",
+    "cryptocom-filler--3_1_y2_127",
+    "cryptocom-district4-s",
+    "cryptocom-filler--2_1_y1_243",
+    "cryptocom-filler--2_1_y1_244"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 53
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     -8.168,
+     0.075,
+     26.446
+    ],
+    "pos0": [
+     -222.8,
+     0.53,
+     236.09
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m046",
+   "file": "cryptocom-city-m046.glb",
+   "lod1": "cryptocom-city-m046_lod1.glb",
+   "position": [
+    -182.02,
+    -1.1778094857893493,
+    170.34
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.05,
+    2.64
+   ],
+   "tris": 12162,
+   "kb": 998,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 73,
+   "merged": [
+    "cryptocom-filler--2_1_y2_249",
+    "cryptocom-district4-p",
+    "cryptocom-filler--2_1_y1_240",
+    "cryptocom-filler--2_1_y1_241",
+    "cryptocom-filler--2_1_y1_242",
+    "cryptocom-filler--2_1_y1_247",
+    "cryptocom-filler--2_1_y1_246",
+    "cryptocom-district4-l",
+    "cryptocom-filler--2_1_y0_232",
+    "cryptocom-filler--2_1_y0_231",
+    "cryptocom-filler--2_1_y0_233"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 41
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -182.02,
+     -0.09,
+     170.34
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m047",
+   "file": "cryptocom-city-m047.glb",
+   "lod1": "cryptocom-city-m047_lod1.glb",
+   "position": [
+    -170.45,
+    -1.673683761913436,
+    261.25
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.57,
+    2.08
+   ],
+   "tris": 12944,
+   "kb": 1054,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 86,
+   "merged": [
+    "cryptocom-filler--2_1_y1_245",
+    "cryptocom-filler--2_2_y1_255",
+    "cryptocom-district4-n",
+    "cryptocom-filler--2_1_y1_248",
+    "cryptocom-filler--2_1_y0_235",
+    "cryptocom-filler--2_2_y0_254",
+    "cryptocom-filler--2_1_y0_236",
+    "cryptocom-district4-j",
+    "cryptocom-filler--2_1_y0_239",
+    "cryptocom-filler--2_2_y-1_253"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 53
+   },
+   "heightAt": {
+    "posts": 3,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -170.45,
+     -0.63,
+     261.25
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m048",
+   "file": "cryptocom-city-m048.glb",
+   "lod1": "cryptocom-city-m048_lod1.glb",
+   "position": [
+    -128.38,
+    -1.13,
+    183.33
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.08,
+    1.49
+   ],
+   "tris": 7684,
+   "kb": 676,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 74,
+   "merged": [
+    "cryptocom-filler--2_1_y0_234",
+    "cryptocom-filler--2_1_y0_238",
+    "cryptocom-filler--2_1_y0_237",
+    "cryptocom-filler--2_1_y-1_230",
+    "cryptocom-filler--2_1_y-2_228",
+    "cryptocom-filler--2_1_y-2_229"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 66
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -128.38,
+     -1.13,
+     183.33
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m049",
+   "file": "cryptocom-city-m049.glb",
+   "lod1": "cryptocom-city-m049_lod1.glb",
+   "position": [
+    -142.761,
+    -1.102,
+    261.25
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.06,
+    1.26
+   ],
+   "tris": 8210,
+   "kb": 727,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 4,
+   "pieces": 44,
+   "merged": [
+    "cryptocom-district4-g",
+    "cryptocom-signs-y-1-s1-0",
+    "cryptocom-filler--2_2_y-2_251",
+    "cryptocom-filler--2_2_y-2_252"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 25
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -3.491,
+     0.028,
+     9.65
+    ],
+    "pos0": [
+     -139.27,
+     -1.13,
+     251.6
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m050",
+   "file": "cryptocom-city-m050.glb",
+   "lod1": "cryptocom-city-m050_lod1.glb",
+   "position": [
+    -66.13,
+    -1.89,
+    189.11
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.84,
+    0.51
+   ],
+   "tris": 8912,
+   "kb": 764,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 81,
+   "merged": [
+    "cryptocom-filler--2_1_y-3_227",
+    "cryptocom-filler--1_1_y-3_326",
+    "cryptocom-filler--1_1_y-4_323"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 44
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -66.13,
+     -1.89,
+     189.11
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m051",
+   "file": "cryptocom-city-m051.glb",
+   "lod1": "cryptocom-city-m051_lod1.glb",
+   "position": [
+    -83.984,
+    -1.861,
+    270.274
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.81,
+    0.44
+   ],
+   "tris": 9004,
+   "kb": 766,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 83,
+   "merged": [
+    "cryptocom-filler--2_2_y-3_250",
+    "cryptocom-filler--1_2_y-3_332",
+    "cryptocom-filler--1_2_y-4_329"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 45
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     1.456,
+     -0.001,
+     -7.246
+    ],
+    "pos0": [
+     -85.44,
+     -1.86,
+     277.52
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m052",
+   "file": "cryptocom-city-m052.glb",
+   "lod1": "cryptocom-city-m052_lod1.glb",
+   "position": [
+    -31.84,
+    -2.07,
+    192.07
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.02,
+    0.02
+   ],
+   "tris": 8288,
+   "kb": 725,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 59,
+   "merged": [
+    "cryptocom-signs-y-4-s-1-1",
+    "cryptocom-filler--1_1_y-4_324",
+    "cryptocom-filler--1_1_y-4_325"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 37
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -31.84,
+     -2.07,
+     192.07
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m053",
+   "file": "cryptocom-city-m053.glb",
+   "lod1": "cryptocom-city-m053_lod1.glb",
+   "position": [
+    -22.209,
+    -2.092,
+    277.982
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.03,
+    -0.21
+   ],
+   "tris": 14268,
+   "kb": 1156,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 111,
+   "merged": [
+    "cryptocom-filler--1_2_y-4_330",
+    "cryptocom-district4-a",
+    "cryptocom-filler--1_2_y-5_327",
+    "cryptocom-filler--1_2_y-4_331",
+    "cryptocom-filler--1_2_y-5_328",
+    "cryptocom-signs-y-4-s1-1",
+    "cryptocom-filler-0_2_y-4_405"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 61
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     11.041,
+     -0.002,
+     7.482
+    ],
+    "pos0": [
+     -33.25,
+     -2.09,
+     270.5
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m054",
+   "file": "cryptocom-city-m054.glb",
+   "lod1": "cryptocom-city-m054_lod1.glb",
+   "position": [
+    -19.563,
+    -2.092,
+    202.532
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.03,
+    -0.32
+   ],
+   "tris": 4394,
+   "kb": 433,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 41,
+   "merged": [
+    "cryptocom-filler--1_1_y-5_321",
+    "cryptocom-filler--1_1_y-5_322",
+    "cryptocom-filler-0_1_y-4_404"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 18
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     1.537,
+     -0.002,
+     10.652
+    ],
+    "pos0": [
+     -21.1,
+     -2.09,
+     191.88
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m055",
+   "file": "cryptocom-city-m055.glb",
+   "lod1": "cryptocom-city-m055_lod1.glb",
+   "position": [
+    297.53,
+    -6.85,
+    -252.98
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -6.81,
+    -3.24
+   ],
+   "tris": 9480,
+   "kb": 792,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 37,
+   "merged": [
+    "cryptocom-filler-2_-2_y-10_509",
+    "cryptocom-filler-2_-3_y-10_488",
+    "cryptocom-district3-d",
+    "cryptocom-filler-2_-2_y-11_503",
+    "cryptocom-filler-2_-2_y-11_504",
+    "cryptocom-filler-2_-3_y-11_487",
+    "cryptocom-filler-2_-2_y-12_500",
+    "cryptocom-filler-2_-2_y-12_499",
+    "cryptocom-filler-2_-3_y-12_486",
+    "cryptocom-district3-b",
+    "cryptocom-filler-2_-2_y-13_494",
+    "cryptocom-filler-2_-2_y-13_495",
+    "cryptocom-filler-2_-3_y-13_485",
+    "cryptocom-filler-2_-2_y-14_491",
+    "cryptocom-filler-2_-3_y-14_484"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 22
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     297.53,
+     -6.85,
+     -252.98
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m056",
+   "file": "cryptocom-city-m056.glb",
+   "lod1": "cryptocom-city-m056_lod1.glb",
+   "position": [
+    296.91,
+    -6.82,
+    -168.64
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -6.79,
+    -3.1
+   ],
+   "tris": 10740,
+   "kb": 865,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 42,
+   "merged": [
+    "cryptocom-filler-2_-2_y-10_510",
+    "cryptocom-district1-a",
+    "cryptocom-filler-2_-2_y-11_507",
+    "cryptocom-filler-2_-2_y-11_505",
+    "cryptocom-district3-c",
+    "cryptocom-filler-2_-2_y-11_506",
+    "cryptocom-filler-2_-2_y-12_501",
+    "cryptocom-filler-2_-2_y-12_502",
+    "cryptocom-district3-a",
+    "cryptocom-filler-2_-2_y-13_496",
+    "cryptocom-filler-2_-2_y-13_498",
+    "cryptocom-filler-2_-2_y-13_497",
+    "cryptocom-filler-2_-2_y-14_492",
+    "cryptocom-filler-2_-2_y-14_493"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 22
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     296.91,
+     -6.82,
+     -168.64
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m057",
+   "file": "cryptocom-city-m057.glb",
+   "lod1": "cryptocom-city-m057_lod1.glb",
+   "position": [
+    261.09,
+    -5.16,
+    -168.33
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -5.1,
+    -2.4
+   ],
+   "tris": 2902,
+   "kb": 327,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 24,
+   "merged": [
+    "cryptocom-filler-1_-2_y-6_417",
+    "cryptocom-filler-1_-2_y-7_414",
+    "cryptocom-filler-1_-2_y-8_412",
+    "cryptocom-filler-2_-2_y-8_514",
+    "cryptocom-filler-2_-2_y-9_512",
+    "cryptocom-district3-e",
+    "cryptocom-filler-2_-2_y-10_511"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 17
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     261.09,
+     -5.16,
+     -168.33
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m060",
+   "file": "cryptocom-city-m060.glb",
+   "lod1": "cryptocom-city-m060_lod1.glb",
+   "position": [
+    220.905,
+    -4.095,
+    -180.749
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -4.36,
+    1.13
+   ],
+   "tris": 768,
+   "kb": 181,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 6,
+   "merged": [
+    "cryptocom-filler-1_-2_y-1_434",
+    "cryptocom-filler-1_-2_y-2_431",
+    "cryptocom-filler-1_-2_y-3_425"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     -4.775,
+     -1.155,
+     -2.939
+    ],
+    "pos0": [
+     225.68,
+     -2.94,
+     -177.81
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m061",
+   "file": "cryptocom-city-m061.glb",
+   "lod1": "cryptocom-city-m061_lod1.glb",
+   "position": [
+    184.66853864410672,
+    1.066,
+    -242.46422024856204
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.09,
+    3.31
+   ],
+   "tris": 2516,
+   "kb": 284,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 21,
+   "merged": [
+    "cryptocom-filler-1_-2_y-3_423",
+    "cryptocom-filler-1_-2_y-4_419"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 13
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     188.213,
+     1.066,
+     -236.51
+    ]
+   },
+   "grokfix2": {
+    "posts": 2,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m062",
+   "file": "cryptocom-city-m062.glb",
+   "lod1": "cryptocom-city-m062_lod1.glb",
+   "position": [
+    169.93731988037936,
+    1.475,
+    -239.289421685629
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.53,
+    3.24
+   ],
+   "tris": 5016,
+   "kb": 478,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 3,
+   "pieces": 23,
+   "merged": [
+    "cryptocom-district3-k",
+    "cryptocom-filler-1_-2_y-3_420",
+    "cryptocom-filler-1_-2_y-3_421",
+    "cryptocom-filler-1_-2_y-2_429",
+    "cryptocom-filler-1_-2_y-3_422",
+    "cryptocom-filler-1_-2_y-3_424"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     5.14,
+     3.215,
+     -5.195
+    ],
+    "pos0": [
+     168.8,
+     -1.74,
+     -230.74
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m063",
+   "file": "cryptocom-city-m063.glb",
+   "lod1": "cryptocom-city-m063_lod1.glb",
+   "position": [
+    144.72,
+    0.174,
+    -172.489
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.21,
+    3.44
+   ],
+   "tris": 7656,
+   "kb": 658,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 3,
+   "pieces": 30,
+   "merged": [
+    "cryptocom-district3-n",
+    "cryptocom-district1-b",
+    "cryptocom-district3-l",
+    "cryptocom-filler-1_-2_y-2_426",
+    "cryptocom-filler-1_-2_y-1_432",
+    "cryptocom-filler-1_-2_y0_436",
+    "cryptocom-filler-1_-2_y-1_433",
+    "cryptocom-filler-1_-2_y-2_427",
+    "cryptocom-filler-1_-2_y-2_428",
+    "cryptocom-filler-1_-2_y-2_430"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 20
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -3.77,
+     1.374,
+     41.321
+    ],
+    "pos0": [
+     148.49,
+     -1.2,
+     -213.81
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m064",
+   "file": "cryptocom-city-m064.glb",
+   "lod1": "cryptocom-city-m064_lod1.glb",
+   "position": [
+    228.381,
+    -1.562717682339989,
+    -159.251
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.12,
+    2.37
+   ],
+   "tris": 9940,
+   "kb": 818,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 43,
+   "merged": [
+    "cryptocom-filler-1_-2_y1_442",
+    "cryptocom-filler-1_-2_y2_448",
+    "cryptocom-filler-1_-2_y1_443",
+    "cryptocom-filler-1_-2_y0_437",
+    "cryptocom-filler-1_-1_y2_452",
+    "cryptocom-filler-1_-2_y2_449",
+    "cryptocom-filler-1_-2_y0_438",
+    "cryptocom-filler-1_-2_y1_444",
+    "cryptocom-district3-m",
+    "cryptocom-district1-d",
+    "cryptocom-district1-c",
+    "cryptocom-district3-o",
+    "cryptocom-filler-2_-2_y1_515"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 23
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     11.521,
+     -0.044,
+     5.499
+    ],
+    "pos0": [
+     216.86,
+     -0.13,
+     -164.75
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m065",
+   "file": "cryptocom-city-m065.glb",
+   "lod1": "cryptocom-city-m065_lod1.glb",
+   "position": [
+    152.644,
+    0.27,
+    -175.419
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.31,
+    2.85
+   ],
+   "tris": 7376,
+   "kb": 670,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 3,
+   "pieces": 41,
+   "merged": [
+    "cryptocom-district3-p",
+    "cryptocom-filler-1_-2_y2_445",
+    "cryptocom-filler-1_-1_y3_454",
+    "cryptocom-filler-1_-1_y2_450",
+    "cryptocom-filler-1_-2_y1_439",
+    "cryptocom-filler-1_-2_y2_446",
+    "cryptocom-signs-y1-s1-1",
+    "cryptocom-filler-1_-2_y0_435",
+    "cryptocom-filler-1_-2_y1_440",
+    "cryptocom-filler-1_-2_y2_447",
+    "cryptocom-filler-1_-2_y1_441"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 32
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -0.306,
+     0.41,
+     1.701
+    ],
+    "pos0": [
+     152.95,
+     -0.14,
+     -177.12
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m066",
+   "file": "cryptocom-city-m066.glb",
+   "lod1": "cryptocom-city-m066_lod1.glb",
+   "position": [
+    232.66,
+    1.02,
+    -115.3
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.08,
+    4.48
+   ],
+   "tris": 7146,
+   "kb": 629,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 49,
+   "merged": [
+    "cryptocom-filler-1_-1_y4_463",
+    "cryptocom-filler-1_-1_y4_464",
+    "cryptocom-filler-1_-1_y3_456",
+    "cryptocom-filler-1_-1_y3_457",
+    "cryptocom-filler-1_-1_y3_459",
+    "cryptocom-filler-1_-1_y4_465",
+    "cryptocom-filler-1_-1_y2_451",
+    "cryptocom-filler-1_-1_y3_458",
+    "cryptocom-district1-e",
+    "cryptocom-filler-2_-1_y2_516"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 38
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     232.66,
+     1.02,
+     -115.3
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m067",
+   "file": "cryptocom-city-m067.glb",
+   "lod1": "cryptocom-city-m067_lod1.glb",
+   "position": [
+    127.47458028078715,
+    1.286,
+    -107.29832377994704
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.48,
+    3.52
+   ],
+   "tris": 4366,
+   "kb": 441,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 25,
+   "merged": [
+    "cryptocom-signs-y6-s1-0",
+    "cryptocom-filler-1_-1_y6_475",
+    "cryptocom-filler-1_-1_y5_466",
+    "cryptocom-filler-1_-1_y6_476",
+    "cryptocom-filler-1_-1_y4_460",
+    "cryptocom-filler-1_-1_y3_453",
+    "cryptocom-filler-1_-1_y4_461",
+    "cryptocom-filler-1_-1_y4_462",
+    "cryptocom-filler-1_-1_y3_455"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 20
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -11.683,
+     -0.124,
+     10.054
+    ],
+    "pos0": [
+     142.97,
+     1.41,
+     -113.69
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m068",
+   "file": "cryptocom-city-m068.glb",
+   "lod1": "cryptocom-city-m068_lod1.glb",
+   "position": [
+    216.05085200448164,
+    3.981,
+    -49.47838759699562
+   ],
+   "footY": 0,
+   "groundYRange": [
+    4.03,
+    8.02
+   ],
+   "tris": 7010,
+   "kb": 618,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 28,
+   "merged": [
+    "cryptocom-filler-1_-1_y5_468",
+    "cryptocom-filler-1_-1_y5_467",
+    "cryptocom-signs-y4-s-1-1",
+    "cryptocom-filler-1_-1_y5_470",
+    "cryptocom-district1-h"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 14
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0,
+     1.611,
+     0
+    ],
+    "pos0": [
+     210.46,
+     2.37,
+     -50.95
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m069",
+   "file": "cryptocom-city-m069.glb",
+   "lod1": "cryptocom-city-m069_lod1.glb",
+   "position": [
+    205.95663784441237,
+    6.488029389582978,
+    -26.640335963960226
+   ],
+   "footY": 0,
+   "groundYRange": [
+    5.7,
+    8.16
+   ],
+   "tris": 3374,
+   "kb": 364,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 34,
+   "merged": [
+    "cryptocom-filler-1_-1_y5_472",
+    "cryptocom-filler-1_-1_y5_469",
+    "cryptocom-filler-1_-1_y5_474",
+    "cryptocom-filler-1_0_y5_482"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 15
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     195.448,
+     5.649,
+     -32.292
+    ]
+   },
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m070",
+   "file": "cryptocom-city-m070.glb",
+   "lod1": "cryptocom-city-m070_lod1.glb",
+   "position": [
+    178.28839590012956,
+    5.983,
+    21.045725727279418
+   ],
+   "footY": 0,
+   "groundYRange": [
+    6.04,
+    8.22
+   ],
+   "tris": 4492,
+   "kb": 443,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 13,
+   "merged": [
+    "cryptocom-filler-1_-1_y6_477",
+    "cryptocom-filler-1_-1_y5_473",
+    "cryptocom-filler-1_-1_y5_471",
+    "cryptocom-district1-g"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     175.159,
+     5.983,
+     12.178
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m071",
+   "file": "cryptocom-city-m071.glb",
+   "lod1": "cryptocom-city-m071_lod1.glb",
+   "position": [
+    137.379,
+    4.402,
+    -0.182
+   ],
+   "footY": 0,
+   "groundYRange": [
+    4.45,
+    8.26
+   ],
+   "tris": 12658,
+   "kb": 1015,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 70,
+   "merged": [
+    "cryptocom-filler-0_0_y6_402",
+    "cryptocom-filler-0_-1_y6_375",
+    "cryptocom-district1-i",
+    "cryptocom-filler-1_0_y6_483",
+    "cryptocom-filler-1_-1_y6_478",
+    "cryptocom-filler-1_-1_y6_479",
+    "cryptocom-filler-1_-1_y6_480"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 37
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -31.691,
+     1.522,
+     -3.892
+    ],
+    "pos0": [
+     169.07,
+     2.88,
+     3.71
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m072",
+   "file": "cryptocom-city-m072.glb",
+   "lod1": "cryptocom-city-m072_lod1.glb",
+   "position": [
+    102.29196552249401,
+    7.245433646939683,
+    2.0168055898704678
+   ],
+   "footY": 0,
+   "groundYRange": [
+    6.27,
+    8.89
+   ],
+   "tris": 5574,
+   "kb": 501,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 22,
+   "merged": [
+    "cryptocom-filler-0_0_y7_403",
+    "cryptocom-district1-m",
+    "cryptocom-filler-0_-1_y7_377"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     104.228,
+     6.219,
+     -3.574
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m073",
+   "file": "cryptocom-city-m073.glb",
+   "lod1": "cryptocom-city-m073_lod1.glb",
+   "position": [
+    35.2499615929282,
+    6.31,
+    -23.68197877503931
+   ],
+   "footY": 0,
+   "groundYRange": [
+    6.39,
+    8.88
+   ],
+   "tris": 4706,
+   "kb": 460,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 1,
+   "pieces": 29,
+   "merged": [
+    "cryptocom-district1-l",
+    "cryptocom-filler-0_-1_y7_384",
+    "cryptocom-filler-0_-1_y7_376"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 22
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -38.848,
+     2.8,
+     -24.136
+    ],
+    "pos0": [
+     86.03,
+     3.51,
+     -6.14
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m074",
+   "file": "cryptocom-city-m074.glb",
+   "lod1": "cryptocom-city-m074_lod1.glb",
+   "position": [
+    58.048,
+    4.781,
+    -56.805
+   ],
+   "footY": 0,
+   "groundYRange": [
+    4.84,
+    8.41
+   ],
+   "tris": 2810,
+   "kb": 321,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 27,
+   "merged": [
+    "cryptocom-filler-0_-1_y7_378",
+    "cryptocom-filler-0_-1_y7_379",
+    "cryptocom-filler-0_-1_y7_387",
+    "cryptocom-filler-0_-1_y7_380",
+    "cryptocom-filler-0_-1_y7_381",
+    "cryptocom-filler-0_-1_y7_382"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     1.158,
+     1.151,
+     -31.095
+    ],
+    "pos0": [
+     56.89,
+     3.63,
+     -25.71
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m075",
+   "file": "cryptocom-city-m075.glb",
+   "lod1": "cryptocom-city-m075_lod1.glb",
+   "position": [
+    136.27160857386204,
+    0.15458834270601907,
+    -107.78941935224789
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.72,
+    5.33
+   ],
+   "tris": 4222,
+   "kb": 419,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 36,
+   "merged": [
+    "cryptocom-filler-0_-1_y7_388",
+    "cryptocom-filler-0_-1_y7_389",
+    "cryptocom-filler-0_-1_y7_396",
+    "cryptocom-filler-0_-1_y7_390",
+    "cryptocom-filler-0_-1_y7_383",
+    "cryptocom-filler-1_-1_y7_481"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 22
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -1.805,
+     -0.009,
+     -0.338
+    ],
+    "pos0": [
+     133.47,
+     1.67,
+     -103.2
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m076",
+   "file": "cryptocom-city-m076.glb",
+   "lod1": "cryptocom-city-m076_lod1.glb",
+   "position": [
+    44.685518388851136,
+    3.83,
+    -69.72082277411013
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.91,
+    6.17
+   ],
+   "tris": 12106,
+   "kb": 972,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 1,
+   "pieces": 55,
+   "merged": [
+    "cryptocom-district1-k",
+    "cryptocom-filler-0_-1_y7_391",
+    "cryptocom-filler-0_-1_y7_385",
+    "cryptocom-filler-0_-1_y7_400",
+    "cryptocom-filler-0_-1_y7_392",
+    "cryptocom-filler-0_-1_y7_393",
+    "cryptocom-filler-0_-1_y7_386"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 23
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     7.136,
+     0.13,
+     -32.154
+    ],
+    "pos0": [
+     41.31,
+     3.7,
+     -38.35
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m078",
+   "file": "cryptocom-city-m078.glb",
+   "lod1": "cryptocom-city-m078_lod1.glb",
+   "position": [
+    36.55910352357905,
+    1.559,
+    -143.75813951444522
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.6,
+    5.64
+   ],
+   "tris": 9162,
+   "kb": 770,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 1,
+   "pieces": 36,
+   "merged": [
+    "cryptocom-district1-n",
+    "cryptocom-filler-0_-2_y7_361",
+    "cryptocom-filler-0_-2_y7_367",
+    "cryptocom-filler-0_-2_y7_362",
+    "cryptocom-filler-0_-1_y7_397",
+    "cryptocom-filler-0_-2_y7_363",
+    "cryptocom-signs-y7-s-1-1",
+    "cryptocom-filler-0_-2_y7_364",
+    "cryptocom-filler-0_-1_y7_398",
+    "cryptocom-filler-0_-1_y7_399"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 14
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     22.349,
+     -1.121,
+     -5.312
+    ],
+    "pos0": [
+     15.34,
+     2.68,
+     -144.47
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m079",
+   "file": "cryptocom-city-m079.glb",
+   "lod1": "cryptocom-city-m079_lod1.glb",
+   "position": [
+    126.53453492353162,
+    1.2071595303106637,
+    -225.49126683192935
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.71,
+    6.67
+   ],
+   "tris": 10836,
+   "kb": 901,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 42,
+   "merged": [
+    "cryptocom-filler-0_-2_y7_365",
+    "cryptocom-filler-0_-2_y7_369",
+    "cryptocom-filler-0_-2_y7_366",
+    "cryptocom-district3-q"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 16
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.624,
+     0
+    ],
+    "pos0": [
+     125.53,
+     1.03,
+     -220.8
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m080",
+   "file": "cryptocom-city-m080.glb",
+   "lod1": "cryptocom-city-m080_lod1.glb",
+   "position": [
+    104.49472677851149,
+    5.606,
+    -164.55415494754365
+   ],
+   "footY": 0,
+   "groundYRange": [
+    5.66,
+    8.04
+   ],
+   "tris": 1004,
+   "kb": 179,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "cryptocom-filler-0_-2_y7_368"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     4.258,
+     2.136,
+     22.288
+    ],
+    "pos0": [
+     97.25,
+     3.47,
+     -186
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m081",
+   "file": "cryptocom-city-m081.glb",
+   "lod1": "cryptocom-city-m081_lod1.glb",
+   "position": [
+    112.61473472770925,
+    6.09,
+    -190.52390653835903
+   ],
+   "footY": 0,
+   "groundYRange": [
+    6.13,
+    8.39
+   ],
+   "tris": 2714,
+   "kb": 317,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 23,
+   "merged": [
+    "cryptocom-filler-0_-2_y7_370",
+    "cryptocom-filler-0_-2_y7_373",
+    "cryptocom-filler-0_-2_y7_374"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 16
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     19.06,
+     2.7,
+     14.12
+    ],
+    "pos0": [
+     87.55,
+     3.39,
+     -201.54
+    ]
+   },
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m083",
+   "file": "cryptocom-city-m083.glb",
+   "lod1": "cryptocom-city-m083_lod1.glb",
+   "position": [
+    50.490554487991496,
+    4.38,
+    -259.3301215602966
+   ],
+   "footY": 0,
+   "groundYRange": [
+    4.43,
+    8.32
+   ],
+   "tris": 3702,
+   "kb": 387,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 33,
+   "merged": [
+    "cryptocom-filler-0_-2_y6_354",
+    "cryptocom-filler-0_-2_y6_352",
+    "cryptocom-filler-0_-2_y6_355",
+    "cryptocom-filler-0_-3_y6_335",
+    "cryptocom-filler-0_-2_y6_349"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 21
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -2.528,
+     1.33,
+     -0.141
+    ],
+    "pos0": [
+     51.43,
+     3.05,
+     -250.72
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m084",
+   "file": "cryptocom-city-m084.glb",
+   "lod1": "cryptocom-city-m084_lod1.glb",
+   "position": [
+    37.71275261125607,
+    -0.3744850604013845,
+    -150.2072346810442
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1,
+    4.22
+   ],
+   "tris": 7708,
+   "kb": 675,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 62,
+   "merged": [
+    "cryptocom-filler--1_-2_y3_305",
+    "cryptocom-filler--1_-2_y4_320",
+    "cryptocom-filler--1_-2_y4_317",
+    "cryptocom-district1-f",
+    "cryptocom-filler--1_-2_y4_318",
+    "cryptocom-filler-0_-2_y5_347",
+    "cryptocom-filler-0_-2_y5_346",
+    "cryptocom-filler-0_-2_y5_342",
+    "cryptocom-filler-0_-2_y5_343",
+    "cryptocom-filler-0_-2_y6_359",
+    "cryptocom-filler-0_-2_y6_360",
+    "cryptocom-filler-0_-2_y6_356",
+    "cryptocom-filler-0_-2_y7_371",
+    "cryptocom-filler-0_-2_y7_372"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 46
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     72.137,
+     -0.828,
+     6.864
+    ],
+    "pos0": [
+     -29.54,
+     1.77,
+     -162.01
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m085",
+   "file": "cryptocom-city-m085.glb",
+   "lod1": "cryptocom-city-m085_lod1.glb",
+   "position": [
+    -46.092,
+    1.724,
+    -222.358
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.78,
+    7.86
+   ],
+   "tris": 9164,
+   "kb": 818,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 57,
+   "merged": [
+    "cryptocom-filler--1_-2_y2_287",
+    "cryptocom-filler-0_-2_y5_348",
+    "cryptocom-filler-0_-2_y5_345",
+    "cryptocom-filler-0_-2_y5_344",
+    "cryptocom-filler-0_-3_y5_334",
+    "cryptocom-filler-0_-2_y5_337",
+    "cryptocom-filler-0_-2_y5_338",
+    "cryptocom-filler-0_-2_y5_339",
+    "cryptocom-filler-0_-2_y5_340",
+    "cryptocom-signs-y5-s1-1",
+    "cryptocom-district4-M",
+    "cryptocom-filler-0_-2_y5_341",
+    "cryptocom-filler-0_-2_y6_358",
+    "cryptocom-filler-0_-2_y6_357",
+    "cryptocom-filler-0_-2_y6_353",
+    "cryptocom-filler-0_-2_y6_351"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 32
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0.088,
+     0.374,
+     -1.678
+    ],
+    "pos0": [
+     -46.18,
+     1.35,
+     -220.68
+    ]
+   },
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m086",
+   "file": "cryptocom-city-m086.glb",
+   "lod1": "cryptocom-city-m086_lod1.glb",
+   "position": [
+    -54.09,
+    1.14,
+    -242.5
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.2,
+    3.55
+   ],
+   "tris": 9996,
+   "kb": 823,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 53,
+   "merged": [
+    "cryptocom-filler--1_-2_y3_309",
+    "cryptocom-filler--1_-2_y3_308",
+    "cryptocom-district4-y",
+    "cryptocom-filler--1_-2_y3_302",
+    "cryptocom-filler--1_-2_y3_304",
+    "cryptocom-filler--1_-2_y3_303",
+    "cryptocom-filler--1_-2_y4_319",
+    "cryptocom-filler--1_-2_y4_315",
+    "cryptocom-district4-D",
+    "cryptocom-filler--1_-2_y4_312",
+    "cryptocom-filler--1_-2_y4_313",
+    "cryptocom-filler--1_-2_y4_316",
+    "cryptocom-filler--1_-2_y4_314",
+    "cryptocom-filler-0_-3_y4_333",
+    "cryptocom-filler-0_-2_y4_336"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 28
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -54.09,
+     1.14,
+     -242.5
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m087",
+   "file": "cryptocom-city-m087.glb",
+   "lod1": "cryptocom-city-m087_lod1.glb",
+   "position": [
+    -75.31,
+    0.81,
+    -131.29
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.87,
+    3.17
+   ],
+   "tris": 9694,
+   "kb": 818,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 55,
+   "merged": [
+    "cryptocom-filler--1_-2_y2_301",
+    "cryptocom-district4-q",
+    "cryptocom-filler--1_-2_y2_300",
+    "cryptocom-filler--1_-2_y2_297",
+    "cryptocom-filler--1_-2_y2_295",
+    "cryptocom-filler--1_-2_y2_296",
+    "cryptocom-signs-y2-s-1-1",
+    "cryptocom-filler--1_-2_y2_294",
+    "cryptocom-filler--1_-2_y2_289",
+    "cryptocom-filler--1_-2_y2_290",
+    "cryptocom-filler--1_-2_y3_311",
+    "cryptocom-filler--1_-2_y3_310",
+    "cryptocom-filler--1_-2_y3_307",
+    "cryptocom-district4-v",
+    "cryptocom-filler--1_-2_y3_306"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 36
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -75.31,
+     0.81,
+     -131.29
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m088",
+   "file": "cryptocom-city-m088.glb",
+   "lod1": "cryptocom-city-m088_lod1.glb",
+   "position": [
+    -176.626,
+    -4.1324247990540925,
+    -231.142
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.02,
+    2.82
+   ],
+   "tris": 7842,
+   "kb": 690,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 51,
+   "merged": [
+    "cryptocom-filler--2_-2_y-3_199",
+    "cryptocom-filler--1_-2_y1_280",
+    "cryptocom-filler--1_-2_y1_277",
+    "cryptocom-filler--1_-2_y1_279",
+    "cryptocom-filler--1_-3_y1_257",
+    "cryptocom-filler--1_-2_y1_281",
+    "cryptocom-filler--1_-2_y1_278",
+    "cryptocom-district4-o",
+    "cryptocom-filler--1_-2_y1_274",
+    "cryptocom-filler--1_-2_y2_299",
+    "cryptocom-filler--1_-2_y2_298",
+    "cryptocom-district4-t",
+    "cryptocom-filler--1_-2_y2_292",
+    "cryptocom-filler--1_-2_y2_291",
+    "cryptocom-filler--1_-2_y2_293",
+    "cryptocom-filler--1_-2_y2_288",
+    "cryptocom-filler--1_-2_y2_286"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 29
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     2.534,
+     0.239,
+     -0.292
+    ],
+    "pos0": [
+     -179.16,
+     -1.31,
+     -230.85
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m089",
+   "file": "cryptocom-city-m089.glb",
+   "lod1": "cryptocom-city-m089_lod1.glb",
+   "position": [
+    -116.064,
+    -0.091,
+    -156.785
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.04,
+    2.38
+   ],
+   "tris": 9690,
+   "kb": 802,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 60,
+   "merged": [
+    "cryptocom-filler--1_-2_y0_272",
+    "cryptocom-filler--1_-2_y0_273",
+    "cryptocom-filler--1_-2_y0_271",
+    "cryptocom-filler--1_-2_y0_268",
+    "cryptocom-filler--1_-2_y0_267",
+    "cryptocom-filler--1_-2_y0_266",
+    "cryptocom-filler--1_-2_y1_285",
+    "cryptocom-district4-m",
+    "cryptocom-filler--1_-2_y1_283",
+    "cryptocom-filler--1_-2_y1_282",
+    "cryptocom-filler--1_-2_y1_276",
+    "cryptocom-filler--1_-2_y1_275"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 48
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0.706,
+     0.019,
+     3.465
+    ],
+    "pos0": [
+     -116.77,
+     -0.11,
+     -160.25
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m090",
+   "file": "cryptocom-city-m090.glb",
+   "lod1": "cryptocom-city-m090_lod1.glb",
+   "position": [
+    -133.32,
+    -0.52,
+    -234.32
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.48,
+    1.81
+   ],
+   "tris": 9438,
+   "kb": 774,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 60,
+   "merged": [
+    "cryptocom-filler--2_-2_y-1_218",
+    "cryptocom-filler--2_-2_y-1_216",
+    "cryptocom-filler--2_-2_y-1_217",
+    "cryptocom-filler--1_-2_y-1_259",
+    "cryptocom-filler--1_-2_y-1_258",
+    "cryptocom-filler--1_-2_y-1_260",
+    "cryptocom-filler--1_-2_y0_269",
+    "cryptocom-district4-k",
+    "cryptocom-filler--1_-2_y0_270",
+    "cryptocom-filler--1_-3_y0_256",
+    "cryptocom-filler--1_-2_y0_264",
+    "cryptocom-filler--1_-2_y0_265",
+    "cryptocom-filler--1_-2_y0_263",
+    "cryptocom-filler--1_-2_y1_284"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 25
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -133.32,
+     -0.52,
+     -234.32
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m091",
+   "file": "cryptocom-city-m091.glb",
+   "lod1": "cryptocom-city-m091_lod1.glb",
+   "position": [
+    -214.345,
+    -1.704,
+    -162.81
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.66,
+    1.29
+   ],
+   "tris": 10344,
+   "kb": 870,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 62,
+   "merged": [
+    "cryptocom-filler--2_-2_y-4_186",
+    "cryptocom-filler--2_-2_y-4_185",
+    "cryptocom-filler--2_-2_y-2_213",
+    "cryptocom-filler--2_-2_y-2_212",
+    "cryptocom-filler--2_-2_y-1_226",
+    "cryptocom-filler--2_-2_y-1_225",
+    "cryptocom-filler--2_-2_y-1_219",
+    "cryptocom-district4-f",
+    "cryptocom-filler--2_-2_y-1_220",
+    "cryptocom-filler--2_-2_y-1_221",
+    "cryptocom-filler--1_-2_y-1_262",
+    "cryptocom-filler--1_-2_y-1_261",
+    "cryptocom-district4-i"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 32
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     3.165,
+     0.036,
+     6.7
+    ],
+    "pos0": [
+     -217.51,
+     -1.74,
+     -169.51
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m092",
+   "file": "cryptocom-city-m092.glb",
+   "lod1": "cryptocom-city-m092_lod1.glb",
+   "position": [
+    -170.27,
+    -1.21,
+    -258.03
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.15,
+    1.16
+   ],
+   "tris": 11620,
+   "kb": 968,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 50,
+   "merged": [
+    "cryptocom-filler--2_-2_y-2_214",
+    "cryptocom-district4-e",
+    "cryptocom-filler--2_-3_y-2_175",
+    "cryptocom-filler--2_-2_y-2_211",
+    "cryptocom-filler--2_-2_y-2_209",
+    "cryptocom-filler--2_-2_y-2_210",
+    "cryptocom-signs-y-2-s1-0",
+    "cryptocom-filler--2_-2_y-1_224",
+    "cryptocom-filler--2_-2_y-1_222",
+    "cryptocom-filler--2_-2_y-1_223",
+    "cryptocom-filler--2_-3_y-1_176",
+    "cryptocom-district4-h"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 35
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -170.27,
+     -1.21,
+     -258.03
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m093",
+   "file": "cryptocom-city-m093.glb",
+   "lod1": "cryptocom-city-m093_lod1.glb",
+   "position": [
+    -214.18,
+    -3.061869515085455,
+    -157.32
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.66,
+    0.24
+   ],
+   "tris": 12966,
+   "kb": 1049,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 70,
+   "merged": [
+    "cryptocom-filler--2_-2_y-4_181",
+    "cryptocom-filler--2_-2_y-4_182",
+    "cryptocom-filler--2_-2_y-3_208",
+    "cryptocom-filler--2_-2_y-3_206",
+    "cryptocom-district2-e",
+    "cryptocom-filler--2_-2_y-3_207",
+    "cryptocom-district4-b",
+    "cryptocom-filler--2_-2_y-3_202",
+    "cryptocom-filler--2_-2_y-3_201",
+    "cryptocom-filler--2_-2_y-2_215",
+    "cryptocom-district4-d"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 39
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -214.18,
+     -1.7,
+     -157.32
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m094",
+   "file": "cryptocom-city-m094.glb",
+   "lod1": "cryptocom-city-m094_lod1.glb",
+   "position": [
+    -214.646,
+    -1.752,
+    -236.938
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.71,
+    0.5
+   ],
+   "tris": 7734,
+   "kb": 671,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 49,
+   "merged": [
+    "cryptocom-filler--2_-2_y-4_187",
+    "cryptocom-filler--2_-2_y-4_184",
+    "cryptocom-filler--2_-2_y-4_183",
+    "cryptocom-filler--2_-2_y-4_179",
+    "cryptocom-filler--2_-2_y-4_178",
+    "cryptocom-filler--2_-2_y-4_180",
+    "cryptocom-filler--2_-2_y-4_177",
+    "cryptocom-district2-g",
+    "cryptocom-filler--2_-2_y-3_203",
+    "cryptocom-filler--2_-2_y-3_204",
+    "cryptocom-filler--2_-2_y-3_205",
+    "cryptocom-district4-c",
+    "cryptocom-filler--2_-3_y-3_174",
+    "cryptocom-filler--2_-2_y-3_200",
+    "cryptocom-filler--2_-2_y-3_198"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 33
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     2.914,
+     0.028,
+     -5.388
+    ],
+    "pos0": [
+     -217.56,
+     -1.78,
+     -231.55
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m095",
+   "file": "cryptocom-city-m095.glb",
+   "lod1": "cryptocom-city-m095_lod1.glb",
+   "position": [
+    -238.53,
+    -1.92,
+    -153.76
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.87,
+    -0.34
+   ],
+   "tris": 6064,
+   "kb": 572,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 26,
+   "merged": [
+    "cryptocom-signs-y-4-s-1-2",
+    "cryptocom-filler--2_-2_y-4_197",
+    "cryptocom-filler--2_-2_y-4_196",
+    "cryptocom-filler--2_-2_y-4_193",
+    "cryptocom-filler--2_-2_y-4_190",
+    "cryptocom-filler--2_-2_y-4_191",
+    "cryptocom-filler--2_-2_y-4_188",
+    "cryptocom-district2-a"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -238.53,
+     -1.92,
+     -153.76
+    ]
+   }
+  },
+  {
+   "name": "cryptocom-city-m096",
+   "file": "cryptocom-city-m096.glb",
+   "lod1": "cryptocom-city-m096_lod1.glb",
+   "position": [
+    -235.67,
+    -1.95,
+    -246.93
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.89,
+    -0.32
+   ],
+   "tris": 5756,
+   "kb": 557,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 29,
+   "merged": [
+    "cryptocom-signs-y-4-s1-2",
+    "cryptocom-filler--2_-2_y-4_195",
+    "cryptocom-filler--2_-2_y-4_194",
+    "cryptocom-filler--2_-2_y-4_192",
+    "cryptocom-filler--2_-3_y-4_173",
+    "cryptocom-filler--2_-2_y-4_189",
+    "cryptocom-district2-c"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 18
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -235.67,
+     -1.95,
+     -246.93
+    ]
+   }
+  }
+ ],
+ "pieceManifest": {
+  "district1": [
+   "wheel#11",
+   "wheel#2",
+   "elevator#3",
+   "spokestation#23",
+   "habitatring#4",
+   "cupola#17",
+   "ringstation#0",
+   "cupola#8",
+   "elevator#12",
+   "dockingport#15",
+   "satarray#7",
+   "satarray#25",
+   "ringstation#18",
+   "ringstation#27",
+   "dockingport#6",
+   "ringstation#9",
+   "cupola#26",
+   "diskstack#19",
+   "satarray#16",
+   "billboard#9000",
+   "habitatring#22",
+   "spokestation#14",
+   "diskstack#1",
+   "spokestation#5",
+   "wheel#20",
+   "dockingport#24",
+   "elevator#21",
+   "diskstack#10"
+  ],
+  "skybridges": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   3,
+   0,
+   1,
+   1
+  ],
+  "district2": [
+   "habitatring#1004",
+   "habitatring#1022",
+   "elevator#1003",
+   "dockingport#1015",
+   "spokestation#1023",
+   "ringstation#1018",
+   "satarray#1025",
+   "cupola#1017",
+   "ringstation#1000",
+   "habitatring#1013",
+   "diskstack#1010",
+   "billboard#9001",
+   "diskstack#1001",
+   "cupola#1008",
+   "dockingport#1024",
+   "spokestation#1014",
+   "spokestation#1005",
+   "satarray#1016",
+   "ringstation#1027",
+   "elevator#1012",
+   "dockingport#1006",
+   "diskstack#1019",
+   "wheel#1002",
+   "elevator#1021",
+   "cupola#1026",
+   "ringstation#1009",
+   "wheel#1020",
+   "satarray#1007",
+   "wheel#1011"
+  ],
+  "district3": [
+   "spokestation#2023",
+   "wheel#2002",
+   "diskstack#2001",
+   "satarray#2016",
+   "spokestation#2014",
+   "ringstation#2000",
+   "habitatring#2022",
+   "satarray#2025",
+   "ringstation#2009",
+   "dockingport#2024",
+   "habitatring#2004",
+   "satarray#2007",
+   "diskstack#2019",
+   "habitatring#2013",
+   "elevator#2003",
+   "cupola#2008",
+   "ringstation#2027",
+   "dockingport#2006",
+   "wheel#2011",
+   "dockingport#2015",
+   "cupola#2026",
+   "spokestation#2005",
+   "wheel#2020",
+   "elevator#2012",
+   "elevator#2021",
+   "cupola#2017",
+   "diskstack#2010",
+   "ringstation#2018"
+  ],
+  "district4": [
+   "billboard#9004",
+   "habitatring#80031",
+   "elevator#80030",
+   "ringstation#80027",
+   "wheel#80029",
+   "cupola#80026",
+   "diskstack#80028",
+   "spokestation#80023",
+   "satarray#80025",
+   "diskstack#3010",
+   "habitatring#80022",
+   "dockingport#80024",
+   "elevator#80021",
+   "wheel#3020",
+   "diskstack#80019",
+   "wheel#80020",
+   "ringstation#3018",
+   "cupola#80017",
+   "ringstation#80018",
+   "spokestation#3014",
+   "satarray#80016",
+   "wheel#3011",
+   "dockingport#80015",
+   "ringstation#80000",
+   "satarray#3016",
+   "spokestation#80014",
+   "diskstack#3019",
+   "elevator#80012",
+   "diskstack#80001",
+   "spokestation#3005",
+   "wheel#80011",
+   "habitatring#80013",
+   "elevator#80003",
+   "satarray#3025",
+   "wheel#80002",
+   "wheel#3002",
+   "diskstack#80010",
+   "spokestation#80005",
+   "cupola#3026",
+   "habitatring#80004",
+   "dockingport#80006",
+   "spokestation#3023",
+   "cupola#3017",
+   "cupola#80008",
+   "ringstation#3009",
+   "ringstation#3027",
+   "satarray#80007",
+   "ringstation#80009",
+   "billboard#9003",
+   "habitatring#3004",
+   "billboard#9008",
+   "dockingport#3015",
+   "dockingport#3024",
+   "diskstack#3001",
+   "cupola#3008",
+   "habitatring#3022",
+   "elevator#3021",
+   "habitatring#3013",
+   "satarray#3007",
+   "dockingport#3006",
+   "ringstation#3000",
+   "elevator#3003",
+   "elevator#3012"
+  ],
+  "signs": 22
+ },
+ "loadBudget": {
+  "chunks": 97,
+  "glbFiles": 194,
+  "totalKB": 57486,
+  "totalMB": 56.14,
+  "maxKB": 1348,
+  "totalTris": 632970,
+  "streamOrder": [
+   "district",
+   "signs",
+   "filler"
+  ],
+  "source": "merge.py (lite)"
+ },
+ "before": {
+  "chunks": 636,
+  "totalKB": 103777,
+  "totalMB": 101.34,
+  "maxKB": 573,
+  "totalTris": 632970,
+  "byKind": {
+   "district": 97,
+   "signs": 22,
+   "filler": 517
+  },
+  "streamOrder": [
+   "district",
+   "signs",
+   "filler"
+  ]
+ }
+}

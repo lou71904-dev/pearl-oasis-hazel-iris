@@ -1,0 +1,1836 @@
+{
+ "board": "vesta",
+ "violations": 0,
+ "detail": [],
+ "feet": {
+  "vesta-city-m001.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.044,
+   "cellsOnGround": 0.341,
+   "p5": 0.296,
+   "p10": 0.756,
+   "p25": 1.674,
+   "below1": 0.134,
+   "below6": 0.493
+  },
+  "vesta-city-m004.glb": {
+   "ymin": 0.0,
+   "footPlane": 2.738,
+   "cellsOnGround": 0.05,
+   "p5": 2.926,
+   "p10": 3.276,
+   "p25": 3.801,
+   "below1": 0.004,
+   "below6": 0.668
+  },
+  "vesta-city-m006.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.506,
+   "cellsOnGround": 0.034,
+   "p5": 1.669,
+   "p10": 1.962,
+   "p25": 2.631,
+   "below1": 0.014,
+   "below6": 0.632
+  },
+  "vesta-city-m009.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.192,
+   "cellsOnGround": 0.103,
+   "p5": 1.158,
+   "p10": 1.935,
+   "p25": 3.615,
+   "below1": 0.043,
+   "below6": 0.423
+  },
+  "vesta-city-m010.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.428,
+   "cellsOnGround": 0.137,
+   "p5": 1.252,
+   "p10": 1.565,
+   "p25": 2.752,
+   "below1": 0.04,
+   "below6": 0.353
+  },
+  "vesta-city-m012.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.584,
+   "cellsOnGround": 0.043,
+   "p5": 1.816,
+   "p10": 2.398,
+   "p25": 5.255,
+   "below1": 0.007,
+   "below6": 0.266
+  },
+  "vesta-city-m013.glb": {
+   "ymin": -0.74,
+   "footPlane": 0.001,
+   "cellsOnGround": 0.557,
+   "p5": 0.001,
+   "p10": 0.18,
+   "p25": 1.056,
+   "below1": 0.242,
+   "below6": 0.492
+  },
+  "vesta-city-m016.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.745,
+   "p5": 0.022,
+   "p10": 0.374,
+   "p25": 1.44,
+   "below1": 0.187,
+   "below6": 0.371
+  },
+  "vesta-city-m028.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.53,
+   "cellsOnGround": 0.127,
+   "p5": 0.935,
+   "p10": 1.185,
+   "p25": 1.979,
+   "below1": 0.06,
+   "below6": 0.423
+  },
+  "vesta-city-m030.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.228,
+   "cellsOnGround": 0.173,
+   "p5": 1.004,
+   "p10": 1.686,
+   "p25": 2.786,
+   "below1": 0.05,
+   "below6": 0.431
+  },
+  "vesta-city-m034.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.127,
+   "cellsOnGround": 0.36,
+   "p5": 0.444,
+   "p10": 1.216,
+   "p25": 2.601,
+   "below1": 0.086,
+   "below6": 0.461
+  },
+  "vesta-city-m040.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.009,
+   "cellsOnGround": 0.875,
+   "p5": 0.102,
+   "p10": 0.273,
+   "p25": 1.02,
+   "below1": 0.242,
+   "below6": 0.563
+  },
+  "vesta-city-m041.glb": {
+   "ymin": -0.74,
+   "footPlane": 0.002,
+   "cellsOnGround": 0.69,
+   "p5": 0.01,
+   "p10": 0.236,
+   "p25": 1.104,
+   "below1": 0.228,
+   "below6": 0.547
+  },
+  "vesta-city-m045.glb": {
+   "ymin": -0.495,
+   "footPlane": 0.008,
+   "cellsOnGround": 0.688,
+   "p5": 0.008,
+   "p10": 0.18,
+   "p25": 0.942,
+   "below1": 0.255,
+   "below6": 0.449
+  },
+  "vesta-city-m052.glb": {
+   "ymin": -0.739,
+   "footPlane": 0.08,
+   "cellsOnGround": 0.448,
+   "p5": 0.532,
+   "p10": 1.256,
+   "p25": 4.143,
+   "below1": 0.079,
+   "below6": 0.297
+  },
+  "vesta-city-m066.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.162,
+   "cellsOnGround": 0.345,
+   "p5": 0.556,
+   "p10": 0.817,
+   "p25": 2.003,
+   "below1": 0.125,
+   "below6": 0.449
+  },
+  "vesta-city-m067.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.499,
+   "cellsOnGround": 0.179,
+   "p5": 1.198,
+   "p10": 1.867,
+   "p25": 4.972,
+   "below1": 0.037,
+   "below6": 0.303
+  },
+  "vesta-city-m075.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.239,
+   "cellsOnGround": 0.296,
+   "p5": 0.745,
+   "p10": 1.654,
+   "p25": 3.548,
+   "below1": 0.071,
+   "below6": 0.318
+  },
+  "vesta-city-m077.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.403,
+   "cellsOnGround": 0.101,
+   "p5": 0.856,
+   "p10": 1.398,
+   "p25": 2.962,
+   "below1": 0.059,
+   "below6": 0.525
+  },
+  "vesta-city-m080.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.099,
+   "cellsOnGround": 0.636,
+   "p5": 0.435,
+   "p10": 0.639,
+   "p25": 1.251,
+   "below1": 0.2,
+   "below6": 0.673
+  },
+  "vesta-city-m085.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.003,
+   "cellsOnGround": 0.83,
+   "p5": 0.014,
+   "p10": 0.193,
+   "p25": 1.24,
+   "below1": 0.217,
+   "below6": 0.572
+  },
+  "vesta-city-m118.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.322,
+   "cellsOnGround": 0.122,
+   "p5": 1.48,
+   "p10": 2.337,
+   "p25": 4.995,
+   "below1": 0.041,
+   "below6": 0.309
+  },
+  "vesta-city-m123.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.573,
+   "cellsOnGround": 0.012,
+   "p5": 1.628,
+   "p10": 1.774,
+   "p25": 2.585,
+   "below1": 0.0,
+   "below6": 0.541
+  },
+  "vesta-city-m126.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.283,
+   "cellsOnGround": 0.037,
+   "p5": 1.541,
+   "p10": 1.775,
+   "p25": 2.408,
+   "below1": 0.02,
+   "below6": 0.664
+  },
+  "vesta-city-m130.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.874,
+   "cellsOnGround": 0.08,
+   "p5": 1.284,
+   "p10": 1.704,
+   "p25": 2.593,
+   "below1": 0.027,
+   "below6": 0.438
+  },
+  "vesta-city-m132.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.8,
+   "p5": 0.173,
+   "p10": 0.49,
+   "p25": 1.561,
+   "below1": 0.191,
+   "below6": 0.442
+  },
+  "vesta-city-m135.glb": {
+   "ymin": -0.704,
+   "footPlane": 0.031,
+   "cellsOnGround": 0.88,
+   "p5": 0.036,
+   "p10": 0.204,
+   "p25": 0.928,
+   "below1": 0.264,
+   "below6": 0.548
+  },
+  "vesta-city-m136.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.791,
+   "p5": 0.015,
+   "p10": 0.173,
+   "p25": 0.793,
+   "below1": 0.278,
+   "below6": 0.615
+  },
+  "vesta-city-m138.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.08,
+   "cellsOnGround": 0.375,
+   "p5": 2.265,
+   "p10": 10.165,
+   "p25": 12.523,
+   "below1": 0.024,
+   "below6": 0.073
+  },
+  "vesta-city-m139.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.25,
+   "p5": 2.381,
+   "p10": 10.391,
+   "p25": 12.695,
+   "below1": 0.022,
+   "below6": 0.067
+  },
+  "vesta-city-m000.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.652,
+   "cellsOnGround": 0.104,
+   "p5": 0.946,
+   "p10": 1.057,
+   "p25": 1.804,
+   "below1": 0.089,
+   "below6": 0.679
+  },
+  "vesta-city-m002.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.046,
+   "cellsOnGround": 0.304,
+   "p5": 0.409,
+   "p10": 0.805,
+   "p25": 1.557,
+   "below1": 0.155,
+   "below6": 0.826
+  },
+  "vesta-city-m003.glb": {
+   "ymin": -0.266,
+   "footPlane": 0.926,
+   "cellsOnGround": 0.051,
+   "p5": 1.375,
+   "p10": 1.744,
+   "p25": 2.409,
+   "below1": 0.023,
+   "below6": 0.545
+  },
+  "vesta-city-m005.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.225,
+   "cellsOnGround": 0.234,
+   "p5": 0.783,
+   "p10": 1.426,
+   "p25": 2.321,
+   "below1": 0.058,
+   "below6": 0.615
+  },
+  "vesta-city-m007.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.399,
+   "cellsOnGround": 0.021,
+   "p5": 2.056,
+   "p10": 2.66,
+   "p25": 4.099,
+   "below1": 0.01,
+   "below6": 0.501
+  },
+  "vesta-city-m008.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.745,
+   "cellsOnGround": 0.049,
+   "p5": 1.317,
+   "p10": 1.931,
+   "p25": 2.843,
+   "below1": 0.034,
+   "below6": 0.698
+  },
+  "vesta-city-m011.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.195,
+   "cellsOnGround": 0.275,
+   "p5": 0.232,
+   "p10": 0.801,
+   "p25": 1.419,
+   "below1": 0.164,
+   "below6": 0.863
+  },
+  "vesta-city-m014.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.365,
+   "cellsOnGround": 0.049,
+   "p5": 0.365,
+   "p10": 0.375,
+   "p25": 0.854,
+   "below1": 0.315,
+   "below6": 0.911
+  },
+  "vesta-city-m015.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.714,
+   "p5": 0.128,
+   "p10": 0.282,
+   "p25": 1.094,
+   "below1": 0.196,
+   "below6": 0.68
+  },
+  "vesta-city-m017.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.129,
+   "cellsOnGround": 0.3,
+   "p5": 0.342,
+   "p10": 0.617,
+   "p25": 1.255,
+   "below1": 0.209,
+   "below6": 0.759
+  },
+  "vesta-city-m018.glb": {
+   "ymin": -0.559,
+   "footPlane": 0.008,
+   "cellsOnGround": 0.773,
+   "p5": 0.018,
+   "p10": 0.188,
+   "p25": 0.603,
+   "below1": 0.391,
+   "below6": 0.751
+  },
+  "vesta-city-m019.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.362,
+   "cellsOnGround": 0.143,
+   "p5": 0.395,
+   "p10": 0.565,
+   "p25": 1.239,
+   "below1": 0.194,
+   "below6": 0.655
+  },
+  "vesta-city-m020.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.033,
+   "cellsOnGround": 0.45,
+   "p5": 0.312,
+   "p10": 0.573,
+   "p25": 1.847,
+   "below1": 0.141,
+   "below6": 0.443
+  },
+  "vesta-city-m021.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.396,
+   "cellsOnGround": 0.037,
+   "p5": 1.695,
+   "p10": 2.127,
+   "p25": 2.63,
+   "below1": 0.011,
+   "below6": 0.809
+  },
+  "vesta-city-m022.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.032,
+   "cellsOnGround": 0.583,
+   "p5": 0.217,
+   "p10": 0.402,
+   "p25": 1.433,
+   "below1": 0.156,
+   "below6": 1.0
+  },
+  "vesta-city-m023.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.297,
+   "cellsOnGround": 0.041,
+   "p5": 1.603,
+   "p10": 2.114,
+   "p25": 3.238,
+   "below1": 0.027,
+   "below6": 0.62
+  },
+  "vesta-city-m024.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.334,
+   "cellsOnGround": 0.194,
+   "p5": 0.368,
+   "p10": 0.555,
+   "p25": 1.075,
+   "below1": 0.225,
+   "below6": 0.852
+  },
+  "vesta-city-m025.glb": {
+   "ymin": -0.325,
+   "footPlane": 0.303,
+   "cellsOnGround": 0.213,
+   "p5": 0.554,
+   "p10": 1.01,
+   "p25": 1.645,
+   "below1": 0.097,
+   "below6": 0.781
+  },
+  "vesta-city-m026.glb": {
+   "ymin": -0.593,
+   "footPlane": 0.059,
+   "cellsOnGround": 0.6,
+   "p5": 0.025,
+   "p10": 0.111,
+   "p25": 0.749,
+   "below1": 0.302,
+   "below6": 0.595
+  },
+  "vesta-city-m027.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.2,
+   "cellsOnGround": 0.375,
+   "p5": 0.299,
+   "p10": 0.474,
+   "p25": 0.847,
+   "below1": 0.32,
+   "below6": 1.0
+  },
+  "vesta-city-m029.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.455,
+   "cellsOnGround": 0.115,
+   "p5": 1.099,
+   "p10": 1.179,
+   "p25": 1.582,
+   "below1": 0.03,
+   "below6": 0.747
+  },
+  "vesta-city-m031.glb": {
+   "ymin": -0.578,
+   "footPlane": 0.258,
+   "cellsOnGround": 0.226,
+   "p5": 0.686,
+   "p10": 1.069,
+   "p25": 1.735,
+   "below1": 0.09,
+   "below6": 0.601
+  },
+  "vesta-city-m032.glb": {
+   "ymin": -0.433,
+   "footPlane": 0.123,
+   "cellsOnGround": 0.381,
+   "p5": 0.149,
+   "p10": 0.446,
+   "p25": 0.96,
+   "below1": 0.263,
+   "below6": 0.943
+  },
+  "vesta-city-m033.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.182,
+   "cellsOnGround": 0.457,
+   "p5": 0.333,
+   "p10": 0.445,
+   "p25": 0.808,
+   "below1": 0.274,
+   "below6": 0.679
+  },
+  "vesta-city-m035.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.316,
+   "cellsOnGround": 0.185,
+   "p5": 0.536,
+   "p10": 0.784,
+   "p25": 1.291,
+   "below1": 0.161,
+   "below6": 0.871
+  },
+  "vesta-city-m036.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.04,
+   "cellsOnGround": 0.333,
+   "p5": 0.364,
+   "p10": 0.628,
+   "p25": 1.041,
+   "below1": 0.238,
+   "below6": 1.0
+  },
+  "vesta-city-m037.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.486,
+   "cellsOnGround": 0.09,
+   "p5": 0.683,
+   "p10": 0.946,
+   "p25": 1.368,
+   "below1": 0.108,
+   "below6": 0.772
+  },
+  "vesta-city-m038.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.409,
+   "cellsOnGround": 0.073,
+   "p5": 1.581,
+   "p10": 2.243,
+   "p25": 3.213,
+   "below1": 0.032,
+   "below6": 0.579
+  },
+  "vesta-city-m039.glb": {
+   "ymin": -0.061,
+   "footPlane": 0.23,
+   "cellsOnGround": 0.241,
+   "p5": 0.387,
+   "p10": 0.735,
+   "p25": 1.346,
+   "below1": 0.138,
+   "below6": 0.432
+  },
+  "vesta-city-m042.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.063,
+   "cellsOnGround": 0.35,
+   "p5": 0.301,
+   "p10": 0.496,
+   "p25": 1.093,
+   "below1": 0.218,
+   "below6": 0.895
+  },
+  "vesta-city-m043.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.003,
+   "cellsOnGround": 0.633,
+   "p5": 0.013,
+   "p10": 0.183,
+   "p25": 0.567,
+   "below1": 0.515,
+   "below6": 0.895
+  },
+  "vesta-city-m044.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.22,
+   "cellsOnGround": 0.571,
+   "p5": 0.268,
+   "p10": 0.454,
+   "p25": 1.432,
+   "below1": 0.207,
+   "below6": 1.0
+  },
+  "vesta-city-m046.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.03,
+   "cellsOnGround": 0.538,
+   "p5": 0.02,
+   "p10": 0.295,
+   "p25": 0.845,
+   "below1": 0.388,
+   "below6": 1.0
+  },
+  "vesta-city-m047.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.298,
+   "cellsOnGround": 0.188,
+   "p5": 0.388,
+   "p10": 0.587,
+   "p25": 1.153,
+   "below1": 0.212,
+   "below6": 0.645
+  },
+  "vesta-city-m048.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.12,
+   "cellsOnGround": 0.333,
+   "p5": 0.195,
+   "p10": 0.333,
+   "p25": 0.672,
+   "below1": 0.583,
+   "below6": 1.0
+  },
+  "vesta-city-m049.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.148,
+   "cellsOnGround": 0.049,
+   "p5": 1.442,
+   "p10": 2.152,
+   "p25": 3.259,
+   "below1": 0.024,
+   "below6": 0.557
+  },
+  "vesta-city-m050.glb": {
+   "ymin": -0.521,
+   "footPlane": 0.043,
+   "cellsOnGround": 0.775,
+   "p5": 0.151,
+   "p10": 0.217,
+   "p25": 0.665,
+   "below1": 0.357,
+   "below6": 0.934
+  },
+  "vesta-city-m051.glb": {
+   "ymin": -0.57,
+   "footPlane": 0.107,
+   "cellsOnGround": 0.556,
+   "p5": 0.156,
+   "p10": 0.227,
+   "p25": 0.77,
+   "below1": 0.316,
+   "below6": 0.857
+  },
+  "vesta-city-m053.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.648,
+   "cellsOnGround": 0.087,
+   "p5": 0.637,
+   "p10": 0.808,
+   "p25": 1.21,
+   "below1": 0.171,
+   "below6": 0.66
+  },
+  "vesta-city-m054.glb": {
+   "ymin": -0.711,
+   "footPlane": 0.019,
+   "cellsOnGround": 0.68,
+   "p5": 0.029,
+   "p10": 0.072,
+   "p25": 0.415,
+   "below1": 0.438,
+   "below6": 0.92
+  },
+  "vesta-city-m055.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.005,
+   "cellsOnGround": 0.75,
+   "p5": 0.027,
+   "p10": 0.126,
+   "p25": 0.65,
+   "below1": 0.35,
+   "below6": 0.817
+  },
+  "vesta-city-m056.glb": {
+   "ymin": -0.616,
+   "footPlane": 0.012,
+   "cellsOnGround": 0.684,
+   "p5": 0.035,
+   "p10": 0.136,
+   "p25": 0.578,
+   "below1": 0.394,
+   "below6": 0.835
+  },
+  "vesta-city-m057.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.072,
+   "cellsOnGround": 0.638,
+   "p5": 0.253,
+   "p10": 0.464,
+   "p25": 1.492,
+   "below1": 0.172,
+   "below6": 0.563
+  },
+  "vesta-city-m058.glb": {
+   "ymin": -0.822,
+   "footPlane": 0.14,
+   "cellsOnGround": 0.393,
+   "p5": 0.274,
+   "p10": 0.475,
+   "p25": 1.011,
+   "below1": 0.247,
+   "below6": 0.658
+  },
+  "vesta-city-m059.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.259,
+   "cellsOnGround": 0.267,
+   "p5": 0.522,
+   "p10": 0.786,
+   "p25": 1.51,
+   "below1": 0.131,
+   "below6": 0.749
+  },
+  "vesta-city-m060.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.924,
+   "cellsOnGround": 0.015,
+   "p5": 1.624,
+   "p10": 2.272,
+   "p25": 3.656,
+   "below1": 0.021,
+   "below6": 0.591
+  },
+  "vesta-city-m061.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.065,
+   "cellsOnGround": 0.353,
+   "p5": 0.278,
+   "p10": 0.415,
+   "p25": 1.245,
+   "below1": 0.2,
+   "below6": 0.893
+  },
+  "vesta-city-m062.glb": {
+   "ymin": -0.561,
+   "footPlane": 0.085,
+   "cellsOnGround": 0.364,
+   "p5": 0.259,
+   "p10": 0.398,
+   "p25": 0.908,
+   "below1": 0.293,
+   "below6": 0.93
+  },
+  "vesta-city-m063.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.394,
+   "cellsOnGround": 0.111,
+   "p5": 0.602,
+   "p10": 0.802,
+   "p25": 1.561,
+   "below1": 0.119,
+   "below6": 0.88
+  },
+  "vesta-city-m064.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.146,
+   "cellsOnGround": 0.412,
+   "p5": 0.317,
+   "p10": 0.411,
+   "p25": 1.172,
+   "below1": 0.21,
+   "below6": 0.616
+  },
+  "vesta-city-m065.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.666,
+   "cellsOnGround": 0.114,
+   "p5": 0.813,
+   "p10": 1.264,
+   "p25": 2.095,
+   "below1": 0.068,
+   "below6": 0.81
+  },
+  "vesta-city-m068.glb": {
+   "ymin": -0.077,
+   "footPlane": 0.365,
+   "cellsOnGround": 0.184,
+   "p5": 0.533,
+   "p10": 0.714,
+   "p25": 1.054,
+   "below1": 0.23,
+   "below6": 0.913
+  },
+  "vesta-city-m069.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.131,
+   "cellsOnGround": 0.22,
+   "p5": 0.329,
+   "p10": 0.658,
+   "p25": 1.249,
+   "below1": 0.173,
+   "below6": 0.873
+  },
+  "vesta-city-m070.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.576,
+   "cellsOnGround": 0.184,
+   "p5": 0.603,
+   "p10": 0.89,
+   "p25": 1.645,
+   "below1": 0.128,
+   "below6": 0.67
+  },
+  "vesta-city-m071.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.383,
+   "cellsOnGround": 0.156,
+   "p5": 0.546,
+   "p10": 0.812,
+   "p25": 1.43,
+   "below1": 0.147,
+   "below6": 0.853
+  },
+  "vesta-city-m072.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.665,
+   "cellsOnGround": 0.062,
+   "p5": 0.824,
+   "p10": 1.003,
+   "p25": 1.535,
+   "below1": 0.099,
+   "below6": 0.569
+  },
+  "vesta-city-m073.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.307,
+   "p10": 0.429,
+   "p25": 0.648,
+   "below1": 0.469,
+   "below6": 1.0
+  },
+  "vesta-city-m074.glb": {
+   "ymin": -0.636,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.562,
+   "p5": 0.13,
+   "p10": 0.363,
+   "p25": 1.077,
+   "below1": 0.211,
+   "below6": 1.0
+  },
+  "vesta-city-m076.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.756,
+   "cellsOnGround": 0.069,
+   "p5": 1.087,
+   "p10": 1.572,
+   "p25": 2.317,
+   "below1": 0.043,
+   "below6": 0.561
+  },
+  "vesta-city-m078.glb": {
+   "ymin": -0.071,
+   "footPlane": 0.06,
+   "cellsOnGround": 0.448,
+   "p5": 0.304,
+   "p10": 0.544,
+   "p25": 1.158,
+   "below1": 0.214,
+   "below6": 0.573
+  },
+  "vesta-city-m079.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.127,
+   "cellsOnGround": 0.294,
+   "p5": 0.365,
+   "p10": 0.446,
+   "p25": 0.909,
+   "below1": 0.27,
+   "below6": 0.836
+  },
+  "vesta-city-m081.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.187,
+   "cellsOnGround": 0.607,
+   "p5": 0.295,
+   "p10": 0.449,
+   "p25": 1.024,
+   "below1": 0.234,
+   "below6": 0.873
+  },
+  "vesta-city-m082.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.026,
+   "cellsOnGround": 0.65,
+   "p5": 0.191,
+   "p10": 0.362,
+   "p25": 1.233,
+   "below1": 0.183,
+   "below6": 0.626
+  },
+  "vesta-city-m083.glb": {
+   "ymin": -0.536,
+   "footPlane": 0.009,
+   "cellsOnGround": 0.851,
+   "p5": 0.034,
+   "p10": 0.096,
+   "p25": 0.542,
+   "below1": 0.347,
+   "below6": 0.795
+  },
+  "vesta-city-m084.glb": {
+   "ymin": -0.727,
+   "footPlane": 0.016,
+   "cellsOnGround": 0.823,
+   "p5": 0.115,
+   "p10": 0.278,
+   "p25": 0.875,
+   "below1": 0.284,
+   "below6": 0.616
+  },
+  "vesta-city-m086.glb": {
+   "ymin": -0.371,
+   "footPlane": 0.001,
+   "cellsOnGround": 0.796,
+   "p5": 0.006,
+   "p10": 0.16,
+   "p25": 0.822,
+   "below1": 0.3,
+   "below6": 0.539
+  },
+  "vesta-city-m087.glb": {
+   "ymin": -0.726,
+   "footPlane": 0.01,
+   "cellsOnGround": 0.75,
+   "p5": 0.01,
+   "p10": 0.033,
+   "p25": 0.51,
+   "below1": 0.385,
+   "below6": 0.886
+  },
+  "vesta-city-m088.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.001,
+   "cellsOnGround": 0.312,
+   "p5": 0.003,
+   "p10": 0.13,
+   "p25": 0.883,
+   "below1": 0.302,
+   "below6": 0.835
+  },
+  "vesta-city-m089.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.268,
+   "cellsOnGround": 0.222,
+   "p5": 0.303,
+   "p10": 0.378,
+   "p25": 0.991,
+   "below1": 0.264,
+   "below6": 0.753
+  },
+  "vesta-city-m090.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.286,
+   "cellsOnGround": 0.097,
+   "p5": 1.215,
+   "p10": 2.676,
+   "p25": 3.435,
+   "below1": 0.042,
+   "below6": 0.84
+  },
+  "vesta-city-m091.glb": {
+   "ymin": -0.641,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.477,
+   "p5": 0.107,
+   "p10": 0.3,
+   "p25": 0.745,
+   "below1": 0.334,
+   "below6": 0.903
+  },
+  "vesta-city-m092.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.751,
+   "cellsOnGround": 0.022,
+   "p5": 1.008,
+   "p10": 1.239,
+   "p25": 1.714,
+   "below1": 0.049,
+   "below6": 0.675
+  },
+  "vesta-city-m093.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.385,
+   "cellsOnGround": 0.158,
+   "p5": 1.244,
+   "p10": 1.981,
+   "p25": 3.047,
+   "below1": 0.041,
+   "below6": 0.515
+  },
+  "vesta-city-m094.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.608,
+   "cellsOnGround": 0.073,
+   "p5": 0.832,
+   "p10": 1.248,
+   "p25": 2.038,
+   "below1": 0.079,
+   "below6": 0.761
+  },
+  "vesta-city-m095.glb": {
+   "ymin": -0.103,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.37,
+   "p5": 0.117,
+   "p10": 0.303,
+   "p25": 0.855,
+   "below1": 0.285,
+   "below6": 0.933
+  },
+  "vesta-city-m096.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.333,
+   "p5": 0.294,
+   "p10": 0.546,
+   "p25": 1.227,
+   "below1": 0.165,
+   "below6": 0.654
+  },
+  "vesta-city-m097.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.007,
+   "cellsOnGround": 0.667,
+   "p5": 0.007,
+   "p10": 0.037,
+   "p25": 0.517,
+   "below1": 0.402,
+   "below6": 0.806
+  },
+  "vesta-city-m098.glb": {
+   "ymin": -0.74,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.795,
+   "p5": 0.0,
+   "p10": 0.0,
+   "p25": 0.317,
+   "below1": 0.497,
+   "below6": 0.952
+  },
+  "vesta-city-m099.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.639,
+   "p5": 0.01,
+   "p10": 0.201,
+   "p25": 0.606,
+   "below1": 0.333,
+   "below6": 0.607
+  },
+  "vesta-city-m100.glb": {
+   "ymin": -0.331,
+   "footPlane": 0.013,
+   "cellsOnGround": 0.847,
+   "p5": 0.049,
+   "p10": 0.173,
+   "p25": 0.739,
+   "below1": 0.299,
+   "below6": 0.59
+  },
+  "vesta-city-m101.glb": {
+   "ymin": -0.74,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.833,
+   "p5": 0.0,
+   "p10": 0.0,
+   "p25": 0.21,
+   "below1": 0.471,
+   "below6": 0.927
+  },
+  "vesta-city-m102.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.075,
+   "cellsOnGround": 0.375,
+   "p5": 0.182,
+   "p10": 0.486,
+   "p25": 0.829,
+   "below1": 0.372,
+   "below6": 0.74
+  },
+  "vesta-city-m103.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.209,
+   "cellsOnGround": 0.533,
+   "p5": 0.23,
+   "p10": 0.272,
+   "p25": 0.665,
+   "below1": 0.41,
+   "below6": 0.995
+  },
+  "vesta-city-m104.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.07,
+   "cellsOnGround": 0.4,
+   "p5": 0.172,
+   "p10": 0.536,
+   "p25": 1.128,
+   "below1": 0.218,
+   "below6": 0.919
+  },
+  "vesta-city-m105.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.063,
+   "cellsOnGround": 0.267,
+   "p5": 0.18,
+   "p10": 0.372,
+   "p25": 0.941,
+   "below1": 0.279,
+   "below6": 0.862
+  },
+  "vesta-city-m106.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.083,
+   "p5": 1.51,
+   "p10": 1.868,
+   "p25": 2.671,
+   "below1": 0.008,
+   "below6": 0.51
+  },
+  "vesta-city-m107.glb": {
+   "ymin": -0.398,
+   "footPlane": 1.903,
+   "cellsOnGround": 0.021,
+   "p5": 2.077,
+   "p10": 2.469,
+   "p25": 3.087,
+   "below1": 0.012,
+   "below6": 0.533
+  },
+  "vesta-city-m108.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.273,
+   "cellsOnGround": 0.2,
+   "p5": 0.355,
+   "p10": 0.632,
+   "p25": 1.109,
+   "below1": 0.218,
+   "below6": 0.637
+  },
+  "vesta-city-m109.glb": {
+   "ymin": -0.54,
+   "footPlane": 0.451,
+   "cellsOnGround": 0.163,
+   "p5": 0.615,
+   "p10": 0.83,
+   "p25": 1.368,
+   "below1": 0.138,
+   "below6": 0.92
+  },
+  "vesta-city-m110.glb": {
+   "ymin": -0.42,
+   "footPlane": 0.022,
+   "cellsOnGround": 0.467,
+   "p5": 0.343,
+   "p10": 0.705,
+   "p25": 1.49,
+   "below1": 0.163,
+   "below6": 0.666
+  },
+  "vesta-city-m111.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.452,
+   "cellsOnGround": 0.151,
+   "p5": 0.885,
+   "p10": 1.245,
+   "p25": 1.993,
+   "below1": 0.072,
+   "below6": 0.524
+  },
+  "vesta-city-m112.glb": {
+   "ymin": -0.69,
+   "footPlane": 0.208,
+   "cellsOnGround": 0.375,
+   "p5": 0.395,
+   "p10": 0.643,
+   "p25": 1.396,
+   "below1": 0.174,
+   "below6": 0.539
+  },
+  "vesta-city-m113.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.477,
+   "cellsOnGround": 0.154,
+   "p5": 0.738,
+   "p10": 1.339,
+   "p25": 2.036,
+   "below1": 0.07,
+   "below6": 0.525
+  },
+  "vesta-city-m114.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.072,
+   "cellsOnGround": 0.444,
+   "p5": 0.314,
+   "p10": 0.34,
+   "p25": 1.187,
+   "below1": 0.194,
+   "below6": 1.0
+  },
+  "vesta-city-m115.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.68,
+   "cellsOnGround": 0.082,
+   "p5": 1.092,
+   "p10": 1.385,
+   "p25": 1.795,
+   "below1": 0.038,
+   "below6": 0.759
+  },
+  "vesta-city-m116.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.205,
+   "cellsOnGround": 0.167,
+   "p5": 0.438,
+   "p10": 0.563,
+   "p25": 0.811,
+   "below1": 0.342,
+   "below6": 0.966
+  },
+  "vesta-city-m117.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.213,
+   "cellsOnGround": 0.222,
+   "p5": 0.437,
+   "p10": 0.656,
+   "p25": 1.4,
+   "below1": 0.165,
+   "below6": 0.768
+  },
+  "vesta-city-m119.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.492,
+   "cellsOnGround": 0.13,
+   "p5": 0.628,
+   "p10": 0.797,
+   "p25": 1.478,
+   "below1": 0.139,
+   "below6": 0.758
+  },
+  "vesta-city-m120.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.712,
+   "cellsOnGround": 0.037,
+   "p5": 2.083,
+   "p10": 2.728,
+   "p25": 3.555,
+   "below1": 0.013,
+   "below6": 0.481
+  },
+  "vesta-city-m121.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.113,
+   "cellsOnGround": 0.294,
+   "p5": 0.229,
+   "p10": 0.843,
+   "p25": 1.535,
+   "below1": 0.133,
+   "below6": 0.992
+  },
+  "vesta-city-m122.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.781,
+   "p5": 0.013,
+   "p10": 0.183,
+   "p25": 1.081,
+   "below1": 0.237,
+   "below6": 0.522
+  },
+  "vesta-city-m124.glb": {
+   "ymin": -0.465,
+   "footPlane": 0.099,
+   "cellsOnGround": 0.676,
+   "p5": 0.099,
+   "p10": 0.109,
+   "p25": 0.519,
+   "below1": 0.428,
+   "below6": 0.896
+  },
+  "vesta-city-m125.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.012,
+   "cellsOnGround": 0.333,
+   "p5": 0.28,
+   "p10": 0.68,
+   "p25": 1.338,
+   "below1": 0.187,
+   "below6": 0.564
+  },
+  "vesta-city-m127.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.323,
+   "cellsOnGround": 0.055,
+   "p5": 1.565,
+   "p10": 1.95,
+   "p25": 2.389,
+   "below1": 0.014,
+   "below6": 0.692
+  },
+  "vesta-city-m128.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.829,
+   "cellsOnGround": 0.089,
+   "p5": 0.921,
+   "p10": 1.416,
+   "p25": 2.677,
+   "below1": 0.055,
+   "below6": 0.667
+  },
+  "vesta-city-m129.glb": {
+   "ymin": -0.11,
+   "footPlane": 0.154,
+   "cellsOnGround": 0.75,
+   "p5": 0.176,
+   "p10": 0.248,
+   "p25": 0.538,
+   "below1": 0.297,
+   "below6": 0.949
+  },
+  "vesta-city-m131.glb": {
+   "ymin": -0.067,
+   "footPlane": 0.428,
+   "cellsOnGround": 0.179,
+   "p5": 0.518,
+   "p10": 0.811,
+   "p25": 1.276,
+   "below1": 0.146,
+   "below6": 0.849
+  },
+  "vesta-city-m133.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.006,
+   "cellsOnGround": 0.8,
+   "p5": 0.116,
+   "p10": 0.145,
+   "p25": 0.695,
+   "below1": 0.277,
+   "below6": 0.581
+  },
+  "vesta-city-m134.glb": {
+   "ymin": -0.74,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.797,
+   "p5": 0.0,
+   "p10": 0.01,
+   "p25": 0.351,
+   "below1": 0.484,
+   "below6": 0.96
+  },
+  "vesta-city-m137.glb": {
+   "ymin": -0.651,
+   "footPlane": 0.18,
+   "cellsOnGround": 0.688,
+   "p5": 0.191,
+   "p10": 0.201,
+   "p25": 0.686,
+   "below1": 0.381,
+   "below6": 0.838
+  },
+  "props/01-corkscrew-sculpture.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.683,
+   "p10": 1.35,
+   "p25": 2.057,
+   "below1": 0.072,
+   "below6": 0.66
+  },
+  "props/02-mag-coil-ring.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.63,
+   "p10": 1.429,
+   "p25": 3.022,
+   "below1": 0.061,
+   "below6": 0.608
+  },
+  "props/03-gyroscope-core.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.06,
+   "p10": 0.06,
+   "p25": 0.24,
+   "below1": 0.389,
+   "below6": 0.838
+  },
+  "props/04-terraced-quarry-rig.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.4,
+   "p5": 0.155,
+   "p10": 0.347,
+   "p25": 2.0,
+   "below1": 0.18,
+   "below6": 0.755
+  },
+  "props/05-spare-tube-frame.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.303,
+   "p10": 0.594,
+   "p25": 1.0,
+   "below1": 0.247,
+   "below6": 0.712
+  },
+  "props/06-spiral-stair-tower.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.83,
+   "p10": 1.37,
+   "p25": 2.53,
+   "below1": 0.068,
+   "below6": 0.675
+  },
+  "props/07-capacitor-bank.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.4,
+   "p10": 0.418,
+   "p25": 0.514,
+   "below1": 0.408,
+   "below6": 1.0
+  },
+  "props/08-basalt-columns.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.003,
+   "p10": 0.006,
+   "p25": 0.022,
+   "below1": 0.539,
+   "below6": 1.0
+  },
+  "props/09-tethered-asteroid.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.442,
+   "p10": 0.53,
+   "p25": 0.742,
+   "below1": 0.337,
+   "below6": 0.945
+  },
+  "props/10-twist-obelisk.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.75,
+   "p5": 1.191,
+   "p10": 1.209,
+   "p25": 2.991,
+   "below1": 0.037,
+   "below6": 0.638
+  }
+ },
+ "audit": {
+  "board": "vesta",
+  "track": "vesta",
+  "chunks": 140,
+  "maxKB": 1244,
+  "totalMB": 48.62,
+  "totalTris": 456994,
+  "over2MB": 0,
+  "violations": 0,
+  "terrainContact": {
+   "max": 5.012,
+   "p95": 0.167,
+   "p50": 0.053,
+   "layoutMax": 1.138,
+   "layoutP95": 0.0
+  },
+  "slopeGap": {
+   "max": 3.167,
+   "p95": 1.026,
+   "note": "raw terrain variation inside 4 m cells (informational)"
+  },
+  "unfilledSlopeGap": {
+   "max": 1.486,
+   "p95": 0.229
+  },
+  "surfaceContact": {
+   "n": 7871,
+   "absP95": 0.308,
+   "absMax": 5.507,
+   "hoverP95": 0.018,
+   "hoverMax": 5.507,
+   "embedP95": 0.221,
+   "structAbsP95": 0.143,
+   "structAbsMax": 5.507,
+   "rockCells": 432,
+   "note": "struct = all non-rock/crystal cells (abs error); rocks/crystals are half-sunk by design, judged on hover only"
+  },
+  "roadIntersections": 0,
+  "bendClimbRoadHits": 0,
+  "floating": {
+   "count": 22,
+   "worst": 1.138
+  },
+  "buried": {
+   "count": 0,
+   "worst": 0
+  },
+  "pieceOverlaps": 0,
+  "landmarks": {
+   "count": 13,
+   "facingOk": 13,
+   "nearJump": 0,
+   "detail": [
+    {
+     "x": 286.59,
+     "z": 166.97,
+     "yaw": 83.4,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.308
+    },
+    {
+     "x": -56.05,
+     "z": 140.67,
+     "yaw": -37.6,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.844
+    },
+    {
+     "x": 156.94,
+     "z": 279.09,
+     "yaw": 5.9,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.565
+    },
+    {
+     "x": 306.0,
+     "z": -65.92,
+     "yaw": -53.0,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.127
+    },
+    {
+     "x": 177.77,
+     "z": 53.3,
+     "yaw": -125.7,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.071
+    },
+    {
+     "x": 209.84,
+     "z": 492.41,
+     "yaw": 130.8,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.484
+    },
+    {
+     "x": 366.83,
+     "z": 441.25,
+     "yaw": -168.9,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.416
+    },
+    {
+     "x": -235.54,
+     "z": 324.99,
+     "yaw": 72.0,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.752
+    },
+    {
+     "x": 485.56,
+     "z": 118.91,
+     "yaw": -122.9,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.231
+    },
+    {
+     "x": -40.81,
+     "z": 461.2,
+     "yaw": 153.1,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.668
+    },
+    {
+     "x": -128.7,
+     "z": -18.0,
+     "yaw": -6.9,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.927
+    },
+    {
+     "x": 103.64,
+     "z": -56.16,
+     "yaw": -55.6,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.034
+    },
+    {
+     "x": -26.73,
+     "z": 72.06,
+     "yaw": -108.3,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.96
+    }
+   ]
+  },
+  "skyline": {
+   "nearN": 67,
+   "farN": 72,
+   "nearMedian": 4.72,
+   "farMedian": 5.54,
+   "layered": true
+  },
+  "missingModels": [],
+  "props": [
+   {
+    "file": "props/01-corkscrew-sculpture.glb",
+    "footR": 2.4,
+    "declared": 2.4,
+    "scaleOk": true,
+    "yErr": 0.21,
+    "ymin": 0.0,
+    "pos": [
+     -46.05,
+     -0.636,
+     39.93
+    ]
+   },
+   {
+    "file": "props/02-mag-coil-ring.glb",
+    "footR": 3.62,
+    "declared": 3.62,
+    "scaleOk": true,
+    "yErr": 0.322,
+    "ymin": 0.0,
+    "pos": [
+     116.33,
+     -0.983,
+     -25.61
+    ]
+   },
+   {
+    "file": "props/03-gyroscope-core.glb",
+    "footR": 2.74,
+    "declared": 2.74,
+    "scaleOk": true,
+    "yErr": 0.27,
+    "ymin": 0.0,
+    "pos": [
+     211.27,
+     3.417,
+     28.36
+    ]
+   },
+   {
+    "file": "props/04-terraced-quarry-rig.glb",
+    "footR": 5.32,
+    "declared": 5.32,
+    "scaleOk": true,
+    "yErr": 0.029,
+    "ymin": 0.0,
+    "pos": [
+     266.1,
+     -1.36,
+     54.68
+    ]
+   },
+   {
+    "file": "props/05-spare-tube-frame.glb",
+    "footR": 3.75,
+    "declared": 3.75,
+    "scaleOk": true,
+    "yErr": 0.275,
+    "ymin": 0.0,
+    "pos": [
+     149.15,
+     -1.267,
+     50.07
+    ]
+   },
+   {
+    "file": "props/06-spiral-stair-tower.glb",
+    "footR": 2.0,
+    "declared": 2.0,
+    "scaleOk": true,
+    "yErr": 0.0,
+    "ymin": 0.0,
+    "pos": [
+     76.58,
+     -2.05,
+     60.78
+    ]
+   },
+   {
+    "file": "props/07-capacitor-bank.glb",
+    "footR": 3.24,
+    "declared": 3.24,
+    "scaleOk": true,
+    "yErr": 0.115,
+    "ymin": 0.0,
+    "pos": [
+     -44.28,
+     -1.407,
+     127.45
+    ]
+   },
+   {
+    "file": "props/08-basalt-columns.glb",
+    "footR": 3.4,
+    "declared": 3.4,
+    "scaleOk": true,
+    "yErr": 0.475,
+    "ymin": 0.0,
+    "pos": [
+     -128.42,
+     -1.155,
+     160.61
+    ]
+   },
+   {
+    "file": "props/09-tethered-asteroid.glb",
+    "footR": 4.16,
+    "declared": 4.16,
+    "scaleOk": true,
+    "yErr": 0.498,
+    "ymin": 0.0,
+    "pos": [
+     -74.65,
+     -1.548,
+     53.29
+    ]
+   },
+   {
+    "file": "props/10-twist-obelisk.glb",
+    "footR": 1.6,
+    "declared": 1.6,
+    "scaleOk": true,
+    "yErr": 0.0,
+    "ymin": 0.0,
+    "pos": [
+     75.44,
+     -0.312,
+     -26.58
+    ]
+   }
+  ],
+  "trackBarrierDecor": true,
+  "pass": true,
+  "failReasons": [],
+  "strictPass": false,
+  "strictFail": [
+   "floating 22"
+  ],
+  "unverifiedAtRuntime": [
+   "Grok Preview seating",
+   "full-lap drive-through",
+   "LOD swap",
+   "barrier mesh ownership beyond r4 decor files"
+  ],
+  "loadBudget": {
+   "chunks": 140,
+   "glbFiles": 280,
+   "totalKB": 49729,
+   "totalMB": 48.56,
+   "maxKB": 1244,
+   "totalTris": 456418,
+   "streamOrder": [
+    "district",
+    "signs",
+    "filler"
+   ],
+   "source": "merge.py (lite)"
+  },
+  "glbCount": 280,
+  "startStrip": 30
+ }
+}

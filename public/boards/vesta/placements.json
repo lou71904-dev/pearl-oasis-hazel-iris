@@ -1,0 +1,158 @@
+{
+ "board": "vesta",
+ "track": "vesta",
+ "units": "m",
+ "up": "+Y",
+ "coords": "same as track.json points [x,y,z]",
+ "propForward": "+Z (rotate yaw so +Z faces the road)",
+ "props": [
+  {
+   "file": "props/01-corkscrew-sculpture.glb",
+   "t": 0.9557,
+   "side": "right",
+   "position": [
+    -46.05,
+    -0.636,
+    39.93
+   ],
+   "rotationYDeg": -153.5,
+   "scale": 1,
+   "footprintRadiusM": 2.4,
+   "zone": "approach (outside start clear zone)"
+  },
+  {
+   "file": "props/02-mag-coil-ring.glb",
+   "t": 0.0394,
+   "side": "left",
+   "position": [
+    116.33,
+    -0.983,
+    -25.61
+   ],
+   "rotationYDeg": 0,
+   "scale": 1,
+   "footprintRadiusM": 3.62,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/03-gyroscope-core.glb",
+   "t": 0.0833,
+   "side": "right",
+   "position": [
+    211.27,
+    3.417,
+    28.36
+   ],
+   "rotationYDeg": 179.9,
+   "scale": 1,
+   "footprintRadiusM": 2.74,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/04-terraced-quarry-rig.glb",
+   "t": 0.1222,
+   "side": "left",
+   "position": [
+    266.1,
+    -1.36,
+    54.68
+   ],
+   "rotationYDeg": -136.8,
+   "scale": 1,
+   "footprintRadiusM": 5.32,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/05-spare-tube-frame.glb",
+   "t": 0.4485,
+   "side": "right",
+   "position": [
+    149.15,
+    -1.267,
+    50.07
+   ],
+   "rotationYDeg": 15.7,
+   "scale": 1,
+   "footprintRadiusM": 3.75,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/06-spiral-stair-tower.glb",
+   "t": 0.0205,
+   "side": "left",
+   "position": [
+    76.58,
+    -2.05,
+    60.78
+   ],
+   "rotationYDeg": -174.4,
+   "scale": 1,
+   "footprintRadiusM": 2,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/07-capacitor-bank.glb",
+   "t": 0.8465,
+   "side": "right",
+   "position": [
+    -44.28,
+    -1.407,
+    127.45
+   ],
+   "rotationYDeg": 35,
+   "scale": 1,
+   "footprintRadiusM": 3.24,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/08-basalt-columns.glb",
+   "t": 0.8579,
+   "side": "left",
+   "position": [
+    -128.42,
+    -1.155,
+    160.61
+   ],
+   "rotationYDeg": 113.8,
+   "scale": 1,
+   "footprintRadiusM": 3.4,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/09-tethered-asteroid.glb",
+   "t": 0.8679,
+   "side": "right",
+   "position": [
+    -74.65,
+    -1.548,
+    53.29
+   ],
+   "rotationYDeg": -115.3,
+   "scale": 1,
+   "footprintRadiusM": 4.16,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/10-twist-obelisk.glb",
+   "t": 0.02,
+   "side": "left",
+   "position": [
+    75.44,
+    -0.312,
+    -26.58
+   ],
+   "rotationYDeg": 0,
+   "scale": 1,
+   "footprintRadiusM": 1.6,
+   "zone": "monument (outside start clear zone)"
+  }
+ ],
+ "rules": {
+  "roadClearance": "footprint edge >= road half-width + 5 m off-road band + 4 m margin from every road sample (main loop, branches, overpasses)",
+  "startFinishClearZoneM": 40,
+  "jumpWindows": "no props beside jump/gap/kicker take-off or landing",
+  "archClearanceMinM": 8,
+  "ground": "y = road/band height at the nearest road point (props sit on the ground beside the road)",
+  "validated": "tools/validate_placements.py -> 0 violations"
+ }
+}

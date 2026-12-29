@@ -1,0 +1,4084 @@
+{
+ "board": "robinhood",
+ "chunks": [
+  {
+   "name": "robinhood-city-m001",
+   "file": "robinhood-city-m001.glb",
+   "lod1": "robinhood-city-m001_lod1.glb",
+   "position": [
+    226.16,
+    -2.11,
+    -59.42
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    -0.22
+   ],
+   "tris": 21218,
+   "kb": 1599,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 81,
+   "merged": [
+    "robinhood-filler-1_-1_y-5_166",
+    "robinhood-signs-y-5-s-1-0",
+    "robinhood-filler-1_-1_y-5_167",
+    "robinhood-district4-a"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 50
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     226.16,
+     -2.11,
+     -59.42
+    ]
+   },
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m013",
+   "file": "robinhood-city-m013.glb",
+   "lod1": "robinhood-city-m013_lod1.glb",
+   "position": [
+    806.159,
+    -1.267,
+    -14.182
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.21,
+    0.51
+   ],
+   "tris": 6442,
+   "kb": 610,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 17,
+   "merged": [
+    "robinhood-signs-y-5-s-1-4",
+    "robinhood-filler-6_0_y-5_227",
+    "robinhood-filler-6_-1_y-5_223",
+    "robinhood-district3-a"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -3.591,
+     0.853,
+     0.348
+    ],
+    "pos0": [
+     809.75,
+     -2.12,
+     -14.53
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m015",
+   "file": "robinhood-city-m015.glb",
+   "lod1": "robinhood-city-m015_lod1.glb",
+   "position": [
+    746.982,
+    -2.984,
+    67.16
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.91,
+    -1.8
+   ],
+   "tris": 2114,
+   "kb": 275,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 3,
+   "pieces": 7,
+   "merged": [
+    "robinhood-district3-i",
+    "robinhood-filler-6_0_y-5_230"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -4.738,
+     -0.854,
+     8.91
+    ],
+    "pos0": [
+     751.72,
+     -2.13,
+     58.25
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m019",
+   "file": "robinhood-city-m019.glb",
+   "lod1": "robinhood-city-m019_lod1.glb",
+   "position": [
+    833.966,
+    -1.256,
+    33.723
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.2,
+    0.29
+   ],
+   "tris": 4262,
+   "kb": 458,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 7,
+   "merged": [
+    "robinhood-filler-6_0_y-5_237",
+    "robinhood-district3-b"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     3.706,
+     0.854,
+     -6.747
+    ],
+    "pos0": [
+     830.26,
+     -2.11,
+     40.47
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m021",
+   "file": "robinhood-city-m021.glb",
+   "lod1": "robinhood-city-m021_lod1.glb",
+   "position": [
+    863.07,
+    -1.274,
+    60.901
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.2,
+    0.04
+   ],
+   "tris": 3146,
+   "kb": 349,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 6,
+   "merged": [
+    "robinhood-filler-6_0_y-5_239",
+    "robinhood-district3-c"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 1
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -14.42,
+     0.856,
+     16.781
+    ],
+    "pos0": [
+     877.49,
+     -2.13,
+     44.12
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m024",
+   "file": "robinhood-city-m024.glb",
+   "lod1": "robinhood-city-m024_lod1.glb",
+   "position": [
+    868.729,
+    -1.322,
+    176.35
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.22,
+    0.43
+   ],
+   "tris": 9864,
+   "kb": 870,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 40,
+   "merged": [
+    "robinhood-filler-7_1_y-5_263",
+    "robinhood-district3-d"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 21
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -5.491,
+     0.828,
+     6.62
+    ],
+    "pos0": [
+     874.22,
+     -2.15,
+     169.73
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m029",
+   "file": "robinhood-city-m029.glb",
+   "lod1": "robinhood-city-m029_lod1.glb",
+   "position": [
+    806.478,
+    -1.275,
+    249.372
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.22,
+    0.1
+   ],
+   "tris": 2432,
+   "kb": 296,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 7,
+   "merged": [
+    "robinhood-filler-6_1_y-5_251",
+    "robinhood-district3-g"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -4.142,
+     0.835,
+     20.402
+    ],
+    "pos0": [
+     810.62,
+     -2.11,
+     228.97
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m031",
+   "file": "robinhood-city-m031.glb",
+   "lod1": "robinhood-city-m031_lod1.glb",
+   "position": [
+    744.526,
+    -2.984,
+    163.755
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.9,
+    -1.25
+   ],
+   "tris": 4858,
+   "kb": 495,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 3,
+   "pieces": 16,
+   "merged": [
+    "robinhood-district3-k",
+    "robinhood-filler-6_1_y-5_254"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     2.936,
+     -0.854,
+     -22.005
+    ],
+    "pos0": [
+     741.59,
+     -2.13,
+     185.76
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m047",
+   "file": "robinhood-city-m047.glb",
+   "lod1": "robinhood-city-m047_lod1.glb",
+   "position": [
+    -108.239,
+    -1.838,
+    210.10229627075194
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.78,
+    2.26
+   ],
+   "tris": 6356,
+   "kb": 608,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 1,
+   "pieces": 31,
+   "merged": [
+    "robinhood-district1-c",
+    "robinhood-district1-b",
+    "robinhood-filler--2_1_y-2_5",
+    "robinhood-filler--2_1_y-3_4",
+    "robinhood-district1-a",
+    "robinhood-filler--2_1_y-4_3",
+    "robinhood-filler--1_1_y-4_94"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 20
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     -4.289,
+     0.212,
+     -10.045
+    ],
+    "pos0": [
+     -103.95,
+     -2.05,
+     223.8
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m056",
+   "file": "robinhood-city-m056.glb",
+   "lod1": "robinhood-city-m056_lod1.glb",
+   "position": [
+    -205.621,
+    5.811,
+    363.27
+   ],
+   "footY": 0,
+   "groundYRange": [
+    5.86,
+    7.23
+   ],
+   "tris": 2640,
+   "kb": 331,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 1,
+   "pieces": 7,
+   "merged": [
+    "robinhood-district1-m",
+    "robinhood-filler--2_3_y9_52"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     3.259,
+     1.621,
+     -2.1
+    ],
+    "pos0": [
+     -208.88,
+     4.19,
+     365.37
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m057",
+   "file": "robinhood-city-m057.glb",
+   "lod1": "robinhood-city-m057_lod1.glb",
+   "position": [
+    -190.35,
+    6.388,
+    375.13
+   ],
+   "footY": 0,
+   "groundYRange": [
+    6.44,
+    8.26
+   ],
+   "tris": 2228,
+   "kb": 286,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 1,
+   "pieces": 8,
+   "merged": [
+    "robinhood-district1-n",
+    "robinhood-filler--2_3_y10_53"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     1.588,
+     0
+    ],
+    "pos0": [
+     -190.35,
+     4.8,
+     375.13
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m060",
+   "file": "robinhood-city-m060.glb",
+   "lod1": "robinhood-city-m060_lod1.glb",
+   "position": [
+    -152.005,
+    7.835,
+    402.355
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.89,
+    11.33
+   ],
+   "tris": 12170,
+   "kb": 1035,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 1,
+   "pieces": 44,
+   "merged": [
+    "robinhood-district1-o",
+    "robinhood-filler--2_3_y13_56",
+    "robinhood-filler--2_3_y14_57",
+    "robinhood-filler--1_3_y14_146",
+    "robinhood-district1-p",
+    "robinhood-filler--1_3_y15_147",
+    "robinhood-district1-q",
+    "robinhood-filler--1_3_y16_148",
+    "robinhood-filler--1_3_y17_149",
+    "robinhood-district1-r"
+   ],
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 21
+   },
+   "heightAt": {
+    "posts": 6,
+    "reoriginShift": [
+     -4.245,
+     1.585,
+     11.085
+    ],
+    "pos0": [
+     -147.76,
+     6.25,
+     391.27
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m063",
+   "file": "robinhood-city-m063.glb",
+   "lod1": "robinhood-city-m063_lod1.glb",
+   "position": [
+    -60.88,
+    10.895,
+    382.54
+   ],
+   "footY": 0,
+   "groundYRange": [
+    10.94,
+    12.64
+   ],
+   "tris": 3380,
+   "kb": 403,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 13,
+   "merged": [
+    "robinhood-filler--1_3_y19_151",
+    "robinhood-district4-u",
+    "robinhood-district1-t"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     1.585,
+     0
+    ],
+    "pos0": [
+     -60.88,
+     9.31,
+     382.54
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m068",
+   "file": "robinhood-city-m068.glb",
+   "lod1": "robinhood-city-m068_lod1.glb",
+   "position": [
+    -97.66,
+    9.737,
+    314.21
+   ],
+   "footY": 0,
+   "groundYRange": [
+    9.78,
+    10.83
+   ],
+   "tris": 1992,
+   "kb": 261,
+   "kind": "district",
+   "kinds": [
+    "district"
+   ],
+   "district": 4,
+   "pieces": 1,
+   "merged": [
+    "robinhood-district4-v"
+   ],
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     -1.323,
+     0
+    ],
+    "pos0": [
+     -97.66,
+     11.06,
+     314.21
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m071",
+   "file": "robinhood-city-m071.glb",
+   "lod1": "robinhood-city-m071_lod1.glb",
+   "position": [
+    -114.335,
+    0.67,
+    109.74
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.58,
+    4.35
+   ],
+   "tris": 9930,
+   "kb": 791,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 2,
+   "pieces": 24,
+   "merged": [
+    "robinhood-district2-o",
+    "robinhood-district4-r",
+    "robinhood-district4-s",
+    "robinhood-district2-n",
+    "robinhood-district2-p",
+    "robinhood-filler--1_1_y2_95",
+    "robinhood-filler--1_1_y6_107",
+    "robinhood-filler--1_1_y5_103",
+    "robinhood-filler--1_1_y3_97",
+    "robinhood-filler--1_0_y2_91",
+    "robinhood-filler--1_0_y1_87",
+    "robinhood-filler--1_1_y4_101",
+    "robinhood-filler--1_1_y5_104",
+    "robinhood-filler--1_1_y3_98",
+    "robinhood-filler--1_1_y6_108",
+    "robinhood-signs-y2-s-1-0"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 13
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     2.395,
+     0,
+     0
+    ],
+    "pos0": [
+     -116.73,
+     0.67,
+     109.74
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m073",
+   "file": "robinhood-city-m073.glb",
+   "lod1": "robinhood-city-m073_lod1.glb",
+   "position": [
+    -125.326,
+    -2.6941084124468437,
+    69.595
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.2,
+    1.32
+   ],
+   "tris": 6518,
+   "kb": 598,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 26,
+   "merged": [
+    "robinhood-district2-g",
+    "robinhood-filler--2_0_y1_2",
+    "robinhood-district2-j",
+    "robinhood-district2-f",
+    "robinhood-district2-i",
+    "robinhood-district2-l",
+    "robinhood-filler--1_0_y0_83",
+    "robinhood-filler--1_0_y-1_79",
+    "robinhood-filler--1_0_y-3_74",
+    "robinhood-filler--1_0_y-2_77",
+    "robinhood-filler--1_0_y-1_80",
+    "robinhood-filler--1_0_y0_84",
+    "robinhood-filler--1_0_y1_88",
+    "robinhood-filler--1_0_y-3_75"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -17.386,
+     0.724,
+     32.185
+    ],
+    "pos0": [
+     -107.94,
+     -1.97,
+     37.41
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m076",
+   "file": "robinhood-city-m076.glb",
+   "lod1": "robinhood-city-m076_lod1.glb",
+   "position": [
+    -76.273,
+    -0.333,
+    -0.513
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.27,
+    1.08
+   ],
+   "tris": 2348,
+   "kb": 287,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 7,
+   "merged": [
+    "robinhood-district2-b",
+    "robinhood-filler--1_0_y-5_65",
+    "robinhood-filler--1_0_y-5_66"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 1
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     1.177,
+     1.777,
+     -0.713
+    ],
+    "pos0": [
+     -77.45,
+     -2.11,
+     0.2
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m079",
+   "file": "robinhood-city-m079.glb",
+   "lod1": "robinhood-city-m079_lod1.glb",
+   "position": [
+    -29.829,
+    -0.414,
+    -47.422
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.35,
+    1.3
+   ],
+   "tris": 3852,
+   "kb": 392,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 6,
+   "merged": [
+    "robinhood-district4-i",
+    "robinhood-filler--1_-1_y-5_61"
+   ],
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     7.471,
+     1.696,
+     5.688
+    ],
+    "pos0": [
+     -37.3,
+     -2.11,
+     -53.11
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m080",
+   "file": "robinhood-city-m080.glb",
+   "lod1": "robinhood-city-m080_lod1.glb",
+   "position": [
+    18.967,
+    -2.11,
+    -45.431
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.04,
+    1.18
+   ],
+   "tris": 12076,
+   "kb": 948,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 2,
+   "pieces": 34,
+   "merged": [
+    "robinhood-district2-c",
+    "robinhood-filler--1_-1_y-5_62",
+    "robinhood-filler--1_-1_y-5_60",
+    "robinhood-filler--1_-1_y-5_63",
+    "robinhood-district2-d",
+    "robinhood-filler-0_-1_y-5_154",
+    "robinhood-signs-y-5-s-1-11"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     28.527,
+     0.02,
+     4.469
+    ],
+    "pos0": [
+     -9.56,
+     -2.13,
+     -49.9
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m062",
+   "file": "robinhood-city-m062.glb",
+   "lod1": "robinhood-city-m062_lod1.glb",
+   "position": [
+    -69.059,
+    10.46,
+    391.906
+   ],
+   "footY": 0,
+   "groundYRange": [
+    10.35,
+    12.14
+   ],
+   "tris": 3566,
+   "kb": 371,
+   "kind": "signs",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "robinhood-signs-y17-s1-0",
+    "robinhood-filler--1_3_y18_150",
+    "robinhood-district1-s"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 1
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -69.059,
+     10.46,
+     391.906
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m000",
+   "file": "robinhood-city-m000.glb",
+   "lod1": "robinhood-city-m000_lod1.glb",
+   "position": [
+    151.72,
+    -2.11,
+    60.19
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    -0.24
+   ],
+   "tris": 19290,
+   "kb": 1457,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 97,
+   "merged": [
+    "robinhood-signs-y-5-s1-0",
+    "robinhood-filler-1_0_y-5_169",
+    "robinhood-filler-1_0_y-5_170",
+    "robinhood-district4-j",
+    "robinhood-filler-1_0_y-5_171"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 55
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     151.72,
+     -2.11,
+     60.19
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m002",
+   "file": "robinhood-city-m002.glb",
+   "lod1": "robinhood-city-m002_lod1.glb",
+   "position": [
+    289.48,
+    -2.11,
+    -58.08
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    -0.21
+   ],
+   "tris": 18300,
+   "kb": 1396,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 101,
+   "merged": [
+    "robinhood-filler-1_-1_y-5_168",
+    "robinhood-filler-2_-1_y-5_178",
+    "robinhood-filler-2_-1_y-5_179",
+    "robinhood-district4-b"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 57
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     289.48,
+     -2.11,
+     -58.08
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m003",
+   "file": "robinhood-city-m003.glb",
+   "lod1": "robinhood-city-m003_lod1.glb",
+   "position": [
+    271.71,
+    -2.11,
+    56.61
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    -0.27
+   ],
+   "tris": 19878,
+   "kb": 1505,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 97,
+   "merged": [
+    "robinhood-signs-y-5-s1-1",
+    "robinhood-filler-2_0_y-5_181",
+    "robinhood-filler-2_0_y-5_182",
+    "robinhood-district4-k",
+    "robinhood-filler-2_0_y-5_183"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 58
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     271.71,
+     -2.11,
+     56.61
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m004",
+   "file": "robinhood-city-m004.glb",
+   "lod1": "robinhood-city-m004_lod1.glb",
+   "position": [
+    357,
+    -2.11,
+    -57.18
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    -0.24
+   ],
+   "tris": 15448,
+   "kb": 1232,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 111,
+   "merged": [
+    "robinhood-filler-2_-1_y-5_180",
+    "robinhood-signs-y-5-s-1-1",
+    "robinhood-filler-3_-1_y-5_189",
+    "robinhood-district4-c",
+    "robinhood-filler-3_-1_y-5_190"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 69
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     357,
+     -2.11,
+     -57.18
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m005",
+   "file": "robinhood-city-m005.glb",
+   "lod1": "robinhood-city-m005_lod1.glb",
+   "position": [
+    361.7,
+    -2.11,
+    37.33
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    -0.28
+   ],
+   "tris": 10798,
+   "kb": 894,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 85,
+   "merged": [
+    "robinhood-filler-3_0_y-5_192",
+    "robinhood-signs-y-5-s1-2",
+    "robinhood-filler-3_0_y-5_193",
+    "robinhood-filler-3_0_y-5_194"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 43
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     361.7,
+     -2.11,
+     37.33
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m006",
+   "file": "robinhood-city-m006.glb",
+   "lod1": "robinhood-city-m006_lod1.glb",
+   "position": [
+    533.387,
+    -2.11,
+    -37.501
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    -0.28
+   ],
+   "tris": 11668,
+   "kb": 969,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 103,
+   "merged": [
+    "robinhood-filler-3_-1_y-5_191",
+    "robinhood-filler-4_-1_y-5_200",
+    "robinhood-signs-y-5-s-1-2",
+    "robinhood-filler-4_-1_y-5_201"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 50
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     81.527,
+     0,
+     5.019
+    ],
+    "pos0": [
+     451.86,
+     -2.11,
+     -42.52
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m007",
+   "file": "robinhood-city-m007.glb",
+   "lod1": "robinhood-city-m007_lod1.glb",
+   "position": [
+    491.01,
+    -2.11,
+    58.206
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    -0.28
+   ],
+   "tris": 10322,
+   "kb": 868,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 89,
+   "merged": [
+    "robinhood-filler-4_0_y-5_203",
+    "robinhood-filler-4_0_y-5_204",
+    "robinhood-filler-4_0_y-5_205",
+    "robinhood-signs-y-5-s1-3"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 46
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     9.83,
+     0,
+     21.686
+    ],
+    "pos0": [
+     481.18,
+     -2.11,
+     36.52
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m008",
+   "file": "robinhood-city-m008.glb",
+   "lod1": "robinhood-city-m008_lod1.glb",
+   "position": [
+    642.61,
+    -2.15,
+    -53.14
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    -0.16
+   ],
+   "tris": 15828,
+   "kb": 1278,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 101,
+   "merged": [
+    "robinhood-filler-4_-1_y-5_202",
+    "robinhood-filler-5_-1_y-5_211",
+    "robinhood-filler-5_-1_y-5_212",
+    "robinhood-district4-d",
+    "robinhood-signs-y-5-s-1-3",
+    "robinhood-filler-5_-1_y-5_213"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 66
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     642.61,
+     -2.15,
+     -53.14
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m009",
+   "file": "robinhood-city-m009.glb",
+   "lod1": "robinhood-city-m009_lod1.glb",
+   "position": [
+    716.459,
+    -2.964,
+    48.885
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.9,
+    -0.47
+   ],
+   "tris": 9398,
+   "kb": 796,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 94,
+   "merged": [
+    "robinhood-filler-5_0_y-5_214",
+    "robinhood-filler-5_0_y-5_215",
+    "robinhood-filler-5_0_y-5_216",
+    "robinhood-filler-6_0_y-5_224"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 56
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     46.639,
+     -0.854,
+     3.005
+    ],
+    "pos0": [
+     669.82,
+     -2.11,
+     45.88
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m010",
+   "file": "robinhood-city-m010.glb",
+   "lod1": "robinhood-city-m010_lod1.glb",
+   "position": [
+    719.475,
+    -1.347,
+    -35.56
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.29,
+    0.3
+   ],
+   "tris": 3550,
+   "kb": 381,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 36,
+   "merged": [
+    "robinhood-filler-6_-1_y-5_221"
+   ],
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 14
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0.285,
+     0.763,
+     -1.98
+    ],
+    "pos0": [
+     719.19,
+     -2.11,
+     -33.58
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m011",
+   "file": "robinhood-city-m011.glb",
+   "lod1": "robinhood-city-m011_lod1.glb",
+   "position": [
+    744.534,
+    -2.964,
+    71.361
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.9,
+    -1.5
+   ],
+   "tris": 1566,
+   "kb": 238,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 15,
+   "merged": [
+    "robinhood-filler-6_0_y-5_225",
+    "robinhood-filler-6_0_y-5_226",
+    "robinhood-filler-6_0_y-5_228"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     5.044,
+     -0.854,
+     28.381
+    ],
+    "pos0": [
+     739.49,
+     -2.11,
+     42.98
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m012",
+   "file": "robinhood-city-m012.glb",
+   "lod1": "robinhood-city-m012_lod1.glb",
+   "position": [
+    770.134,
+    -1.267,
+    -25.265
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.21,
+    0.33
+   ],
+   "tris": 1568,
+   "kb": 220,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 12,
+   "merged": [
+    "robinhood-filler-6_-1_y-5_222"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     12.254,
+     0.843,
+     -6.735
+    ],
+    "pos0": [
+     757.88,
+     -2.11,
+     -18.53
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m014",
+   "file": "robinhood-city-m014.glb",
+   "lod1": "robinhood-city-m014_lod1.glb",
+   "position": [
+    792.733,
+    -0.137,
+    4.249
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.09,
+    0.48
+   ],
+   "tris": 256,
+   "kb": 103,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 2,
+   "merged": [
+    "robinhood-filler-6_0_y-5_229"
+   ],
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     2.983,
+     1.973,
+     -1.341
+    ],
+    "pos0": [
+     789.75,
+     -2.11,
+     5.59
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m016",
+   "file": "robinhood-city-m016.glb",
+   "lod1": "robinhood-city-m016_lod1.glb",
+   "position": [
+    808.809,
+    -1.256,
+    5.042
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.2,
+    0.12
+   ],
+   "tris": 1024,
+   "kb": 198,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "robinhood-filler-6_0_y-5_231"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     8.409,
+     0.854,
+     6.372
+    ],
+    "pos0": [
+     800.4,
+     -2.11,
+     -1.33
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m017",
+   "file": "robinhood-city-m017.glb",
+   "lod1": "robinhood-city-m017_lod1.glb",
+   "position": [
+    822.46,
+    -1.256,
+    2.97
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.2,
+    0.16
+   ],
+   "tris": 1252,
+   "kb": 213,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 12,
+   "merged": [
+    "robinhood-filler-6_0_y-5_233",
+    "robinhood-filler-6_0_y-5_234",
+    "robinhood-filler-6_0_y-5_235"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.854,
+     0
+    ],
+    "pos0": [
+     822.46,
+     -2.11,
+     2.97
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m018",
+   "file": "robinhood-city-m018.glb",
+   "lod1": "robinhood-city-m018_lod1.glb",
+   "position": [
+    768.675,
+    -2.967,
+    87.936
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.91,
+    -1.68
+   ],
+   "tris": 1882,
+   "kb": 261,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 18,
+   "merged": [
+    "robinhood-filler-6_0_y-5_232"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     27.815,
+     -0.857,
+     1.616
+    ],
+    "pos0": [
+     740.86,
+     -2.11,
+     86.32
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m020",
+   "file": "robinhood-city-m020.glb",
+   "lod1": "robinhood-city-m020_lod1.glb",
+   "position": [
+    777.401,
+    -2.967,
+    90.545
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.91,
+    -1.35
+   ],
+   "tris": 2486,
+   "kb": 307,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 21,
+   "merged": [
+    "robinhood-filler-6_0_y-5_238",
+    "robinhood-filler-6_0_y-5_236",
+    "robinhood-filler-6_1_y-5_244"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 14
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -9.789,
+     -0.857,
+     14.395
+    ],
+    "pos0": [
+     787.19,
+     -2.11,
+     76.15
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m022",
+   "file": "robinhood-city-m022.glb",
+   "lod1": "robinhood-city-m022_lod1.glb",
+   "position": [
+    857.846,
+    -7.59748029880412,
+    80.595
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.2,
+    0.5
+   ],
+   "tris": 7950,
+   "kb": 686,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 52,
+   "merged": [
+    "robinhood-signs-y-5-s-1-5",
+    "robinhood-filler-7_0_y-5_261",
+    "robinhood-filler-7_0_y-5_262"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 22
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -1.844,
+     0.854,
+     53.625
+    ],
+    "pos0": [
+     859.69,
+     -2.11,
+     26.97
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m023",
+   "file": "robinhood-city-m023.glb",
+   "lod1": "robinhood-city-m023_lod1.glb",
+   "position": [
+    760.175,
+    -2.968,
+    137.566
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.9,
+    -1.37
+   ],
+   "tris": 9024,
+   "kb": 778,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 3,
+   "pieces": 44,
+   "merged": [
+    "robinhood-district3-j",
+    "robinhood-filler-6_1_y-5_242",
+    "robinhood-signs-y-5-s1-4",
+    "robinhood-filler-6_0_y-5_241",
+    "robinhood-filler-6_0_y-5_240",
+    "robinhood-filler-6_1_y-5_243",
+    "robinhood-filler-6_1_y-5_245"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 20
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -7.575,
+     -0.838,
+     -7.674
+    ],
+    "pos0": [
+     767.75,
+     -2.13,
+     145.24
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m025",
+   "file": "robinhood-city-m025.glb",
+   "lod1": "robinhood-city-m025_lod1.glb",
+   "position": [
+    860.001,
+    -1.284,
+    175.874
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.22,
+    0.45
+   ],
+   "tris": 2804,
+   "kb": 352,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "robinhood-filler-6_1_y-5_246",
+    "robinhood-filler-7_1_y-5_264",
+    "robinhood-district3-e"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     8.591,
+     0.836,
+     -36.646
+    ],
+    "pos0": [
+     851.41,
+     -2.12,
+     212.52
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m026",
+   "file": "robinhood-city-m026.glb",
+   "lod1": "robinhood-city-m026_lod1.glb",
+   "position": [
+    840.2,
+    -0.876,
+    195.605
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.83,
+    0.4
+   ],
+   "tris": 384,
+   "kb": 90,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 3,
+   "merged": [
+    "robinhood-filler-6_1_y-5_247"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     6.25,
+     1.234,
+     1.065
+    ],
+    "pos0": [
+     833.95,
+     -2.11,
+     194.54
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m027",
+   "file": "robinhood-city-m027.glb",
+   "lod1": "robinhood-city-m027_lod1.glb",
+   "position": [
+    824.059,
+    -1.257,
+    235.856
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.2,
+    0.39
+   ],
+   "tris": 1208,
+   "kb": 192,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 12,
+   "merged": [
+    "robinhood-filler-6_1_y-5_250",
+    "robinhood-filler-6_1_y-5_252",
+    "robinhood-filler-7_2_y-5_265"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     3.459,
+     0.853,
+     18.356
+    ],
+    "pos0": [
+     820.6,
+     -2.11,
+     217.5
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m028",
+   "file": "robinhood-city-m028.glb",
+   "lod1": "robinhood-city-m028_lod1.glb",
+   "position": [
+    771.129,
+    -2.964,
+    169.575
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.9,
+    -1.69
+   ],
+   "tris": 2380,
+   "kb": 296,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 20,
+   "merged": [
+    "robinhood-filler-6_1_y-5_248",
+    "robinhood-filler-6_1_y-5_249"
+   ],
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -5.161,
+     -0.854,
+     -10.895
+    ],
+    "pos0": [
+     776.29,
+     -2.11,
+     180.47
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m030",
+   "file": "robinhood-city-m030.glb",
+   "lod1": "robinhood-city-m030_lod1.glb",
+   "position": [
+    803.571,
+    -1.3,
+    272.866
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.24,
+    0.07
+   ],
+   "tris": 2320,
+   "kb": 295,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 23,
+   "merged": [
+    "robinhood-filler-6_2_y-5_256",
+    "robinhood-filler-6_2_y-5_258"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 13
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     13.731,
+     0.81,
+     17.546
+    ],
+    "pos0": [
+     789.84,
+     -2.11,
+     255.32
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m032",
+   "file": "robinhood-city-m032.glb",
+   "lod1": "robinhood-city-m032_lod1.glb",
+   "position": [
+    776.2,
+    -1.313,
+    278.75
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.23,
+    0.47
+   ],
+   "tris": 5348,
+   "kb": 512,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 3,
+   "pieces": 15,
+   "merged": [
+    "robinhood-district3-f",
+    "robinhood-signs-y-5-s-1-6",
+    "robinhood-filler-6_2_y-5_257",
+    "robinhood-filler-6_2_y-5_255"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.827,
+     0
+    ],
+    "pos0": [
+     776.2,
+     -2.14,
+     278.75
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m033",
+   "file": "robinhood-city-m033.glb",
+   "lod1": "robinhood-city-m033_lod1.glb",
+   "position": [
+    766.632,
+    -1.28,
+    273.438
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.22,
+    0.1
+   ],
+   "tris": 1452,
+   "kb": 229,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "robinhood-filler-6_2_y-5_260"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     5.452,
+     0.83,
+     8.518
+    ],
+    "pos0": [
+     761.18,
+     -2.11,
+     264.92
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m034",
+   "file": "robinhood-city-m034.glb",
+   "lod1": "robinhood-city-m034_lod1.glb",
+   "position": [
+    717.444,
+    -2.949,
+    182.054
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.89,
+    -0.49
+   ],
+   "tris": 7328,
+   "kb": 653,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 50,
+   "merged": [
+    "robinhood-signs-y-5-s1-5",
+    "robinhood-filler-5_1_y-5_217",
+    "robinhood-filler-6_1_y-5_253"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 29
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -1.706,
+     -0.839,
+     -0.756
+    ],
+    "pos0": [
+     719.15,
+     -2.11,
+     182.81
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m035",
+   "file": "robinhood-city-m035.glb",
+   "lod1": "robinhood-city-m035_lod1.glb",
+   "position": [
+    626.487,
+    -2.113,
+    293.018
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    0.33
+   ],
+   "tris": 10578,
+   "kb": 889,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 90,
+   "merged": [
+    "robinhood-filler-5_2_y-5_220",
+    "robinhood-filler-5_2_y-5_219",
+    "robinhood-district3-h",
+    "robinhood-filler-6_2_y-5_259"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 49
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -87.823,
+     0.017,
+     -4.872
+    ],
+    "pos0": [
+     714.31,
+     -2.13,
+     297.89
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m036",
+   "file": "robinhood-city-m036.glb",
+   "lod1": "robinhood-city-m036_lod1.glb",
+   "position": [
+    693.384,
+    -2.296,
+    188.498
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.2,
+    -0.45
+   ],
+   "tris": 11816,
+   "kb": 980,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 76,
+   "merged": [
+    "robinhood-filler-4_1_y-5_206",
+    "robinhood-filler-5_1_y-5_218",
+    "robinhood-district4-l"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 34
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     35.564,
+     -0.146,
+     -2.232
+    ],
+    "pos0": [
+     657.82,
+     -2.15,
+     190.73
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m037",
+   "file": "robinhood-city-m037.glb",
+   "lod1": "robinhood-city-m037_lod1.glb",
+   "position": [
+    584.78,
+    -2.12,
+    304.82
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    -0.28
+   ],
+   "tris": 12386,
+   "kb": 1032,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 76,
+   "merged": [
+    "robinhood-filler-4_2_y-5_210",
+    "robinhood-filler-4_2_y-5_209",
+    "robinhood-district4-e",
+    "robinhood-signs-y-5-s-1-7"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 49
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     584.78,
+     -2.12,
+     304.82
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m038",
+   "file": "robinhood-city-m038.glb",
+   "lod1": "robinhood-city-m038_lod1.glb",
+   "position": [
+    454.42,
+    -7.940512466430663,
+    197.17
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    -0.28
+   ],
+   "tris": 14338,
+   "kb": 1151,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 80,
+   "merged": [
+    "robinhood-filler-3_1_y-5_195",
+    "robinhood-filler-4_1_y-5_208",
+    "robinhood-district4-m",
+    "robinhood-signs-y-5-s1-6",
+    "robinhood-filler-4_1_y-5_207"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 54
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     454.42,
+     -2.13,
+     197.17
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m039",
+   "file": "robinhood-city-m039.glb",
+   "lod1": "robinhood-city-m039_lod1.glb",
+   "position": [
+    429.47,
+    -2.12,
+    312.16
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    -0.28
+   ],
+   "tris": 13892,
+   "kb": 1128,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 71,
+   "merged": [
+    "robinhood-filler-3_2_y-5_199",
+    "robinhood-signs-y-5-s-1-8",
+    "robinhood-district4-f",
+    "robinhood-filler-3_2_y-5_198"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 44
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     429.47,
+     -2.12,
+     312.16
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m040",
+   "file": "robinhood-city-m040.glb",
+   "lod1": "robinhood-city-m040_lod1.glb",
+   "position": [
+    404.87,
+    -2.15,
+    189.92
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    -0.28
+   ],
+   "tris": 19078,
+   "kb": 1489,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 84,
+   "merged": [
+    "robinhood-filler-2_1_y-5_184",
+    "robinhood-signs-y-5-s1-7",
+    "robinhood-filler-3_1_y-5_197",
+    "robinhood-district4-n",
+    "robinhood-filler-3_1_y-5_196"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 43
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     404.87,
+     -2.15,
+     189.92
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m041",
+   "file": "robinhood-city-m041.glb",
+   "lod1": "robinhood-city-m041_lod1.glb",
+   "position": [
+    327.2,
+    -2.12,
+    319.73
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    -0.28
+   ],
+   "tris": 13216,
+   "kb": 1042,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 79,
+   "merged": [
+    "robinhood-filler-2_2_y-5_188",
+    "robinhood-signs-y-5-s-1-9",
+    "robinhood-filler-2_2_y-5_187",
+    "robinhood-district4-g",
+    "robinhood-filler-2_2_y-5_186"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 47
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     327.2,
+     -2.12,
+     319.73
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m042",
+   "file": "robinhood-city-m042.glb",
+   "lod1": "robinhood-city-m042_lod1.glb",
+   "position": [
+    304.891,
+    -2.11,
+    210.69
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    -0.41
+   ],
+   "tris": 10506,
+   "kb": 856,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 68,
+   "merged": [
+    "robinhood-filler-1_1_y-5_172",
+    "robinhood-filler-2_1_y-5_185",
+    "robinhood-district4-o"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 38
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -7.219,
+     0,
+     8.8
+    ],
+    "pos0": [
+     312.11,
+     -2.11,
+     201.89
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m043",
+   "file": "robinhood-city-m043.glb",
+   "lod1": "robinhood-city-m043_lod1.glb",
+   "position": [
+    160.767,
+    -2.11,
+    295.894
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    -0.4
+   ],
+   "tris": 9214,
+   "kb": 787,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 94,
+   "merged": [
+    "robinhood-filler-1_2_y-5_177",
+    "robinhood-filler-1_2_y-5_176",
+    "robinhood-filler-1_2_y-5_175"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 48
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -23.503,
+     0,
+     14.554
+    ],
+    "pos0": [
+     184.27,
+     -2.11,
+     281.34
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m044",
+   "file": "robinhood-city-m044.glb",
+   "lod1": "robinhood-city-m044_lod1.glb",
+   "position": [
+    119.44,
+    -2.11,
+    195.95
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    -0.28
+   ],
+   "tris": 10642,
+   "kb": 884,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 89,
+   "merged": [
+    "robinhood-filler-0_1_y-5_157",
+    "robinhood-filler-1_1_y-5_174",
+    "robinhood-filler-1_1_y-5_173",
+    "robinhood-signs-y-5-s1-8"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 44
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     119.44,
+     -2.11,
+     195.95
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m045",
+   "file": "robinhood-city-m045.glb",
+   "lod1": "robinhood-city-m045_lod1.glb",
+   "position": [
+    4.9,
+    -2.15,
+    298.18
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    -0.28
+   ],
+   "tris": 11430,
+   "kb": 949,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 81,
+   "merged": [
+    "robinhood-filler--1_2_y-5_128",
+    "robinhood-district4-h",
+    "robinhood-filler-0_2_y-5_165",
+    "robinhood-filler-0_2_y-5_164",
+    "robinhood-signs-y-5-s-1-10",
+    "robinhood-filler-0_2_y-5_163"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 33
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     4.9,
+     -2.15,
+     298.18
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m046",
+   "file": "robinhood-city-m046.glb",
+   "lod1": "robinhood-city-m046_lod1.glb",
+   "position": [
+    30.707,
+    -2.11,
+    197.568
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    -0.28
+   ],
+   "tris": 8056,
+   "kb": 678,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 61,
+   "merged": [
+    "robinhood-filler--1_1_y-5_93",
+    "robinhood-signs-y-5-s1-9",
+    "robinhood-filler-0_1_y-5_159",
+    "robinhood-filler-0_1_y-5_158"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 26
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     43.157,
+     0,
+     -18.842
+    ],
+    "pos0": [
+     -12.45,
+     -2.11,
+     216.41
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m048",
+   "file": "robinhood-city-m048.glb",
+   "lod1": "robinhood-city-m048_lod1.glb",
+   "position": [
+    -123.06111670519103,
+    -2.793,
+    296.28365121113035
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.77,
+    0.11
+   ],
+   "tris": 2410,
+   "kb": 295,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 21,
+   "merged": [
+    "robinhood-filler--2_2_y1_17",
+    "robinhood-filler--2_2_y0_14",
+    "robinhood-filler--2_2_y-1_11",
+    "robinhood-filler--2_2_y-2_10",
+    "robinhood-filler--2_2_y-3_9",
+    "robinhood-filler--1_2_y-4_129"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -16.16,
+     -0.793,
+     6.06
+    ],
+    "pos0": [
+     -107.91,
+     -2,
+     283.06
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m049",
+   "file": "robinhood-city-m049.glb",
+   "lod1": "robinhood-city-m049_lod1.glb",
+   "position": [
+    -180.766,
+    0.955,
+    196.857
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1,
+    2.52
+   ],
+   "tris": 2138,
+   "kb": 279,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 1,
+   "pieces": 16,
+   "merged": [
+    "robinhood-district1-d",
+    "robinhood-filler--2_1_y0_7",
+    "robinhood-filler--2_2_y0_12",
+    "robinhood-filler--2_1_y-1_6"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -1.196,
+     1.565,
+     -1.163
+    ],
+    "pos0": [
+     -179.57,
+     -0.61,
+     198.02
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m050",
+   "file": "robinhood-city-m050.glb",
+   "lod1": "robinhood-city-m050_lod1.glb",
+   "position": [
+    -187.765999424506,
+    1.653,
+    233.0308113210753
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.7,
+    3.75
+   ],
+   "tris": 6954,
+   "kb": 620,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 12,
+   "merged": [
+    "robinhood-filler--2_1_y1_8",
+    "robinhood-district1-e",
+    "robinhood-filler--2_2_y1_15",
+    "robinhood-filler--2_2_y1_16",
+    "robinhood-signs-y0-s1-0",
+    "robinhood-filler--2_2_y0_13"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -183.738,
+     1.653,
+     238.445
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m051",
+   "file": "robinhood-city-m051.glb",
+   "lod1": "robinhood-city-m051_lod1.glb",
+   "position": [
+    -211.51698098015646,
+    2.483,
+    251.86379358570628
+   ],
+   "footY": 0,
+   "groundYRange": [
+    2.53,
+    4.54
+   ],
+   "tris": 1440,
+   "kb": 250,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 1,
+   "pieces": 10,
+   "merged": [
+    "robinhood-district1-f",
+    "robinhood-filler--2_2_y2_18",
+    "robinhood-filler--2_2_y3_25",
+    "robinhood-filler--2_2_y2_19",
+    "robinhood-filler--2_2_y2_20"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -16.011,
+     1.613,
+     -8.363
+    ],
+    "pos0": [
+     -190.9,
+     0.87,
+     263.36
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m052",
+   "file": "robinhood-city-m052.glb",
+   "lod1": "robinhood-city-m052_lod1.glb",
+   "position": [
+    -139.01,
+    -1.045,
+    294.63
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1,
+    2.63
+   ],
+   "tris": 1260,
+   "kb": 215,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 10,
+   "merged": [
+    "robinhood-filler--2_2_y5_34",
+    "robinhood-filler--2_2_y2_21",
+    "robinhood-filler--2_2_y3_26",
+    "robinhood-filler--2_2_y4_30",
+    "robinhood-filler--2_2_y2_22"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0,
+     -1.645,
+     0
+    ],
+    "pos0": [
+     -139.01,
+     0.6,
+     294.63
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m053",
+   "file": "robinhood-city-m053.glb",
+   "lod1": "robinhood-city-m053_lod1.glb",
+   "position": [
+    -208.75,
+    2.877,
+    268.42
+   ],
+   "footY": 0,
+   "groundYRange": [
+    2.92,
+    6.23
+   ],
+   "tris": 8534,
+   "kb": 743,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 49,
+   "merged": [
+    "robinhood-filler--3_2_y4_0",
+    "robinhood-district1-h",
+    "robinhood-district1-i",
+    "robinhood-district1-g",
+    "robinhood-filler--2_2_y3_23",
+    "robinhood-filler--2_2_y5_31",
+    "robinhood-filler--2_2_y4_27",
+    "robinhood-filler--2_2_y6_35",
+    "robinhood-filler--2_2_y7_38",
+    "robinhood-filler--2_2_y5_32",
+    "robinhood-filler--2_2_y3_24",
+    "robinhood-filler--2_2_y7_39",
+    "robinhood-filler--2_2_y6_36",
+    "robinhood-filler--2_2_y5_33",
+    "robinhood-filler--2_2_y4_28",
+    "robinhood-filler--2_2_y4_29"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 16
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     1.617,
+     0
+    ],
+    "pos0": [
+     -208.75,
+     1.26,
+     268.42
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m054",
+   "file": "robinhood-city-m054.glb",
+   "lod1": "robinhood-city-m054_lod1.glb",
+   "position": [
+    -144.72529728062716,
+    1.11,
+    309.9034358778931
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.17,
+    4.31
+   ],
+   "tris": 3136,
+   "kb": 329,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 7,
+   "merged": [
+    "robinhood-filler--2_2_y7_42",
+    "robinhood-filler--2_2_y6_37",
+    "robinhood-signs-y9-s-1-0",
+    "robinhood-filler--2_2_y8_46"
+   ],
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     -1.58,
+     0
+    ],
+    "pos0": [
+     -147.7,
+     2.69,
+     310.11
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m055",
+   "file": "robinhood-city-m055.glb",
+   "lod1": "robinhood-city-m055_lod1.glb",
+   "position": [
+    -209.88185175130891,
+    5.315,
+    345.9016481033145
+   ],
+   "footY": 0,
+   "groundYRange": [
+    5.37,
+    6.83
+   ],
+   "tris": 3136,
+   "kb": 356,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 1,
+   "pieces": 13,
+   "merged": [
+    "robinhood-district1-j",
+    "robinhood-filler--2_2_y8_43",
+    "robinhood-filler--2_2_y7_40",
+    "robinhood-filler--2_2_y8_44",
+    "robinhood-filler--2_3_y8_51",
+    "robinhood-district1-l",
+    "robinhood-filler--2_2_y7_41",
+    "robinhood-filler--2_2_y8_45"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 4,
+    "reoriginShift": [
+     -6.714,
+     1.755,
+     4.75
+    ],
+    "pos0": [
+     -200.44,
+     3.56,
+     339.99
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m058",
+   "file": "robinhood-city-m058.glb",
+   "lod1": "robinhood-city-m058_lod1.glb",
+   "position": [
+    -133.3139909026914,
+    3.687,
+    327.21989264323076
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.74,
+    7.73
+   ],
+   "tris": 1320,
+   "kb": 216,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 11,
+   "merged": [
+    "robinhood-filler--2_2_y11_47",
+    "robinhood-filler--2_2_y12_48",
+    "robinhood-filler--2_2_y13_49",
+    "robinhood-filler--2_2_y15_50",
+    "robinhood-filler--1_2_y14_130",
+    "robinhood-filler--1_2_y15_131"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     3.512,
+     -1.553,
+     -3.898
+    ],
+    "pos0": [
+     -139.06,
+     5.24,
+     333.95
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m059",
+   "file": "robinhood-city-m059.glb",
+   "lod1": "robinhood-city-m059_lod1.glb",
+   "position": [
+    -181.12981067431488,
+    6.912,
+    391.09222777617936
+   ],
+   "footY": 0,
+   "groundYRange": [
+    6.97,
+    9.39
+   ],
+   "tris": 2388,
+   "kb": 301,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 24,
+   "merged": [
+    "robinhood-filler--2_3_y11_54",
+    "robinhood-filler--2_3_y12_55"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 19
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -176.59,
+     6.912,
+     385.337
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m061",
+   "file": "robinhood-city-m061.glb",
+   "lod1": "robinhood-city-m061_lod1.glb",
+   "position": [
+    -117.02347909449747,
+    6.082,
+    330.3152252352736
+   ],
+   "footY": 0,
+   "groundYRange": [
+    6.13,
+    9.79
+   ],
+   "tris": 1464,
+   "kb": 224,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 12,
+   "merged": [
+    "robinhood-filler--1_2_y16_132",
+    "robinhood-filler--1_2_y17_133",
+    "robinhood-filler--1_2_y18_134",
+    "robinhood-filler--1_2_y19_135",
+    "robinhood-filler--1_2_y20_136"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -0.225,
+     -1.588,
+     -1.276
+    ],
+    "pos0": [
+     -116.08,
+     7.67,
+     335.91
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m064",
+   "file": "robinhood-city-m064.glb",
+   "lod1": "robinhood-city-m064_lod1.glb",
+   "position": [
+    -37.20446262884378,
+    11.347,
+    383.51748731995747
+   ],
+   "footY": 0,
+   "groundYRange": [
+    11.39,
+    13.47
+   ],
+   "tris": 3710,
+   "kb": 397,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 18,
+   "merged": [
+    "robinhood-filler--1_2_y20_137",
+    "robinhood-filler--1_3_y20_152",
+    "robinhood-district1-u"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     0,
+     1.587,
+     0
+    ],
+    "pos0": [
+     -40.54,
+     9.76,
+     380.48
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m065",
+   "file": "robinhood-city-m065.glb",
+   "lod1": "robinhood-city-m065_lod1.glb",
+   "position": [
+    -104.19945842252257,
+    8.564,
+    320.49603717169816
+   ],
+   "footY": 0,
+   "groundYRange": [
+    8.61,
+    12.6
+   ],
+   "tris": 3260,
+   "kb": 334,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 10,
+   "merged": [
+    "robinhood-filler--1_2_y21_138",
+    "robinhood-filler--1_2_y22_141",
+    "robinhood-filler--1_2_y22_142",
+    "robinhood-signs-y22-s-1-0"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -1.615,
+     -1.586,
+     -1.061
+    ],
+    "pos0": [
+     -100.33,
+     10.15,
+     323.01
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m066",
+   "file": "robinhood-city-m066.glb",
+   "lod1": "robinhood-city-m066_lod1.glb",
+   "position": [
+    -29.941808775945848,
+    12.287,
+    349.5369587066724
+   ],
+   "footY": 0,
+   "groundYRange": [
+    12.25,
+    13.69
+   ],
+   "tris": 1724,
+   "kb": 251,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 12,
+   "merged": [
+    "robinhood-filler--1_2_y21_139",
+    "robinhood-filler--1_2_y21_140",
+    "robinhood-filler--1_3_y21_153",
+    "robinhood-district1-v"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     12.547,
+     1.857,
+     -2.592
+    ],
+    "pos0": [
+     -47.21,
+     10.43,
+     350.1
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m067",
+   "file": "robinhood-city-m067.glb",
+   "lod1": "robinhood-city-m067_lod1.glb",
+   "position": [
+    -28.917,
+    11.643,
+    300.564
+   ],
+   "footY": 0,
+   "groundYRange": [
+    11.69,
+    13.92
+   ],
+   "tris": 3020,
+   "kb": 339,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 28,
+   "merged": [
+    "robinhood-filler--1_2_y22_143",
+    "robinhood-filler--1_2_y22_144",
+    "robinhood-filler--1_2_y22_145"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 22
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     4.253,
+     0.763,
+     -34.846
+    ],
+    "pos0": [
+     -33.17,
+     10.88,
+     335.41
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m069",
+   "file": "robinhood-city-m069.glb",
+   "lod1": "robinhood-city-m069_lod1.glb",
+   "position": [
+    -8.71,
+    3.06,
+    152.3
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.12,
+    7.03
+   ],
+   "tris": 5354,
+   "kb": 490,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 31,
+   "merged": [
+    "robinhood-filler--1_1_y7_113",
+    "robinhood-filler--1_1_y11_125",
+    "robinhood-filler--1_1_y12_127",
+    "robinhood-filler--1_1_y6_109",
+    "robinhood-filler--1_1_y8_117",
+    "robinhood-filler--1_1_y10_122",
+    "robinhood-filler--1_1_y7_114",
+    "robinhood-filler--1_1_y11_126",
+    "robinhood-filler--1_1_y8_118",
+    "robinhood-filler--1_1_y9_120",
+    "robinhood-district4-t",
+    "robinhood-district2-s",
+    "robinhood-filler-0_1_y7_162"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 17
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -8.71,
+     3.06,
+     152.3
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m070",
+   "file": "robinhood-city-m070.glb",
+   "lod1": "robinhood-city-m070_lod1.glb",
+   "position": [
+    -96.93,
+    3.471,
+    159.39
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.52,
+    7.37
+   ],
+   "tris": 3196,
+   "kb": 370,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 1,
+   "pieces": 23,
+   "merged": [
+    "robinhood-district1-k",
+    "robinhood-district2-r",
+    "robinhood-filler--1_1_y7_111",
+    "robinhood-filler--1_1_y10_121",
+    "robinhood-filler--1_1_y9_119",
+    "robinhood-filler--1_1_y7_112",
+    "robinhood-filler--1_1_y11_123",
+    "robinhood-filler--1_1_y8_115",
+    "robinhood-filler--1_1_y11_124",
+    "robinhood-filler--1_1_y8_116"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.011,
+     0
+    ],
+    "pos0": [
+     -96.93,
+     3.46,
+     159.39
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m072",
+   "file": "robinhood-city-m072.glb",
+   "lod1": "robinhood-city-m072_lod1.glb",
+   "position": [
+    -20.21,
+    0.589,
+    107.89
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.53,
+    3.93
+   ],
+   "tris": 3802,
+   "kb": 406,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 23,
+   "merged": [
+    "robinhood-filler--1_1_y5_105",
+    "robinhood-filler--1_1_y3_99",
+    "robinhood-filler--1_1_y2_96",
+    "robinhood-filler--1_1_y5_106",
+    "robinhood-filler--1_1_y6_110",
+    "robinhood-filler--1_0_y2_92",
+    "robinhood-filler--1_1_y4_102",
+    "robinhood-filler--1_1_y3_100",
+    "robinhood-district2-m",
+    "robinhood-district2-q",
+    "robinhood-filler-0_1_y4_160",
+    "robinhood-filler-0_1_y5_161"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 14
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     -0.021,
+     0
+    ],
+    "pos0": [
+     -20.21,
+     0.61,
+     107.89
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m074",
+   "file": "robinhood-city-m074.glb",
+   "lod1": "robinhood-city-m074_lod1.glb",
+   "position": [
+    -8.495,
+    -5.094827518287244,
+    52.367
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.83,
+    2.18
+   ],
+   "tris": 9586,
+   "kb": 805,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 25,
+   "merged": [
+    "robinhood-filler--1_0_y1_89",
+    "robinhood-filler--1_0_y-1_81",
+    "robinhood-filler--1_0_y0_85",
+    "robinhood-filler--1_0_y1_90",
+    "robinhood-filler--1_0_y0_86",
+    "robinhood-filler--1_0_y-1_82",
+    "robinhood-filler--1_0_y-4_73",
+    "robinhood-signs-y-5-s1-10",
+    "robinhood-filler--1_0_y-2_78",
+    "robinhood-filler--1_0_y-3_76",
+    "robinhood-district2-k",
+    "robinhood-district2-h",
+    "robinhood-district4-q",
+    "robinhood-filler-0_0_y0_156",
+    "robinhood-district4-p"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -16.345,
+     -1.777,
+     -8.973
+    ],
+    "pos0": [
+     7.85,
+     -2.1,
+     61.34
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m075",
+   "file": "robinhood-city-m075.glb",
+   "lod1": "robinhood-city-m075_lod1.glb",
+   "position": [
+    -99.359,
+    -1.074,
+    61.944
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.02,
+    0.95
+   ],
+   "tris": 5048,
+   "kb": 484,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 31,
+   "merged": [
+    "robinhood-filler--2_0_y-5_1",
+    "robinhood-district2-a",
+    "robinhood-filler--1_0_y-4_69",
+    "robinhood-filler--1_0_y-4_70",
+    "robinhood-filler--1_0_y-4_71",
+    "robinhood-filler--1_0_y-4_72",
+    "robinhood-filler--1_0_y-5_64"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 13
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -14.059,
+     1.036,
+     62.534
+    ],
+    "pos0": [
+     -85.3,
+     -2.11,
+     -0.59
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m077",
+   "file": "robinhood-city-m077.glb",
+   "lod1": "robinhood-city-m077_lod1.glb",
+   "position": [
+    -12.592,
+    -3.889,
+    43.947
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.83,
+    -0.51
+   ],
+   "tris": 6312,
+   "kb": 545,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 27,
+   "merged": [
+    "robinhood-filler--1_0_y-5_67",
+    "robinhood-filler--1_0_y-5_68",
+    "robinhood-district2-e",
+    "robinhood-filler-0_0_y-5_155",
+    "robinhood-signs-y-5-s1-11"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 15
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     8.738,
+     -1.779,
+     11.317
+    ],
+    "pos0": [
+     -21.33,
+     -2.11,
+     32.63
+    ]
+   }
+  },
+  {
+   "name": "robinhood-city-m078",
+   "file": "robinhood-city-m078.glb",
+   "lod1": "robinhood-city-m078_lod1.glb",
+   "position": [
+    -64.85982729718228,
+    -0.332,
+    -15.916518601554463
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.27,
+    0.83
+   ],
+   "tris": 1838,
+   "kb": 250,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 18,
+   "merged": [
+    "robinhood-filler--1_-1_y-5_58",
+    "robinhood-filler--1_-1_y-5_59"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     2.983,
+     1.778,
+     13.737
+    ],
+    "pos0": [
+     -65.92,
+     -2.11,
+     -27.84
+    ]
+   }
+  }
+ ],
+ "pieceManifest": {
+  "district1": [
+   "archery#3",
+   "aframe#11",
+   "archery#12",
+   "tents#10",
+   "habitatring#17",
+   "canopy#22",
+   "aframe#2",
+   "treehouse#0",
+   "greenwall#16",
+   "greenwall#7",
+   "windmill#15",
+   "tents#19",
+   "marketstall#14",
+   "billboard#9000",
+   "canopy#13",
+   "habitatring#8",
+   "windmill#6",
+   "archery#21",
+   "treehouse#18",
+   "marketstall#5",
+   "treehouse#9",
+   "tents#1",
+   "aframe#20",
+   "canopy#4",
+   "marketstall#23"
+  ],
+  "skybridges": [
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   4,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   5,
+   5,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   4,
+   1,
+   1,
+   3,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "district2": [
+   "treehouse#1018",
+   "greenwall#1016",
+   "windmill#1006",
+   "aframe#1011",
+   "tents#1019",
+   "tents#1010",
+   "treehouse#1000",
+   "habitatring#1008",
+   "archery#1021",
+   "habitatring#1017",
+   "marketstall#1014",
+   "billboard#9001",
+   "archery#1012",
+   "tents#1001",
+   "marketstall#1005",
+   "canopy#1013",
+   "canopy#1004",
+   "aframe#1002",
+   "archery#1003",
+   "treehouse#1009",
+   "marketstall#1023",
+   "canopy#1022",
+   "greenwall#1007",
+   "aframe#1020",
+   "windmill#1015"
+  ],
+  "district3": [
+   "marketstall#2005",
+   "treehouse#2018",
+   "aframe#2020",
+   "habitatring#2017",
+   "archery#2021",
+   "habitatring#2008",
+   "marketstall#2023",
+   "archery#2012",
+   "aframe#2011",
+   "canopy#2022",
+   "billboard#9002",
+   "tents#2010",
+   "archery#2003",
+   "canopy#2004",
+   "canopy#2013",
+   "marketstall#2014",
+   "greenwall#2016",
+   "treehouse#2000",
+   "tents#2001",
+   "windmill#2015",
+   "windmill#2006",
+   "greenwall#2007",
+   "treehouse#2009",
+   "tents#2019",
+   "aframe#2002"
+  ],
+  "district4": [
+   "tents#80001",
+   "archery#80003",
+   "marketstall#80005",
+   "windmill#80006",
+   "habitatring#80008",
+   "treehouse#80009",
+   "archery#80012",
+   "marketstall#80014",
+   "greenwall#80016",
+   "treehouse#80018",
+   "aframe#80020",
+   "canopy#80022",
+   "windmill#80024",
+   "habitatring#80026",
+   "tents#80028",
+   "aframe#80029",
+   "archery#80030",
+   "billboard#9009",
+   "billboard#9005",
+   "greenwall#3007",
+   "greenwall#3016",
+   "archery#3021",
+   "tents#3010",
+   "aframe#3002",
+   "archery#3012",
+   "tents#3019",
+   "treehouse#3018",
+   "habitatring#3017",
+   "billboard#9008",
+   "habitatring#80035",
+   "treehouse#80036",
+   "treehouse#80000",
+   "aframe#80002",
+   "canopy#80004",
+   "greenwall#80007",
+   "tents#80010",
+   "aframe#80011",
+   "canopy#80013",
+   "windmill#80015",
+   "habitatring#80017",
+   "tents#80019",
+   "archery#80021",
+   "marketstall#80023",
+   "greenwall#80025",
+   "treehouse#80027",
+   "billboard#9006",
+   "billboard#9010",
+   "marketstall#3014",
+   "treehouse#3000",
+   "windmill#3015",
+   "archery#3003",
+   "tents#3001",
+   "windmill#3006",
+   "canopy#3013",
+   "billboard#9003",
+   "aframe#3020",
+   "aframe#3011",
+   "marketstall#3023",
+   "canopy#3022",
+   "treehouse#3009",
+   "canopy#3004",
+   "marketstall#3005",
+   "habitatring#3008",
+   "tents#80037",
+   "greenwall#80034",
+   "windmill#80033",
+   "marketstall#80032",
+   "canopy#80031",
+   "billboard#9004",
+   "billboard#9007"
+  ],
+  "signs": 30
+ },
+ "loadBudget": {
+  "chunks": 81,
+  "glbFiles": 162,
+  "totalKB": 47993,
+  "totalMB": 46.87,
+  "maxKB": 1597,
+  "totalTris": 532010,
+  "streamOrder": [
+   "district",
+   "signs",
+   "filler"
+  ],
+  "source": "merge.py (lite)"
+ },
+ "before": {
+  "chunks": 369,
+  "totalKB": 71170,
+  "totalMB": 69.5,
+  "maxKB": 767,
+  "totalTris": 532010,
+  "byKind": {
+   "district": 74,
+   "signs": 29,
+   "filler": 266
+  },
+  "streamOrder": [
+   "district",
+   "signs",
+   "filler"
+  ]
+ }
+}

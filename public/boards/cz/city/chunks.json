@@ -1,0 +1,3172 @@
+{
+ "board": "cz",
+ "chunks": [
+  {
+   "name": "cz-city-m004",
+   "file": "cz-city-m004.glb",
+   "lod1": "cz-city-m004_lod1.glb",
+   "position": [
+    354.6093650642818,
+    0.847,
+    -45.038212866722404
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.9,
+    2.87
+   ],
+   "tris": 3666,
+   "kb": 410,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 6,
+   "merged": [
+    "cz-filler-2_-1_y-5_159",
+    "cz-filler-2_-1_y-5_158",
+    "cz-signs-y-5-s-1-1",
+    "cz-district4-c"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -7.973,
+     2.957,
+     4.917
+    ],
+    "pos0": [
+     358.84,
+     -2.11,
+     -43.59
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m007",
+   "file": "cz-city-m007.glb",
+   "lod1": "cz-city-m007_lod1.glb",
+   "position": [
+    388.72978422482396,
+    -1.445,
+    78.99415827891795
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.39,
+    2.88
+   ],
+   "tris": 4692,
+   "kb": 481,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "cz-filler-3_0_y-5_220",
+    "cz-filler-3_0_y-5_221",
+    "cz-district3-b"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     12.285,
+     0.665,
+     -30.082
+    ],
+    "pos0": [
+     373.56,
+     -2.11,
+     108.81
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m010",
+   "file": "cz-city-m010.glb",
+   "lod1": "cz-city-m010_lod1.glb",
+   "position": [
+    260.401,
+    -4.363,
+    200.306
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -4.31,
+    1.5
+   ],
+   "tris": 13742,
+   "kb": 1113,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 62,
+   "merged": [
+    "cz-signs-y-5-s-1-2",
+    "cz-filler-2_1_y-5_171",
+    "cz-district3-c",
+    "cz-filler-2_1_y-5_167",
+    "cz-district3-a"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 34
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -41.619,
+     -2.223,
+     30.396
+    ],
+    "pos0": [
+     302.02,
+     -2.14,
+     169.91
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m012",
+   "file": "cz-city-m012.glb",
+   "lod1": "cz-city-m012_lod1.glb",
+   "position": [
+    159.66217888254533,
+    -1.204035858600816,
+    72.86625614252895
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    2.91
+   ],
+   "tris": 3950,
+   "kb": 429,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 3,
+   "pieces": 11,
+   "merged": [
+    "cz-district3-f",
+    "cz-filler-1_0_y-5_101",
+    "cz-filler-1_0_y-5_102"
+   ],
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -17.591,
+     0,
+     -30.468
+    ],
+    "pos0": [
+     199.85,
+     -2.14,
+     79.57
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m013",
+   "file": "cz-city-m013.glb",
+   "lod1": "cz-city-m013_lod1.glb",
+   "position": [
+    165.25794523287396,
+    -0.239,
+    126.07258105216037
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.15,
+    2.48
+   ],
+   "tris": 4542,
+   "kb": 481,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 3,
+   "pieces": 15,
+   "merged": [
+    "cz-district3-e",
+    "cz-filler-1_0_y-5_103"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -2.801,
+     1.911,
+     2.835
+    ],
+    "pos0": [
+     171.38,
+     -2.15,
+     123.71
+    ]
+   },
+   "grokfix2": {
+    "posts": 0,
+    "vertEdits": 120,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m015",
+   "file": "cz-city-m015.glb",
+   "lod1": "cz-city-m015_lod1.glb",
+   "position": [
+    182.973,
+    -2.083,
+    171.127
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.02,
+    1.33
+   ],
+   "tris": 4662,
+   "kb": 480,
+   "kind": "district",
+   "kinds": [
+    "district"
+   ],
+   "district": 3,
+   "pieces": 4,
+   "merged": [
+    "cz-district3-h"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -31.707,
+     0.057,
+     -95.833
+    ],
+    "pos0": [
+     214.68,
+     -2.14,
+     266.96
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m021",
+   "file": "cz-city-m021.glb",
+   "lod1": "cz-city-m021_lod1.glb",
+   "position": [
+    431.98,
+    -4.41,
+    258.667
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -4.45,
+    -0.28
+   ],
+   "tris": 21384,
+   "kb": 1673,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 1,
+   "pieces": 84,
+   "merged": [
+    "cz-district1-f",
+    "cz-district4-o",
+    "cz-signs-y-5-s1-3",
+    "cz-filler-3_2_y-5_228",
+    "cz-filler-3_2_y-5_229"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 33
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     79.23,
+     -2.25,
+     -12.343
+    ],
+    "pos0": [
+     352.75,
+     -2.16,
+     271.01
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m025",
+   "file": "cz-city-m025.glb",
+   "lod1": "cz-city-m025_lod1.glb",
+   "position": [
+    518.66,
+    -2.13,
+    291.52
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    0.74
+   ],
+   "tris": 9624,
+   "kb": 832,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 36,
+   "merged": [
+    "cz-filler-4_2_y-5_251",
+    "cz-district1-a"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 25
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     518.66,
+     -2.13,
+     291.52
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m028",
+   "file": "cz-city-m028.glb",
+   "lod1": "cz-city-m028_lod1.glb",
+   "position": [
+    469.42552962789165,
+    1.066,
+    445.1793376970989
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.15,
+    2.95
+   ],
+   "tris": 3448,
+   "kb": 404,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "cz-filler-3_3_y-5_237",
+    "cz-filler-3_3_y-5_234",
+    "cz-filler-3_3_y-5_238",
+    "cz-district1-d"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     465.198,
+     1.066,
+     437.096
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m049",
+   "file": "cz-city-m049.glb",
+   "lod1": "cz-city-m049_lod1.glb",
+   "position": [
+    -158.21,
+    -2.115,
+    172.653
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    2.38
+   ],
+   "tris": 10372,
+   "kb": 889,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 34,
+   "merged": [
+    "cz-district4-k",
+    "cz-district2-c",
+    "cz-filler--2_1_y-5_5",
+    "cz-filler--2_0_y-5_1"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -5.57,
+     0.035,
+     56.333
+    ],
+    "pos0": [
+     -152.64,
+     -2.15,
+     116.32
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m051",
+   "file": "cz-city-m051.glb",
+   "lod1": "cz-city-m051_lod1.glb",
+   "position": [
+    -109.00581325542072,
+    0.209,
+    57.79358590383593
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.27,
+    2.62
+   ],
+   "tris": 6324,
+   "kb": 583,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 19,
+   "merged": [
+    "cz-district2-b",
+    "cz-filler--2_0_y-5_0",
+    "cz-filler--2_0_y-5_2",
+    "cz-filler--1_0_y-5_17",
+    "cz-district4-j"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     7.713,
+     2.319,
+     1.938
+    ],
+    "pos0": [
+     -113.61,
+     -2.11,
+     65.56
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m022",
+   "file": "cz-city-m022.glb",
+   "lod1": "cz-city-m022_lod1.glb",
+   "position": [
+    464.896,
+    1.671,
+    210.59
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.66,
+    3.01
+   ],
+   "tris": 1008,
+   "kb": 110,
+   "kind": "signs",
+   "kinds": [
+    "signs"
+   ],
+   "district": null,
+   "pieces": 1,
+   "merged": [
+    "cz-signs-y-5-s-1-5"
+   ],
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     464.896,
+     1.671,
+     210.59
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m057",
+   "file": "cz-city-m057.glb",
+   "lod1": "cz-city-m057_lod1.glb",
+   "position": [
+    25.041,
+    -4.494264087809022,
+    28.441
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.26,
+    -0.29
+   ],
+   "tris": 2016,
+   "kb": 158,
+   "kind": "signs",
+   "kinds": [
+    "signs"
+   ],
+   "district": null,
+   "pieces": 2,
+   "merged": [
+    "cz-signs-y-5-s1-9"
+   ],
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     1.571,
+     -1.163,
+     -37.459
+    ],
+    "pos0": [
+     23.47,
+     -2.05,
+     65.9
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m000",
+   "file": "cz-city-m000.glb",
+   "lod1": "cz-city-m000_lod1.glb",
+   "position": [
+    148.656,
+    -2.116,
+    60.058
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    1.16
+   ],
+   "tris": 17418,
+   "kb": 1354,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 99,
+   "merged": [
+    "cz-signs-y-5-s1-0",
+    "cz-filler-0_0_y-5_57",
+    "cz-filler-1_0_y-5_97",
+    "cz-filler-1_0_y-5_98",
+    "cz-district4-m",
+    "cz-filler-1_0_y-5_99",
+    "cz-signs-y-5-s1-1"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 64
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -42.114,
+     0.004,
+     -24.162
+    ],
+    "pos0": [
+     190.77,
+     -2.12,
+     84.22
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m001",
+   "file": "cz-city-m001.glb",
+   "lod1": "cz-city-m001_lod1.glb",
+   "position": [
+    158.61,
+    -5.960508394241332,
+    -53.28
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    -0.29
+   ],
+   "tris": 19200,
+   "kb": 1464,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 112,
+   "merged": [
+    "cz-filler-0_-1_y-5_55",
+    "cz-filler-1_-1_y-5_94",
+    "cz-signs-y-5-s-1-0",
+    "cz-filler-1_-1_y-5_95",
+    "cz-district4-a",
+    "cz-filler-1_-1_y-5_96"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 64
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     158.61,
+     -2.11,
+     -53.28
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m002",
+   "file": "cz-city-m002.glb",
+   "lod1": "cz-city-m002_lod1.glb",
+   "position": [
+    284.593,
+    -9.994727627104927,
+    -57.732
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    2.64
+   ],
+   "tris": 16902,
+   "kb": 1339,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 106,
+   "merged": [
+    "cz-filler-2_-1_y-5_153",
+    "cz-district4-b",
+    "cz-filler-2_-1_y-5_154",
+    "cz-filler-2_-1_y-5_156",
+    "cz-filler-2_-1_y-5_155",
+    "cz-filler-2_-1_y-5_157"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 62
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -7.507,
+     0,
+     -0.882
+    ],
+    "pos0": [
+     292.1,
+     -2.15,
+     -56.85
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m003",
+   "file": "cz-city-m003.glb",
+   "lod1": "cz-city-m003_lod1.glb",
+   "position": [
+    311.0034091102948,
+    -4.314,
+    35.867444810222636
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -4.26,
+    -0.26
+   ],
+   "tris": 3900,
+   "kb": 397,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 37,
+   "merged": [
+    "cz-filler-2_0_y-5_161",
+    "cz-filler-2_0_y-5_164"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 21
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     71.147,
+     -2.204,
+     -3.639
+    ],
+    "pos0": [
+     242.6,
+     -2.11,
+     34.84
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m005",
+   "file": "cz-city-m005.glb",
+   "lod1": "cz-city-m005_lod1.glb",
+   "position": [
+    374.587,
+    0.941,
+    -0.988
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.96,
+    3.03
+   ],
+   "tris": 2236,
+   "kb": 293,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 20,
+   "merged": [
+    "cz-filler-2_-1_y-5_160",
+    "cz-filler-3_-1_y-5_215"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 14
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     16.817,
+     3.051,
+     0.162
+    ],
+    "pos0": [
+     357.77,
+     -2.11,
+     -1.15
+    ]
+   },
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m006",
+   "file": "cz-city-m006.glb",
+   "lod1": "cz-city-m006_lod1.glb",
+   "position": [
+    383.842,
+    -7.992611778287067,
+    59.955
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.01,
+    2.79
+   ],
+   "tris": 11144,
+   "kb": 938,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 69,
+   "merged": [
+    "cz-signs-y-5-s-1-3",
+    "cz-filler-3_0_y-5_219",
+    "cz-filler-3_0_y-5_216",
+    "cz-filler-3_0_y-5_218",
+    "cz-filler-3_0_y-5_217",
+    "cz-filler-3_0_y-5_222",
+    "cz-district4-d",
+    "cz-district4-e"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 26
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -7.708,
+     0.036,
+     13.835
+    ],
+    "pos0": [
+     391.55,
+     -2.15,
+     46.12
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m008",
+   "file": "cz-city-m008.glb",
+   "lod1": "cz-city-m008_lod1.glb",
+   "position": [
+    360.41061055596765,
+    0.973,
+    141.22412259485807
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.03,
+    2.79
+   ],
+   "tris": 784,
+   "kb": 159,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 6,
+   "merged": [
+    "cz-filler-2_1_y-5_169",
+    "cz-filler-2_0_y-5_165"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     1.822,
+     3.083,
+     12.606
+    ],
+    "pos0": [
+     354.97,
+     -2.11,
+     124.13
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m009",
+   "file": "cz-city-m009.glb",
+   "lod1": "cz-city-m009_lod1.glb",
+   "position": [
+    334.811,
+    0.192,
+    154.463
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.25,
+    2.8
+   ],
+   "tris": 1380,
+   "kb": 226,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 13,
+   "merged": [
+    "cz-filler-2_1_y-5_170",
+    "cz-filler-2_1_y-5_168"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -11.859,
+     2.302,
+     1.783
+    ],
+    "pos0": [
+     346.67,
+     -2.11,
+     152.68
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m011",
+   "file": "cz-city-m011.glb",
+   "lod1": "cz-city-m011_lod1.glb",
+   "position": [
+    311.197,
+    -4.048,
+    33.819
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.99,
+    1.76
+   ],
+   "tris": 5122,
+   "kb": 511,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 26,
+   "merged": [
+    "cz-filler-1_0_y-5_100",
+    "cz-district3-g",
+    "cz-filler-2_0_y-5_166",
+    "cz-filler-2_0_y-5_162",
+    "cz-filler-2_0_y-5_163"
+   ],
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 16
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     55.577,
+     -1.878,
+     -43.891
+    ],
+    "pos0": [
+     255.62,
+     -2.17,
+     77.71
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m014",
+   "file": "cz-city-m014.glb",
+   "lod1": "cz-city-m014_lod1.glb",
+   "position": [
+    194.072,
+    -8.441774148016037,
+    170.452
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.02,
+    2.73
+   ],
+   "tris": 8548,
+   "kb": 728,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 73,
+   "merged": [
+    "cz-filler-1_1_y-5_105",
+    "cz-filler-1_1_y-5_104",
+    "cz-signs-y-5-s1-2"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 28
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     3.922,
+     0.034,
+     35.582
+    ],
+    "pos0": [
+     190.15,
+     -2.11,
+     134.87
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m016",
+   "file": "cz-city-m016.glb",
+   "lod1": "cz-city-m016_lod1.glb",
+   "position": [
+    203.948,
+    0.87,
+    228.847
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.92,
+    2.94
+   ],
+   "tris": 1710,
+   "kb": 249,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "cz-filler-1_2_y-5_107",
+    "cz-filler-1_1_y-5_106"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     7.038,
+     2.98,
+     -17.013
+    ],
+    "pos0": [
+     196.91,
+     -2.11,
+     245.86
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m017",
+   "file": "cz-city-m017.glb",
+   "lod1": "cz-city-m017_lod1.glb",
+   "position": [
+    238.33854277955504,
+    0.549,
+    266.0718809118893
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.61,
+    3.05
+   ],
+   "tris": 1266,
+   "kb": 217,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 12,
+   "merged": [
+    "cz-filler-1_2_y-5_108"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     9.678,
+     2.659,
+     7.435
+    ],
+    "pos0": [
+     230.42,
+     -2.11,
+     254.12
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m018",
+   "file": "cz-city-m018.glb",
+   "lod1": "cz-city-m018_lod1.glb",
+   "position": [
+    331.244,
+    -2.114,
+    268.071
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    2.18
+   ],
+   "tris": 10526,
+   "kb": 914,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 3,
+   "pieces": 76,
+   "merged": [
+    "cz-district3-i",
+    "cz-filler-2_2_y-5_174",
+    "cz-district4-n",
+    "cz-filler-2_2_y-5_175"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 30
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     50.844,
+     0.036,
+     -5.129
+    ],
+    "pos0": [
+     280.4,
+     -2.15,
+     273.2
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m019",
+   "file": "cz-city-m019.glb",
+   "lod1": "cz-city-m019_lod1.glb",
+   "position": [
+    278.412,
+    -2.263,
+    195.46
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.28,
+    -0.59
+   ],
+   "tris": 5836,
+   "kb": 545,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 41,
+   "merged": [
+    "cz-signs-y-5-s-1-4",
+    "cz-filler-2_1_y-5_172",
+    "cz-filler-2_1_y-5_173",
+    "cz-district4-f"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 19
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -85.498,
+     -0.113,
+     11.85
+    ],
+    "pos0": [
+     363.91,
+     -2.15,
+     183.61
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m020",
+   "file": "cz-city-m020.glb",
+   "lod1": "cz-city-m020_lod1.glb",
+   "position": [
+    400.37,
+    -11.269918986815862,
+    182.02
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    2.99
+   ],
+   "tris": 9582,
+   "kb": 810,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 85,
+   "merged": [
+    "cz-filler-3_1_y-5_223",
+    "cz-district3-d",
+    "cz-filler-3_1_y-5_224",
+    "cz-filler-3_1_y-5_226",
+    "cz-filler-3_1_y-5_225"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 48
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     400.37,
+     -2.17,
+     182.02
+    ]
+   },
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m023",
+   "file": "cz-city-m023.glb",
+   "lod1": "cz-city-m023_lod1.glb",
+   "position": [
+    476.0048408425575,
+    1.467,
+    212.2617998966768
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.52,
+    2.86
+   ],
+   "tris": 484,
+   "kb": 143,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 5,
+   "merged": [
+    "cz-filler-3_1_y-5_227"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     473.745,
+     1.467,
+     214.926
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m024",
+   "file": "cz-city-m024.glb",
+   "lod1": "cz-city-m024_lod1.glb",
+   "position": [
+    519.563,
+    -2.11,
+    284.044
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    2.77
+   ],
+   "tris": 6484,
+   "kb": 600,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 62,
+   "merged": [
+    "cz-filler-4_1_y-5_249",
+    "cz-filler-4_2_y-5_250"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 40
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     26.143,
+     0,
+     84.964
+    ],
+    "pos0": [
+     493.42,
+     -2.11,
+     199.08
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m026",
+   "file": "cz-city-m026.glb",
+   "lod1": "cz-city-m026_lod1.glb",
+   "position": [
+    427.3548107529026,
+    -5.659362789754068,
+    369.76752236073224
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -4.36,
+    -0.29
+   ],
+   "tris": 7994,
+   "kb": 702,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 69,
+   "merged": [
+    "cz-filler-2_3_y-5_186",
+    "cz-filler-2_3_y-5_187",
+    "cz-filler-2_3_y-5_183",
+    "cz-filler-2_3_y-5_178",
+    "cz-filler-2_3_y-5_179",
+    "cz-signs-y-5-s1-4",
+    "cz-filler-3_3_y-5_247",
+    "cz-filler-3_2_y-5_230",
+    "cz-filler-3_3_y-5_241",
+    "cz-filler-3_3_y-5_240",
+    "cz-filler-3_3_y-5_242",
+    "cz-filler-3_3_y-5_243",
+    "cz-filler-3_3_y-5_231",
+    "cz-filler-3_3_y-5_232"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 41
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     113.45,
+     -2.31,
+     7.758
+    ],
+    "pos0": [
+     318.82,
+     -2.11,
+     366.59
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m027",
+   "file": "cz-city-m027.glb",
+   "lod1": "cz-city-m027_lod1.glb",
+   "position": [
+    505.196,
+    -2.887519717060861,
+    359.312
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.78,
+    2.99
+   ],
+   "tris": 6522,
+   "kb": 620,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 44,
+   "merged": [
+    "cz-filler-3_3_y-5_233",
+    "cz-filler-4_3_y-5_252",
+    "cz-filler-4_3_y-5_253",
+    "cz-district1-b"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 23
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     505.196,
+     -1.831,
+     359.312
+    ]
+   },
+   "grokfix2": {
+    "posts": 2,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m029",
+   "file": "cz-city-m029.glb",
+   "lod1": "cz-city-m029_lod1.glb",
+   "position": [
+    398.533,
+    -2.115,
+    441.168
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    3.08
+   ],
+   "tris": 8828,
+   "kb": 783,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 64,
+   "merged": [
+    "cz-filler-3_3_y-5_248",
+    "cz-filler-3_3_y-5_246",
+    "cz-filler-3_3_y-5_244",
+    "cz-filler-3_3_y-5_245",
+    "cz-filler-3_3_y-5_235",
+    "cz-district1-c",
+    "cz-filler-3_3_y-5_239",
+    "cz-filler-3_3_y-5_236",
+    "cz-signs-y-5-s-1-6"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 34
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -46.727,
+     0.005,
+     -9.572
+    ],
+    "pos0": [
+     445.26,
+     -2.12,
+     450.74
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m030",
+   "file": "cz-city-m030.glb",
+   "lod1": "cz-city-m030_lod1.glb",
+   "position": [
+    326.98,
+    -2.11,
+    448.42
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    -0.29
+   ],
+   "tris": 10276,
+   "kb": 873,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 60,
+   "merged": [
+    "cz-signs-y-5-s-1-7",
+    "cz-filler-2_3_y-5_201",
+    "cz-filler-2_3_y-5_203",
+    "cz-filler-2_3_y-5_202",
+    "cz-filler-2_3_y-5_197",
+    "cz-filler-2_3_y-5_193",
+    "cz-filler-2_3_y-5_194",
+    "cz-filler-2_3_y-5_190",
+    "cz-filler-2_3_y-5_188",
+    "cz-filler-2_3_y-5_189",
+    "cz-filler-2_3_y-5_184",
+    "cz-filler-2_3_y-5_185",
+    "cz-filler-2_3_y-5_181",
+    "cz-filler-2_3_y-5_180",
+    "cz-filler-2_3_y-5_182",
+    "cz-district1-e"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 37
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     326.98,
+     -2.11,
+     448.42
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m031",
+   "file": "cz-city-m031.glb",
+   "lod1": "cz-city-m031_lod1.glb",
+   "position": [
+    313.02,
+    -2.12,
+    345.11
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    -0.5
+   ],
+   "tris": 7560,
+   "kb": 699,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 69,
+   "merged": [
+    "cz-filler-2_3_y-5_212",
+    "cz-filler-2_3_y-5_210",
+    "cz-filler-2_2_y-5_177",
+    "cz-filler-2_3_y-5_205",
+    "cz-filler-2_3_y-5_204",
+    "cz-filler-2_3_y-5_206",
+    "cz-filler-2_3_y-5_200",
+    "cz-filler-2_3_y-5_198",
+    "cz-filler-2_3_y-5_199",
+    "cz-filler-2_2_y-5_176",
+    "cz-filler-2_3_y-5_196",
+    "cz-filler-2_3_y-5_195",
+    "cz-filler-2_3_y-5_192",
+    "cz-filler-2_3_y-5_191",
+    "cz-district1-g"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 49
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     313.02,
+     -2.12,
+     345.11
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m032",
+   "file": "cz-city-m032.glb",
+   "lod1": "cz-city-m032_lod1.glb",
+   "position": [
+    242.625,
+    -2.11,
+    440.025
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    -0.51
+   ],
+   "tris": 6774,
+   "kb": 620,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 67,
+   "merged": [
+    "cz-filler-1_3_y-5_136",
+    "cz-filler-1_3_y-5_130",
+    "cz-filler-1_3_y-5_131",
+    "cz-filler-1_3_y-5_132",
+    "cz-filler-1_3_y-5_127",
+    "cz-filler-1_3_y-5_126",
+    "cz-filler-1_3_y-5_128",
+    "cz-filler-1_3_y-5_123",
+    "cz-filler-1_3_y-5_121",
+    "cz-filler-1_3_y-5_120",
+    "cz-filler-1_3_y-5_116",
+    "cz-filler-1_3_y-5_117",
+    "cz-filler-2_3_y-5_213",
+    "cz-filler-2_3_y-5_214",
+    "cz-filler-2_3_y-5_211",
+    "cz-filler-2_3_y-5_209",
+    "cz-filler-2_3_y-5_208",
+    "cz-filler-2_3_y-5_207"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 32
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     32.115,
+     0,
+     4.485
+    ],
+    "pos0": [
+     210.51,
+     -2.11,
+     435.54
+    ]
+   },
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m033",
+   "file": "cz-city-m033.glb",
+   "lod1": "cz-city-m033_lod1.glb",
+   "position": [
+    158.369,
+    -7.293911268608589,
+    358.77
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.46,
+    -0.29
+   ],
+   "tris": 9890,
+   "kb": 853,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 36,
+   "merged": [
+    "cz-filler-1_3_y-5_147",
+    "cz-filler-1_3_y-5_144",
+    "cz-filler-1_3_y-5_140",
+    "cz-filler-1_3_y-5_138",
+    "cz-filler-1_3_y-5_139",
+    "cz-district4-r",
+    "cz-signs-y-5-s1-6",
+    "cz-filler-1_3_y-5_134",
+    "cz-filler-1_3_y-5_133",
+    "cz-filler-1_3_y-5_129",
+    "cz-filler-1_3_y-5_125",
+    "cz-filler-1_3_y-5_124",
+    "cz-filler-1_3_y-5_122",
+    "cz-filler-1_3_y-5_119",
+    "cz-filler-1_3_y-5_118",
+    "cz-filler-1_3_y-5_115",
+    "cz-filler-1_3_y-5_114"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 24
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -46.541,
+     -0.346,
+     5.18
+    ],
+    "pos0": [
+     204.91,
+     -2.16,
+     353.59
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m034",
+   "file": "cz-city-m034.glb",
+   "lod1": "cz-city-m034_lod1.glb",
+   "position": [
+    184.747,
+    -2.114,
+    440.107
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    2.1
+   ],
+   "tris": 8040,
+   "kb": 727,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 57,
+   "merged": [
+    "cz-filler-1_3_y-5_149",
+    "cz-district4-h",
+    "cz-filler-1_3_y-5_148",
+    "cz-filler-1_3_y-5_151",
+    "cz-filler-1_3_y-5_150",
+    "cz-filler-1_3_y-5_145",
+    "cz-filler-1_3_y-5_141",
+    "cz-filler-1_3_y-5_142",
+    "cz-filler-1_3_y-5_143",
+    "cz-filler-1_3_y-5_135",
+    "cz-filler-1_3_y-5_137"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 37
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     52.147,
+     0.036,
+     -17.533
+    ],
+    "pos0": [
+     132.6,
+     -2.15,
+     457.64
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m035",
+   "file": "cz-city-m035.glb",
+   "lod1": "cz-city-m035_lod1.glb",
+   "position": [
+    149.305562073592,
+    -5.973618966001721,
+    369.72191053408176
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -4.27,
+    2.44
+   ],
+   "tris": 8388,
+   "kb": 748,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 63,
+   "merged": [
+    "cz-filler-1_2_y-5_112",
+    "cz-filler-1_3_y-5_152",
+    "cz-filler-1_2_y-5_113",
+    "cz-filler-1_3_y-5_146",
+    "cz-district4-q",
+    "cz-filler-1_2_y-5_109"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 39
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -15.723,
+     -2.194,
+     48.883
+    ],
+    "pos0": [
+     161.43,
+     -2.13,
+     322.9
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m036",
+   "file": "cz-city-m036.glb",
+   "lod1": "cz-city-m036_lod1.glb",
+   "position": [
+    119.19070561024249,
+    0.397,
+    441.7700649011729
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.42,
+    2.73
+   ],
+   "tris": 2288,
+   "kb": 298,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 23,
+   "merged": [
+    "cz-filler-0_3_y-5_92",
+    "cz-filler-0_3_y-5_91"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     42.557,
+     2.507,
+     12.35
+    ],
+    "pos0": [
+     78.64,
+     -2.11,
+     424.36
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m037",
+   "file": "cz-city-m037.glb",
+   "lod1": "cz-city-m037_lod1.glb",
+   "position": [
+    84.02,
+    0.371,
+    394.634
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.43,
+    2.54
+   ],
+   "tris": 1252,
+   "kb": 219,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 13,
+   "merged": [
+    "cz-filler-0_3_y-5_89",
+    "cz-filler-0_3_y-5_90"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -13.18,
+     2.481,
+     -5.666
+    ],
+    "pos0": [
+     97.2,
+     -2.11,
+     400.3
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m038",
+   "file": "cz-city-m038.glb",
+   "lod1": "cz-city-m038_lod1.glb",
+   "position": [
+    81.846,
+    -3.762,
+    320.633
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.7,
+    2.02
+   ],
+   "tris": 10244,
+   "kb": 886,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 71,
+   "merged": [
+    "cz-filler--1_2_y-5_36",
+    "cz-filler-0_2_y-5_79",
+    "cz-filler-0_2_y-5_77",
+    "cz-filler-0_2_y-5_78",
+    "cz-filler-0_2_y-5_73",
+    "cz-filler-0_2_y-5_74",
+    "cz-district4-g",
+    "cz-filler-0_2_y-5_72",
+    "cz-filler-0_2_y-5_68",
+    "cz-filler-0_3_y-5_93",
+    "cz-filler-0_2_y-5_66",
+    "cz-filler-0_2_y-5_67",
+    "cz-signs-y-5-s-1-9"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 34
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     19.916,
+     -1.592,
+     -62.497
+    ],
+    "pos0": [
+     61.93,
+     -2.17,
+     383.13
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m039",
+   "file": "cz-city-m039.glb",
+   "lod1": "cz-city-m039_lod1.glb",
+   "position": [
+    166.588,
+    0.33,
+    284.417
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.38,
+    2.7
+   ],
+   "tris": 3032,
+   "kb": 374,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 22,
+   "merged": [
+    "cz-filler-1_2_y-5_111",
+    "cz-district4-p",
+    "cz-filler-1_2_y-5_110"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 14
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     34.278,
+     2.46,
+     19.607
+    ],
+    "pos0": [
+     132.31,
+     -2.13,
+     264.81
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m040",
+   "file": "cz-city-m040.glb",
+   "lod1": "cz-city-m040_lod1.glb",
+   "position": [
+    106.63430081784539,
+    0.352,
+    253.24834406811502
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.41,
+    2.85
+   ],
+   "tris": 1836,
+   "kb": 239,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 8,
+   "merged": [
+    "cz-filler-0_2_y-5_64",
+    "cz-filler-0_2_y-5_65",
+    "cz-signs-y-5-s1-5"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -4.963,
+     2.462,
+     -10.079
+    ],
+    "pos0": [
+     110.31,
+     -2.11,
+     268.76
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m041",
+   "file": "cz-city-m041.glb",
+   "lod1": "cz-city-m041_lod1.glb",
+   "position": [
+    42.69,
+    -2.15,
+    245.97
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    1.9
+   ],
+   "tris": 14302,
+   "kb": 1170,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 68,
+   "merged": [
+    "cz-filler-0_2_y-5_85",
+    "cz-filler-0_2_y-5_82",
+    "cz-filler-0_2_y-5_80",
+    "cz-filler-0_2_y-5_81",
+    "cz-filler-0_2_y-5_75",
+    "cz-filler-0_2_y-5_76",
+    "cz-filler-0_1_y-5_61",
+    "cz-district4-s",
+    "cz-filler-0_2_y-5_69",
+    "cz-filler-0_2_y-5_70",
+    "cz-filler-0_2_y-5_71"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 27
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     42.69,
+     -2.15,
+     245.97
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m042",
+   "file": "cz-city-m042.glb",
+   "lod1": "cz-city-m042_lod1.glb",
+   "position": [
+    72.379,
+    -2.704,
+    329.764
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.65,
+    -0.29
+   ],
+   "tris": 13602,
+   "kb": 1093,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 47,
+   "merged": [
+    "cz-filler--1_2_y-5_37",
+    "cz-filler--1_2_y-5_35",
+    "cz-filler--1_2_y-5_32",
+    "cz-filler--1_2_y-5_31",
+    "cz-filler--1_2_y-5_29",
+    "cz-filler--1_2_y-5_28",
+    "cz-filler-0_2_y-5_88",
+    "cz-filler-0_2_y-5_87",
+    "cz-filler-0_2_y-5_83",
+    "cz-filler-0_2_y-5_84",
+    "cz-signs-y-5-s-1-8",
+    "cz-district4-i"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 25
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     79.569,
+     -0.584,
+     -15.326
+    ],
+    "pos0": [
+     -7.19,
+     -2.12,
+     345.09
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m043",
+   "file": "cz-city-m043.glb",
+   "lod1": "cz-city-m043_lod1.glb",
+   "position": [
+    -82.212,
+    -4.39,
+    254.842
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -4.35,
+    -0.42
+   ],
+   "tris": 10168,
+   "kb": 867,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 59,
+   "merged": [
+    "cz-filler--1_2_y-5_48",
+    "cz-filler--1_2_y-5_49",
+    "cz-filler--1_2_y-5_50",
+    "cz-signs-y-5-s1-7",
+    "cz-filler--1_2_y-5_42",
+    "cz-filler--1_2_y-5_43",
+    "cz-filler--1_2_y-5_39",
+    "cz-filler--1_2_y-5_38",
+    "cz-filler--1_2_y-5_34",
+    "cz-filler--1_2_y-5_33",
+    "cz-filler--1_2_y-5_30",
+    "cz-district4-t",
+    "cz-filler--1_2_y-5_26",
+    "cz-filler--1_2_y-5_27",
+    "cz-filler-0_2_y-5_86"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 24
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -8.682,
+     -2.24,
+     37.752
+    ],
+    "pos0": [
+     -73.53,
+     -2.15,
+     217.09
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m044",
+   "file": "cz-city-m044.glb",
+   "lod1": "cz-city-m044_lod1.glb",
+   "position": [
+    -54.304,
+    -4.149831273244016,
+    326.15
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    2.67
+   ],
+   "tris": 5580,
+   "kb": 520,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 56,
+   "merged": [
+    "cz-filler--1_2_y-5_51",
+    "cz-filler--1_2_y-5_52",
+    "cz-filler--1_2_y-5_53",
+    "cz-filler--1_2_y-5_44",
+    "cz-filler--1_2_y-5_47",
+    "cz-filler--1_2_y-5_46",
+    "cz-filler--1_2_y-5_45",
+    "cz-filler--1_2_y-5_40",
+    "cz-filler--1_2_y-5_41"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 22
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     31.216,
+     0,
+     11.21
+    ],
+    "pos0": [
+     -85.52,
+     -2.11,
+     314.94
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m045",
+   "file": "cz-city-m045.glb",
+   "lod1": "cz-city-m045_lod1.glb",
+   "position": [
+    -121.562,
+    0.917,
+    321.589
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.97,
+    3.02
+   ],
+   "tris": 2432,
+   "kb": 306,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 23,
+   "merged": [
+    "cz-filler--2_2_y-5_9",
+    "cz-filler--2_2_y-5_8"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     25.548,
+     3.027,
+     -9.451
+    ],
+    "pos0": [
+     -147.11,
+     -2.11,
+     331.04
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m046",
+   "file": "cz-city-m046.glb",
+   "lod1": "cz-city-m046_lod1.glb",
+   "position": [
+    -149.6848351785289,
+    0.594,
+    279.05327691270713
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.65,
+    2.88
+   ],
+   "tris": 1404,
+   "kb": 231,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 13,
+   "merged": [
+    "cz-filler--2_2_y-5_6",
+    "cz-filler--2_2_y-5_7"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -8.839,
+     2.704,
+     -2.926
+    ],
+    "pos0": [
+     -137.76,
+     -2.11,
+     280.71
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m047",
+   "file": "cz-city-m047.glb",
+   "lod1": "cz-city-m047_lod1.glb",
+   "position": [
+    -161.146,
+    -5.846052932739257,
+    203.586
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    2.28
+   ],
+   "tris": 12756,
+   "kb": 1049,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 2,
+   "pieces": 64,
+   "merged": [
+    "cz-district2-a",
+    "cz-filler--2_2_y-5_10",
+    "cz-filler--2_1_y-5_4",
+    "cz-signs-y-5-s-1-10"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 25
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     16.554,
+     0.021,
+     -48.814
+    ],
+    "pos0": [
+     -177.7,
+     -2.13,
+     252.4
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m048",
+   "file": "cz-city-m048.glb",
+   "lod1": "cz-city-m048_lod1.glb",
+   "position": [
+    -77.82297059433914,
+    -4.546,
+    150.3035273254255
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -4.49,
+    1.78
+   ],
+   "tris": 17772,
+   "kb": 1376,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 91,
+   "merged": [
+    "cz-signs-y-5-s1-8",
+    "cz-filler--1_2_y-5_54",
+    "cz-filler--1_1_y-5_22",
+    "cz-filler--1_1_y-5_23",
+    "cz-district2-e",
+    "cz-filler--1_1_y-5_24"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 48
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -32.027,
+     -2.396,
+     -33.294
+    ],
+    "pos0": [
+     -52.93,
+     -2.15,
+     178.78
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m050",
+   "file": "cz-city-m050.glb",
+   "lod1": "cz-city-m050_lod1.glb",
+   "position": [
+    -140.86676694676035,
+    4.8105382501066964,
+    119.45295061154857
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.11,
+    2.64
+   ],
+   "tris": 396,
+   "kb": 154,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 3,
+   "merged": [
+    "cz-filler--2_0_y-5_3"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -138.444,
+     1.057,
+     120.143
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m052",
+   "file": "cz-city-m052.glb",
+   "lod1": "cz-city-m052_lod1.glb",
+   "position": [
+    -107.21794773215655,
+    0.395,
+    78.26543235108683
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.45,
+    2.63
+   ],
+   "tris": 888,
+   "kb": 188,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 7,
+   "merged": [
+    "cz-filler--1_0_y-5_16",
+    "cz-filler--1_0_y-5_18"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     1.054,
+     2.505,
+     0.072
+    ],
+    "pos0": [
+     -106.95,
+     -2.11,
+     82.32
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m053",
+   "file": "cz-city-m053.glb",
+   "lod1": "cz-city-m053_lod1.glb",
+   "position": [
+    -32.97007036938439,
+    -3.981,
+    80.55596931625783
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.94,
+    1.64
+   ],
+   "tris": 16118,
+   "kb": 1279,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 71,
+   "merged": [
+    "cz-filler--1_0_y-5_15",
+    "cz-filler--1_0_y-5_19",
+    "cz-district4-l",
+    "cz-district2-d",
+    "cz-signs-y-5-s-1-11",
+    "cz-filler--1_0_y-5_20"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 38
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     18.177,
+     -1.801,
+     75.244
+    ],
+    "pos0": [
+     -47.39,
+     -2.18,
+     11.32
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m054",
+   "file": "cz-city-m054.glb",
+   "lod1": "cz-city-m054_lod1.glb",
+   "position": [
+    -9.726,
+    0.163,
+    151.17
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.21,
+    2.69
+   ],
+   "tris": 1626,
+   "kb": 243,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 17,
+   "merged": [
+    "cz-filler--1_1_y-5_25",
+    "cz-filler-0_1_y-5_63"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0.764,
+     2.273,
+     16.14
+    ],
+    "pos0": [
+     -10.49,
+     -2.11,
+     135.03
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m055",
+   "file": "cz-city-m055.glb",
+   "lod1": "cz-city-m055_lod1.glb",
+   "position": [
+    38.36970071028015,
+    0.858,
+    128.3005848650677
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.92,
+    2.43
+   ],
+   "tris": 1188,
+   "kb": 208,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 10,
+   "merged": [
+    "cz-filler-0_1_y-5_62"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     18.544,
+     2.968,
+     3.319
+    ],
+    "pos0": [
+     15.53,
+     -2.11,
+     121.79
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m056",
+   "file": "cz-city-m056.glb",
+   "lod1": "cz-city-m056_lod1.glb",
+   "position": [
+    38.62958454888805,
+    -2.43,
+    43.74631737500689
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.37,
+    2.57
+   ],
+   "tris": 8032,
+   "kb": 714,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 57,
+   "merged": [
+    "cz-filler-0_0_y-5_59",
+    "cz-filler-0_0_y-5_60",
+    "cz-filler-0_0_y-5_58",
+    "cz-district2-f",
+    "cz-district4-u"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 30
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -19.283,
+     -0.28,
+     -66.569
+    ],
+    "pos0": [
+     54.45,
+     -2.15,
+     110.29
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m058",
+   "file": "cz-city-m058.glb",
+   "lod1": "cz-city-m058_lod1.glb",
+   "position": [
+    -38.216928281353994,
+    -0.973,
+    31.573614229613323
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.92,
+    2.59
+   ],
+   "tris": 3358,
+   "kb": 363,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 34,
+   "merged": [
+    "cz-filler--1_0_y-5_21",
+    "cz-filler--1_-1_y-5_11"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 17
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -10.706,
+     1.137,
+     -1.036
+    ],
+    "pos0": [
+     -24.95,
+     -2.11,
+     32.76
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m059",
+   "file": "cz-city-m059.glb",
+   "lod1": "cz-city-m059_lod1.glb",
+   "position": [
+    -24.160351276144375,
+    1.019,
+    -12.105459816826063
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.07,
+    2.72
+   ],
+   "tris": 1064,
+   "kb": 183,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "cz-filler--1_-1_y-5_14",
+    "cz-filler--1_-1_y-5_13"
+   ],
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -7.276,
+     3.129,
+     13.533
+    ],
+    "pos0": [
+     -10.94,
+     -2.11,
+     -21.91
+    ]
+   }
+  },
+  {
+   "name": "cz-city-m060",
+   "file": "cz-city-m060.glb",
+   "lod1": "cz-city-m060_lod1.glb",
+   "position": [
+    1.432,
+    0.963,
+    -32.433
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.97,
+    2.55
+   ],
+   "tris": 2120,
+   "kb": 253,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 12,
+   "merged": [
+    "cz-filler--1_-1_y-5_12",
+    "cz-signs-y-5-s-1-12",
+    "cz-filler-0_-1_y-5_56"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     1.432,
+     0.963,
+     -32.433
+    ]
+   }
+  }
+ ],
+ "pieceManifest": {
+  "district1": [
+   "hopper#8",
+   "goldfountain#11",
+   "goldlattice#0",
+   "goldlattice#9",
+   "vault#1",
+   "hopper#17",
+   "smelter#7",
+   "goldfountain#2",
+   "pagodagold#3",
+   "billboard#9000",
+   "btctower#5",
+   "goldlattice#18",
+   "vault#10",
+   "mint#6",
+   "arcadegold#4",
+   "pagodagold#21",
+   "smelter#16",
+   "btctower#14",
+   "pagodagold#12",
+   "vault#19",
+   "arcadegold#22",
+   "arcadegold#13",
+   "btctower#23",
+   "goldfountain#20",
+   "mint#15"
+  ],
+  "skybridges": [
+   1,
+   0,
+   0,
+   1,
+   0,
+   4,
+   0,
+   0,
+   1,
+   1,
+   4,
+   2,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   2,
+   2,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   5,
+   5,
+   0,
+   0
+  ],
+  "district2": [
+   "vault#1001",
+   "hopper#1008",
+   "vault#1019",
+   "btctower#1005",
+   "arcadegold#1013",
+   "goldlattice#1009",
+   "smelter#1016",
+   "billboard#9001",
+   "pagodagold#1012",
+   "arcadegold#1004",
+   "pagodagold#1021",
+   "goldfountain#1020",
+   "arcadegold#1022",
+   "smelter#1007",
+   "btctower#1014",
+   "btctower#1023",
+   "goldfountain#1011",
+   "pagodagold#1003",
+   "goldlattice#1000",
+   "goldlattice#1018",
+   "goldfountain#1002",
+   "mint#1006",
+   "hopper#1017",
+   "vault#1010",
+   "mint#1015"
+  ],
+  "district3": [
+   "arcadegold#2022",
+   "btctower#2014",
+   "vault#2010",
+   "pagodagold#2021",
+   "smelter#2007",
+   "arcadegold#2013",
+   "vault#2001",
+   "goldfountain#2020",
+   "mint#2006",
+   "mint#2015",
+   "smelter#2016",
+   "billboard#9002",
+   "vault#2019",
+   "arcadegold#2004",
+   "goldlattice#2000",
+   "pagodagold#2012",
+   "hopper#2017",
+   "goldlattice#2018",
+   "pagodagold#2003",
+   "goldfountain#2011",
+   "goldlattice#2009",
+   "btctower#2005",
+   "goldfountain#2002",
+   "hopper#2008",
+   "btctower#2023"
+  ],
+  "district4": [
+   "vault#80001",
+   "pagodagold#80003",
+   "arcadegold#80004",
+   "mint#80006",
+   "smelter#80007",
+   "hopper#80008",
+   "goldfountain#80011",
+   "pagodagold#80012",
+   "arcadegold#80013",
+   "btctower#80014",
+   "billboard#9011",
+   "mint#80015",
+   "smelter#80016",
+   "hopper#80017",
+   "goldlattice#80018",
+   "vault#80019",
+   "goldfountain#80020",
+   "pagodagold#80021",
+   "billboard#9009",
+   "billboard#9006",
+   "billboard#9013",
+   "hopper#3017",
+   "vault#3019",
+   "mint#3015",
+   "billboard#9005",
+   "goldfountain#3002",
+   "goldlattice#3009",
+   "goldfountain#3020",
+   "pagodagold#3021",
+   "smelter#3016",
+   "arcadegold#3004",
+   "arcadegold#3022",
+   "arcadegold#3013",
+   "hopper#80026",
+   "smelter#80025",
+   "mint#80024",
+   "btctower#80023",
+   "arcadegold#80022",
+   "vault#80028",
+   "goldlattice#80000",
+   "goldfountain#80002",
+   "goldlattice#80009",
+   "vault#80010",
+   "btctower#80005",
+   "billboard#9010",
+   "billboard#9004",
+   "vault#3001",
+   "hopper#3008",
+   "goldlattice#3000",
+   "billboard#9003",
+   "smelter#3007",
+   "btctower#3023",
+   "btctower#3014",
+   "btctower#3005",
+   "goldlattice#3018",
+   "pagodagold#3003",
+   "vault#3010",
+   "billboard#9012",
+   "pagodagold#3012",
+   "goldfountain#3011",
+   "mint#3006",
+   "billboard#9008",
+   "goldlattice#80027",
+   "billboard#9007"
+  ],
+  "signs": 25
+ },
+ "loadBudget": {
+  "chunks": 61,
+  "glbFiles": 122,
+  "totalKB": 37754,
+  "totalMB": 36.87,
+  "maxKB": 1673,
+  "totalTris": 417586,
+  "streamOrder": [
+   "district",
+   "signs",
+   "filler"
+  ],
+  "source": "merge.py (lite)"
+ },
+ "before": {
+  "chunks": 320,
+  "totalKB": 59646,
+  "totalMB": 58.25,
+  "maxKB": 858,
+  "totalTris": 417586,
+  "byKind": {
+   "district": 43,
+   "signs": 23,
+   "filler": 254
+  },
+  "streamOrder": [
+   "district",
+   "signs",
+   "filler"
+  ]
+ }
+}

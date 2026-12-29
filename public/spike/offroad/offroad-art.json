@@ -1,0 +1,131 @@
+{
+ "bandAlongMetresPerRepeat": 6.0,
+ "bandAcross": "u 0 = road side (hw + curb) \u2192 1 = wall side (hw + OFFROAD_BAND_M)",
+ "bandPx": [
+  512,
+  1024
+ ],
+ "groundA_metresPerRepeat": 14.0,
+ "themes": {
+  "highway": {
+   "band": "/spike/offroad/highway_band.png",
+   "bandAlongM": 6.0,
+   "groundB": "/spike/offroad/highway_ground_b.png",
+   "groundBMetresPerRepeat": 20.0,
+   "bandMean": [
+    0.522,
+    0.385,
+    0.257
+   ],
+   "groundBMean": [
+    0.706,
+    0.507,
+    0.318
+   ],
+   "shoulder": "/spike/offroad/highway_shoulder.png",
+   "shoulderMean": [
+    0.731,
+    0.613,
+    0.444
+   ],
+   "medium": "/spike/offroad/highway_medium.png",
+   "mediumMean": [
+    0.583,
+    0.451,
+    0.294
+   ],
+   "deep": "/spike/offroad/highway_deep.png",
+   "deepMean": [
+    0.328,
+    0.239,
+    0.16
+   ],
+   "groundC": "/spike/offroad/highway_ground_c.png",
+   "groundCMetresPerRepeat": 27.0,
+   "groundA": "/spike/offroad/highway.png",
+   "groundAMetresPerRepeat": 14.0
+  },
+  "olympus": {
+   "band": "/spike/offroad/olympus_band.png",
+   "bandAlongM": 6.0,
+   "groundB": "/spike/offroad/olympus_ground_b.png",
+   "groundBMetresPerRepeat": 18.0,
+   "bandMean": [
+    0.798,
+    0.696,
+    0.481
+   ],
+   "groundBMean": [
+    0.553,
+    0.492,
+    0.314
+   ],
+   "shoulder": "/spike/offroad/olympus_shoulder.png",
+   "shoulderMean": [
+    0.891,
+    0.816,
+    0.625
+   ],
+   "medium": "/spike/offroad/olympus_medium.png",
+   "mediumMean": [
+    0.739,
+    0.627,
+    0.414
+   ],
+   "deep": "/spike/offroad/olympus_deep.png",
+   "deepMean": [
+    0.475,
+    0.39,
+    0.254
+   ],
+   "groundC": "/spike/offroad/olympus_ground_c.png",
+   "groundCMetresPerRepeat": 23.0,
+   "groundA": "/spike/offroad/olympus.png",
+   "groundAMetresPerRepeat": 14.0
+  },
+  "belt": {
+   "band": "/spike/offroad/belt_band.png",
+   "bandAlongM": 6.0,
+   "bandEmissive": "/spike/offroad/belt_band_emissive.png",
+   "groundB": "/spike/offroad/belt_ground_b.png",
+   "groundBMetresPerRepeat": 16.0,
+   "bandMean": [
+    0.094,
+    0.121,
+    0.191
+   ],
+   "groundBMean": [
+    0.038,
+    0.052,
+    0.102
+   ],
+   "shoulder": "/spike/offroad/belt_shoulder.png",
+   "shoulderMean": [
+    0.144,
+    0.165,
+    0.275
+   ],
+   "shoulderEmissive": "/spike/offroad/belt_shoulder_emissive.png",
+   "medium": "/spike/offroad/belt_medium.png",
+   "mediumMean": [
+    0.092,
+    0.102,
+    0.193
+   ],
+   "mediumEmissive": "/spike/offroad/belt_medium_emissive.png",
+   "deep": "/spike/offroad/belt_deep.png",
+   "deepMean": [
+    0.053,
+    0.037,
+    0.087
+   ],
+   "deepEmissive": "/spike/offroad/belt_deep_emissive.png",
+   "groundC": "/spike/offroad/belt_ground_c.png",
+   "groundCMetresPerRepeat": 21.0,
+   "groundA": "/spike/offroad/belt.png",
+   "groundAMetresPerRepeat": 14.0
+  }
+ },
+ "zoneMetresPerRepeat": 4.0,
+ "zones": "shoulder 0\u20131.5 m, medium 1.5\u20133 m, deep 3 m \u2192 wall (~5 m) from the road edge (defaults; helper takes edges)"
+}

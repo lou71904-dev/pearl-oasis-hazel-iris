@@ -1,0 +1,598 @@
+{
+ "board": "belt",
+ "chunks": [
+  {
+   "name": "belt-district1-a",
+   "file": "belt-district1-a.glb",
+   "lod1": "belt-district1-a_lod1.glb",
+   "position": [
+    -163.39,
+    -2.73,
+    -127.06
+   ],
+   "tris": 21382,
+   "kb": 1622,
+   "kind": "district",
+   "district": 1,
+   "pieces": 13
+  },
+  {
+   "name": "belt-district1-b",
+   "file": "belt-district1-b.glb",
+   "lod1": "belt-district1-b_lod1.glb",
+   "position": [
+    -156.97,
+    -2.06,
+    -135.97
+   ],
+   "tris": 16626,
+   "kb": 1303,
+   "kind": "district",
+   "district": 1,
+   "pieces": 12
+  },
+  {
+   "name": "belt-district2-a",
+   "file": "belt-district2-a.glb",
+   "lod1": "belt-district2-a_lod1.glb",
+   "position": [
+    141.15,
+    4.57,
+    -151.36
+   ],
+   "tris": 20186,
+   "kb": 1520,
+   "kind": "district",
+   "district": 2,
+   "pieces": 13
+  },
+  {
+   "name": "belt-district2-b",
+   "file": "belt-district2-b.glb",
+   "lod1": "belt-district2-b_lod1.glb",
+   "position": [
+    168.81,
+    5.96,
+    -132.51
+   ],
+   "tris": 17448,
+   "kb": 1337,
+   "kind": "district",
+   "district": 2,
+   "pieces": 12
+  },
+  {
+   "name": "belt-district3-a",
+   "file": "belt-district3-a.glb",
+   "lod1": "belt-district3-a_lod1.glb",
+   "position": [
+    143.84,
+    -2.16,
+    5.92
+   ],
+   "tris": 14896,
+   "kb": 1162,
+   "kind": "district",
+   "district": 3,
+   "pieces": 10
+  },
+  {
+   "name": "belt-district3-b",
+   "file": "belt-district3-b.glb",
+   "lod1": "belt-district3-b_lod1.glb",
+   "position": [
+    173.27,
+    -1.79,
+    7.07
+   ],
+   "tris": 11660,
+   "kb": 955,
+   "kind": "district",
+   "district": 3,
+   "pieces": 9
+  },
+  {
+   "name": "belt-district4-a",
+   "file": "belt-district4-a.glb",
+   "lod1": "belt-district4-a_lod1.glb",
+   "position": [
+    -113.88,
+    -1.37,
+    -21.7
+   ],
+   "tris": 5000,
+   "kb": 474,
+   "kind": "district",
+   "district": 4,
+   "pieces": 3
+  },
+  {
+   "name": "belt-district4-b",
+   "file": "belt-district4-b.glb",
+   "lod1": "belt-district4-b_lod1.glb",
+   "position": [
+    -106.51,
+    -2.06,
+    -18.79
+   ],
+   "tris": 2896,
+   "kb": 323,
+   "kind": "district",
+   "district": 4,
+   "pieces": 2
+  },
+  {
+   "name": "belt-signs",
+   "file": "belt-signs.glb",
+   "lod1": "belt-signs_lod1.glb",
+   "position": [
+    9.85,
+    -1.75,
+    -92.88
+   ],
+   "tris": 10680,
+   "kb": 768,
+   "kind": "signs",
+   "pieces": 10
+  },
+  {
+   "name": "belt-filler--3_-3",
+   "file": "belt-filler--3_-3.glb",
+   "lod1": "belt-filler--3_-3_lod1.glb",
+   "position": [
+    -227.02,
+    -2.14,
+    -237.2
+   ],
+   "tris": 162,
+   "kb": 89,
+   "kind": "filler",
+   "pieces": 4
+  },
+  {
+   "name": "belt-filler--3_-2",
+   "file": "belt-filler--3_-2.glb",
+   "lod1": "belt-filler--3_-2_lod1.glb",
+   "position": [
+    -244.64,
+    -2.94,
+    -161.71
+   ],
+   "tris": 1506,
+   "kb": 224,
+   "kind": "filler",
+   "pieces": 32
+  },
+  {
+   "name": "belt-filler--3_-1",
+   "file": "belt-filler--3_-1.glb",
+   "lod1": "belt-filler--3_-1_lod1.glb",
+   "position": [
+    -237.81,
+    -3.14,
+    -71.47
+   ],
+   "tris": 1116,
+   "kb": 197,
+   "kind": "filler",
+   "pieces": 22
+  },
+  {
+   "name": "belt-filler--2_-3",
+   "file": "belt-filler--2_-3.glb",
+   "lod1": "belt-filler--2_-3_lod1.glb",
+   "position": [
+    -160.0,
+    -2.71,
+    -252.76
+   ],
+   "tris": 1696,
+   "kb": 245,
+   "kind": "filler",
+   "pieces": 36
+  },
+  {
+   "name": "belt-filler--2_-2",
+   "file": "belt-filler--2_-2.glb",
+   "lod1": "belt-filler--2_-2_lod1.glb",
+   "position": [
+    -152.81,
+    -2.84,
+    -164.22
+   ],
+   "tris": 5822,
+   "kb": 523,
+   "kind": "filler",
+   "pieces": 58
+  },
+  {
+   "name": "belt-filler--2_-1",
+   "file": "belt-filler--2_-1.glb",
+   "lod1": "belt-filler--2_-1_lod1.glb",
+   "position": [
+    -150.77,
+    -2.9,
+    -67.53
+   ],
+   "tris": 4538,
+   "kb": 443,
+   "kind": "filler",
+   "pieces": 58
+  },
+  {
+   "name": "belt-filler--2_0",
+   "file": "belt-filler--2_0.glb",
+   "lod1": "belt-filler--2_0_lod1.glb",
+   "position": [
+    -142.7,
+    -1.91,
+    44.7
+   ],
+   "tris": 1884,
+   "kb": 258,
+   "kind": "filler",
+   "pieces": 41
+  },
+  {
+   "name": "belt-filler--2_1",
+   "file": "belt-filler--2_1.glb",
+   "lod1": "belt-filler--2_1_lod1.glb",
+   "position": [
+    -116.45,
+    -0.27,
+    110.38
+   ],
+   "tris": 62,
+   "kb": 43,
+   "kind": "filler",
+   "pieces": 2
+  },
+  {
+   "name": "belt-filler--1_-3",
+   "file": "belt-filler--1_-3.glb",
+   "lod1": "belt-filler--1_-3_lod1.glb",
+   "position": [
+    -54.74,
+    -2.53,
+    -260.98
+   ],
+   "tris": 2358,
+   "kb": 290,
+   "kind": "filler",
+   "pieces": 50
+  },
+  {
+   "name": "belt-filler--1_-2",
+   "file": "belt-filler--1_-2.glb",
+   "lod1": "belt-filler--1_-2_lod1.glb",
+   "position": [
+    -46.41,
+    -1.74,
+    -186.45
+   ],
+   "tris": 8406,
+   "kb": 684,
+   "kind": "filler",
+   "pieces": 70
+  },
+  {
+   "name": "belt-filler--1_-1",
+   "file": "belt-filler--1_-1.glb",
+   "lod1": "belt-filler--1_-1_lod1.glb",
+   "position": [
+    -57.46,
+    -2.01,
+    -59.79
+   ],
+   "tris": 8620,
+   "kb": 696,
+   "kind": "filler",
+   "pieces": 69
+  },
+  {
+   "name": "belt-filler--1_0",
+   "file": "belt-filler--1_0.glb",
+   "lod1": "belt-filler--1_0_lod1.glb",
+   "position": [
+    -77.1,
+    -1.13,
+    54.93
+   ],
+   "tris": 1814,
+   "kb": 261,
+   "kind": "filler",
+   "pieces": 29
+  },
+  {
+   "name": "belt-filler--1_1",
+   "file": "belt-filler--1_1.glb",
+   "lod1": "belt-filler--1_1_lod1.glb",
+   "position": [
+    -51.16,
+    -1.05,
+    123.48
+   ],
+   "tris": 884,
+   "kb": 175,
+   "kind": "filler",
+   "pieces": 20
+  },
+  {
+   "name": "belt-filler-0_-3",
+   "file": "belt-filler-0_-3.glb",
+   "lod1": "belt-filler-0_-3_lod1.glb",
+   "position": [
+    49.36,
+    2.28,
+    -256.44
+   ],
+   "tris": 2138,
+   "kb": 276,
+   "kind": "filler",
+   "pieces": 50
+  },
+  {
+   "name": "belt-filler-0_-2",
+   "file": "belt-filler-0_-2.glb",
+   "lod1": "belt-filler-0_-2_lod1.glb",
+   "position": [
+    44.41,
+    3.39,
+    -164.65
+   ],
+   "tris": 13678,
+   "kb": 1031,
+   "kind": "filler",
+   "pieces": 114
+  },
+  {
+   "name": "belt-filler-0_-1",
+   "file": "belt-filler-0_-1.glb",
+   "lod1": "belt-filler-0_-1_lod1.glb",
+   "position": [
+    75.96,
+    2.58,
+    -92.5
+   ],
+   "tris": 5532,
+   "kb": 495,
+   "kind": "filler",
+   "pieces": 46
+  },
+  {
+   "name": "belt-filler-0_0",
+   "file": "belt-filler-0_0.glb",
+   "lod1": "belt-filler-0_0_lod1.glb",
+   "position": [
+    59.03,
+    -3.17,
+    93.41
+   ],
+   "tris": 852,
+   "kb": 154,
+   "kind": "filler",
+   "pieces": 16
+  },
+  {
+   "name": "belt-filler-0_1",
+   "file": "belt-filler-0_1.glb",
+   "lod1": "belt-filler-0_1_lod1.glb",
+   "position": [
+    61.45,
+    -2.55,
+    123.68
+   ],
+   "tris": 1002,
+   "kb": 157,
+   "kind": "filler",
+   "pieces": 23
+  },
+  {
+   "name": "belt-filler-1_-3",
+   "file": "belt-filler-1_-3.glb",
+   "lod1": "belt-filler-1_-3_lod1.glb",
+   "position": [
+    152.94,
+    5.58,
+    -244.07
+   ],
+   "tris": 1246,
+   "kb": 197,
+   "kind": "filler",
+   "pieces": 30
+  },
+  {
+   "name": "belt-filler-1_-2",
+   "file": "belt-filler-1_-2.glb",
+   "lod1": "belt-filler-1_-2_lod1.glb",
+   "position": [
+    151.34,
+    8.7,
+    -159.38
+   ],
+   "tris": 5318,
+   "kb": 484,
+   "kind": "filler",
+   "pieces": 57
+  },
+  {
+   "name": "belt-filler-1_-1",
+   "file": "belt-filler-1_-1.glb",
+   "lod1": "belt-filler-1_-1_lod1.glb",
+   "position": [
+    166.38,
+    -0.2,
+    -53.28
+   ],
+   "tris": 5688,
+   "kb": 505,
+   "kind": "filler",
+   "pieces": 47
+  },
+  {
+   "name": "belt-filler-1_0",
+   "file": "belt-filler-1_0.glb",
+   "lod1": "belt-filler-1_0_lod1.glb",
+   "position": [
+    159.37,
+    -3.02,
+    43.76
+   ],
+   "tris": 4598,
+   "kb": 454,
+   "kind": "filler",
+   "pieces": 62
+  },
+  {
+   "name": "belt-filler-1_1",
+   "file": "belt-filler-1_1.glb",
+   "lod1": "belt-filler-1_1_lod1.glb",
+   "position": [
+    152.98,
+    -3.46,
+    124.42
+   ],
+   "tris": 664,
+   "kb": 140,
+   "kind": "filler",
+   "pieces": 14
+  },
+  {
+   "name": "belt-filler-2_-2",
+   "file": "belt-filler-2_-2.glb",
+   "lod1": "belt-filler-2_-2_lod1.glb",
+   "position": [
+    242.1,
+    8.64,
+    -156.68
+   ],
+   "tris": 1324,
+   "kb": 205,
+   "kind": "filler",
+   "pieces": 28
+  },
+  {
+   "name": "belt-filler-2_-1",
+   "file": "belt-filler-2_-1.glb",
+   "lod1": "belt-filler-2_-1_lod1.glb",
+   "position": [
+    246.35,
+    -0.36,
+    -48.63
+   ],
+   "tris": 1404,
+   "kb": 219,
+   "kind": "filler",
+   "pieces": 32
+  },
+  {
+   "name": "belt-filler-2_0",
+   "file": "belt-filler-2_0.glb",
+   "lod1": "belt-filler-2_0_lod1.glb",
+   "position": [
+    242.93,
+    -1.57,
+    37.89
+   ],
+   "tris": 1072,
+   "kb": 173,
+   "kind": "filler",
+   "pieces": 22
+  }
+ ],
+ "pieceManifest": {
+  "district1": [
+   "rockhab#0",
+   "drill#2",
+   "miningrig#4",
+   "hazardstack#6",
+   "loader#8",
+   "refinery#10",
+   "asteroiddock#12",
+   "cargopod#14",
+   "ventstack#16",
+   "rockhab#18",
+   "drill#20",
+   "miningrig#22",
+   "billboard#9000",
+   "refinery#1",
+   "asteroiddock#3",
+   "cargopod#5",
+   "ventstack#7",
+   "rockhab#9",
+   "drill#11",
+   "miningrig#13",
+   "hazardstack#15",
+   "loader#17",
+   "refinery#19",
+   "asteroiddock#21",
+   "cargopod#23"
+  ],
+  "skybridges": [
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   1,
+   0
+  ],
+  "district2": [
+   "rockhab#1000",
+   "drill#1002",
+   "miningrig#1004",
+   "hazardstack#1006",
+   "loader#1008",
+   "refinery#1010",
+   "asteroiddock#1012",
+   "cargopod#1014",
+   "ventstack#1016",
+   "rockhab#1018",
+   "drill#1020",
+   "miningrig#1022",
+   "billboard#9001",
+   "refinery#1001",
+   "asteroiddock#1003",
+   "cargopod#1005",
+   "ventstack#1007",
+   "rockhab#1009",
+   "drill#1011",
+   "miningrig#1013",
+   "hazardstack#1015",
+   "loader#1017",
+   "refinery#1019",
+   "asteroiddock#1021",
+   "cargopod#1023"
+  ],
+  "district3": [
+   "rockhab#2000",
+   "drill#2002",
+   "miningrig#2004",
+   "hazardstack#2006",
+   "loader#2008",
+   "refinery#2010",
+   "asteroiddock#2012",
+   "cargopod#2014",
+   "ventstack#2016",
+   "billboard#9002",
+   "refinery#2001",
+   "asteroiddock#2003",
+   "cargopod#2005",
+   "ventstack#2007",
+   "rockhab#2009",
+   "drill#2011",
+   "miningrig#2013",
+   "hazardstack#2015",
+   "loader#2017"
+  ],
+  "district4": [
+   "rockhab#3000",
+   "drill#3002",
+   "billboard#9003",
+   "refinery#3001",
+   "asteroiddock#3003"
+  ],
+  "signs": 10
+ }
+}

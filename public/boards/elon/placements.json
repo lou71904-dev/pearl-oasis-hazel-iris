@@ -1,0 +1,186 @@
+{
+ "board": "elon",
+ "track": "station",
+ "units": "m",
+ "up": "+Y",
+ "coords": "same as track.json points [x,y,z]; y = track centreline height at that t",
+ "propForward": "+Z (rotate yaw so +Z faces the road)",
+ "props": [
+  {
+   "file": "props/01-starship-orbital-dock.glb",
+   "t": 0.9153,
+   "side": "right",
+   "position": [
+    -120.06,
+    8.803424040236663,
+    48.02
+   ],
+   "rotationYDeg": -172.3,
+   "scale": 1,
+   "footprintRadiusM": 4.25,
+   "zone": "approach (outside start clear zone)"
+  },
+  {
+   "file": "props/02-falcon-booster-legs.glb",
+   "t": 0.1267,
+   "side": "right",
+   "position": [
+    126.94,
+    0.912,
+    37.55
+   ],
+   "rotationYDeg": 174.4,
+   "scale": 1,
+   "footprintRadiusM": 3.24,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/03-starlink-train.glb",
+   "t": 0.22,
+   "side": "left",
+   "position": [
+    164.51,
+    -0.353,
+    49.48
+   ],
+   "rotationYDeg": -86,
+   "scale": 1,
+   "footprintRadiusM": 3.7,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/04-dragon-capsule.glb",
+   "t": 0.3133,
+   "side": "right",
+   "position": [
+    115.7,
+    1.204,
+    82.79
+   ],
+   "rotationYDeg": 32.7,
+   "scale": 1,
+   "footprintRadiusM": 1.98,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/05-mechazilla-tower.glb",
+   "t": 0.4067,
+   "side": "right",
+   "position": [
+    39.69,
+    2.685,
+    162.04
+   ],
+   "rotationYDeg": 68.4,
+   "scale": 1,
+   "footprintRadiusM": 7.36,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/06-raptor-cluster.glb",
+   "t": 0.5,
+   "side": "left",
+   "position": [
+    20.74,
+    3.174,
+    169.14
+   ],
+   "rotationYDeg": -180,
+   "scale": 1,
+   "footprintRadiusM": 4.11,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/07-wedge-hover-rover.glb",
+   "t": 0.5933,
+   "side": "right",
+   "position": [
+    -29.91,
+    3.796,
+    168.83
+   ],
+   "rotationYDeg": -1.9,
+   "scale": 1,
+   "footprintRadiusM": 2.56,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/08-solar-panel-wings.glb",
+   "t": 0.6867,
+   "side": "right",
+   "position": [
+    -48.32,
+    4.191,
+    150.96
+   ],
+   "rotationYDeg": -87.5,
+   "scale": 1,
+   "footprintRadiusM": 4.46,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/09-docking-port-arch.glb",
+   "t": 0.78,
+   "side": "left",
+   "position": [
+    -105.89,
+    5.755,
+    94.81
+   ],
+   "rotationYDeg": 119.1,
+   "scale": 1,
+   "footprintRadiusM": 5.05,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/10-orbital-roadster.glb",
+   "t": 0.8733,
+   "side": "right",
+   "position": [
+    -111.11,
+    8.506214679246526,
+    65
+   ],
+   "rotationYDeg": -130.1,
+   "scale": 1,
+   "footprintRadiusM": 3.04,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/12-elon-x-monument.glb",
+   "t": 0.0912,
+   "side": "right",
+   "position": [
+    28.22,
+    14.582,
+    2.28
+   ],
+   "rotationYDeg": 180,
+   "scale": 1,
+   "footprintRadiusM": 3.34,
+   "zone": "monument (outside start clear zone)"
+  },
+  {
+   "file": "props/11-fuel-depot-sphere.glb",
+   "t": null,
+   "side": "skyline",
+   "position": [
+    149.96,
+    0.054,
+    70.38
+   ],
+   "rotationYDeg": -90,
+   "scale": 3,
+   "footprintRadiusM": 11.29,
+   "zone": "skyline backdrop"
+  }
+ ],
+ "rules": {
+  "roadClearance": "footprint edge >= road half-width + 5 m off-road band + 4 m margin from every road sample (main loop, branches, overpasses)",
+  "startFinishClearZoneM": 40,
+  "jumpWindows": "no props beside jump/gap/kicker take-off or landing",
+  "archClearanceMinM": 8,
+  "ground": "y = road/band height at the nearest road point (props sit on the ground beside the road)",
+  "validated": "tools/validate_placements.py -> 0 violations"
+ }
+}

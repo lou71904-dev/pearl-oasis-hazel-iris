@@ -1,0 +1,172 @@
+{
+ "board": "coinbase",
+ "track": "europa",
+ "units": "m",
+ "up": "+Y",
+ "coords": "same as track.json points [x,y,z]; y = track centreline height at that t",
+ "propForward": "+Z (rotate yaw so +Z faces the road)",
+ "props": [
+  {
+   "file": "props/01-coin-monument-in-ice.glb",
+   "t": 0.9268,
+   "side": "right",
+   "position": [
+    -35.9,
+    13.43,
+    -123.44
+   ],
+   "rotationYDeg": -173.1,
+   "scale": 1,
+   "footprintRadiusM": 3.71,
+   "zone": "approach (outside start clear zone)"
+  },
+  {
+   "file": "props/02-ice-encased-coins.glb",
+   "t": 0.1885,
+   "side": "right",
+   "position": [
+    267.3,
+    -3.0702143093305523,
+    50.83
+   ],
+   "rotationYDeg": 158,
+   "scale": 1,
+   "footprintRadiusM": 3.32,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/03-circular-vault-portal.glb",
+   "t": 0.2375,
+   "side": "left",
+   "position": [
+    260.18,
+    -3.0819644191190445,
+    60.33
+   ],
+   "rotationYDeg": -67.1,
+   "scale": 1,
+   "footprintRadiusM": 3.88,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/04-cryo-server-racks.glb",
+   "t": 0.3425,
+   "side": "right",
+   "position": [
+    272.93,
+    -2.05,
+    76.92
+   ],
+   "rotationYDeg": 39.7,
+   "scale": 1,
+   "footprintRadiusM": 2.53,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/05-blue-ice-spires.glb",
+   "t": 0.4475,
+   "side": "right",
+   "position": [
+    277.7,
+    -2.05,
+    70.82
+   ],
+   "rotationYDeg": 56.8,
+   "scale": 1,
+   "footprintRadiusM": 2.58,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/06-shield-ice-wall.glb",
+   "t": 0.4925,
+   "side": "left",
+   "position": [
+    292.93,
+    -2.048093786248068,
+    91.57
+   ],
+   "rotationYDeg": 170.6,
+   "scale": 1,
+   "footprintRadiusM": 5.4,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/07-hover-drone-sentry.glb",
+   "t": 0.6575,
+   "side": "right",
+   "position": [
+    -16.21,
+    13.657,
+    -120.26
+   ],
+   "rotationYDeg": -11.7,
+   "scale": 1,
+   "footprintRadiusM": 2.35,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/08-blue-light-rings.glb",
+   "t": 0.7625,
+   "side": "right",
+   "position": [
+    77.17,
+    13.45,
+    -104.07
+   ],
+   "rotationYDeg": -65,
+   "scale": 1,
+   "footprintRadiusM": 2.3,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/09-glacier-mining-rig.glb",
+   "t": 0.8675,
+   "side": "left",
+   "position": [
+    5.76,
+    12.383,
+    -204.63
+   ],
+   "rotationYDeg": 70.1,
+   "scale": 1,
+   "footprintRadiusM": 3.03,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/11-coinbase-logo-monument.glb",
+   "t": 0.0708,
+   "side": "right",
+   "position": [
+    63.22,
+    13.43,
+    -106.61
+   ],
+   "rotationYDeg": -180,
+   "scale": 1,
+   "footprintRadiusM": 3.34,
+   "zone": "monument (outside start clear zone)"
+  },
+  {
+   "file": "props/10-satellite-uplink-dish.glb",
+   "t": null,
+   "side": "skyline",
+   "position": [
+    309.25,
+    -1.8907106360442376,
+    92.81
+   ],
+   "rotationYDeg": -90,
+   "scale": 3,
+   "footprintRadiusM": 9.15,
+   "zone": "skyline backdrop"
+  }
+ ],
+ "rules": {
+  "roadClearance": "footprint edge >= road half-width + 5 m off-road band + 4 m margin from every road sample (main loop, branches, overpasses)",
+  "startFinishClearZoneM": 40,
+  "jumpWindows": "no props beside jump/gap/kicker take-off or landing",
+  "archClearanceMinM": 8,
+  "ground": "y = road/band height at the nearest road point (props sit on the ground beside the road)",
+  "validated": "tools/validate_placements.py -> 0 violations"
+ }
+}

@@ -1,0 +1,339 @@
+{
+ "board": "vitalik",
+ "track": "starbridge",
+ "chunks": 75,
+ "maxKB": 1262,
+ "totalMB": 39.36,
+ "totalTris": 426604,
+ "over2MB": 0,
+ "violations": 0,
+ "terrainContact": {
+  "max": 3.364,
+  "p95": 0.32,
+  "p50": 0.051,
+  "layoutMax": 0.941,
+  "layoutP95": 0.0
+ },
+ "slopeGap": {
+  "max": 1.205,
+  "p95": 0.819,
+  "note": "raw terrain variation inside 4 m cells (informational)"
+ },
+ "unfilledSlopeGap": {
+  "max": 0.489,
+  "p95": 0.165
+ },
+ "surfaceContact": {
+  "n": 7528,
+  "absP95": 0.382,
+  "absMax": 2.925,
+  "hoverP95": 0.0,
+  "hoverMax": 2.925,
+  "embedP95": 0.108,
+  "structAbsP95": 0.099,
+  "structAbsMax": 2.925,
+  "rockCells": 285,
+  "note": "struct = all non-rock/crystal cells (abs error); rocks/crystals are half-sunk by design, judged on hover only"
+ },
+ "roadIntersections": 0,
+ "bendClimbRoadHits": 0,
+ "floating": {
+  "count": 23,
+  "worst": 0.941
+ },
+ "buried": {
+  "count": 0,
+  "worst": 0
+ },
+ "pieceOverlaps": 0,
+ "landmarks": {
+  "count": 11,
+  "facingOk": 11,
+  "nearJump": 0,
+  "detail": [
+   {
+    "x": -126.35,
+    "z": 44.59,
+    "yaw": 28.9,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.959
+   },
+   {
+    "x": 1082.8,
+    "z": 95.52,
+    "yaw": -125.7,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.44
+   },
+   {
+    "x": 394.3,
+    "z": -6.67,
+    "yaw": -72.5,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.157
+   },
+   {
+    "x": 709.74,
+    "z": 264.89,
+    "yaw": 112.4,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.597
+   },
+   {
+    "x": 897.05,
+    "z": 278.71,
+    "yaw": 131.2,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.524
+   },
+   {
+    "x": 905.49,
+    "z": 33.23,
+    "yaw": -107.5,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.365
+   },
+   {
+    "x": 70.47,
+    "z": 284.96,
+    "yaw": 130.3,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.864
+   },
+   {
+    "x": 97.79,
+    "z": 69.44,
+    "yaw": -120.9,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.042
+   },
+   {
+    "x": 122.13,
+    "z": 270.34,
+    "yaw": 128.1,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.844
+   },
+   {
+    "x": 829.67,
+    "z": 161.27,
+    "yaw": 50.5,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.557
+   },
+   {
+    "x": 873.2,
+    "z": -54.01,
+    "yaw": -57.7,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.354
+   }
+  ]
+ },
+ "skyline": {
+  "nearN": 65,
+  "farN": 81,
+  "nearMedian": 4.02,
+  "farMedian": 5.79,
+  "layered": true
+ },
+ "missingModels": [],
+ "props": [
+  {
+   "file": "props/01-eth-octahedron-crystal.glb",
+   "footR": 4.15,
+   "declared": 4.15,
+   "scaleOk": true,
+   "yErr": 0.596,
+   "ymin": 0.0,
+   "pos": [
+    -61.1,
+    -1.05,
+    26.53
+   ]
+  },
+  {
+   "file": "props/02-node-network-spheres.glb",
+   "footR": 3.12,
+   "declared": 3.12,
+   "scaleOk": true,
+   "yErr": 0.296,
+   "ymin": 0.0,
+   "pos": [
+    98.91,
+    0.648,
+    33.1
+   ]
+  },
+  {
+   "file": "props/03-prism-refraction-arch.glb",
+   "footR": 5.75,
+   "declared": 5.75,
+   "scaleOk": true,
+   "yErr": 0.003,
+   "ymin": 0.0,
+   "pos": [
+    160.42,
+    0.48,
+    76.5
+   ]
+  },
+  {
+   "file": "props/04-unicorn-horn-statue.glb",
+   "footR": 1.58,
+   "declared": 1.58,
+   "scaleOk": true,
+   "yErr": 0.0,
+   "ymin": 0.0,
+   "pos": [
+    81.53,
+    -1.49,
+    157.48
+   ]
+  },
+  {
+   "file": "props/05-merge-ring-gate.glb",
+   "footR": 4.03,
+   "declared": 4.03,
+   "scaleOk": true,
+   "yErr": 0.373,
+   "ymin": 0.0,
+   "pos": [
+    61.05,
+    -1.645,
+    191.77
+   ]
+  },
+  {
+   "file": "props/06-violet-data-stream-ribbons.glb",
+   "footR": 4.57,
+   "declared": 4.57,
+   "scaleOk": true,
+   "yErr": 0.54,
+   "ymin": 0.0,
+   "pos": [
+    25.54,
+    -0.072,
+    248.24
+   ]
+  },
+  {
+   "file": "props/07-crystal-shard-cluster.glb",
+   "footR": 3.2,
+   "declared": 3.2,
+   "scaleOk": true,
+   "yErr": 0.005,
+   "ymin": 0.0,
+   "pos": [
+    -91.42,
+    -1.947,
+    193.04
+   ]
+  },
+  {
+   "file": "props/08-validator-tower.glb",
+   "footR": 1.94,
+   "declared": 1.94,
+   "scaleOk": true,
+   "yErr": 0.066,
+   "ymin": 0.0,
+   "pos": [
+    -114.35,
+    0.242,
+    146.3
+   ]
+  },
+  {
+   "file": "props/09-gas-flame-lantern.glb",
+   "footR": 1.42,
+   "declared": 1.42,
+   "scaleOk": true,
+   "yErr": 0.003,
+   "ymin": 0.0,
+   "pos": [
+    -144.13,
+    0.138,
+    86.26
+   ]
+  },
+  {
+   "file": "props/10-purple-hover-drones.glb",
+   "footR": 2.9,
+   "declared": 2.9,
+   "scaleOk": true,
+   "yErr": 0.184,
+   "ymin": 0.0,
+   "pos": [
+    -79.06,
+    -1.665,
+    39.57
+   ]
+  },
+  {
+   "file": "props/12-eth-logo-monument.glb",
+   "footR": 3.34,
+   "declared": 3.34,
+   "scaleOk": true,
+   "yErr": 0.305,
+   "ymin": 0.0,
+   "pos": [
+    73.01,
+    0.254,
+    31.46
+   ]
+  },
+  {
+   "file": "props/11-smart-contract-cubes.glb",
+   "footR": 7.21,
+   "declared": 7.21,
+   "scaleOk": true,
+   "yErr": 0.0,
+   "ymin": 0.0,
+   "pos": [
+    215.76,
+    1.8,
+    81.32
+   ]
+  }
+ ],
+ "trackBarrierDecor": true,
+ "pass": true,
+ "failReasons": [],
+ "strictPass": false,
+ "strictFail": [
+  "floating 23"
+ ],
+ "unverifiedAtRuntime": [
+  "Grok Preview seating",
+  "full-lap drive-through",
+  "LOD swap",
+  "barrier mesh ownership beyond r4 decor files"
+ ],
+ "loadBudget": {
+  "chunks": 75,
+  "glbFiles": 150,
+  "totalKB": 40287,
+  "totalMB": 39.34,
+  "maxKB": 1262,
+  "totalTris": 426400,
+  "streamOrder": [
+   "district",
+   "signs",
+   "filler"
+  ],
+  "source": "merge.py (lite)"
+ },
+ "glbCount": 150,
+ "startStrip": 15
+}

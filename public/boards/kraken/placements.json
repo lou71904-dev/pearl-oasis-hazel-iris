@@ -1,0 +1,200 @@
+{
+ "board": "kraken",
+ "track": "horizon",
+ "units": "m",
+ "up": "+Y",
+ "coords": "same as track.json points [x,y,z]; y = track centreline height at that t",
+ "propForward": "+Z (rotate yaw so +Z faces the road)",
+ "props": [
+  {
+   "file": "props/01-giant-tentacles.glb",
+   "t": 0.9264,
+   "side": "left",
+   "position": [
+    -81.09,
+    -7.114,
+    1.96
+   ],
+   "rotationYDeg": 62.4,
+   "scale": 1,
+   "footprintRadiusM": 2.65,
+   "zone": "approach (outside start clear zone)"
+  },
+  {
+   "file": "props/02-kraken-eye-orb.glb",
+   "t": 0.1267,
+   "side": "right",
+   "position": [
+    83.43,
+    -10.43210737930647,
+    45.98
+   ],
+   "rotationYDeg": 128.1,
+   "scale": 1,
+   "footprintRadiusM": 1.35,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/03-sunken-ship-hull.glb",
+   "t": 0.22,
+   "side": "left",
+   "position": [
+    161.52,
+    0.5517411530703591,
+    112.78
+   ],
+   "rotationYDeg": -88.6,
+   "scale": 1,
+   "footprintRadiusM": 4.55,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/04-jellyfish-lantern.glb",
+   "t": 0.3133,
+   "side": "right",
+   "position": [
+    77.77,
+    -0.104,
+    163.68
+   ],
+   "rotationYDeg": 38.6,
+   "scale": 1,
+   "footprintRadiusM": 1.1,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/05-coral-spires.glb",
+   "t": 0.4067,
+   "side": "right",
+   "position": [
+    13.85,
+    -2.316,
+    184.6
+   ],
+   "rotationYDeg": 4.4,
+   "scale": 1,
+   "footprintRadiusM": 3.18,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/06-suction-cup-arch.glb",
+   "t": 0.5,
+   "side": "left",
+   "position": [
+    -108.51,
+    -3.461,
+    142.89
+   ],
+   "rotationYDeg": 128.9,
+   "scale": 1,
+   "footprintRadiusM": 6.24,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/07-anchor-chain-debris.glb",
+   "t": 0.5933,
+   "side": "left",
+   "position": [
+    -116.79,
+    -2.904895468368887,
+    101.84
+   ],
+   "rotationYDeg": 86.3,
+   "scale": 1,
+   "footprintRadiusM": 4.32,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/09-treasure-chest.glb",
+   "t": 0.7147,
+   "side": "left",
+   "position": [
+    -7.413981178864908,
+    -12.779345733610318,
+    29.69495108919296
+   ],
+   "rotationYDeg": -37.1,
+   "scale": 1,
+   "footprintRadiusM": 1.53,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/10-sea-mine.glb",
+   "t": 0.78,
+   "side": "left",
+   "position": [
+    -2.81,
+    -1.648,
+    123.26
+   ],
+   "rotationYDeg": -142.8,
+   "scale": 1,
+   "footprintRadiusM": 1.48,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/11-bubble-stream.glb",
+   "t": 0.9133,
+   "side": "left",
+   "position": [
+    -85.63,
+    -6.268,
+    22.33
+   ],
+   "rotationYDeg": 83.6,
+   "scale": 1,
+   "footprintRadiusM": 1.2,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/13-kraken-logo-monument.glb",
+   "t": 0.0792,
+   "side": "right",
+   "position": [
+    80.95267234301524,
+    -10.200035364232008,
+    39.335168514867284
+   ],
+   "rotationYDeg": 156.8,
+   "scale": 1,
+   "footprintRadiusM": 3.34,
+   "zone": "monument (outside start clear zone)"
+  },
+  {
+   "file": "props/08-ink-cloud-nebula.glb",
+   "t": null,
+   "side": "skyline",
+   "position": [
+    191.98,
+    -0.38834563657061205,
+    96.12
+   ],
+   "rotationYDeg": -90,
+   "scale": 3,
+   "footprintRadiusM": 22.76,
+   "zone": "skyline backdrop"
+  },
+  {
+   "file": "props/12-tentacle-horizon-ring.glb",
+   "t": null,
+   "side": "skyline",
+   "position": [
+    -165.62,
+    0.47,
+    230.29
+   ],
+   "rotationYDeg": 132.5,
+   "scale": 3,
+   "footprintRadiusM": 13.05,
+   "zone": "skyline backdrop"
+  }
+ ],
+ "rules": {
+  "roadClearance": "footprint edge >= road half-width + 5 m off-road band + 4 m margin from every road sample (main loop, branches, overpasses)",
+  "startFinishClearZoneM": 40,
+  "jumpWindows": "no props beside jump/gap/kicker take-off or landing",
+  "archClearanceMinM": 8,
+  "ground": "y = road/band height at the nearest road point (props sit on the ground beside the road)",
+  "validated": "tools/validate_placements.py -> 0 violations"
+ }
+}

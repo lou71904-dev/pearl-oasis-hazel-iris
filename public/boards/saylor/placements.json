@@ -1,0 +1,192 @@
+{
+ "board": "saylor",
+ "track": "io",
+ "units": "m",
+ "up": "+Y",
+ "coords": "same as track.json points [x,y,z]; y = track centreline height at that t",
+ "propForward": "+Z (rotate yaw so +Z faces the road)",
+ "props": [
+  {
+   "file": "props/01-coin-in-lava.glb",
+   "t": 0.9227,
+   "side": "left",
+   "position": [
+    46.35,
+    5.943521980378003,
+    -4.06
+   ],
+   "rotationYDeg": -51.7,
+   "scale": 1,
+   "footprintRadiusM": 4.05,
+   "zone": "approach (outside start clear zone)"
+  },
+  {
+   "file": "props/02-laser-eye-beacon-tower.glb",
+   "t": 0.1325,
+   "side": "left",
+   "position": [
+    87.43,
+    2.063433012804357,
+    -31.97
+   ],
+   "rotationYDeg": 47.7,
+   "scale": 1,
+   "footprintRadiusM": 5.01,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/03-orange-vault-bunker.glb",
+   "t": 0.2375,
+   "side": "right",
+   "position": [
+    146.8,
+    3.05,
+    -76.18
+   ],
+   "rotationYDeg": -48.6,
+   "scale": 1,
+   "footprintRadiusM": 5.33,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/04-mining-rig-farm.glb",
+   "t": 0.3865,
+   "side": "left",
+   "position": [
+    73.3,
+    3.2380583302602863,
+    -31.67
+   ],
+   "rotationYDeg": 150,
+   "scale": 1,
+   "footprintRadiusM": 4.52,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/05-lava-forged-coin-stacks.glb",
+   "t": 0.4475,
+   "side": "left",
+   "position": [
+    60.66,
+    4.669658316145783,
+    -21.33
+   ],
+   "rotationYDeg": 150,
+   "scale": 1,
+   "footprintRadiusM": 3.4,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/06-orange-block-chain-links.glb",
+   "t": 0.5525,
+   "side": "right",
+   "position": [
+    116.84,
+    1.466,
+    -61.02
+   ],
+   "rotationYDeg": -30,
+   "scale": 1,
+   "footprintRadiusM": 3.31,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/08-fortress-wall.glb",
+   "t": 0.6575,
+   "side": "left",
+   "position": [
+    69.87,
+    4.464316016896006,
+    -13.22
+   ],
+   "rotationYDeg": -78.7,
+   "scale": 1,
+   "footprintRadiusM": 6.7,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/09-hash-glyph-obsidian-pillars.glb",
+   "t": 0.7105,
+   "side": "right",
+   "position": [
+    52.24,
+    6.109923053283209,
+    -12.45
+   ],
+   "rotationYDeg": 135,
+   "scale": 1,
+   "footprintRadiusM": 2.64,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/10-diamond-hands-statue.glb",
+   "t": 0.8675,
+   "side": "left",
+   "position": [
+    39.89,
+    6.388754599687876,
+    9.02
+   ],
+   "rotationYDeg": -74.3,
+   "scale": 1,
+   "footprintRadiusM": 1.78,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/12-saylor-bitcoin-monument.glb",
+   "t": 0.0832,
+   "side": "left",
+   "position": [
+    77.17,
+    3.5131821256263995,
+    -23.44
+   ],
+   "rotationYDeg": 0.9,
+   "scale": 1,
+   "footprintRadiusM": 3.34,
+   "zone": "monument (outside start clear zone)"
+  },
+  {
+   "file": "props/07-laser-beam-crossing.glb",
+   "t": 0.8192,
+   "side": "spans road",
+   "type": "road-spanning arch",
+   "position": [
+    97.62482310912429,
+    -9.690930577918897,
+    -14.93124632224
+   ],
+   "rotationYDeg": -56,
+   "scale": 1,
+   "spanM": 40,
+   "postCentresLatM": [
+    -20,
+    20
+   ],
+   "roadClearanceM": 11.22,
+   "zone": "road-spanning arch (posts outside road + 5 m band)"
+  },
+  {
+   "file": "props/11-volcanic-plume.glb",
+   "t": null,
+   "side": "skyline",
+   "position": [
+    210.48,
+    1.9078457339978598,
+    -84.07
+   ],
+   "rotationYDeg": -90,
+   "scale": 3,
+   "footprintRadiusM": 24.63,
+   "zone": "skyline backdrop"
+  }
+ ],
+ "rules": {
+  "roadClearance": "footprint edge >= road half-width + 5 m off-road band + 4 m margin from every road sample (main loop, branches, overpasses)",
+  "startFinishClearZoneM": 40,
+  "jumpWindows": "no props beside jump/gap/kicker take-off or landing",
+  "archClearanceMinM": 8,
+  "ground": "y = road/band height at the nearest road point (props sit on the ground beside the road)",
+  "validated": "tools/validate_placements.py -> 0 violations"
+ }
+}

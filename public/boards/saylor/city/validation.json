@@ -1,0 +1,1398 @@
+{
+ "board": "saylor",
+ "violations": 0,
+ "detail": [],
+ "feet": {
+  "saylor-city-m011.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.06,
+   "cellsOnGround": 0.724,
+   "p5": 0.255,
+   "p10": 0.418,
+   "p25": 1.308,
+   "below1": 0.182,
+   "below6": 0.797
+  },
+  "saylor-city-m014.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.771,
+   "cellsOnGround": 0.068,
+   "p5": 1.148,
+   "p10": 1.681,
+   "p25": 2.763,
+   "below1": 0.031,
+   "below6": 0.41
+  },
+  "saylor-city-m015.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.19,
+   "cellsOnGround": 0.391,
+   "p5": 0.42,
+   "p10": 0.909,
+   "p25": 2.95,
+   "below1": 0.111,
+   "below6": 0.299
+  },
+  "saylor-city-m016.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.601,
+   "cellsOnGround": 0.009,
+   "p5": 2.029,
+   "p10": 2.419,
+   "p25": 3.778,
+   "below1": 0.004,
+   "below6": 0.357
+  },
+  "saylor-city-m028.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.599,
+   "cellsOnGround": 0.159,
+   "p5": 1.26,
+   "p10": 2.059,
+   "p25": 3.71,
+   "below1": 0.038,
+   "below6": 0.355
+  },
+  "saylor-city-m032.glb": {
+   "ymin": -0.449,
+   "footPlane": 0.345,
+   "cellsOnGround": 0.2,
+   "p5": 0.573,
+   "p10": 0.968,
+   "p25": 2.024,
+   "below1": 0.111,
+   "below6": 0.522
+  },
+  "saylor-city-m033.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.411,
+   "cellsOnGround": 0.09,
+   "p5": 1.208,
+   "p10": 1.723,
+   "p25": 2.736,
+   "below1": 0.03,
+   "below6": 0.474
+  },
+  "saylor-city-m040.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.042,
+   "cellsOnGround": 0.508,
+   "p5": 0.56,
+   "p10": 0.798,
+   "p25": 1.714,
+   "below1": 0.132,
+   "below6": 0.581
+  },
+  "saylor-city-m042.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.573,
+   "cellsOnGround": 0.071,
+   "p5": 0.738,
+   "p10": 1.044,
+   "p25": 1.669,
+   "below1": 0.089,
+   "below6": 0.598
+  },
+  "saylor-city-m044.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.1,
+   "cellsOnGround": 0.37,
+   "p5": 0.373,
+   "p10": 0.574,
+   "p25": 3.147,
+   "below1": 0.128,
+   "below6": 0.353
+  },
+  "saylor-city-m046.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.223,
+   "cellsOnGround": 0.159,
+   "p5": 1.003,
+   "p10": 1.572,
+   "p25": 3.426,
+   "below1": 0.05,
+   "below6": 0.306
+  },
+  "saylor-city-m051.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.113,
+   "cellsOnGround": 0.389,
+   "p5": 0.401,
+   "p10": 0.545,
+   "p25": 1.219,
+   "below1": 0.196,
+   "below6": 0.6
+  },
+  "saylor-city-m052.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.2,
+   "cellsOnGround": 0.314,
+   "p5": 0.634,
+   "p10": 1.089,
+   "p25": 2.453,
+   "below1": 0.092,
+   "below6": 0.358
+  },
+  "saylor-city-m065.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.417,
+   "cellsOnGround": 0.121,
+   "p5": 0.881,
+   "p10": 1.108,
+   "p25": 2.715,
+   "below1": 0.062,
+   "below6": 0.341
+  },
+  "saylor-city-m067.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.154,
+   "cellsOnGround": 0.324,
+   "p5": 0.62,
+   "p10": 0.834,
+   "p25": 2.147,
+   "below1": 0.119,
+   "below6": 0.445
+  },
+  "saylor-city-m073.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.36,
+   "cellsOnGround": 0.164,
+   "p5": 0.969,
+   "p10": 1.245,
+   "p25": 3.081,
+   "below1": 0.054,
+   "below6": 0.354
+  },
+  "saylor-city-m080.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.016,
+   "cellsOnGround": 0.739,
+   "p5": 0.18,
+   "p10": 0.364,
+   "p25": 1.036,
+   "below1": 0.241,
+   "below6": 0.604
+  },
+  "saylor-city-m081.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.181,
+   "cellsOnGround": 0.342,
+   "p5": 0.56,
+   "p10": 0.766,
+   "p25": 1.917,
+   "below1": 0.145,
+   "below6": 0.403
+  },
+  "saylor-city-m085.glb": {
+   "ymin": -0.2,
+   "footPlane": 0.564,
+   "cellsOnGround": 0.087,
+   "p5": 0.763,
+   "p10": 1.074,
+   "p25": 1.875,
+   "below1": 0.084,
+   "below6": 0.461
+  },
+  "saylor-city-m087.glb": {
+   "ymin": -0.382,
+   "footPlane": 0.186,
+   "cellsOnGround": 0.267,
+   "p5": 0.521,
+   "p10": 0.897,
+   "p25": 1.966,
+   "below1": 0.11,
+   "below6": 0.471
+  },
+  "saylor-city-m082.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.4,
+   "p5": 7.423,
+   "p10": 8.28,
+   "p25": 8.596,
+   "below1": 0.007,
+   "below6": 0.021
+  },
+  "saylor-city-m092.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.022,
+   "cellsOnGround": 0.333,
+   "p5": 11.423,
+   "p10": 12.201,
+   "p25": 12.557,
+   "below1": 0.007,
+   "below6": 0.02
+  },
+  "saylor-city-m093.glb": {
+   "ymin": -0.818,
+   "footPlane": 0.017,
+   "cellsOnGround": 0.588,
+   "p5": 0.329,
+   "p10": 0.604,
+   "p25": 10.883,
+   "below1": 0.159,
+   "below6": 0.245
+  },
+  "saylor-city-m000.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.89,
+   "cellsOnGround": 0.041,
+   "p5": 1.575,
+   "p10": 1.935,
+   "p25": 4.34,
+   "below1": 0.02,
+   "below6": 0.332
+  },
+  "saylor-city-m001.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.387,
+   "cellsOnGround": 0.074,
+   "p5": 0.99,
+   "p10": 1.711,
+   "p25": 3.177,
+   "below1": 0.051,
+   "below6": 0.34
+  },
+  "saylor-city-m002.glb": {
+   "ymin": -0.135,
+   "footPlane": 0.516,
+   "cellsOnGround": 0.1,
+   "p5": 0.993,
+   "p10": 1.324,
+   "p25": 2.206,
+   "below1": 0.054,
+   "below6": 0.522
+  },
+  "saylor-city-m003.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.382,
+   "cellsOnGround": 0.081,
+   "p5": 1.082,
+   "p10": 1.478,
+   "p25": 2.356,
+   "below1": 0.036,
+   "below6": 0.544
+  },
+  "saylor-city-m004.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.59,
+   "cellsOnGround": 0.074,
+   "p5": 1.151,
+   "p10": 1.428,
+   "p25": 2.901,
+   "below1": 0.036,
+   "below6": 0.37
+  },
+  "saylor-city-m005.glb": {
+   "ymin": -0.779,
+   "footPlane": 0.189,
+   "cellsOnGround": 0.182,
+   "p5": 0.333,
+   "p10": 0.807,
+   "p25": 1.795,
+   "below1": 0.142,
+   "below6": 0.8
+  },
+  "saylor-city-m006.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.673,
+   "cellsOnGround": 0.035,
+   "p5": 2.276,
+   "p10": 3.456,
+   "p25": 4.81,
+   "below1": 0.004,
+   "below6": 0.309
+  },
+  "saylor-city-m007.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.217,
+   "cellsOnGround": 0.214,
+   "p5": 0.661,
+   "p10": 1.286,
+   "p25": 1.985,
+   "below1": 0.066,
+   "below6": 0.785
+  },
+  "saylor-city-m008.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.684,
+   "cellsOnGround": 0.07,
+   "p5": 0.857,
+   "p10": 1.115,
+   "p25": 1.816,
+   "below1": 0.083,
+   "below6": 0.807
+  },
+  "saylor-city-m009.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.735,
+   "cellsOnGround": 0.05,
+   "p5": 2.017,
+   "p10": 2.609,
+   "p25": 3.394,
+   "below1": 0.009,
+   "below6": 0.748
+  },
+  "saylor-city-m010.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.242,
+   "cellsOnGround": 0.349,
+   "p5": 0.693,
+   "p10": 0.823,
+   "p25": 1.488,
+   "below1": 0.156,
+   "below6": 0.649
+  },
+  "saylor-city-m012.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.741,
+   "cellsOnGround": 0.062,
+   "p5": 0.95,
+   "p10": 1.211,
+   "p25": 1.551,
+   "below1": 0.068,
+   "below6": 0.801
+  },
+  "saylor-city-m013.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.082,
+   "cellsOnGround": 0.643,
+   "p5": 0.14,
+   "p10": 0.32,
+   "p25": 1.078,
+   "below1": 0.227,
+   "below6": 0.852
+  },
+  "saylor-city-m017.glb": {
+   "ymin": -0.89,
+   "footPlane": 0.263,
+   "cellsOnGround": 0.231,
+   "p5": 0.288,
+   "p10": 0.582,
+   "p25": 1.137,
+   "below1": 0.213,
+   "below6": 0.9
+  },
+  "saylor-city-m018.glb": {
+   "ymin": -0.773,
+   "footPlane": 0.95,
+   "cellsOnGround": 0.074,
+   "p5": 1.089,
+   "p10": 1.81,
+   "p25": 2.848,
+   "below1": 0.045,
+   "below6": 0.554
+  },
+  "saylor-city-m019.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.75,
+   "cellsOnGround": 0.079,
+   "p5": 1.227,
+   "p10": 1.753,
+   "p25": 3.015,
+   "below1": 0.03,
+   "below6": 0.399
+  },
+  "saylor-city-m020.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.015,
+   "cellsOnGround": 0.429,
+   "p5": 0.367,
+   "p10": 0.367,
+   "p25": 1.396,
+   "below1": 0.198,
+   "below6": 0.908
+  },
+  "saylor-city-m021.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.079,
+   "cellsOnGround": 0.683,
+   "p5": 0.183,
+   "p10": 0.326,
+   "p25": 0.804,
+   "below1": 0.281,
+   "below6": 0.65
+  },
+  "saylor-city-m022.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.058,
+   "cellsOnGround": 0.429,
+   "p5": 0.129,
+   "p10": 0.301,
+   "p25": 0.729,
+   "below1": 0.367,
+   "below6": 0.996
+  },
+  "saylor-city-m023.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.105,
+   "cellsOnGround": 0.488,
+   "p5": 0.268,
+   "p10": 0.425,
+   "p25": 1.138,
+   "below1": 0.221,
+   "below6": 0.826
+  },
+  "saylor-city-m024.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.095,
+   "cellsOnGround": 0.487,
+   "p5": 0.419,
+   "p10": 0.962,
+   "p25": 2.941,
+   "below1": 0.103,
+   "below6": 0.33
+  },
+  "saylor-city-m025.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.587,
+   "cellsOnGround": 0.125,
+   "p5": 0.872,
+   "p10": 1.144,
+   "p25": 1.934,
+   "below1": 0.066,
+   "below6": 1.0
+  },
+  "saylor-city-m026.glb": {
+   "ymin": -0.373,
+   "footPlane": 0.152,
+   "cellsOnGround": 0.341,
+   "p5": 0.568,
+   "p10": 0.797,
+   "p25": 1.568,
+   "below1": 0.138,
+   "below6": 0.523
+  },
+  "saylor-city-m027.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.354,
+   "cellsOnGround": 0.156,
+   "p5": 1.102,
+   "p10": 1.639,
+   "p25": 3.11,
+   "below1": 0.043,
+   "below6": 0.413
+  },
+  "saylor-city-m029.glb": {
+   "ymin": -0.678,
+   "footPlane": 0.798,
+   "cellsOnGround": 0.135,
+   "p5": 0.889,
+   "p10": 1.479,
+   "p25": 2.578,
+   "below1": 0.055,
+   "below6": 0.571
+  },
+  "saylor-city-m030.glb": {
+   "ymin": -0.276,
+   "footPlane": 0.806,
+   "cellsOnGround": 0.071,
+   "p5": 1.034,
+   "p10": 1.368,
+   "p25": 1.845,
+   "below1": 0.048,
+   "below6": 0.703
+  },
+  "saylor-city-m031.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.218,
+   "cellsOnGround": 0.263,
+   "p5": 0.45,
+   "p10": 0.566,
+   "p25": 0.944,
+   "below1": 0.267,
+   "below6": 0.825
+  },
+  "saylor-city-m034.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.067,
+   "cellsOnGround": 0.12,
+   "p5": 0.628,
+   "p10": 0.807,
+   "p25": 1.836,
+   "below1": 0.139,
+   "below6": 0.857
+  },
+  "saylor-city-m035.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.425,
+   "cellsOnGround": 0.171,
+   "p5": 0.708,
+   "p10": 1.108,
+   "p25": 1.62,
+   "below1": 0.092,
+   "below6": 0.734
+  },
+  "saylor-city-m036.glb": {
+   "ymin": 0.0,
+   "footPlane": 3.192,
+   "cellsOnGround": 0.023,
+   "p5": 3.812,
+   "p10": 4.423,
+   "p25": 5.543,
+   "below1": 0.002,
+   "below6": 0.294
+  },
+  "saylor-city-m037.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.633,
+   "cellsOnGround": 0.13,
+   "p5": 0.974,
+   "p10": 1.361,
+   "p25": 1.955,
+   "below1": 0.055,
+   "below6": 0.675
+  },
+  "saylor-city-m038.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.642,
+   "cellsOnGround": 0.05,
+   "p5": 1.209,
+   "p10": 1.592,
+   "p25": 2.673,
+   "below1": 0.034,
+   "below6": 0.521
+  },
+  "saylor-city-m039.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.023,
+   "cellsOnGround": 0.179,
+   "p5": 1.836,
+   "p10": 2.406,
+   "p25": 6.074,
+   "below1": 0.011,
+   "below6": 0.247
+  },
+  "saylor-city-m041.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.353,
+   "p10": 0.386,
+   "p25": 1.157,
+   "below1": 0.227,
+   "below6": 0.773
+  },
+  "saylor-city-m043.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.1,
+   "cellsOnGround": 0.25,
+   "p5": 0.319,
+   "p10": 0.456,
+   "p25": 1.098,
+   "below1": 0.213,
+   "below6": 0.774
+  },
+  "saylor-city-m045.glb": {
+   "ymin": -0.685,
+   "footPlane": 0.528,
+   "cellsOnGround": 0.12,
+   "p5": 0.645,
+   "p10": 0.766,
+   "p25": 1.608,
+   "below1": 0.162,
+   "below6": 0.577
+  },
+  "saylor-city-m047.glb": {
+   "ymin": -0.465,
+   "footPlane": 0.161,
+   "cellsOnGround": 0.448,
+   "p5": 0.276,
+   "p10": 0.526,
+   "p25": 1.303,
+   "below1": 0.163,
+   "below6": 0.725
+  },
+  "saylor-city-m048.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.108,
+   "cellsOnGround": 0.059,
+   "p5": 1.245,
+   "p10": 1.608,
+   "p25": 1.948,
+   "below1": 0.021,
+   "below6": 0.916
+  },
+  "saylor-city-m049.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.118,
+   "cellsOnGround": 0.56,
+   "p5": 0.162,
+   "p10": 0.26,
+   "p25": 0.726,
+   "below1": 0.326,
+   "below6": 0.879
+  },
+  "saylor-city-m050.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.341,
+   "cellsOnGround": 0.12,
+   "p5": 0.366,
+   "p10": 0.663,
+   "p25": 1.308,
+   "below1": 0.16,
+   "below6": 0.939
+  },
+  "saylor-city-m053.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.859,
+   "cellsOnGround": 0.047,
+   "p5": 1.327,
+   "p10": 1.756,
+   "p25": 2.139,
+   "below1": 0.022,
+   "below6": 0.799
+  },
+  "saylor-city-m054.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.012,
+   "cellsOnGround": 0.054,
+   "p5": 1.372,
+   "p10": 1.921,
+   "p25": 3.169,
+   "below1": 0.023,
+   "below6": 0.341
+  },
+  "saylor-city-m055.glb": {
+   "ymin": -0.111,
+   "footPlane": 0.269,
+   "cellsOnGround": 0.224,
+   "p5": 0.62,
+   "p10": 1.052,
+   "p25": 2.135,
+   "below1": 0.095,
+   "below6": 0.512
+  },
+  "saylor-city-m056.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.301,
+   "cellsOnGround": 0.091,
+   "p5": 0.562,
+   "p10": 0.838,
+   "p25": 1.302,
+   "below1": 0.144,
+   "below6": 1.0
+  },
+  "saylor-city-m057.glb": {
+   "ymin": -0.602,
+   "footPlane": 0.059,
+   "cellsOnGround": 0.535,
+   "p5": 0.203,
+   "p10": 0.619,
+   "p25": 2.023,
+   "below1": 0.132,
+   "below6": 0.469
+  },
+  "saylor-city-m058.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.241,
+   "cellsOnGround": 0.353,
+   "p5": 0.425,
+   "p10": 0.728,
+   "p25": 2.553,
+   "below1": 0.12,
+   "below6": 0.37
+  },
+  "saylor-city-m059.glb": {
+   "ymin": -0.824,
+   "footPlane": 0.529,
+   "cellsOnGround": 0.115,
+   "p5": 0.533,
+   "p10": 0.825,
+   "p25": 1.431,
+   "below1": 0.14,
+   "below6": 0.708
+  },
+  "saylor-city-m060.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.261,
+   "cellsOnGround": 0.082,
+   "p5": 1.505,
+   "p10": 1.828,
+   "p25": 3.486,
+   "below1": 0.029,
+   "below6": 0.379
+  },
+  "saylor-city-m061.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.057,
+   "cellsOnGround": 0.25,
+   "p5": 0.371,
+   "p10": 0.587,
+   "p25": 1.589,
+   "below1": 0.176,
+   "below6": 0.896
+  },
+  "saylor-city-m062.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.148,
+   "cellsOnGround": 0.261,
+   "p5": 0.298,
+   "p10": 0.665,
+   "p25": 1.363,
+   "below1": 0.158,
+   "below6": 0.817
+  },
+  "saylor-city-m063.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.215,
+   "cellsOnGround": 0.234,
+   "p5": 0.598,
+   "p10": 0.837,
+   "p25": 1.407,
+   "below1": 0.145,
+   "below6": 0.513
+  },
+  "saylor-city-m064.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.248,
+   "cellsOnGround": 0.179,
+   "p5": 0.49,
+   "p10": 0.696,
+   "p25": 1.14,
+   "below1": 0.198,
+   "below6": 0.761
+  },
+  "saylor-city-m066.glb": {
+   "ymin": -0.385,
+   "footPlane": 0.185,
+   "cellsOnGround": 0.574,
+   "p5": 0.213,
+   "p10": 0.289,
+   "p25": 0.615,
+   "below1": 0.404,
+   "below6": 0.852
+  },
+  "saylor-city-m068.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.132,
+   "cellsOnGround": 0.459,
+   "p5": 0.365,
+   "p10": 0.493,
+   "p25": 0.934,
+   "below1": 0.27,
+   "below6": 0.923
+  },
+  "saylor-city-m069.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.056,
+   "cellsOnGround": 0.775,
+   "p5": 0.278,
+   "p10": 0.478,
+   "p25": 1.273,
+   "below1": 0.2,
+   "below6": 0.478
+  },
+  "saylor-city-m070.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.167,
+   "p5": 0.908,
+   "p10": 1.244,
+   "p25": 2.164,
+   "below1": 0.057,
+   "below6": 1.0
+  },
+  "saylor-city-m071.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.13,
+   "cellsOnGround": 0.381,
+   "p5": 0.46,
+   "p10": 0.758,
+   "p25": 1.704,
+   "below1": 0.151,
+   "below6": 0.44
+  },
+  "saylor-city-m072.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.333,
+   "p5": 1.409,
+   "p10": 1.78,
+   "p25": 2.168,
+   "below1": 0.036,
+   "below6": 1.0
+  },
+  "saylor-city-m074.glb": {
+   "ymin": -0.444,
+   "footPlane": 0.487,
+   "cellsOnGround": 0.114,
+   "p5": 0.882,
+   "p10": 1.517,
+   "p25": 2.644,
+   "below1": 0.058,
+   "below6": 0.458
+  },
+  "saylor-city-m075.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.265,
+   "cellsOnGround": 0.333,
+   "p5": 1.028,
+   "p10": 1.666,
+   "p25": 2.163,
+   "below1": 0.048,
+   "below6": 0.738
+  },
+  "saylor-city-m076.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.764,
+   "cellsOnGround": 0.064,
+   "p5": 1.057,
+   "p10": 1.507,
+   "p25": 1.999,
+   "below1": 0.043,
+   "below6": 0.814
+  },
+  "saylor-city-m077.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.111,
+   "cellsOnGround": 0.35,
+   "p5": 0.246,
+   "p10": 0.516,
+   "p25": 1.101,
+   "below1": 0.212,
+   "below6": 0.797
+  },
+  "saylor-city-m078.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.244,
+   "cellsOnGround": 0.156,
+   "p5": 0.528,
+   "p10": 0.779,
+   "p25": 1.504,
+   "below1": 0.128,
+   "below6": 0.881
+  },
+  "saylor-city-m079.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.02,
+   "cellsOnGround": 0.414,
+   "p5": 0.097,
+   "p10": 0.304,
+   "p25": 0.686,
+   "below1": 0.349,
+   "below6": 0.945
+  },
+  "saylor-city-m083.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.474,
+   "cellsOnGround": 0.102,
+   "p5": 0.739,
+   "p10": 1.058,
+   "p25": 1.961,
+   "below1": 0.087,
+   "below6": 0.596
+  },
+  "saylor-city-m084.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.826,
+   "cellsOnGround": 0.086,
+   "p5": 0.962,
+   "p10": 1.958,
+   "p25": 3.225,
+   "below1": 0.052,
+   "below6": 0.425
+  },
+  "saylor-city-m086.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.638,
+   "cellsOnGround": 0.09,
+   "p5": 0.739,
+   "p10": 1.088,
+   "p25": 1.805,
+   "below1": 0.082,
+   "below6": 0.725
+  },
+  "saylor-city-m088.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.611,
+   "cellsOnGround": 0.074,
+   "p5": 0.987,
+   "p10": 1.357,
+   "p25": 2.645,
+   "below1": 0.053,
+   "below6": 0.36
+  },
+  "saylor-city-m089.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.168,
+   "cellsOnGround": 0.082,
+   "p5": 0.615,
+   "p10": 1.214,
+   "p25": 2.302,
+   "below1": 0.089,
+   "below6": 0.835
+  },
+  "saylor-city-m090.glb": {
+   "ymin": -0.714,
+   "footPlane": 0.233,
+   "cellsOnGround": 0.269,
+   "p5": 0.387,
+   "p10": 0.647,
+   "p25": 1.205,
+   "below1": 0.198,
+   "below6": 0.649
+  },
+  "saylor-city-m091.glb": {
+   "ymin": -0.303,
+   "footPlane": 0.131,
+   "cellsOnGround": 0.231,
+   "p5": 0.286,
+   "p10": 0.598,
+   "p25": 1.353,
+   "below1": 0.169,
+   "below6": 0.911
+  },
+  "props/01-coin-in-lava.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.006,
+   "cellsOnGround": 1.0,
+   "p5": 0.528,
+   "p10": 0.676,
+   "p25": 0.908,
+   "below1": 0.311,
+   "below6": 0.96
+  },
+  "props/02-laser-eye-beacon-tower.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.667,
+   "p5": 2.035,
+   "p10": 3.535,
+   "p25": 4.029,
+   "below1": 0.014,
+   "below6": 0.869
+  },
+  "props/03-orange-vault-bunker.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.5,
+   "p5": 0.361,
+   "p10": 0.936,
+   "p25": 2.748,
+   "below1": 0.106,
+   "below6": 0.922
+  },
+  "props/04-mining-rig-farm.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.481,
+   "p10": 0.482,
+   "p25": 1.051,
+   "below1": 0.192,
+   "below6": 0.997
+  },
+  "props/05-lava-forged-coin-stacks.glb": {
+   "ymin": -0.0,
+   "footPlane": -0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.66,
+   "p10": 0.68,
+   "p25": 0.96,
+   "below1": 0.311,
+   "below6": 1.0
+  },
+  "props/06-orange-block-chain-links.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 2.25,
+   "p10": 2.323,
+   "p25": 2.826,
+   "below1": 0.027,
+   "below6": 0.936
+  },
+  "props/08-fortress-wall.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.5,
+   "p5": 0.198,
+   "p10": 1.319,
+   "p25": 2.545,
+   "below1": 0.072,
+   "below6": 0.937
+  },
+  "props/09-hash-glyph-obsidian-pillars.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.4,
+   "p10": 0.496,
+   "p25": 0.612,
+   "below1": 0.678,
+   "below6": 0.991
+  },
+  "props/10-diamond-hands-statue.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.95,
+   "p10": 0.996,
+   "p25": 1.85,
+   "below1": 0.134,
+   "below6": 0.998
+  },
+  "props/12-saylor-bitcoin-monument.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.018,
+   "p10": 0.576,
+   "p25": 0.81,
+   "below1": 0.26,
+   "below6": 0.95
+  },
+  "props/07-laser-beam-crossing.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.333,
+   "p5": 0.9,
+   "p10": 2.089,
+   "p25": 7.91,
+   "below1": 0.058,
+   "below6": 0.165
+  },
+  "props/11-volcanic-plume.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.459,
+   "p5": 0.0,
+   "p10": 1.316,
+   "p25": 13.702,
+   "below1": 0.083,
+   "below6": 0.147
+  }
+ },
+ "audit": {
+  "board": "saylor",
+  "track": "io",
+  "chunks": 94,
+  "maxKB": 1301,
+  "totalMB": 41.78,
+  "totalTris": 416910,
+  "over2MB": 0,
+  "violations": 0,
+  "terrainContact": {
+   "max": 3.94,
+   "p95": 0.11,
+   "p50": 0.05,
+   "layoutMax": 1.084,
+   "layoutP95": 0.0
+  },
+  "slopeGap": {
+   "max": 6.812,
+   "p95": 1.003,
+   "note": "raw terrain variation inside 4 m cells (informational)"
+  },
+  "unfilledSlopeGap": {
+   "max": 2.722,
+   "p95": 0.159
+  },
+  "surfaceContact": {
+   "n": 5340,
+   "absP95": 0.187,
+   "absMax": 4.135,
+   "hoverP95": 0.02,
+   "hoverMax": 4.135,
+   "embedP95": 0.145,
+   "structAbsP95": 0.125,
+   "structAbsMax": 4.135,
+   "rockCells": 158,
+   "note": "struct = all non-rock/crystal cells (abs error); rocks/crystals are half-sunk by design, judged on hover only"
+  },
+  "roadIntersections": 0,
+  "bendClimbRoadHits": 0,
+  "floating": {
+   "count": 18,
+   "worst": 1.084
+  },
+  "buried": {
+   "count": 0,
+   "worst": 0
+  },
+  "pieceOverlaps": 0,
+  "landmarks": {
+   "count": 10,
+   "facingOk": 10,
+   "nearJump": 0,
+   "detail": [
+    {
+     "x": 63.46,
+     "z": 199.27,
+     "yaw": 33.3,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.605
+    },
+    {
+     "x": 28.31,
+     "z": 73.2,
+     "yaw": 75.3,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.792
+    },
+    {
+     "x": 398.45,
+     "z": 169.33,
+     "yaw": 153.3,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.045
+    },
+    {
+     "x": 304.74,
+     "z": 532.01,
+     "yaw": 55.9,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.29
+    },
+    {
+     "x": 375.35,
+     "z": 141.38,
+     "yaw": 141.9,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.032
+    },
+    {
+     "x": 286.36,
+     "z": 92.22,
+     "yaw": -31.7,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.706
+    },
+    {
+     "x": 256.79,
+     "z": 310.71,
+     "yaw": -16.3,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.511
+    },
+    {
+     "x": 388.95,
+     "z": -49.86,
+     "yaw": -67.7,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.949
+    },
+    {
+     "x": 209.2,
+     "z": 20.57,
+     "yaw": -104.2,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.869
+    },
+    {
+     "x": 317.74,
+     "z": 39.54,
+     "yaw": -127.8,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.921
+    }
+   ]
+  },
+  "skyline": {
+   "nearN": 69,
+   "farN": 70,
+   "nearMedian": 4.05,
+   "farMedian": 4.55,
+   "layered": true
+  },
+  "missingModels": [],
+  "props": [
+   {
+    "file": "props/01-coin-in-lava.glb",
+    "footR": 4.05,
+    "declared": 4.05,
+    "scaleOk": true,
+    "yErr": 0.001,
+    "ymin": 1.1922249854023903e-08,
+    "pos": [
+     46.35,
+     4.776,
+     -4.06
+    ]
+   },
+   {
+    "file": "props/02-laser-eye-beacon-tower.glb",
+    "footR": 5.01,
+    "declared": 5.01,
+    "scaleOk": true,
+    "yErr": 0.22,
+    "ymin": 0.0,
+    "pos": [
+     87.43,
+     1.503,
+     -31.97
+    ]
+   },
+   {
+    "file": "props/03-orange-vault-bunker.glb",
+    "footR": 5.33,
+    "declared": 5.33,
+    "scaleOk": true,
+    "yErr": 0.001,
+    "ymin": 4.529709940470639e-14,
+    "pos": [
+     146.8,
+     3.05,
+     -76.18
+    ]
+   },
+   {
+    "file": "props/04-mining-rig-farm.glb",
+    "footR": 4.52,
+    "declared": 4.52,
+    "scaleOk": true,
+    "yErr": 0.34,
+    "ymin": 0.0,
+    "pos": [
+     73.3,
+     2.382,
+     -31.67
+    ]
+   },
+   {
+    "file": "props/05-lava-forged-coin-stacks.glb",
+    "footR": 3.4,
+    "declared": 3.4,
+    "scaleOk": true,
+    "yErr": 0.084,
+    "ymin": -1.3877787807814457e-15,
+    "pos": [
+     60.66,
+     3.667,
+     -21.33
+    ]
+   },
+   {
+    "file": "props/06-orange-block-chain-links.glb",
+    "footR": 3.31,
+    "declared": 3.31,
+    "scaleOk": true,
+    "yErr": 0.079,
+    "ymin": 0.0,
+    "pos": [
+     116.84,
+     1.466,
+     -61.02
+    ]
+   },
+   {
+    "file": "props/08-fortress-wall.glb",
+    "footR": 6.7,
+    "declared": 6.7,
+    "scaleOk": true,
+    "yErr": 0.463,
+    "ymin": 0.0,
+    "pos": [
+     69.87,
+     3.271,
+     -13.22
+    ]
+   },
+   {
+    "file": "props/09-hash-glyph-obsidian-pillars.glb",
+    "footR": 2.64,
+    "declared": 2.64,
+    "scaleOk": true,
+    "yErr": 0.001,
+    "ymin": 0.0,
+    "pos": [
+     52.24,
+     4.293,
+     -12.45
+    ]
+   },
+   {
+    "file": "props/10-diamond-hands-statue.glb",
+    "footR": 1.78,
+    "declared": 1.78,
+    "scaleOk": true,
+    "yErr": 0.003,
+    "ymin": 0.0,
+    "pos": [
+     39.89,
+     5.328,
+     9.02
+    ]
+   },
+   {
+    "file": "props/12-saylor-bitcoin-monument.glb",
+    "footR": 3.34,
+    "declared": 3.34,
+    "scaleOk": true,
+    "yErr": 0.18,
+    "ymin": 0.0,
+    "pos": [
+     77.17,
+     2.675,
+     -23.44
+    ]
+   },
+   {
+    "file": "props/07-laser-beam-crossing.glb",
+    "footR": 21.54,
+    "declared": 3,
+    "scaleOk": false,
+    "yErr": 0.398,
+    "ymin": 0.0,
+    "pos": [
+     116.56,
+     2.726,
+     13.18
+    ]
+   },
+   {
+    "file": "props/11-volcanic-plume.glb",
+    "footR": 24.63,
+    "declared": 24.63,
+    "scaleOk": true,
+    "yErr": 0.566,
+    "ymin": 0.0,
+    "pos": [
+     210.48,
+     1.105,
+     -84.07
+    ]
+   }
+  ],
+  "trackBarrierDecor": true,
+  "pass": true,
+  "failReasons": [],
+  "strictPass": false,
+  "strictFail": [
+   "floating 18"
+  ],
+  "unverifiedAtRuntime": [
+   "Grok Preview seating",
+   "full-lap drive-through",
+   "LOD swap",
+   "barrier mesh ownership beyond r4 decor files"
+  ],
+  "loadBudget": {
+   "chunks": 94,
+   "glbFiles": 188,
+   "totalKB": 42717,
+   "totalMB": 41.72,
+   "maxKB": 1300,
+   "totalTris": 416310,
+   "streamOrder": [
+    "district",
+    "signs",
+    "filler"
+   ],
+   "source": "merge.py (lite)"
+  },
+  "glbCount": 188,
+  "startStrip": 19
+ }
+}

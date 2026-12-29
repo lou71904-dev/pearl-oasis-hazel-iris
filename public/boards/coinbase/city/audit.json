@@ -1,0 +1,326 @@
+{
+ "board": "coinbase",
+ "track": "europa",
+ "chunks": 87,
+ "maxKB": 1425,
+ "totalMB": 46.19,
+ "totalTris": 483500,
+ "over2MB": 0,
+ "violations": 0,
+ "terrainContact": {
+  "max": 5.32,
+  "p95": 0.106,
+  "p50": 0.051,
+  "layoutMax": 0.831,
+  "layoutP95": 0.0
+ },
+ "slopeGap": {
+  "max": 2.092,
+  "p95": 0.915,
+  "note": "raw terrain variation inside 4 m cells (informational)"
+ },
+ "unfilledSlopeGap": {
+  "max": 1.445,
+  "p95": 0.189
+ },
+ "surfaceContact": {
+  "n": 8001,
+  "absP95": 0.162,
+  "absMax": 5.706,
+  "hoverP95": 0.0,
+  "hoverMax": 5.706,
+  "embedP95": 0.129,
+  "structAbsP95": 0.109,
+  "structAbsMax": 5.706,
+  "rockCells": 284,
+  "note": "struct = all non-rock/crystal cells (abs error); rocks/crystals are half-sunk by design, judged on hover only"
+ },
+ "roadIntersections": 0,
+ "bendClimbRoadHits": 0,
+ "floating": {
+  "count": 17,
+  "worst": 0.831
+ },
+ "buried": {
+  "count": 0,
+  "worst": 0
+ },
+ "pieceOverlaps": 0,
+ "landmarks": {
+  "count": 11,
+  "facingOk": 11,
+  "nearJump": 0,
+  "detail": [
+   {
+    "x": 527.39,
+    "z": -308.35,
+    "yaw": 80.5,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.602
+   },
+   {
+    "x": 435.97,
+    "z": -355.67,
+    "yaw": -14.7,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.777
+   },
+   {
+    "x": 610.34,
+    "z": 94.9,
+    "yaw": -135.8,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.374
+   },
+   {
+    "x": -5.83,
+    "z": -238.0,
+    "yaw": 133.3,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.968
+   },
+   {
+    "x": 513.34,
+    "z": -135.31,
+    "yaw": 144.8,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.668
+   },
+   {
+    "x": 443.59,
+    "z": -132.5,
+    "yaw": 117.0,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.699
+   },
+   {
+    "x": 424.27,
+    "z": 75.13,
+    "yaw": -111.7,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.267
+   },
+   {
+    "x": 504.62,
+    "z": -47.45,
+    "yaw": -50.2,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.316
+   },
+   {
+    "x": 776.64,
+    "z": -212.77,
+    "yaw": -36.7,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.518
+   },
+   {
+    "x": 646.14,
+    "z": -9.96,
+    "yaw": -46.0,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.403
+   },
+   {
+    "x": 73.13,
+    "z": -371.6,
+    "yaw": 73.4,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.915
+   }
+  ]
+ },
+ "skyline": {
+  "nearN": 72,
+  "farN": 89,
+  "nearMedian": 4.33,
+  "farMedian": 5.84,
+  "layered": true
+ },
+ "missingModels": [],
+ "props": [
+  {
+   "file": "props/01-coin-monument-in-ice.glb",
+   "footR": 3.71,
+   "declared": 3.71,
+   "scaleOk": true,
+   "yErr": 0.003,
+   "ymin": 1.3074455296191445e-08,
+   "pos": [
+    -35.9,
+    13.43,
+    -123.44
+   ]
+  },
+  {
+   "file": "props/02-ice-encased-coins.glb",
+   "footR": 3.32,
+   "declared": 3.32,
+   "scaleOk": true,
+   "yErr": 0.027,
+   "ymin": 0.0,
+   "pos": [
+    267.3,
+    -2.05,
+    50.83
+   ]
+  },
+  {
+   "file": "props/03-circular-vault-portal.glb",
+   "footR": 3.88,
+   "declared": 3.88,
+   "scaleOk": true,
+   "yErr": 0.029,
+   "ymin": 0.0,
+   "pos": [
+    260.18,
+    -2.05,
+    60.33
+   ]
+  },
+  {
+   "file": "props/04-cryo-server-racks.glb",
+   "footR": 2.53,
+   "declared": 2.53,
+   "scaleOk": true,
+   "yErr": 0.002,
+   "ymin": -5.794511537260405e-09,
+   "pos": [
+    272.93,
+    -2.05,
+    76.92
+   ]
+  },
+  {
+   "file": "props/05-blue-ice-spires.glb",
+   "footR": 2.58,
+   "declared": 2.58,
+   "scaleOk": true,
+   "yErr": 0.002,
+   "ymin": -6.6703172985072e-09,
+   "pos": [
+    277.7,
+    -2.05,
+    70.82
+   ]
+  },
+  {
+   "file": "props/06-shield-ice-wall.glb",
+   "footR": 5.4,
+   "declared": 5.4,
+   "scaleOk": true,
+   "yErr": 0.0,
+   "ymin": 0.0,
+   "pos": [
+    292.93,
+    -1.372,
+    91.57
+   ]
+  },
+  {
+   "file": "props/07-hover-drone-sentry.glb",
+   "footR": 2.35,
+   "declared": 2.35,
+   "scaleOk": true,
+   "yErr": 0.116,
+   "ymin": 0.0,
+   "pos": [
+    -16.21,
+    13.657,
+    -120.26
+   ]
+  },
+  {
+   "file": "props/08-blue-light-rings.glb",
+   "footR": 2.3,
+   "declared": 2.3,
+   "scaleOk": true,
+   "yErr": 0.007,
+   "ymin": 0.0,
+   "pos": [
+    77.17,
+    13.45,
+    -104.07
+   ]
+  },
+  {
+   "file": "props/09-glacier-mining-rig.glb",
+   "footR": 3.03,
+   "declared": 3.03,
+   "scaleOk": true,
+   "yErr": 0.409,
+   "ymin": 9.889997831802333e-08,
+   "pos": [
+    5.76,
+    12.383,
+    -204.63
+   ]
+  },
+  {
+   "file": "props/11-coinbase-logo-monument.glb",
+   "footR": 3.34,
+   "declared": 3.34,
+   "scaleOk": true,
+   "yErr": 0.008,
+   "ymin": 0.0,
+   "pos": [
+    63.22,
+    13.43,
+    -106.61
+   ]
+  },
+  {
+   "file": "props/10-satellite-uplink-dish.glb",
+   "footR": 9.15,
+   "declared": 9.15,
+   "scaleOk": true,
+   "yErr": 0.222,
+   "ymin": 0.0,
+   "pos": [
+    309.25,
+    -1.016,
+    92.81
+   ]
+  }
+ ],
+ "trackBarrierDecor": true,
+ "pass": true,
+ "failReasons": [],
+ "strictPass": false,
+ "strictFail": [
+  "floating 17"
+ ],
+ "unverifiedAtRuntime": [
+  "Grok Preview seating",
+  "full-lap drive-through",
+  "LOD swap",
+  "barrier mesh ownership beyond r4 decor files"
+ ],
+ "loadBudget": {
+  "chunks": 87,
+  "glbFiles": 174,
+  "totalKB": 47241,
+  "totalMB": 46.13,
+  "maxKB": 1425,
+  "totalTris": 482888,
+  "streamOrder": [
+   "district",
+   "signs",
+   "filler"
+  ],
+  "source": "merge.py (lite)"
+ },
+ "glbCount": 174,
+ "startStrip": 24
+}

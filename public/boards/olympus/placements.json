@@ -1,0 +1,158 @@
+{
+ "board": "olympus",
+ "track": "olympus",
+ "units": "m",
+ "up": "+Y",
+ "coords": "same as track.json points [x,y,z]",
+ "propForward": "+Z (rotate yaw so +Z faces the road)",
+ "props": [
+  {
+   "file": "props/01-olympus-volcano.glb",
+   "t": 0.9183,
+   "side": "right",
+   "position": [
+    -80.53,
+    0.56,
+    17.05
+   ],
+   "rotationYDeg": 145.8,
+   "scale": 1.0,
+   "footprintRadiusM": 6.25,
+   "zone": "approach (outside start clear zone)"
+  },
+  {
+   "file": "props/02-rainbow-prism.glb",
+   "t": 0.1325,
+   "side": "left",
+   "position": [
+    101.29,
+    -3.18,
+    -26.85
+   ],
+   "rotationYDeg": 9.5,
+   "scale": 1.0,
+   "footprintRadiusM": 4.8,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/03-caldera-mesa.glb",
+   "t": 0.2375,
+   "side": "right",
+   "position": [
+    145.96,
+    5.17,
+    -81.18
+   ],
+   "rotationYDeg": -60.0,
+   "scale": 1.0,
+   "footprintRadiusM": 7.31,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/04-lava-tube-arch.glb",
+   "t": 0.3425,
+   "side": "left",
+   "position": [
+    57.03,
+    13.32,
+    -123.96
+   ],
+   "rotationYDeg": 120.0,
+   "scale": 1.0,
+   "footprintRadiusM": 4.59,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/05-obsidian-field.glb",
+   "t": 0.4475,
+   "side": "right",
+   "position": [
+    76.14,
+    18.53,
+    -206.52
+   ],
+   "rotationYDeg": -104.6,
+   "scale": 1.0,
+   "footprintRadiusM": 3.4,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/06-rainbow-terraces.glb",
+   "t": 0.088,
+   "side": "left",
+   "position": [
+    69.87,
+    -1.34,
+    -26.39
+   ],
+   "rotationYDeg": 0.0,
+   "scale": 1.0,
+   "footprintRadiusM": 3.61,
+   "zone": "monument (outside start clear zone)"
+  },
+  {
+   "file": "props/07-mars-rover.glb",
+   "t": 0.5525,
+   "side": "right",
+   "position": [
+    -9.37,
+    22.38,
+    -277.42
+   ],
+   "rotationYDeg": 46.1,
+   "scale": 1.0,
+   "footprintRadiusM": 2.51,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/08-thermal-vent-field.glb",
+   "t": 0.6575,
+   "side": "left",
+   "position": [
+    21.87,
+    16.73,
+    -172.13
+   ],
+   "rotationYDeg": -120.0,
+   "scale": 1.0,
+   "footprintRadiusM": 3.6,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/09-rainbow-spiral-tower.glb",
+   "t": 0.7345,
+   "side": "right",
+   "position": [
+    -50.69,
+    10.76,
+    -145.15
+   ],
+   "rotationYDeg": 60.0,
+   "scale": 1.0,
+   "footprintRadiusM": 2.0,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/10-summit-cairn.glb",
+   "t": 0.8675,
+   "side": "left",
+   "position": [
+    -56.81,
+    3.27,
+    -37.74
+   ],
+   "rotationYDeg": -97.6,
+   "scale": 1.0,
+   "footprintRadiusM": 1.61,
+   "zone": "trackside"
+  }
+ ],
+ "rules": {
+  "roadClearance": "footprint edge >= road half-width + 5 m off-road band + 4 m margin from every road sample (main loop, branches, overpasses)",
+  "startFinishClearZoneM": 40.0,
+  "jumpWindows": "no props beside jump/gap/kicker take-off or landing",
+  "archClearanceMinM": 8,
+  "ground": "y = road/band height at the nearest road point (props sit on the ground beside the road)",
+  "validated": "tools/validate_placements.py -> 0 violations"
+ }
+}

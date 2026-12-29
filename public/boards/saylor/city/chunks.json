@@ -1,0 +1,4752 @@
+{
+ "board": "saylor",
+ "chunks": [
+  {
+   "name": "saylor-city-m011",
+   "file": "saylor-city-m011.glb",
+   "lod1": "saylor-city-m011_lod1.glb",
+   "position": [
+    454.02,
+    36.71,
+    569.49
+   ],
+   "footY": 0,
+   "groundYRange": [
+    36.76,
+    38.24
+   ],
+   "tris": 3846,
+   "kb": 443,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 14,
+   "merged": [
+    "saylor-filler-3_4_y73_337",
+    "saylor-filler-3_4_y72_335",
+    "saylor-filler-3_4_y71_333",
+    "saylor-district4-F",
+    "saylor-district4-D"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     1.46,
+     0
+    ],
+    "pos0": [
+     454.02,
+     35.25,
+     569.49
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m014",
+   "file": "saylor-city-m014.glb",
+   "lod1": "saylor-city-m014_lod1.glb",
+   "position": [
+    285.82,
+    35.07,
+    525.6
+   ],
+   "footY": 0,
+   "groundYRange": [
+    35.14,
+    38.69
+   ],
+   "tris": 12686,
+   "kb": 1138,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 24,
+   "merged": [
+    "saylor-filler-2_4_y71_222",
+    "saylor-filler-2_4_y71_221",
+    "saylor-filler-2_4_y71_223",
+    "saylor-district1-r",
+    "saylor-filler-2_4_y72_225",
+    "saylor-district4-E",
+    "saylor-filler-2_4_y73_228",
+    "saylor-filler-2_4_y73_227",
+    "saylor-district1-t",
+    "saylor-district4-I",
+    "saylor-filler-3_4_y74_339"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 14
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     285.82,
+     35.07,
+     525.6
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m015",
+   "file": "saylor-city-m015.glb",
+   "lod1": "saylor-city-m015_lod1.glb",
+   "position": [
+    437.35351401420843,
+    36.829,
+    589.4970144960075
+   ],
+   "footY": 0,
+   "groundYRange": [
+    36.87,
+    39.14
+   ],
+   "tris": 5176,
+   "kb": 549,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 7,
+   "merged": [
+    "saylor-filler-3_4_y74_340",
+    "saylor-district4-G"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -1.971,
+     0.349,
+     1.485
+    ],
+    "pos0": [
+     436.54,
+     36.48,
+     584.49
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m016",
+   "file": "saylor-city-m016.glb",
+   "lod1": "saylor-city-m016_lod1.glb",
+   "position": [
+    344.8474240774891,
+    35.034,
+    545.804468385475
+   ],
+   "footY": 0,
+   "groundYRange": [
+    35.09,
+    39.04
+   ],
+   "tris": 9534,
+   "kb": 865,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 27,
+   "merged": [
+    "saylor-filler-2_4_y74_231",
+    "saylor-district4-J",
+    "saylor-filler-2_4_y75_233",
+    "saylor-district1-w",
+    "saylor-filler-2_4_y74_232",
+    "saylor-filler-2_4_y74_230",
+    "saylor-signs-y74-s1-0"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     26.823,
+     -1.716,
+     38.932
+    ],
+    "pos0": [
+     319.04,
+     36.75,
+     511.19
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m028",
+   "file": "saylor-city-m028.glb",
+   "lod1": "saylor-city-m028_lod1.glb",
+   "position": [
+    282.747,
+    14.495337450800182,
+    451.666
+   ],
+   "footY": 0,
+   "groundYRange": [
+    21.53,
+    25.9
+   ],
+   "tris": 3546,
+   "kb": 389,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 13,
+   "merged": [
+    "saylor-filler-2_3_y40_210",
+    "saylor-district1-i"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     18.167,
+     1.74,
+     18.406
+    ],
+    "pos0": [
+     264.58,
+     19.73,
+     433.26
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m032",
+   "file": "saylor-city-m032.glb",
+   "lod1": "saylor-city-m032_lod1.glb",
+   "position": [
+    243.348,
+    23.702,
+    309.115
+   ],
+   "footY": 0,
+   "groundYRange": [
+    23.75,
+    26.92
+   ],
+   "tris": 2914,
+   "kb": 340,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "saylor-filler-2_2_y47_206",
+    "saylor-district4-w"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -23.232,
+     0.332,
+     -16.565
+    ],
+    "pos0": [
+     266.58,
+     23.37,
+     325.68
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m033",
+   "file": "saylor-city-m033.glb",
+   "lod1": "saylor-city-m033_lod1.glb",
+   "position": [
+    214.6,
+    21.86,
+    276.38
+   ],
+   "footY": 0,
+   "groundYRange": [
+    21.94,
+    24.93
+   ],
+   "tris": 7466,
+   "kb": 722,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 21,
+   "merged": [
+    "saylor-filler-1_2_y45_147",
+    "saylor-district1-m",
+    "saylor-signs-y46-s1-0",
+    "saylor-filler-1_2_y46_148",
+    "saylor-filler-1_2_y47_149",
+    "saylor-district1-p"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     214.6,
+     21.86,
+     276.38
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m040",
+   "file": "saylor-city-m040.glb",
+   "lod1": "saylor-city-m040_lod1.glb",
+   "position": [
+    95.677,
+    16.184,
+    351.558
+   ],
+   "footY": 0,
+   "groundYRange": [
+    16.27,
+    18.12
+   ],
+   "tris": 5978,
+   "kb": 607,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 1,
+   "pieces": 16,
+   "merged": [
+    "saylor-district1-c",
+    "saylor-filler-0_2_y31_47",
+    "saylor-filler-0_2_y31_46",
+    "saylor-district2-j",
+    "saylor-filler-0_2_y32_48",
+    "saylor-filler-0_2_y33_49"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     6.237,
+     0.874,
+     22.298
+    ],
+    "pos0": [
+     89.44,
+     15.31,
+     329.26
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m042",
+   "file": "saylor-city-m042.glb",
+   "lod1": "saylor-city-m042_lod1.glb",
+   "position": [
+    89.163,
+    15.840483018328705,
+    328.04
+   ],
+   "footY": 0,
+   "groundYRange": [
+    16.97,
+    19.31
+   ],
+   "tris": 3514,
+   "kb": 406,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 11,
+   "merged": [
+    "saylor-district2-e",
+    "saylor-filler-0_2_y30_41"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     36.023,
+     1.875,
+     2.28
+    ],
+    "pos0": [
+     53.14,
+     15.05,
+     325.76
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m044",
+   "file": "saylor-city-m044.glb",
+   "lod1": "saylor-city-m044_lod1.glb",
+   "position": [
+    52.889918466685,
+    18.281,
+    314.2315914141528
+   ],
+   "footY": 0,
+   "groundYRange": [
+    18.32,
+    20.43
+   ],
+   "tris": 4246,
+   "kb": 425,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 6,
+   "merged": [
+    "saylor-district2-d",
+    "saylor-filler-0_2_y30_38"
+   ],
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     57.677,
+     18.281,
+     311.023
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m046",
+   "file": "saylor-city-m046.glb",
+   "lod1": "saylor-city-m046_lod1.glb",
+   "position": [
+    88.628,
+    17.073,
+    200.577
+   ],
+   "footY": 0,
+   "groundYRange": [
+    17.12,
+    20.46
+   ],
+   "tris": 7366,
+   "kb": 696,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 14,
+   "merged": [
+    "saylor-filler-0_1_y30_33",
+    "saylor-district2-g",
+    "saylor-signs-y31-s-1-0"
+   ],
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     54.968,
+     1.913,
+     -24.053
+    ],
+    "pos0": [
+     33.66,
+     15.16,
+     224.63
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m051",
+   "file": "saylor-city-m051.glb",
+   "lod1": "saylor-city-m051_lod1.glb",
+   "position": [
+    100.886,
+    16.26,
+    181.367
+   ],
+   "footY": 0,
+   "groundYRange": [
+    16.37,
+    18.19
+   ],
+   "tris": 5644,
+   "kb": 571,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 12,
+   "merged": [
+    "saylor-district2-k",
+    "saylor-filler-1_1_y33_107",
+    "saylor-filler-1_1_y33_108"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -50.024,
+     2.55,
+     14.267
+    ],
+    "pos0": [
+     150.91,
+     13.71,
+     167.1
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m052",
+   "file": "saylor-city-m052.glb",
+   "lod1": "saylor-city-m052_lod1.glb",
+   "position": [
+    193.49,
+    16.16,
+    260.88
+   ],
+   "footY": 0,
+   "groundYRange": [
+    16.24,
+    18.23
+   ],
+   "tris": 3060,
+   "kb": 388,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 10,
+   "merged": [
+    "saylor-filler-1_2_y33_119",
+    "saylor-filler-1_2_y32_116",
+    "saylor-district2-l"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     193.49,
+     16.16,
+     260.88
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m065",
+   "file": "saylor-city-m065.glb",
+   "lod1": "saylor-city-m065_lod1.glb",
+   "position": [
+    142.283,
+    8.601,
+    55.346
+   ],
+   "footY": 0,
+   "groundYRange": [
+    8.65,
+    11.19
+   ],
+   "tris": 9160,
+   "kb": 823,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 15,
+   "merged": [
+    "saylor-filler-1_0_y18_73",
+    "saylor-filler-1_0_y19_76",
+    "saylor-district3-p",
+    "saylor-district3-n"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -83.317,
+     -0.079,
+     -24.794
+    ],
+    "pos0": [
+     225.6,
+     8.68,
+     80.14
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m067",
+   "file": "saylor-city-m067.glb",
+   "lod1": "saylor-city-m067_lod1.glb",
+   "position": [
+    102.74,
+    9.058,
+    151.49
+   ],
+   "footY": 0,
+   "groundYRange": [
+    9.11,
+    11.3
+   ],
+   "tris": 6874,
+   "kb": 661,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 15,
+   "merged": [
+    "saylor-district2-b",
+    "saylor-filler-1_1_y19_85"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.258,
+     0
+    ],
+    "pos0": [
+     102.74,
+     8.8,
+     151.49
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m073",
+   "file": "saylor-city-m073.glb",
+   "lod1": "saylor-city-m073_lod1.glb",
+   "position": [
+    29.46364890046887,
+    7.725,
+    84.51775077436496
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.78,
+    10.28
+   ],
+   "tris": 4898,
+   "kb": 492,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 3,
+   "pieces": 11,
+   "merged": [
+    "saylor-district3-i",
+    "saylor-district3-j",
+    "saylor-filler-0_0_y12_19",
+    "saylor-filler-0_0_y13_20"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     33.531,
+     7.725,
+     83.668
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m080",
+   "file": "saylor-city-m080.glb",
+   "lod1": "saylor-city-m080_lod1.glb",
+   "position": [
+    111.247,
+    1.039,
+    -33.265
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.09,
+    3.1
+   ],
+   "tris": 6250,
+   "kb": 594,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 3,
+   "pieces": 16,
+   "merged": [
+    "saylor-district3-a",
+    "saylor-filler-1_-1_y2_52",
+    "saylor-filler-1_-1_y2_53",
+    "saylor-filler-1_-1_y2_54"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -5.863,
+     -0.011,
+     -0.755
+    ],
+    "pos0": [
+     117.11,
+     1.05,
+     -32.51
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m081",
+   "file": "saylor-city-m081.glb",
+   "lod1": "saylor-city-m081_lod1.glb",
+   "position": [
+    238.42,
+    0.57,
+    33.13
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.62,
+    2.72
+   ],
+   "tris": 5314,
+   "kb": 530,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 10,
+   "merged": [
+    "saylor-filler-1_0_y2_62",
+    "saylor-filler-1_0_y2_61",
+    "saylor-district3-b"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     238.42,
+     0.57,
+     33.13
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m085",
+   "file": "saylor-city-m085.glb",
+   "lod1": "saylor-city-m085_lod1.glb",
+   "position": [
+    336.51,
+    -1.09,
+    -55.61
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.04,
+    1.7
+   ],
+   "tris": 14270,
+   "kb": 1185,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 58,
+   "merged": [
+    "saylor-district4-k",
+    "saylor-filler-2_-1_y0_179",
+    "saylor-district4-h",
+    "saylor-filler-2_-1_y-1_178",
+    "saylor-district4-f",
+    "saylor-filler-2_-1_y-2_177"
+   ],
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 29
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     336.51,
+     -1.09,
+     -55.61
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m087",
+   "file": "saylor-city-m087.glb",
+   "lod1": "saylor-city-m087_lod1.glb",
+   "position": [
+    378.59,
+    -2.7746313740083925,
+    -66.437
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.59,
+    0.76
+   ],
+   "tris": 15686,
+   "kb": 1301,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 4,
+   "pieces": 41,
+   "merged": [
+    "saylor-district4-d",
+    "saylor-signs-y-2-s-1-0",
+    "saylor-filler-2_-1_y-3_176",
+    "saylor-district4-a",
+    "saylor-filler-3_-1_y-4_242",
+    "saylor-district4-b"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 20
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     3.61,
+     0.002,
+     -32.207
+    ],
+    "pos0": [
+     374.98,
+     -1.72,
+     -34.23
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m082",
+   "file": "saylor-city-m082.glb",
+   "lod1": "saylor-city-m082_lod1.glb",
+   "position": [
+    143.371,
+    2.632,
+    -43.177
+   ],
+   "footY": 0,
+   "groundYRange": [
+    2.51,
+    4.38
+   ],
+   "tris": 1730,
+   "kb": 158,
+   "kind": "signs",
+   "kinds": [
+    "signs"
+   ],
+   "district": null,
+   "pieces": 1,
+   "merged": [
+    "saylor-signs-y2-s-1-0"
+   ],
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0.171,
+     1.172,
+     -1.037
+    ],
+    "pos0": [
+     143.2,
+     1.46,
+     -42.14
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m092",
+   "file": "saylor-city-m092.glb",
+   "lod1": "saylor-city-m092_lod1.glb",
+   "position": [
+    398.929,
+    -0.454,
+    40.156
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.5,
+    0.97
+   ],
+   "tris": 1730,
+   "kb": 164,
+   "kind": "signs",
+   "kinds": [
+    "signs"
+   ],
+   "district": null,
+   "pieces": 1,
+   "merged": [
+    "saylor-signs-y2-s1-0"
+   ],
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -7.191,
+     -1.824,
+     5.676
+    ],
+    "pos0": [
+     406.12,
+     1.37,
+     34.48
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m093",
+   "file": "saylor-city-m093.glb",
+   "lod1": "saylor-city-m093_lod1.glb",
+   "position": [
+    463.44,
+    3.262,
+    -0.69
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.31,
+    5.56
+   ],
+   "tris": 2198,
+   "kb": 262,
+   "kind": "signs",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 5,
+   "merged": [
+    "saylor-signs-y3-s-1-0",
+    "saylor-filler-3_0_y3_257",
+    "saylor-filler-4_-1_y3_346"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     1.792,
+     0
+    ],
+    "pos0": [
+     463.44,
+     1.47,
+     -0.69
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m000",
+   "file": "saylor-city-m000.glb",
+   "lod1": "saylor-city-m000_lod1.glb",
+   "position": [
+    395.5,
+    8.5,
+    125.61
+   ],
+   "footY": 0,
+   "groundYRange": [
+    8.55,
+    12.79
+   ],
+   "tris": 7908,
+   "kb": 694,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 4,
+   "pieces": 25,
+   "merged": [
+    "saylor-district4-p",
+    "saylor-filler-3_1_y17_258",
+    "saylor-filler-3_1_y18_260",
+    "saylor-filler-3_1_y20_267",
+    "saylor-filler-3_1_y19_264",
+    "saylor-filler-3_1_y22_275",
+    "saylor-filler-3_1_y21_271",
+    "saylor-signs-y17-s1-0",
+    "saylor-filler-3_1_y19_265",
+    "saylor-filler-3_1_y18_261",
+    "saylor-filler-3_1_y20_268",
+    "saylor-filler-3_1_y21_272"
+   ],
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 13
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     395.5,
+     8.5,
+     125.61
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m001",
+   "file": "saylor-city-m001.glb",
+   "lod1": "saylor-city-m001_lod1.glb",
+   "position": [
+    485.99,
+    8.39,
+    124.04
+   ],
+   "footY": 0,
+   "groundYRange": [
+    8.47,
+    12.27
+   ],
+   "tris": 4978,
+   "kb": 489,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 21,
+   "merged": [
+    "saylor-filler-3_1_y21_273",
+    "saylor-filler-3_1_y18_262",
+    "saylor-filler-3_1_y20_269",
+    "saylor-filler-3_1_y21_274",
+    "saylor-signs-y17-s-1-0",
+    "saylor-filler-3_1_y19_266",
+    "saylor-filler-3_1_y18_263",
+    "saylor-filler-3_1_y20_270",
+    "saylor-filler-3_1_y17_259",
+    "saylor-filler-4_1_y18_348",
+    "saylor-filler-4_1_y17_347",
+    "saylor-filler-4_1_y19_349",
+    "saylor-district4-q"
+   ],
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     485.99,
+     8.39,
+     124.04
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m002",
+   "file": "saylor-city-m002.glb",
+   "lod1": "saylor-city-m002_lod1.glb",
+   "position": [
+    474.774,
+    10.904,
+    160.327
+   ],
+   "footY": 0,
+   "groundYRange": [
+    10.95,
+    14.3
+   ],
+   "tris": 6922,
+   "kb": 645,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 26,
+   "merged": [
+    "saylor-filler-3_1_y22_276",
+    "saylor-signs-y23-s-1-0",
+    "saylor-filler-3_1_y26_291",
+    "saylor-filler-3_1_y23_279",
+    "saylor-filler-3_1_y27_294",
+    "saylor-filler-3_1_y25_288",
+    "saylor-filler-3_1_y24_281",
+    "saylor-filler-3_1_y25_287",
+    "saylor-filler-3_1_y26_292",
+    "saylor-filler-3_1_y25_283",
+    "saylor-filler-4_1_y26_353",
+    "saylor-district4-r",
+    "saylor-filler-4_1_y24_351",
+    "saylor-filler-4_1_y25_352",
+    "saylor-district4-u",
+    "saylor-filler-4_1_y22_350"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     5.964,
+     0.114,
+     1.317
+    ],
+    "pos0": [
+     468.81,
+     10.79,
+     159.01
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m003",
+   "file": "saylor-city-m003.glb",
+   "lod1": "saylor-city-m003_lod1.glb",
+   "position": [
+    381.475,
+    10.86,
+    160.04
+   ],
+   "footY": 0,
+   "groundYRange": [
+    10.88,
+    14.82
+   ],
+   "tris": 6960,
+   "kb": 628,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 20,
+   "merged": [
+    "saylor-district4-s",
+    "saylor-district4-v",
+    "saylor-filler-3_1_y25_284",
+    "saylor-district4-t",
+    "saylor-filler-3_1_y26_289",
+    "saylor-filler-3_1_y25_285",
+    "saylor-filler-3_1_y23_277",
+    "saylor-filler-3_1_y26_290",
+    "saylor-filler-3_1_y25_282",
+    "saylor-filler-3_1_y24_280",
+    "saylor-filler-3_1_y27_293",
+    "saylor-filler-3_1_y25_286",
+    "saylor-filler-3_1_y23_278"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     2.865,
+     0,
+     0
+    ],
+    "pos0": [
+     378.61,
+     10.86,
+     160.04
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m004",
+   "file": "saylor-city-m004.glb",
+   "lod1": "saylor-city-m004_lod1.glb",
+   "position": [
+    395.95,
+    26.7224266056963,
+    463.59
+   ],
+   "footY": 0,
+   "groundYRange": [
+    28.55,
+    31.82
+   ],
+   "tris": 4992,
+   "kb": 513,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 17,
+   "merged": [
+    "saylor-district4-x",
+    "saylor-district4-z",
+    "saylor-filler-3_3_y58_297",
+    "saylor-filler-3_3_y59_301",
+    "saylor-filler-3_3_y57_295",
+    "saylor-filler-3_4_y62_308",
+    "saylor-filler-3_3_y58_298",
+    "saylor-filler-3_4_y60_305",
+    "saylor-filler-3_3_y58_299",
+    "saylor-filler-3_4_y61_307",
+    "saylor-filler-3_3_y59_302",
+    "saylor-filler-3_4_y62_309"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     2.07,
+     0,
+     0
+    ],
+    "pos0": [
+     393.88,
+     28.47,
+     463.59
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m005",
+   "file": "saylor-city-m005.glb",
+   "lod1": "saylor-city-m005_lod1.glb",
+   "position": [
+    484.206,
+    28.556,
+    464.59
+   ],
+   "footY": 0,
+   "groundYRange": [
+    28.55,
+    31.79
+   ],
+   "tris": 1468,
+   "kb": 226,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 15,
+   "merged": [
+    "saylor-filler-3_3_y58_300",
+    "saylor-filler-3_3_y60_304",
+    "saylor-filler-3_3_y59_303",
+    "saylor-filler-3_4_y60_306",
+    "saylor-filler-3_3_y57_296",
+    "saylor-filler-4_3_y58_355",
+    "saylor-filler-4_3_y57_354",
+    "saylor-filler-4_3_y59_356"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     16.216,
+     0.096,
+     1.15
+    ],
+    "pos0": [
+     467.99,
+     28.46,
+     463.44
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m006",
+   "file": "saylor-city-m006.glb",
+   "lod1": "saylor-city-m006_lod1.glb",
+   "position": [
+    486.02,
+    28.593347845661835,
+    483.58
+   ],
+   "footY": 0,
+   "groundYRange": [
+    30.35,
+    36.86
+   ],
+   "tris": 7452,
+   "kb": 692,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 24,
+   "merged": [
+    "saylor-signs-y65-s-1-0",
+    "saylor-filler-3_4_y64_314",
+    "saylor-filler-3_4_y62_310",
+    "saylor-filler-3_4_y65_315",
+    "saylor-filler-3_4_y63_312",
+    "saylor-filler-3_4_y62_311",
+    "saylor-district4-A",
+    "saylor-filler-4_4_y63_357",
+    "saylor-filler-4_4_y66_358",
+    "saylor-district4-y"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.114,
+     0
+    ],
+    "pos0": [
+     486.02,
+     30.19,
+     483.58
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m007",
+   "file": "saylor-city-m007.glb",
+   "lod1": "saylor-city-m007_lod1.glb",
+   "position": [
+    400.83,
+    30.697,
+    496.41
+   ],
+   "footY": 0,
+   "groundYRange": [
+    30.75,
+    33.45
+   ],
+   "tris": 720,
+   "kb": 154,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 6,
+   "merged": [
+    "saylor-filler-3_4_y64_313",
+    "saylor-filler-3_4_y67_318",
+    "saylor-filler-3_4_y68_322",
+    "saylor-filler-3_4_y66_316"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     -0.833,
+     0
+    ],
+    "pos0": [
+     400.83,
+     31.53,
+     496.41
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m008",
+   "file": "saylor-city-m008.glb",
+   "lod1": "saylor-city-m008_lod1.glb",
+   "position": [
+    473.42,
+    32.648882427998515,
+    525.36
+   ],
+   "footY": 0,
+   "groundYRange": [
+    34.58,
+    37.26
+   ],
+   "tris": 2634,
+   "kb": 317,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "saylor-filler-3_4_y68_323",
+    "saylor-filler-3_4_y67_319",
+    "saylor-filler-3_4_y67_320",
+    "saylor-filler-3_4_y68_324",
+    "saylor-filler-3_4_y67_321",
+    "saylor-filler-3_4_y66_317",
+    "saylor-district4-B",
+    "saylor-filler-4_4_y68_359"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     473.42,
+     34.531,
+     525.36
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m009",
+   "file": "saylor-city-m009.glb",
+   "lod1": "saylor-city-m009_lod1.glb",
+   "position": [
+    400.118,
+    32.144,
+    508.035
+   ],
+   "footY": 0,
+   "groundYRange": [
+    32.19,
+    36.87
+   ],
+   "tris": 826,
+   "kb": 182,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 8,
+   "merged": [
+    "saylor-filler-3_4_y72_334",
+    "saylor-filler-3_4_y69_325",
+    "saylor-filler-3_4_y71_332",
+    "saylor-filler-3_4_y70_328"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     -1.682,
+     -1.716,
+     -0.925
+    ],
+    "pos0": [
+     401.8,
+     33.86,
+     508.96
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m010",
+   "file": "saylor-city-m010.glb",
+   "lod1": "saylor-city-m010_lod1.glb",
+   "position": [
+    465.645,
+    36.059,
+    552.475
+   ],
+   "footY": 0,
+   "groundYRange": [
+    36.11,
+    38.14
+   ],
+   "tris": 3694,
+   "kb": 432,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 13,
+   "merged": [
+    "saylor-filler-3_4_y70_329",
+    "saylor-filler-3_4_y70_330",
+    "saylor-filler-3_4_y69_326",
+    "saylor-filler-3_4_y70_331",
+    "saylor-filler-3_4_y69_327",
+    "saylor-district4-C"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     12.035,
+     1.639,
+     6.935
+    ],
+    "pos0": [
+     453.61,
+     34.42,
+     545.54
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m012",
+   "file": "saylor-city-m012.glb",
+   "lod1": "saylor-city-m012_lod1.glb",
+   "position": [
+    388.84,
+    34.65545397132264,
+    518.4
+   ],
+   "footY": 0,
+   "groundYRange": [
+    35.82,
+    38.39
+   ],
+   "tris": 1424,
+   "kb": 206,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 13,
+   "merged": [
+    "saylor-filler-3_4_y74_338",
+    "saylor-filler-3_4_y73_336"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     -0.494,
+     0
+    ],
+    "pos0": [
+     388.84,
+     36.27,
+     518.4
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m013",
+   "file": "saylor-city-m013.glb",
+   "lod1": "saylor-city-m013_lod1.glb",
+   "position": [
+    426.413,
+    36.932,
+    585.804
+   ],
+   "footY": 0,
+   "groundYRange": [
+    36.98,
+    38.68
+   ],
+   "tris": 1292,
+   "kb": 214,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 12,
+   "merged": [
+    "saylor-filler-3_4_y74_341",
+    "saylor-filler-3_4_y74_342"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     1.253,
+     0.122,
+     1.694
+    ],
+    "pos0": [
+     425.16,
+     36.81,
+     584.11
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m017",
+   "file": "saylor-city-m017.glb",
+   "lod1": "saylor-city-m017_lod1.glb",
+   "position": [
+    427.231,
+    37.07,
+    620.79
+   ],
+   "footY": 0,
+   "groundYRange": [
+    37.03,
+    39.91
+   ],
+   "tris": 1348,
+   "kb": 224,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 14,
+   "merged": [
+    "saylor-filler-3_5_y74_345"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     30.571,
+     0.01,
+     16.98
+    ],
+    "pos0": [
+     396.66,
+     37.06,
+     603.81
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m018",
+   "file": "saylor-city-m018.glb",
+   "lod1": "saylor-city-m018_lod1.glb",
+   "position": [
+    288.42,
+    37,
+    613.05
+   ],
+   "footY": 0,
+   "groundYRange": [
+    36.92,
+    41.38
+   ],
+   "tris": 12352,
+   "kb": 1081,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 61,
+   "merged": [
+    "saylor-filler-2_5_y74_238",
+    "saylor-filler-2_5_y75_240",
+    "saylor-district1-v",
+    "saylor-filler-2_5_y75_241",
+    "saylor-filler-2_5_y74_239",
+    "saylor-filler-3_5_y74_344",
+    "saylor-filler-3_5_y74_343",
+    "saylor-district1-u"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 37
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     288.42,
+     37,
+     613.05
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m019",
+   "file": "saylor-city-m019.glb",
+   "lod1": "saylor-city-m019_lod1.glb",
+   "position": [
+    250.68466419731982,
+    34.5,
+    601.5737282731934
+   ],
+   "footY": 0,
+   "groundYRange": [
+    34.55,
+    38.51
+   ],
+   "tris": 8102,
+   "kb": 781,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 1,
+   "pieces": 24,
+   "merged": [
+    "saylor-district1-q",
+    "saylor-filler-2_4_y69_218",
+    "saylor-filler-2_5_y70_234",
+    "saylor-filler-2_4_y70_220",
+    "saylor-filler-2_5_y71_235",
+    "saylor-district1-s",
+    "saylor-filler-2_4_y71_224",
+    "saylor-filler-2_5_y72_236",
+    "saylor-filler-2_4_y72_226",
+    "saylor-filler-2_5_y73_237",
+    "saylor-district4-H",
+    "saylor-filler-2_4_y73_229",
+    "saylor-signs-y73-s-1-0"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -1.212,
+     0,
+     3.386
+    ],
+    "pos0": [
+     253.15,
+     34.5,
+     594.67
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m020",
+   "file": "saylor-city-m020.glb",
+   "lod1": "saylor-city-m020_lod1.glb",
+   "position": [
+    278.96,
+    34.45,
+    521.58
+   ],
+   "footY": 0,
+   "groundYRange": [
+    34.52,
+    36.22
+   ],
+   "tris": 676,
+   "kb": 152,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 6,
+   "merged": [
+    "saylor-filler-2_4_y69_217",
+    "saylor-filler-2_4_y69_216",
+    "saylor-filler-2_4_y70_219"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     278.96,
+     34.45,
+     521.58
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m021",
+   "file": "saylor-city-m021.glb",
+   "lod1": "saylor-city-m021_lod1.glb",
+   "position": [
+    132.342,
+    16.541,
+    409.324
+   ],
+   "footY": 0,
+   "groundYRange": [
+    16.59,
+    18.45
+   ],
+   "tris": 3920,
+   "kb": 440,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 15,
+   "merged": [
+    "saylor-filler-1_3_y33_151",
+    "saylor-filler-1_3_y33_150",
+    "saylor-district1-d",
+    "saylor-filler-1_3_y33_153",
+    "saylor-filler-1_3_y33_152"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -1.058,
+     0.021,
+     -2.756
+    ],
+    "pos0": [
+     133.4,
+     16.52,
+     412.08
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m022",
+   "file": "saylor-city-m022.glb",
+   "lod1": "saylor-city-m022_lod1.glb",
+   "position": [
+    164.245,
+    16.71,
+    472.506
+   ],
+   "footY": 0,
+   "groundYRange": [
+    16.76,
+    18.4
+   ],
+   "tris": 1668,
+   "kb": 245,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 14,
+   "merged": [
+    "saylor-filler-1_3_y33_155",
+    "saylor-filler-1_3_y33_156"
+   ],
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     7.575,
+     0.18,
+     2.006
+    ],
+    "pos0": [
+     156.67,
+     16.53,
+     470.5
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m023",
+   "file": "saylor-city-m023.glb",
+   "lod1": "saylor-city-m023_lod1.glb",
+   "position": [
+    193.069,
+    16.886,
+    463.912
+   ],
+   "footY": 0,
+   "groundYRange": [
+    16.93,
+    18.8
+   ],
+   "tris": 2098,
+   "kb": 273,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 18,
+   "merged": [
+    "saylor-filler-1_3_y33_154",
+    "saylor-filler-1_3_y34_162",
+    "saylor-filler-1_3_y34_160",
+    "saylor-filler-1_3_y34_161"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     9.019,
+     0.056,
+     7.172
+    ],
+    "pos0": [
+     184.05,
+     16.83,
+     456.74
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m024",
+   "file": "saylor-city-m024.glb",
+   "lod1": "saylor-city-m024_lod1.glb",
+   "position": [
+    163.63,
+    16.89,
+    390.32
+   ],
+   "footY": 0,
+   "groundYRange": [
+    16.93,
+    18.79
+   ],
+   "tris": 4438,
+   "kb": 475,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 12,
+   "merged": [
+    "saylor-signs-y33-s-1-0",
+    "saylor-district2-m",
+    "saylor-filler-1_3_y34_159",
+    "saylor-filler-1_3_y34_158",
+    "saylor-filler-1_3_y34_157"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     163.63,
+     16.89,
+     390.32
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m025",
+   "file": "saylor-city-m025.glb",
+   "lod1": "saylor-city-m025_lod1.glb",
+   "position": [
+    193.825,
+    17.585,
+    386.957
+   ],
+   "footY": 0,
+   "groundYRange": [
+    17.63,
+    19.61
+   ],
+   "tris": 580,
+   "kb": 161,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 6,
+   "merged": [
+    "saylor-filler-1_3_y35_165",
+    "saylor-filler-1_3_y35_163",
+    "saylor-filler-1_3_y35_164",
+    "saylor-filler-1_3_y36_168"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0.705,
+     0.255,
+     -9.013
+    ],
+    "pos0": [
+     193.12,
+     17.33,
+     395.97
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m026",
+   "file": "saylor-city-m026.glb",
+   "lod1": "saylor-city-m026_lod1.glb",
+   "position": [
+    217.81,
+    17.339,
+    456.3
+   ],
+   "footY": 0,
+   "groundYRange": [
+    17.39,
+    19.79
+   ],
+   "tris": 3728,
+   "kb": 401,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 15,
+   "merged": [
+    "saylor-filler-1_3_y35_167",
+    "saylor-filler-1_3_y35_166",
+    "saylor-district1-e",
+    "saylor-filler-1_3_y36_170",
+    "saylor-filler-1_3_y36_169"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     0,
+     -0.001,
+     0
+    ],
+    "pos0": [
+     217.81,
+     17.34,
+     456.3
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m027",
+   "file": "saylor-city-m027.glb",
+   "lod1": "saylor-city-m027_lod1.glb",
+   "position": [
+    240.157,
+    18.435,
+    442.791
+   ],
+   "footY": 0,
+   "groundYRange": [
+    18.48,
+    23.7
+   ],
+   "tris": 5312,
+   "kb": 549,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 20,
+   "merged": [
+    "saylor-filler-1_3_y37_171",
+    "saylor-filler-2_3_y37_207",
+    "saylor-filler-2_3_y38_208",
+    "saylor-district1-g",
+    "saylor-filler-2_3_y39_209",
+    "saylor-district1-h"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 4,
+    "reoriginShift": [
+     2.917,
+     0.105,
+     6.331
+    ],
+    "pos0": [
+     237.24,
+     18.33,
+     436.46
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m029",
+   "file": "saylor-city-m029.glb",
+   "lod1": "saylor-city-m029_lod1.glb",
+   "position": [
+    280.31,
+    23.217,
+    423
+   ],
+   "footY": 0,
+   "groundYRange": [
+    23.06,
+    28.02
+   ],
+   "tris": 4390,
+   "kb": 457,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 14,
+   "merged": [
+    "saylor-signs-y41-s1-0",
+    "saylor-filler-2_3_y41_211",
+    "saylor-filler-2_3_y42_212",
+    "saylor-district1-k"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     280.31,
+     23.217,
+     423
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m030",
+   "file": "saylor-city-m030.glb",
+   "lod1": "saylor-city-m030_lod1.glb",
+   "position": [
+    299.177,
+    23.21829134979666,
+    401.702
+   ],
+   "footY": 0,
+   "groundYRange": [
+    24.59,
+    28.06
+   ],
+   "tris": 7182,
+   "kb": 666,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 49,
+   "merged": [
+    "saylor-filler-2_3_y45_215",
+    "saylor-filler-2_2_y45_204",
+    "saylor-filler-2_3_y43_213",
+    "saylor-filler-2_3_y44_214",
+    "saylor-district1-o",
+    "saylor-district1-n",
+    "saylor-district1-l",
+    "saylor-filler-2_2_y44_203"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 27
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     8.592,
+     0.113,
+     9.563
+    ],
+    "pos0": [
+     290.585,
+     24.589,
+     392.139
+    ]
+   },
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m031",
+   "file": "saylor-city-m031.glb",
+   "lod1": "saylor-city-m031_lod1.glb",
+   "position": [
+    272.268,
+    25.505,
+    314.35
+   ],
+   "footY": 0,
+   "groundYRange": [
+    25.55,
+    27.99
+   ],
+   "tris": 2160,
+   "kb": 281,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 17,
+   "merged": [
+    "saylor-filler-2_2_y46_205"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -11.502,
+     2.695,
+     -27.42
+    ],
+    "pos0": [
+     283.77,
+     22.81,
+     341.77
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m034",
+   "file": "saylor-city-m034.glb",
+   "lod1": "saylor-city-m034_lod1.glb",
+   "position": [
+    171.626,
+    21.36,
+    363.525
+   ],
+   "footY": 0,
+   "groundYRange": [
+    21.41,
+    24.9
+   ],
+   "tris": 1248,
+   "kb": 211,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 11,
+   "merged": [
+    "saylor-filler-1_3_y43_172",
+    "saylor-filler-1_3_y44_173",
+    "saylor-filler-1_3_y45_174",
+    "saylor-filler-1_3_y46_175"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -0.744,
+     0.03,
+     1.905
+    ],
+    "pos0": [
+     172.37,
+     21.33,
+     361.62
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m035",
+   "file": "saylor-city-m035.glb",
+   "lod1": "saylor-city-m035_lod1.glb",
+   "position": [
+    188.163,
+    20.41,
+    289.556
+   ],
+   "footY": 0,
+   "groundYRange": [
+    20.46,
+    23.29
+   ],
+   "tris": 2522,
+   "kb": 303,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 15,
+   "merged": [
+    "saylor-filler-1_2_y40_135",
+    "saylor-filler-1_2_y41_138",
+    "saylor-filler-1_2_y42_141",
+    "saylor-filler-1_2_y41_137",
+    "saylor-filler-1_2_y42_140",
+    "saylor-filler-1_2_y43_144",
+    "saylor-filler-1_2_y43_143",
+    "saylor-district2-q",
+    "saylor-filler-1_2_y44_146"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     9.183,
+     0.47,
+     -7.844
+    ],
+    "pos0": [
+     178.98,
+     19.94,
+     297.4
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m036",
+   "file": "saylor-city-m036.glb",
+   "lod1": "saylor-city-m036_lod1.glb",
+   "position": [
+    153.63,
+    16.826,
+    379.13
+   ],
+   "footY": 0,
+   "groundYRange": [
+    16.88,
+    22.56
+   ],
+   "tris": 2724,
+   "kb": 354,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "saylor-filler-1_2_y39_134",
+    "saylor-filler-1_2_y39_133",
+    "saylor-district1-j",
+    "saylor-filler-1_2_y40_136",
+    "saylor-filler-1_2_y41_139",
+    "saylor-filler-1_2_y42_142",
+    "saylor-filler-1_2_y43_145"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     -0.11,
+     -1.184,
+     -0.11
+    ],
+    "pos0": [
+     153.74,
+     18.01,
+     379.24
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m037",
+   "file": "saylor-city-m037.glb",
+   "lod1": "saylor-city-m037_lod1.glb",
+   "position": [
+    164.448,
+    18.521,
+    283.823
+   ],
+   "footY": 0,
+   "groundYRange": [
+    18.57,
+    20.53
+   ],
+   "tris": 1476,
+   "kb": 255,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 6,
+   "merged": [
+    "saylor-filler-1_2_y37_128",
+    "saylor-filler-1_2_y38_130",
+    "saylor-filler-1_2_y39_132",
+    "saylor-district2-p"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     2.568,
+     0.151,
+     -5.987
+    ],
+    "pos0": [
+     161.88,
+     18.37,
+     289.81
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m038",
+   "file": "saylor-city-m038.glb",
+   "lod1": "saylor-city-m038_lod1.glb",
+   "position": [
+    116.648,
+    16.659,
+    340.513
+   ],
+   "footY": 0,
+   "groundYRange": [
+    16.71,
+    20.1
+   ],
+   "tris": 4662,
+   "kb": 459,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 20,
+   "merged": [
+    "saylor-filler-0_2_y34_50",
+    "saylor-district1-f",
+    "saylor-filler-1_2_y34_121",
+    "saylor-filler-1_2_y35_123",
+    "saylor-filler-1_2_y36_127",
+    "saylor-filler-1_2_y36_126",
+    "saylor-district2-o",
+    "saylor-filler-1_2_y37_129",
+    "saylor-filler-1_2_y38_131"
+   ],
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     -0.742,
+     0.009,
+     1.933
+    ],
+    "pos0": [
+     117.39,
+     16.65,
+     338.58
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m039",
+   "file": "saylor-city-m039.glb",
+   "lod1": "saylor-city-m039_lod1.glb",
+   "position": [
+    161.44,
+    16.676,
+    271.55
+   ],
+   "footY": 0,
+   "groundYRange": [
+    16.72,
+    19.08
+   ],
+   "tris": 3644,
+   "kb": 387,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 8,
+   "merged": [
+    "saylor-signs-y33-s1-0",
+    "saylor-filler-1_2_y35_122",
+    "saylor-filler-1_2_y36_125",
+    "saylor-filler-1_2_y36_124",
+    "saylor-district2-n"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.016,
+     0
+    ],
+    "pos0": [
+     161.44,
+     16.66,
+     271.55
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m041",
+   "file": "saylor-city-m041.glb",
+   "lod1": "saylor-city-m041_lod1.glb",
+   "position": [
+    122.8,
+    15.926,
+    275.75
+   ],
+   "footY": 0,
+   "groundYRange": [
+    15.97,
+    16.47
+   ],
+   "tris": 132,
+   "kb": 73,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 1,
+   "merged": [
+    "saylor-filler-1_2_y31_111"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 1
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.336,
+     0
+    ],
+    "pos0": [
+     122.8,
+     15.59,
+     275.75
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m043",
+   "file": "saylor-city-m043.glb",
+   "lod1": "saylor-city-m043_lod1.glb",
+   "position": [
+    72.269,
+    18.023,
+    316.046
+   ],
+   "footY": 0,
+   "groundYRange": [
+    18.01,
+    20.42
+   ],
+   "tris": 732,
+   "kb": 174,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 5,
+   "merged": [
+    "saylor-filler-0_2_y30_39",
+    "saylor-filler-0_2_y30_40"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     1.909,
+     2.993,
+     12.526
+    ],
+    "pos0": [
+     70.36,
+     15.03,
+     303.52
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m045",
+   "file": "saylor-city-m045.glb",
+   "lod1": "saylor-city-m045_lod1.glb",
+   "position": [
+    54.414,
+    18.034,
+    206.766
+   ],
+   "footY": 0,
+   "groundYRange": [
+    18.03,
+    20.88
+   ],
+   "tris": 10042,
+   "kb": 870,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 46,
+   "merged": [
+    "saylor-district2-c",
+    "saylor-filler-0_2_y30_42",
+    "saylor-district2-f",
+    "saylor-filler-0_2_y30_37",
+    "saylor-filler-0_2_y30_44",
+    "saylor-filler-0_2_y30_43"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 26
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     54.414,
+     18.034,
+     206.766
+    ]
+   },
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m047",
+   "file": "saylor-city-m047.glb",
+   "lod1": "saylor-city-m047_lod1.glb",
+   "position": [
+    109.35,
+    16.251,
+    202.796
+   ],
+   "footY": 0,
+   "groundYRange": [
+    16.35,
+    19.1
+   ],
+   "tris": 2876,
+   "kb": 356,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 19,
+   "merged": [
+    "saylor-filler-0_1_y31_34",
+    "saylor-district2-h",
+    "saylor-filler-0_1_y32_35"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     25.22,
+     0.711,
+     -23.474
+    ],
+    "pos0": [
+     84.13,
+     15.54,
+     226.27
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m048",
+   "file": "saylor-city-m048.glb",
+   "lod1": "saylor-city-m048_lod1.glb",
+   "position": [
+    118.165,
+    13.664029350825817,
+    271.673
+   ],
+   "footY": 0,
+   "groundYRange": [
+    14.78,
+    17.41
+   ],
+   "tris": 836,
+   "kb": 182,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 7,
+   "merged": [
+    "saylor-filler-0_2_y31_45",
+    "saylor-filler-1_2_y32_114",
+    "saylor-filler-1_2_y32_115"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     -0.765,
+     -0.722,
+     -1.647
+    ],
+    "pos0": [
+     118.93,
+     15.5,
+     273.32
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m049",
+   "file": "saylor-city-m049.glb",
+   "lod1": "saylor-city-m049_lod1.glb",
+   "position": [
+    112.442,
+    16.39,
+    195.848
+   ],
+   "footY": 0,
+   "groundYRange": [
+    16.47,
+    18.17
+   ],
+   "tris": 1284,
+   "kb": 212,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 11,
+   "merged": [
+    "saylor-filler-0_1_y33_36",
+    "saylor-filler-1_1_y33_106"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -5.488,
+     0.02,
+     -16.652
+    ],
+    "pos0": [
+     117.93,
+     16.37,
+     212.5
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m050",
+   "file": "saylor-city-m050.glb",
+   "lod1": "saylor-city-m050_lod1.glb",
+   "position": [
+    137.468,
+    16.249,
+    272.279
+   ],
+   "footY": 0,
+   "groundYRange": [
+    16.29,
+    18.27
+   ],
+   "tris": 1172,
+   "kb": 205,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 10,
+   "merged": [
+    "saylor-filler-1_2_y33_118",
+    "saylor-filler-1_2_y34_120"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     4.698,
+     0.049,
+     -8.791
+    ],
+    "pos0": [
+     132.77,
+     16.2,
+     281.07
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m053",
+   "file": "saylor-city-m053.glb",
+   "lod1": "saylor-city-m053_lod1.glb",
+   "position": [
+    195.759,
+    14.397,
+    175.553
+   ],
+   "footY": 0,
+   "groundYRange": [
+    14.44,
+    16.85
+   ],
+   "tris": 2914,
+   "kb": 330,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 19,
+   "merged": [
+    "saylor-filler-1_1_y32_105",
+    "saylor-district3-q",
+    "saylor-filler-1_1_y31_102",
+    "saylor-filler-1_1_y31_101",
+    "saylor-filler-1_1_y31_103",
+    "saylor-filler-1_1_y30_98",
+    "saylor-filler-1_1_y30_99",
+    "saylor-filler-1_1_y29_96",
+    "saylor-filler-1_1_y29_95",
+    "saylor-filler-1_1_y28_93"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -7.911,
+     0.647,
+     -4.027
+    ],
+    "pos0": [
+     203.67,
+     13.75,
+     179.58
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m054",
+   "file": "saylor-city-m054.glb",
+   "lod1": "saylor-city-m054_lod1.glb",
+   "position": [
+    222.022,
+    14.198,
+    240.443
+   ],
+   "footY": 0,
+   "groundYRange": [
+    14.25,
+    17.84
+   ],
+   "tris": 5726,
+   "kb": 574,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 20,
+   "merged": [
+    "saylor-signs-y32-s1-0",
+    "saylor-filler-1_2_y32_117",
+    "saylor-filler-1_2_y31_112",
+    "saylor-filler-1_1_y31_104",
+    "saylor-filler-1_2_y31_113",
+    "saylor-district2-i",
+    "saylor-filler-1_1_y30_100",
+    "saylor-filler-1_2_y30_110",
+    "saylor-filler-1_1_y29_97",
+    "saylor-filler-1_2_y29_109"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     0.742,
+     0.018,
+     1.933
+    ],
+    "pos0": [
+     221.28,
+     14.18,
+     238.51
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m055",
+   "file": "saylor-city-m055.glb",
+   "lod1": "saylor-city-m055_lod1.glb",
+   "position": [
+    251.237,
+    12.169,
+    235.578
+   ],
+   "footY": 0,
+   "groundYRange": [
+    12.22,
+    15.9
+   ],
+   "tris": 3600,
+   "kb": 415,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 21,
+   "merged": [
+    "saylor-filler-1_1_y28_94",
+    "saylor-filler-1_1_y27_92",
+    "saylor-district1-b",
+    "saylor-filler-1_1_y26_89",
+    "saylor-filler-1_1_y26_90",
+    "saylor-filler-1_1_y25_87",
+    "saylor-filler-2_1_y25_199",
+    "saylor-filler-2_1_y24_198",
+    "saylor-filler-2_2_y25_202"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     2.427,
+     0.429,
+     10.408
+    ],
+    "pos0": [
+     248.81,
+     11.74,
+     225.17
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m056",
+   "file": "saylor-city-m056.glb",
+   "lod1": "saylor-city-m056_lod1.glb",
+   "position": [
+    216.458,
+    13.301,
+    173.131
+   ],
+   "footY": 0,
+   "groundYRange": [
+    13.35,
+    14.73
+   ],
+   "tris": 436,
+   "kb": 128,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 4,
+   "merged": [
+    "saylor-filler-1_1_y27_91",
+    "saylor-filler-1_1_y26_88",
+    "saylor-filler-1_1_y25_86"
+   ],
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     -3.862,
+     0.991,
+     -1.059
+    ],
+    "pos0": [
+     220.32,
+     12.31,
+     174.19
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m057",
+   "file": "saylor-city-m057.glb",
+   "lod1": "saylor-city-m057_lod1.glb",
+   "position": [
+    258.748,
+    12.238,
+    236.46
+   ],
+   "footY": 0,
+   "groundYRange": [
+    12.31,
+    14.36
+   ],
+   "tris": 2888,
+   "kb": 367,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 10,
+   "merged": [
+    "saylor-filler-2_1_y23_197",
+    "saylor-filler-2_1_y22_196",
+    "saylor-filler-2_1_y21_195",
+    "saylor-filler-2_2_y23_201",
+    "saylor-district1-a",
+    "saylor-filler-2_2_y22_200"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     -7.692,
+     1.838,
+     22.91
+    ],
+    "pos0": [
+     266.44,
+     10.4,
+     213.55
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m058",
+   "file": "saylor-city-m058.glb",
+   "lod1": "saylor-city-m058_lod1.glb",
+   "position": [
+    286.68868609312693,
+    9.84825862589296,
+    243.25630828485276
+   ],
+   "footY": 0,
+   "groundYRange": [
+    12.71,
+    14.84
+   ],
+   "tris": 3138,
+   "kb": 348,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "saylor-signs-y20-s1-0",
+    "saylor-filler-2_1_y20_194"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     283.598,
+     12.656,
+     238.033
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m059",
+   "file": "saylor-city-m059.glb",
+   "lod1": "saylor-city-m059_lod1.glb",
+   "position": [
+    306.1330933492425,
+    15.617911740968072,
+    132.48320109918026
+   ],
+   "footY": 0,
+   "groundYRange": [
+    11.85,
+    14.61
+   ],
+   "tris": 8792,
+   "kb": 769,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 65,
+   "merged": [
+    "saylor-filler-2_1_y19_193",
+    "saylor-filler-2_1_y17_191",
+    "saylor-filler-2_1_y18_192",
+    "saylor-district4-o"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 33
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     300.836,
+     11.892,
+     135.124
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m060",
+   "file": "saylor-city-m060.glb",
+   "lod1": "saylor-city-m060_lod1.glb",
+   "position": [
+    284.8157897846956,
+    9.822,
+    81.58867658693798
+   ],
+   "footY": 0,
+   "groundYRange": [
+    9.86,
+    14.75
+   ],
+   "tris": 3706,
+   "kb": 403,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "saylor-filler-2_1_y16_189",
+    "saylor-district4-n",
+    "saylor-filler-2_1_y16_190"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     282.289,
+     9.822,
+     86.469
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m061",
+   "file": "saylor-city-m061.glb",
+   "lod1": "saylor-city-m061_lod1.glb",
+   "position": [
+    268.657,
+    14.507937785345103,
+    118.466
+   ],
+   "footY": 0,
+   "groundYRange": [
+    10.58,
+    13.26
+   ],
+   "tris": 674,
+   "kb": 171,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 5,
+   "merged": [
+    "saylor-filler-2_1_y16_188"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 1
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     10.147,
+     2.489,
+     -3.384
+    ],
+    "pos0": [
+     258.51,
+     8.05,
+     121.85
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m062",
+   "file": "saylor-city-m062.glb",
+   "lod1": "saylor-city-m062_lod1.glb",
+   "position": [
+    244.65908530592915,
+    8.165,
+    90.43650685830514
+   ],
+   "footY": 0,
+   "groundYRange": [
+    8.3,
+    11.93
+   ],
+   "tris": 4328,
+   "kb": 438,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 42,
+   "merged": [
+    "saylor-filler-1_0_y16_69",
+    "saylor-filler-2_0_y16_187"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 24
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -8.962,
+     0.155,
+     -22.912
+    ],
+    "pos0": [
+     252.37,
+     8.01,
+     116.47
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m063",
+   "file": "saylor-city-m063.glb",
+   "lod1": "saylor-city-m063_lod1.glb",
+   "position": [
+    236.79206976052285,
+    8.36,
+    85.18207283038156
+   ],
+   "footY": 0,
+   "groundYRange": [
+    8.4,
+    10.7
+   ],
+   "tris": 3868,
+   "kb": 397,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 19,
+   "merged": [
+    "saylor-filler-1_0_y18_74",
+    "saylor-filler-1_0_y18_75",
+    "saylor-filler-1_0_y17_71",
+    "saylor-signs-y17-s1-1"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     235.43,
+     8.36,
+     88.59
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m064",
+   "file": "saylor-city-m064.glb",
+   "lod1": "saylor-city-m064_lod1.glb",
+   "position": [
+    193.56481397140527,
+    8.755,
+    162.59468775949924
+   ],
+   "footY": 0,
+   "groundYRange": [
+    8.8,
+    10.58
+   ],
+   "tris": 1216,
+   "kb": 208,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 11,
+   "merged": [
+    "saylor-filler-1_1_y18_81",
+    "saylor-filler-1_1_y18_82",
+    "saylor-filler-1_1_y18_83",
+    "saylor-filler-1_1_y17_79"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     -14.338,
+     0.415,
+     2.634
+    ],
+    "pos0": [
+     209.25,
+     8.34,
+     156.59
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m066",
+   "file": "saylor-city-m066.glb",
+   "lod1": "saylor-city-m066_lod1.glb",
+   "position": [
+    196.599,
+    9.425,
+    81.565
+   ],
+   "footY": 0,
+   "groundYRange": [
+    9.48,
+    11.03
+   ],
+   "tris": 2412,
+   "kb": 293,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 20,
+   "merged": [
+    "saylor-filler-1_0_y19_77",
+    "saylor-filler-1_0_y19_78"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     1.119,
+     0.075,
+     -11.645
+    ],
+    "pos0": [
+     195.48,
+     9.35,
+     93.21
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m068",
+   "file": "saylor-city-m068.glb",
+   "lod1": "saylor-city-m068_lod1.glb",
+   "position": [
+    121.61,
+    9.262,
+    132.6
+   ],
+   "footY": 0,
+   "groundYRange": [
+    9.32,
+    11.28
+   ],
+   "tris": 2796,
+   "kb": 332,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 13,
+   "merged": [
+    "saylor-filler-1_1_y18_80",
+    "saylor-district3-o",
+    "saylor-filler-1_1_y19_84"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.042,
+     0
+    ],
+    "pos0": [
+     121.61,
+     9.22,
+     132.6
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m069",
+   "file": "saylor-city-m069.glb",
+   "lod1": "saylor-city-m069_lod1.glb",
+   "position": [
+    101.491,
+    7.856017959685737,
+    135.098
+   ],
+   "footY": 0,
+   "groundYRange": [
+    9.06,
+    10.98
+   ],
+   "tris": 6646,
+   "kb": 578,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 2,
+   "pieces": 23,
+   "merged": [
+    "saylor-district2-a",
+    "saylor-filler-0_1_y15_29",
+    "saylor-filler-0_1_y16_30",
+    "saylor-filler-0_0_y16_26",
+    "saylor-filler-0_1_y17_31",
+    "saylor-filler-0_0_y17_27",
+    "saylor-district3-m",
+    "saylor-filler-0_1_y18_32",
+    "saylor-signs-y18-s-1-0"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     6.931,
+     1.178,
+     21.958
+    ],
+    "pos0": [
+     94.56,
+     7.83,
+     113.14
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m070",
+   "file": "saylor-city-m070.glb",
+   "lod1": "saylor-city-m070_lod1.glb",
+   "position": [
+    124.382,
+    6.878,
+    63.177
+   ],
+   "footY": 0,
+   "groundYRange": [
+    6.93,
+    9.49
+   ],
+   "tris": 136,
+   "kb": 109,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 2,
+   "merged": [
+    "saylor-filler-1_0_y16_70",
+    "saylor-filler-1_0_y17_72"
+   ],
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     1.222,
+     -0.672,
+     -1.733
+    ],
+    "pos0": [
+     123.16,
+     7.55,
+     64.91
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m071",
+   "file": "saylor-city-m071.glb",
+   "lod1": "saylor-city-m071_lod1.glb",
+   "position": [
+    47.532,
+    8.847,
+    115.58
+   ],
+   "footY": 0,
+   "groundYRange": [
+    8.86,
+    10.71
+   ],
+   "tris": 4772,
+   "kb": 497,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 3,
+   "pieces": 17,
+   "merged": [
+    "saylor-district3-k",
+    "saylor-filler-0_1_y14_28",
+    "saylor-district3-l",
+    "saylor-filler-0_0_y14_21",
+    "saylor-filler-0_0_y14_24",
+    "saylor-filler-0_0_y14_23",
+    "saylor-filler-0_0_y15_25"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -4.398,
+     2.547,
+     3.81
+    ],
+    "pos0": [
+     51.93,
+     6.3,
+     111.77
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m072",
+   "file": "saylor-city-m072.glb",
+   "lod1": "saylor-city-m072_lod1.glb",
+   "position": [
+    118.14,
+    4.121,
+    57.41
+   ],
+   "footY": 0,
+   "groundYRange": [
+    4.17,
+    5.92
+   ],
+   "tris": 136,
+   "kb": 71,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 1,
+   "merged": [
+    "saylor-filler-0_0_y14_22"
+   ],
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     -1.579,
+     0
+    ],
+    "pos0": [
+     118.14,
+     5.7,
+     57.41
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m074",
+   "file": "saylor-city-m074.glb",
+   "lod1": "saylor-city-m074_lod1.glb",
+   "position": [
+    50.486,
+    5.664,
+    24.255
+   ],
+   "footY": 0,
+   "groundYRange": [
+    5.71,
+    9.33
+   ],
+   "tris": 9238,
+   "kb": 811,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 3,
+   "pieces": 31,
+   "merged": [
+    "saylor-district3-h",
+    "saylor-district3-g",
+    "saylor-district3-f",
+    "saylor-filler-0_0_y7_8",
+    "saylor-filler-0_0_y8_13",
+    "saylor-filler-0_0_y9_14",
+    "saylor-filler-0_0_y11_18",
+    "saylor-filler-0_0_y7_9",
+    "saylor-filler-0_0_y7_10",
+    "saylor-filler-0_0_y9_15",
+    "saylor-filler-0_0_y10_17",
+    "saylor-filler-0_0_y7_11",
+    "saylor-signs-y6-s-1-0"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     50.486,
+     5.664,
+     24.255
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m075",
+   "file": "saylor-city-m075.glb",
+   "lod1": "saylor-city-m075_lod1.glb",
+   "position": [
+    119.27,
+    1.291,
+    46.34
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.34,
+    3.35
+   ],
+   "tris": 308,
+   "kb": 124,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 3,
+   "merged": [
+    "saylor-filler-0_0_y9_16",
+    "saylor-filler-0_0_y7_12"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     -1.459,
+     0
+    ],
+    "pos0": [
+     119.27,
+     2.75,
+     46.34
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m076",
+   "file": "saylor-city-m076.glb",
+   "lod1": "saylor-city-m076_lod1.glb",
+   "position": [
+    77.26861558785242,
+    3.47,
+    -9.288525497859197
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.52,
+    6.75
+   ],
+   "tris": 2620,
+   "kb": 306,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 3,
+   "pieces": 17,
+   "merged": [
+    "saylor-district3-e",
+    "saylor-filler-0_0_y6_7",
+    "saylor-filler-0_0_y5_6",
+    "saylor-filler-0_-1_y4_4",
+    "saylor-filler-0_0_y4_5"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 13
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     1.24,
+     1.58,
+     1.271
+    ],
+    "pos0": [
+     78.92,
+     1.89,
+     -6.65
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m077",
+   "file": "saylor-city-m077.glb",
+   "lod1": "saylor-city-m077_lod1.glb",
+   "position": [
+    135.019,
+    0.975,
+    43.566
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.03,
+    2.53
+   ],
+   "tris": 1176,
+   "kb": 186,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 10,
+   "merged": [
+    "saylor-filler-1_0_y4_68",
+    "saylor-filler-1_0_y3_65",
+    "saylor-filler-1_0_y2_60"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -15.771,
+     -0.075,
+     16.376
+    ],
+    "pos0": [
+     150.79,
+     1.05,
+     27.19
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m078",
+   "file": "saylor-city-m078.glb",
+   "lod1": "saylor-city-m078_lod1.glb",
+   "position": [
+    98.658,
+    1.458,
+    -20.945
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.52,
+    4.17
+   ],
+   "tris": 1732,
+   "kb": 243,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 14,
+   "merged": [
+    "saylor-filler-0_-1_y3_3",
+    "saylor-filler-0_-1_y2_1"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -5.722,
+     0.228,
+     -6.445
+    ],
+    "pos0": [
+     104.38,
+     1.23,
+     -14.5
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m079",
+   "file": "saylor-city-m079.glb",
+   "lod1": "saylor-city-m079_lod1.glb",
+   "position": [
+    113.026,
+    1.04,
+    -30.862
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.09,
+    2.81
+   ],
+   "tris": 1296,
+   "kb": 212,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 11,
+   "merged": [
+    "saylor-filler-0_-1_y2_0",
+    "saylor-filler-0_-1_y2_2"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -5.054,
+     -0.01,
+     -9.472
+    ],
+    "pos0": [
+     118.08,
+     1.05,
+     -21.39
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m083",
+   "file": "saylor-city-m083.glb",
+   "lod1": "saylor-city-m083_lod1.glb",
+   "position": [
+    189.553,
+    -0.041,
+    30.166
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.01,
+    2.47
+   ],
+   "tris": 12002,
+   "kb": 1009,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 47,
+   "merged": [
+    "saylor-filler-1_0_y3_66",
+    "saylor-filler-1_0_y2_63",
+    "saylor-filler-1_0_y3_67",
+    "saylor-district3-d",
+    "saylor-district4-m",
+    "saylor-filler-1_0_y2_64",
+    "saylor-filler-1_0_y1_59",
+    "saylor-signs-y1-s1-0",
+    "saylor-filler-2_0_y1_186",
+    "saylor-district4-l"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 26
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     -63.347,
+     -0.321,
+     -8.634
+    ],
+    "pos0": [
+     252.9,
+     0.28,
+     38.8
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m084",
+   "file": "saylor-city-m084.glb",
+   "lod1": "saylor-city-m084_lod1.glb",
+   "position": [
+    256.42,
+    0.397,
+    -56.21
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.45,
+    4.63
+   ],
+   "tris": 13914,
+   "kb": 1193,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 3,
+   "pieces": 59,
+   "merged": [
+    "saylor-district3-c",
+    "saylor-filler-1_-1_y3_58",
+    "saylor-filler-1_-1_y2_55",
+    "saylor-filler-1_-1_y2_56",
+    "saylor-filler-1_-1_y2_57",
+    "saylor-filler-1_-1_y1_51",
+    "saylor-filler-2_-1_y1_180"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 25
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     -0.003,
+     0
+    ],
+    "pos0": [
+     256.42,
+     0.4,
+     -56.21
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m086",
+   "file": "saylor-city-m086.glb",
+   "lod1": "saylor-city-m086_lod1.glb",
+   "position": [
+    356.42,
+    -1.61,
+    35.15
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.56,
+    1.6
+   ],
+   "tris": 13974,
+   "kb": 1173,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 81,
+   "merged": [
+    "saylor-filler-2_0_y0_185",
+    "saylor-district4-j",
+    "saylor-filler-2_0_y-1_184",
+    "saylor-district4-g",
+    "saylor-filler-2_0_y-2_183",
+    "saylor-district4-e",
+    "saylor-filler-2_0_y-3_182"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 45
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     356.42,
+     -1.61,
+     35.15
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m088",
+   "file": "saylor-city-m088.glb",
+   "lod1": "saylor-city-m088_lod1.glb",
+   "position": [
+    385.142,
+    -9.066797209742589,
+    35.631
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.54,
+    -0.27
+   ],
+   "tris": 7898,
+   "kb": 721,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 4,
+   "pieces": 24,
+   "merged": [
+    "saylor-district4-c",
+    "saylor-filler-2_0_y-4_181",
+    "saylor-filler-3_0_y-4_250",
+    "saylor-filler-3_0_y-3_251",
+    "saylor-filler-3_0_y-1_253",
+    "saylor-filler-3_0_y-2_252",
+    "saylor-signs-y-1-s1-0",
+    "saylor-filler-3_0_y1_254",
+    "saylor-filler-3_0_y2_255"
+   ],
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     -1.791,
+     -0.002,
+     -1.996
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     17.163,
+     -0.871,
+     9.757
+    ],
+    "pos0": [
+     367.979,
+     -1.712,
+     25.874
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m089",
+   "file": "saylor-city-m089.glb",
+   "lod1": "saylor-city-m089_lod1.glb",
+   "position": [
+    364.68,
+    -1.61,
+    -45.98
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.56,
+    2.14
+   ],
+   "tris": 2780,
+   "kb": 322,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 25,
+   "merged": [
+    "saylor-filler-3_-1_y-3_243",
+    "saylor-filler-3_-1_y-2_244"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 13
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     364.68,
+     -1.61,
+     -45.98
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m090",
+   "file": "saylor-city-m090.glb",
+   "lod1": "saylor-city-m090_lod1.glb",
+   "position": [
+    422.562,
+    1.045,
+    -35.242
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.1,
+    3.53
+   ],
+   "tris": 3924,
+   "kb": 444,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 22,
+   "merged": [
+    "saylor-filler-3_-1_y-1_245",
+    "saylor-filler-3_-1_y0_246",
+    "saylor-district4-i"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     422.562,
+     1.045,
+     -35.242
+    ]
+   }
+  },
+  {
+   "name": "saylor-city-m091",
+   "file": "saylor-city-m091.glb",
+   "lod1": "saylor-city-m091_lod1.glb",
+   "position": [
+    444.08,
+    2.157,
+    -19.57
+   ],
+   "footY": 0,
+   "groundYRange": [
+    2.21,
+    4.72
+   ],
+   "tris": 2204,
+   "kb": 282,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 22,
+   "merged": [
+    "saylor-filler-3_-1_y1_247",
+    "saylor-filler-3_0_y2_256",
+    "saylor-filler-3_-1_y2_248",
+    "saylor-filler-3_-1_y3_249"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     444.08,
+     2.157,
+     -19.57
+    ]
+   }
+  }
+ ],
+ "pieceManifest": {
+  "district1": [
+   "forge#27",
+   "btctower#15",
+   "btctower#24",
+   "lavapool#2",
+   "forge#0",
+   "furnace#1",
+   "smelter#23",
+   "obelisk#21",
+   "smelter#5",
+   "furnace#19",
+   "forge#18",
+   "coinplaza#17",
+   "mint#13",
+   "btctower#6",
+   "hopper#25",
+   "hopper#16",
+   "coinplaza#8",
+   "lavapool#20",
+   "coinplaza#26",
+   "obelisk#12",
+   "furnace#10",
+   "hopper#7",
+   "lavapool#11",
+   "obelisk#3",
+   "smelter#14",
+   "mint#4",
+   "mint#22",
+   "forge#9"
+  ],
+  "skybridges": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   3,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   5,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   5,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0
+  ],
+  "district2": [
+   "smelter#1023",
+   "btctower#1006",
+   "smelter#1014",
+   "coinplaza#1017",
+   "forge#1009",
+   "lavapool#1002",
+   "btctower#1015",
+   "smelter#1005",
+   "furnace#1010",
+   "obelisk#1021",
+   "lavapool#1011",
+   "hopper#1007",
+   "forge#1000",
+   "billboard#9001",
+   "forge#1018",
+   "mint#1004",
+   "obelisk#1003",
+   "mint#1022",
+   "coinplaza#1026",
+   "btctower#1024",
+   "furnace#1001",
+   "coinplaza#1008",
+   "obelisk#1012",
+   "forge#1027",
+   "furnace#1019",
+   "hopper#1025",
+   "mint#1013",
+   "lavapool#1020"
+  ],
+  "district3": [
+   "coinplaza#2017",
+   "forge#2009",
+   "forge#2000",
+   "lavapool#2011",
+   "furnace#2019",
+   "btctower#2015",
+   "obelisk#2012",
+   "obelisk#2021",
+   "furnace#2010",
+   "btctower#2024",
+   "coinplaza#2008",
+   "hopper#2016",
+   "lavapool#2002",
+   "mint#2013",
+   "hopper#2007",
+   "billboard#9002",
+   "forge#2018",
+   "furnace#2001",
+   "mint#2022",
+   "btctower#2006",
+   "smelter#2023",
+   "mint#2004",
+   "hopper#2025",
+   "coinplaza#2026",
+   "forge#2027",
+   "obelisk#2003",
+   "smelter#2005",
+   "smelter#2014",
+   "lavapool#2020"
+  ],
+  "district4": [
+   "btctower#80015",
+   "lavapool#80011",
+   "mint#80013",
+   "billboard#9009",
+   "hopper#80016",
+   "obelisk#80012",
+   "smelter#80014",
+   "furnace#80010",
+   "coinplaza#80017",
+   "billboard#9012",
+   "hopper#80007",
+   "forge#80009",
+   "coinplaza#80008",
+   "smelter#80005",
+   "forge#80018",
+   "mint#80004",
+   "btctower#80006",
+   "furnace#80001",
+   "obelisk#80003",
+   "lavapool#80002",
+   "billboard#9010",
+   "forge#80000",
+   "billboard#9007",
+   "forge#3027",
+   "billboard#9006",
+   "smelter#3023",
+   "forge#3018",
+   "hopper#3025",
+   "lavapool#3020",
+   "coinplaza#3026",
+   "billboard#9004",
+   "mint#3022",
+   "furnace#3019",
+   "billboard#9008",
+   "btctower#3024",
+   "mint#3004",
+   "btctower#3006",
+   "smelter#3005",
+   "smelter#3014",
+   "lavapool#3002",
+   "lavapool#3011",
+   "obelisk#3012",
+   "forge#3000",
+   "hopper#3016",
+   "coinplaza#3017",
+   "hopper#3007",
+   "furnace#3001",
+   "forge#3009",
+   "obelisk#3021",
+   "obelisk#3003",
+   "mint#3013",
+   "btctower#3015",
+   "billboard#9005",
+   "furnace#3010"
+  ],
+  "signs": 22
+ },
+ "loadBudget": {
+  "chunks": 94,
+  "glbFiles": 188,
+  "totalKB": 42717,
+  "totalMB": 41.72,
+  "maxKB": 1300,
+  "totalTris": 416310,
+  "streamOrder": [
+   "district",
+   "signs",
+   "filler"
+  ],
+  "source": "merge.py (lite)"
+ },
+ "before": {
+  "chunks": 475,
+  "totalKB": 72031,
+  "totalMB": 70.34,
+  "maxKB": 693,
+  "totalTris": 416310,
+  "byKind": {
+   "district": 93,
+   "signs": 22,
+   "filler": 360
+  },
+  "streamOrder": [
+   "district",
+   "signs",
+   "filler"
+  ]
+ }
+}

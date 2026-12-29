@@ -1,0 +1,186 @@
+{
+ "board": "vitalik",
+ "track": "starbridge",
+ "units": "m",
+ "up": "+Y",
+ "coords": "same as track.json points [x,y,z]; y = track centreline height at that t",
+ "propForward": "+Z (rotate yaw so +Z faces the road)",
+ "props": [
+  {
+   "file": "props/01-eth-octahedron-crystal.glb",
+   "t": 0.9262,
+   "side": "right",
+   "position": [
+    -61.1,
+    -0.5082532641964491,
+    26.53
+   ],
+   "rotationYDeg": -172.8,
+   "scale": 1,
+   "footprintRadiusM": 4.15,
+   "zone": "approach (outside start clear zone)"
+  },
+  {
+   "file": "props/02-node-network-spheres.glb",
+   "t": 0.1267,
+   "side": "right",
+   "position": [
+    98.91,
+    0.648,
+    33.1
+   ],
+   "rotationYDeg": 152.8,
+   "scale": 1,
+   "footprintRadiusM": 3.12,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/03-prism-refraction-arch.glb",
+   "t": 0.22,
+   "side": "left",
+   "position": [
+    160.42,
+    0.48,
+    76.5
+   ],
+   "rotationYDeg": -107.3,
+   "scale": 1,
+   "footprintRadiusM": 5.75,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/04-unicorn-horn-statue.glb",
+   "t": 0.3133,
+   "side": "right",
+   "position": [
+    81.53,
+    -1.49,
+    157.48
+   ],
+   "rotationYDeg": 89.9,
+   "scale": 1,
+   "footprintRadiusM": 1.58,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/05-merge-ring-gate.glb",
+   "t": 0.4067,
+   "side": "right",
+   "position": [
+    61.05,
+    -1.1031197831742567,
+    191.77
+   ],
+   "rotationYDeg": 21.3,
+   "scale": 1,
+   "footprintRadiusM": 4.03,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/06-violet-data-stream-ribbons.glb",
+   "t": 0.46,
+   "side": "left",
+   "position": [
+    25.54,
+    -0.072,
+    248.24
+   ],
+   "rotationYDeg": -180,
+   "scale": 1,
+   "footprintRadiusM": 4.57,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/07-crystal-shard-cluster.glb",
+   "t": 0.5933,
+   "side": "right",
+   "position": [
+    -91.42,
+    -1.947,
+    193.04
+   ],
+   "rotationYDeg": -2,
+   "scale": 1,
+   "footprintRadiusM": 3.2,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/08-validator-tower.glb",
+   "t": 0.6867,
+   "side": "right",
+   "position": [
+    -114.35,
+    0.242,
+    146.3
+   ],
+   "rotationYDeg": -55.1,
+   "scale": 1,
+   "footprintRadiusM": 1.94,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/09-gas-flame-lantern.glb",
+   "t": 0.78,
+   "side": "left",
+   "position": [
+    -144.13,
+    0.138,
+    86.26
+   ],
+   "rotationYDeg": 77.6,
+   "scale": 1,
+   "footprintRadiusM": 1.42,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/10-purple-hover-drones.glb",
+   "t": 0.8733,
+   "side": "right",
+   "position": [
+    -79.06,
+    -1.665,
+    39.57
+   ],
+   "rotationYDeg": -121.2,
+   "scale": 1,
+   "footprintRadiusM": 2.9,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/12-eth-logo-monument.glb",
+   "t": 0.0795,
+   "side": "right",
+   "position": [
+    73.01,
+    0.254,
+    31.46
+   ],
+   "rotationYDeg": 180,
+   "scale": 1,
+   "footprintRadiusM": 3.34,
+   "zone": "monument (outside start clear zone)"
+  },
+  {
+   "file": "props/11-smart-contract-cubes.glb",
+   "t": null,
+   "side": "skyline",
+   "position": [
+    215.76,
+    1.8,
+    81.32
+   ],
+   "rotationYDeg": -90,
+   "scale": 3,
+   "footprintRadiusM": 7.21,
+   "zone": "skyline backdrop"
+  }
+ ],
+ "rules": {
+  "roadClearance": "footprint edge >= road half-width + 5 m off-road band + 4 m margin from every road sample (main loop, branches, overpasses)",
+  "startFinishClearZoneM": 40,
+  "jumpWindows": "no props beside jump/gap/kicker take-off or landing",
+  "archClearanceMinM": 8,
+  "ground": "y = road/band height at the nearest road point (props sit on the ground beside the road)",
+  "validated": "tools/validate_placements.py -> 0 violations"
+ }
+}

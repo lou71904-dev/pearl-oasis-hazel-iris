@@ -1,0 +1,1365 @@
+{
+ "board": "cryptocom",
+ "violations": 0,
+ "detail": [],
+ "feet": {
+  "cryptocom-city-m001.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.213,
+   "cellsOnGround": 0.303,
+   "p5": 0.591,
+   "p10": 1.171,
+   "p25": 3.634,
+   "below1": 0.089,
+   "below6": 0.299
+  },
+  "cryptocom-city-m015.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.105,
+   "cellsOnGround": 0.556,
+   "p5": 0.456,
+   "p10": 0.691,
+   "p25": 1.835,
+   "below1": 0.141,
+   "below6": 0.525
+  },
+  "cryptocom-city-m018.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.182,
+   "cellsOnGround": 0.251,
+   "p5": 0.575,
+   "p10": 0.91,
+   "p25": 1.621,
+   "below1": 0.118,
+   "below6": 0.611
+  },
+  "cryptocom-city-m023.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.031,
+   "cellsOnGround": 0.958,
+   "p5": 0.152,
+   "p10": 0.273,
+   "p25": 1.301,
+   "below1": 0.219,
+   "below6": 0.524
+  },
+  "cryptocom-city-m034.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.027,
+   "cellsOnGround": 0.861,
+   "p5": 0.198,
+   "p10": 0.312,
+   "p25": 1.373,
+   "below1": 0.191,
+   "below6": 0.389
+  },
+  "cryptocom-city-m039.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.127,
+   "cellsOnGround": 0.25,
+   "p5": 0.668,
+   "p10": 0.993,
+   "p25": 1.96,
+   "below1": 0.103,
+   "below6": 0.465
+  },
+  "cryptocom-city-m058.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.351,
+   "cellsOnGround": 0.115,
+   "p5": 1.008,
+   "p10": 1.687,
+   "p25": 3.606,
+   "below1": 0.05,
+   "below6": 0.367
+  },
+  "cryptocom-city-m059.glb": {
+   "ymin": 0.0,
+   "footPlane": 2.019,
+   "cellsOnGround": 0.037,
+   "p5": 2.119,
+   "p10": 2.847,
+   "p25": 4.295,
+   "below1": 0.016,
+   "below6": 0.37
+  },
+  "cryptocom-city-m077.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.176,
+   "cellsOnGround": 0.242,
+   "p5": 2.098,
+   "p10": 2.443,
+   "p25": 3.572,
+   "below1": 0.009,
+   "below6": 0.517
+  },
+  "cryptocom-city-m082.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.137,
+   "cellsOnGround": 0.299,
+   "p5": 0.523,
+   "p10": 0.6,
+   "p25": 1.607,
+   "below1": 0.153,
+   "below6": 0.432
+  },
+  "cryptocom-city-m000.glb": {
+   "ymin": -0.747,
+   "footPlane": 0.011,
+   "cellsOnGround": 0.784,
+   "p5": 0.045,
+   "p10": 0.241,
+   "p25": 1.066,
+   "below1": 0.234,
+   "below6": 0.452
+  },
+  "cryptocom-city-m002.glb": {
+   "ymin": -0.389,
+   "footPlane": 0.072,
+   "cellsOnGround": 0.583,
+   "p5": 0.238,
+   "p10": 0.439,
+   "p25": 1.401,
+   "below1": 0.192,
+   "below6": 0.492
+  },
+  "cryptocom-city-m003.glb": {
+   "ymin": -0.646,
+   "footPlane": 0.021,
+   "cellsOnGround": 0.613,
+   "p5": 0.254,
+   "p10": 0.457,
+   "p25": 1.886,
+   "below1": 0.16,
+   "below6": 0.403
+  },
+  "cryptocom-city-m004.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.08,
+   "cellsOnGround": 0.56,
+   "p5": 0.153,
+   "p10": 0.282,
+   "p25": 0.779,
+   "below1": 0.365,
+   "below6": 0.888
+  },
+  "cryptocom-city-m005.glb": {
+   "ymin": -0.523,
+   "footPlane": 0.069,
+   "cellsOnGround": 0.609,
+   "p5": 0.164,
+   "p10": 0.38,
+   "p25": 1.079,
+   "below1": 0.225,
+   "below6": 0.711
+  },
+  "cryptocom-city-m006.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.111,
+   "cellsOnGround": 0.5,
+   "p5": 0.4,
+   "p10": 0.565,
+   "p25": 1.197,
+   "below1": 0.203,
+   "below6": 0.696
+  },
+  "cryptocom-city-m007.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.02,
+   "cellsOnGround": 0.796,
+   "p5": 0.168,
+   "p10": 0.328,
+   "p25": 0.959,
+   "below1": 0.261,
+   "below6": 0.666
+  },
+  "cryptocom-city-m008.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.14,
+   "cellsOnGround": 0.4,
+   "p5": 0.249,
+   "p10": 0.456,
+   "p25": 0.884,
+   "below1": 0.302,
+   "below6": 0.903
+  },
+  "cryptocom-city-m009.glb": {
+   "ymin": -0.523,
+   "footPlane": 0.086,
+   "cellsOnGround": 0.705,
+   "p5": 0.158,
+   "p10": 0.331,
+   "p25": 0.909,
+   "below1": 0.272,
+   "below6": 0.61
+  },
+  "cryptocom-city-m010.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.458,
+   "cellsOnGround": 0.062,
+   "p5": 0.607,
+   "p10": 0.888,
+   "p25": 1.406,
+   "below1": 0.152,
+   "below6": 0.654
+  },
+  "cryptocom-city-m011.glb": {
+   "ymin": -0.577,
+   "footPlane": 0.247,
+   "cellsOnGround": 0.257,
+   "p5": 0.415,
+   "p10": 0.627,
+   "p25": 1.233,
+   "below1": 0.208,
+   "below6": 0.637
+  },
+  "cryptocom-city-m012.glb": {
+   "ymin": -0.117,
+   "footPlane": 0.144,
+   "cellsOnGround": 0.413,
+   "p5": 0.395,
+   "p10": 0.491,
+   "p25": 0.859,
+   "below1": 0.285,
+   "below6": 0.939
+  },
+  "cryptocom-city-m013.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.163,
+   "cellsOnGround": 0.514,
+   "p5": 0.297,
+   "p10": 0.635,
+   "p25": 1.428,
+   "below1": 0.185,
+   "below6": 0.528
+  },
+  "cryptocom-city-m014.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.112,
+   "cellsOnGround": 0.438,
+   "p5": 0.391,
+   "p10": 0.571,
+   "p25": 1.229,
+   "below1": 0.186,
+   "below6": 0.79
+  },
+  "cryptocom-city-m016.glb": {
+   "ymin": -0.441,
+   "footPlane": 0.273,
+   "cellsOnGround": 0.277,
+   "p5": 0.379,
+   "p10": 0.566,
+   "p25": 1.151,
+   "below1": 0.213,
+   "below6": 0.621
+  },
+  "cryptocom-city-m017.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.213,
+   "cellsOnGround": 0.205,
+   "p5": 0.569,
+   "p10": 0.893,
+   "p25": 2.075,
+   "below1": 0.119,
+   "below6": 0.729
+  },
+  "cryptocom-city-m019.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.283,
+   "cellsOnGround": 0.256,
+   "p5": 0.495,
+   "p10": 0.725,
+   "p25": 1.624,
+   "below1": 0.166,
+   "below6": 0.508
+  },
+  "cryptocom-city-m020.glb": {
+   "ymin": -0.614,
+   "footPlane": 0.143,
+   "cellsOnGround": 0.393,
+   "p5": 0.26,
+   "p10": 0.469,
+   "p25": 0.987,
+   "below1": 0.253,
+   "below6": 0.732
+  },
+  "cryptocom-city-m021.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.354,
+   "cellsOnGround": 0.153,
+   "p5": 0.653,
+   "p10": 0.9,
+   "p25": 1.451,
+   "below1": 0.131,
+   "below6": 0.651
+  },
+  "cryptocom-city-m022.glb": {
+   "ymin": -0.616,
+   "footPlane": 0.085,
+   "cellsOnGround": 0.712,
+   "p5": 0.141,
+   "p10": 0.31,
+   "p25": 0.839,
+   "below1": 0.3,
+   "below6": 0.582
+  },
+  "cryptocom-city-m024.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.095,
+   "cellsOnGround": 0.768,
+   "p5": 0.21,
+   "p10": 0.312,
+   "p25": 0.946,
+   "below1": 0.255,
+   "below6": 0.656
+  },
+  "cryptocom-city-m025.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.054,
+   "cellsOnGround": 0.66,
+   "p5": 0.092,
+   "p10": 0.131,
+   "p25": 0.659,
+   "below1": 0.37,
+   "below6": 0.895
+  },
+  "cryptocom-city-m026.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.01,
+   "cellsOnGround": 0.576,
+   "p5": 0.01,
+   "p10": 0.212,
+   "p25": 0.919,
+   "below1": 0.261,
+   "below6": 0.858
+  },
+  "cryptocom-city-m027.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.018,
+   "cellsOnGround": 0.75,
+   "p5": 0.051,
+   "p10": 0.069,
+   "p25": 0.432,
+   "below1": 0.435,
+   "below6": 0.922
+  },
+  "cryptocom-city-m028.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.019,
+   "cellsOnGround": 0.696,
+   "p5": 0.02,
+   "p10": 0.029,
+   "p25": 0.469,
+   "below1": 0.449,
+   "below6": 0.921
+  },
+  "cryptocom-city-m029.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.015,
+   "cellsOnGround": 0.4,
+   "p5": 0.18,
+   "p10": 0.42,
+   "p25": 1.052,
+   "below1": 0.231,
+   "below6": 0.879
+  },
+  "cryptocom-city-m030.glb": {
+   "ymin": -0.348,
+   "footPlane": 0.254,
+   "cellsOnGround": 0.265,
+   "p5": 0.38,
+   "p10": 0.462,
+   "p25": 1.37,
+   "below1": 0.197,
+   "below6": 0.504
+  },
+  "cryptocom-city-m031.glb": {
+   "ymin": -0.665,
+   "footPlane": 0.05,
+   "cellsOnGround": 0.844,
+   "p5": 0.086,
+   "p10": 0.217,
+   "p25": 1.158,
+   "below1": 0.228,
+   "below6": 0.521
+  },
+  "cryptocom-city-m032.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.052,
+   "cellsOnGround": 0.5,
+   "p5": 0.134,
+   "p10": 0.365,
+   "p25": 0.98,
+   "below1": 0.254,
+   "below6": 0.868
+  },
+  "cryptocom-city-m033.glb": {
+   "ymin": -0.625,
+   "footPlane": 0.061,
+   "cellsOnGround": 0.706,
+   "p5": 0.149,
+   "p10": 0.213,
+   "p25": 0.638,
+   "below1": 0.448,
+   "below6": 0.913
+  },
+  "cryptocom-city-m035.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.022,
+   "cellsOnGround": 0.767,
+   "p5": 0.087,
+   "p10": 0.161,
+   "p25": 0.657,
+   "below1": 0.363,
+   "below6": 0.858
+  },
+  "cryptocom-city-m036.glb": {
+   "ymin": -0.966,
+   "footPlane": 0.027,
+   "cellsOnGround": 0.65,
+   "p5": 0.068,
+   "p10": 0.178,
+   "p25": 0.503,
+   "below1": 0.467,
+   "below6": 0.833
+  },
+  "cryptocom-city-m037.glb": {
+   "ymin": -0.744,
+   "footPlane": 0.007,
+   "cellsOnGround": 0.733,
+   "p5": 0.03,
+   "p10": 0.084,
+   "p25": 0.53,
+   "below1": 0.437,
+   "below6": 0.906
+  },
+  "cryptocom-city-m038.glb": {
+   "ymin": -0.083,
+   "footPlane": 0.18,
+   "cellsOnGround": 0.525,
+   "p5": 0.22,
+   "p10": 0.317,
+   "p25": 1.075,
+   "below1": 0.246,
+   "below6": 0.897
+  },
+  "cryptocom-city-m040.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.078,
+   "cellsOnGround": 0.611,
+   "p5": 0.304,
+   "p10": 0.542,
+   "p25": 2.009,
+   "below1": 0.147,
+   "below6": 0.402
+  },
+  "cryptocom-city-m041.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.193,
+   "cellsOnGround": 0.262,
+   "p5": 0.486,
+   "p10": 0.654,
+   "p25": 1.188,
+   "below1": 0.188,
+   "below6": 0.815
+  },
+  "cryptocom-city-m042.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.174,
+   "cellsOnGround": 0.405,
+   "p5": 0.401,
+   "p10": 0.565,
+   "p25": 1.215,
+   "below1": 0.205,
+   "below6": 0.588
+  },
+  "cryptocom-city-m043.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.177,
+   "cellsOnGround": 0.24,
+   "p5": 0.522,
+   "p10": 0.752,
+   "p25": 1.382,
+   "below1": 0.152,
+   "below6": 0.704
+  },
+  "cryptocom-city-m044.glb": {
+   "ymin": -0.142,
+   "footPlane": 0.244,
+   "cellsOnGround": 0.245,
+   "p5": 0.617,
+   "p10": 0.87,
+   "p25": 1.551,
+   "below1": 0.131,
+   "below6": 0.616
+  },
+  "cryptocom-city-m045.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.394,
+   "cellsOnGround": 0.149,
+   "p5": 0.589,
+   "p10": 0.855,
+   "p25": 1.564,
+   "below1": 0.123,
+   "below6": 0.703
+  },
+  "cryptocom-city-m046.glb": {
+   "ymin": -0.478,
+   "footPlane": 0.37,
+   "cellsOnGround": 0.142,
+   "p5": 0.474,
+   "p10": 0.807,
+   "p25": 1.387,
+   "below1": 0.158,
+   "below6": 0.618
+  },
+  "cryptocom-city-m047.glb": {
+   "ymin": -0.288,
+   "footPlane": 0.393,
+   "cellsOnGround": 0.155,
+   "p5": 0.518,
+   "p10": 0.809,
+   "p25": 1.509,
+   "below1": 0.138,
+   "below6": 0.758
+  },
+  "cryptocom-city-m048.glb": {
+   "ymin": -0.381,
+   "footPlane": 0.255,
+   "cellsOnGround": 0.283,
+   "p5": 0.362,
+   "p10": 0.566,
+   "p25": 1.106,
+   "below1": 0.213,
+   "below6": 0.844
+  },
+  "cryptocom-city-m049.glb": {
+   "ymin": -0.695,
+   "footPlane": 0.148,
+   "cellsOnGround": 0.318,
+   "p5": 0.336,
+   "p10": 0.544,
+   "p25": 1.135,
+   "below1": 0.228,
+   "below6": 0.57
+  },
+  "cryptocom-city-m050.glb": {
+   "ymin": -0.344,
+   "footPlane": 0.119,
+   "cellsOnGround": 0.389,
+   "p5": 0.201,
+   "p10": 0.408,
+   "p25": 0.797,
+   "below1": 0.313,
+   "below6": 0.907
+  },
+  "cryptocom-city-m051.glb": {
+   "ymin": -0.644,
+   "footPlane": 0.122,
+   "cellsOnGround": 0.345,
+   "p5": 0.247,
+   "p10": 0.408,
+   "p25": 0.863,
+   "below1": 0.295,
+   "below6": 0.862
+  },
+  "cryptocom-city-m052.glb": {
+   "ymin": -0.676,
+   "footPlane": 0.017,
+   "cellsOnGround": 0.678,
+   "p5": 0.074,
+   "p10": 0.208,
+   "p25": 0.781,
+   "below1": 0.304,
+   "below6": 0.695
+  },
+  "cryptocom-city-m053.glb": {
+   "ymin": -0.718,
+   "footPlane": 0.017,
+   "cellsOnGround": 0.694,
+   "p5": 0.04,
+   "p10": 0.206,
+   "p25": 0.894,
+   "below1": 0.271,
+   "below6": 0.703
+  },
+  "cryptocom-city-m054.glb": {
+   "ymin": -0.744,
+   "footPlane": 0.002,
+   "cellsOnGround": 0.773,
+   "p5": 0.012,
+   "p10": 0.022,
+   "p25": 0.386,
+   "below1": 0.517,
+   "below6": 0.878
+  },
+  "cryptocom-city-m055.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.532,
+   "cellsOnGround": 0.087,
+   "p5": 0.714,
+   "p10": 1.148,
+   "p25": 2.229,
+   "below1": 0.085,
+   "below6": 0.518
+  },
+  "cryptocom-city-m056.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.533,
+   "cellsOnGround": 0.079,
+   "p5": 0.888,
+   "p10": 1.29,
+   "p25": 2.377,
+   "below1": 0.063,
+   "below6": 0.513
+  },
+  "cryptocom-city-m057.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.393,
+   "cellsOnGround": 0.136,
+   "p5": 0.534,
+   "p10": 0.943,
+   "p25": 1.499,
+   "below1": 0.138,
+   "below6": 0.85
+  },
+  "cryptocom-city-m060.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.46,
+   "cellsOnGround": 0.167,
+   "p5": 2.602,
+   "p10": 2.847,
+   "p25": 3.523,
+   "below1": 0.011,
+   "below6": 0.757
+  },
+  "cryptocom-city-m061.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.203,
+   "cellsOnGround": 0.241,
+   "p5": 0.342,
+   "p10": 0.494,
+   "p25": 0.974,
+   "below1": 0.264,
+   "below6": 0.831
+  },
+  "cryptocom-city-m062.glb": {
+   "ymin": -0.453,
+   "footPlane": 0.137,
+   "cellsOnGround": 0.769,
+   "p5": 0.289,
+   "p10": 0.471,
+   "p25": 1.119,
+   "below1": 0.229,
+   "below6": 0.627
+  },
+  "cryptocom-city-m063.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.11,
+   "cellsOnGround": 0.36,
+   "p5": 0.645,
+   "p10": 1.005,
+   "p25": 1.781,
+   "below1": 0.099,
+   "below6": 0.592
+  },
+  "cryptocom-city-m064.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.7,
+   "cellsOnGround": 0.037,
+   "p5": 0.941,
+   "p10": 1.199,
+   "p25": 1.954,
+   "below1": 0.061,
+   "below6": 0.62
+  },
+  "cryptocom-city-m065.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.365,
+   "cellsOnGround": 0.123,
+   "p5": 0.766,
+   "p10": 1.187,
+   "p25": 2.055,
+   "below1": 0.079,
+   "below6": 0.499
+  },
+  "cryptocom-city-m066.glb": {
+   "ymin": -0.034,
+   "footPlane": 0.246,
+   "cellsOnGround": 0.23,
+   "p5": 0.534,
+   "p10": 0.772,
+   "p25": 1.631,
+   "below1": 0.125,
+   "below6": 0.71
+  },
+  "cryptocom-city-m067.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.354,
+   "cellsOnGround": 0.184,
+   "p5": 0.649,
+   "p10": 0.861,
+   "p25": 1.506,
+   "below1": 0.135,
+   "below6": 0.481
+  },
+  "cryptocom-city-m068.glb": {
+   "ymin": -0.405,
+   "footPlane": 0.435,
+   "cellsOnGround": 0.152,
+   "p5": 0.652,
+   "p10": 1.203,
+   "p25": 2.555,
+   "below1": 0.083,
+   "below6": 0.452
+  },
+  "cryptocom-city-m069.glb": {
+   "ymin": -0.126,
+   "footPlane": 0.225,
+   "cellsOnGround": 0.224,
+   "p5": 0.509,
+   "p10": 0.598,
+   "p25": 0.976,
+   "below1": 0.253,
+   "below6": 0.891
+  },
+  "cryptocom-city-m070.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.244,
+   "cellsOnGround": 0.246,
+   "p5": 0.456,
+   "p10": 0.842,
+   "p25": 2.049,
+   "below1": 0.115,
+   "below6": 0.444
+  },
+  "cryptocom-city-m071.glb": {
+   "ymin": -0.312,
+   "footPlane": 0.046,
+   "cellsOnGround": 0.258,
+   "p5": 0.332,
+   "p10": 0.849,
+   "p25": 1.658,
+   "below1": 0.12,
+   "below6": 0.667
+  },
+  "cryptocom-city-m072.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.236,
+   "cellsOnGround": 0.266,
+   "p5": 0.499,
+   "p10": 0.835,
+   "p25": 1.755,
+   "below1": 0.16,
+   "below6": 0.634
+  },
+  "cryptocom-city-m073.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.302,
+   "cellsOnGround": 0.198,
+   "p5": 0.517,
+   "p10": 0.806,
+   "p25": 1.117,
+   "below1": 0.194,
+   "below6": 0.692
+  },
+  "cryptocom-city-m074.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.617,
+   "cellsOnGround": 0.114,
+   "p5": 0.807,
+   "p10": 1.13,
+   "p25": 1.834,
+   "below1": 0.082,
+   "below6": 0.839
+  },
+  "cryptocom-city-m075.glb": {
+   "ymin": 0.0,
+   "footPlane": 2.07,
+   "cellsOnGround": 0.069,
+   "p5": 2.195,
+   "p10": 2.229,
+   "p25": 2.715,
+   "below1": 0.006,
+   "below6": 0.797
+  },
+  "cryptocom-city-m076.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.03,
+   "cellsOnGround": 0.578,
+   "p5": 0.049,
+   "p10": 0.306,
+   "p25": 1.138,
+   "below1": 0.217,
+   "below6": 0.617
+  },
+  "cryptocom-city-m078.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.123,
+   "cellsOnGround": 0.029,
+   "p5": 2.097,
+   "p10": 2.289,
+   "p25": 3.113,
+   "below1": 0.005,
+   "below6": 0.421
+  },
+  "cryptocom-city-m079.glb": {
+   "ymin": 0.0,
+   "footPlane": 2.193,
+   "cellsOnGround": 0.007,
+   "p5": 2.498,
+   "p10": 2.918,
+   "p25": 4.15,
+   "below1": 0.0,
+   "below6": 0.424
+  },
+  "cryptocom-city-m080.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.249,
+   "cellsOnGround": 0.312,
+   "p5": 0.437,
+   "p10": 0.679,
+   "p25": 1.429,
+   "below1": 0.177,
+   "below6": 0.932
+  },
+  "cryptocom-city-m081.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.225,
+   "cellsOnGround": 0.294,
+   "p5": 0.429,
+   "p10": 0.491,
+   "p25": 0.973,
+   "below1": 0.252,
+   "below6": 0.762
+  },
+  "cryptocom-city-m083.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.042,
+   "cellsOnGround": 0.059,
+   "p5": 1.171,
+   "p10": 1.546,
+   "p25": 2.169,
+   "below1": 0.041,
+   "below6": 0.786
+  },
+  "cryptocom-city-m084.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.144,
+   "cellsOnGround": 0.018,
+   "p5": 1.383,
+   "p10": 1.607,
+   "p25": 2.37,
+   "below1": 0.007,
+   "below6": 0.729
+  },
+  "cryptocom-city-m085.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.865,
+   "cellsOnGround": 0.046,
+   "p5": 0.883,
+   "p10": 1.271,
+   "p25": 2.653,
+   "below1": 0.062,
+   "below6": 0.554
+  },
+  "cryptocom-city-m086.glb": {
+   "ymin": -0.027,
+   "footPlane": 0.295,
+   "cellsOnGround": 0.222,
+   "p5": 0.56,
+   "p10": 0.947,
+   "p25": 1.467,
+   "below1": 0.106,
+   "below6": 0.671
+  },
+  "cryptocom-city-m087.glb": {
+   "ymin": -0.563,
+   "footPlane": 0.185,
+   "cellsOnGround": 0.282,
+   "p5": 0.447,
+   "p10": 0.741,
+   "p25": 1.342,
+   "below1": 0.161,
+   "below6": 0.613
+  },
+  "cryptocom-city-m088.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.74,
+   "cellsOnGround": 0.04,
+   "p5": 1.74,
+   "p10": 2.016,
+   "p25": 2.56,
+   "below1": 0.023,
+   "below6": 0.729
+  },
+  "cryptocom-city-m089.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.366,
+   "cellsOnGround": 0.17,
+   "p5": 0.463,
+   "p10": 0.726,
+   "p25": 1.479,
+   "below1": 0.178,
+   "below6": 0.644
+  },
+  "cryptocom-city-m090.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.325,
+   "cellsOnGround": 0.181,
+   "p5": 0.539,
+   "p10": 0.77,
+   "p25": 1.278,
+   "below1": 0.175,
+   "below6": 0.704
+  },
+  "cryptocom-city-m091.glb": {
+   "ymin": -0.236,
+   "footPlane": 1.005,
+   "cellsOnGround": 0.033,
+   "p5": 1.138,
+   "p10": 1.342,
+   "p25": 1.84,
+   "below1": 0.032,
+   "below6": 0.658
+  },
+  "cryptocom-city-m092.glb": {
+   "ymin": -0.471,
+   "footPlane": 0.165,
+   "cellsOnGround": 0.317,
+   "p5": 0.415,
+   "p10": 0.673,
+   "p25": 1.382,
+   "below1": 0.182,
+   "below6": 0.556
+  },
+  "cryptocom-city-m093.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.27,
+   "cellsOnGround": 0.23,
+   "p5": 0.4,
+   "p10": 0.628,
+   "p25": 1.117,
+   "below1": 0.22,
+   "below6": 0.684
+  },
+  "cryptocom-city-m094.glb": {
+   "ymin": -0.385,
+   "footPlane": 0.122,
+   "cellsOnGround": 0.427,
+   "p5": 0.276,
+   "p10": 0.435,
+   "p25": 0.879,
+   "below1": 0.291,
+   "below6": 0.734
+  },
+  "cryptocom-city-m095.glb": {
+   "ymin": -0.711,
+   "footPlane": 0.06,
+   "cellsOnGround": 0.822,
+   "p5": 0.11,
+   "p10": 0.277,
+   "p25": 0.929,
+   "below1": 0.253,
+   "below6": 0.439
+  },
+  "cryptocom-city-m096.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.065,
+   "cellsOnGround": 0.776,
+   "p5": 0.182,
+   "p10": 0.386,
+   "p25": 1.382,
+   "below1": 0.205,
+   "below6": 0.527
+  },
+  "props/01-lion-crest-monument.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.12,
+   "p10": 0.197,
+   "p25": 0.247,
+   "below1": 0.824,
+   "below6": 0.963
+  },
+  "props/02-floating-metal-cards.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.498,
+   "p10": 1.383,
+   "p25": 2.754,
+   "below1": 0.086,
+   "below6": 1.0
+  },
+  "props/03-shield-crest-arch.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.857,
+   "p5": 1.5,
+   "p10": 1.52,
+   "p25": 2.0,
+   "below1": 0.037,
+   "below6": 0.642
+  },
+  "props/04-ring-ice-shard-field.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.328,
+   "p10": 0.516,
+   "p25": 2.371,
+   "below1": 0.146,
+   "below6": 1.0
+  },
+  "props/05-navy-arena-stadium.glb": {
+   "ymin": -0.0,
+   "footPlane": -0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.035,
+   "p10": 0.084,
+   "p25": 0.093,
+   "below1": 0.435,
+   "below6": 0.855
+  },
+  "props/06-orbital-station.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.5,
+   "p5": 0.06,
+   "p10": 0.06,
+   "p25": 0.24,
+   "below1": 0.337,
+   "below6": 0.903
+  },
+  "props/07-hex-light-gate.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.5,
+   "p5": 0.857,
+   "p10": 0.94,
+   "p25": 1.657,
+   "below1": 0.132,
+   "below6": 0.68
+  },
+  "props/08-card-billboard.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.044,
+   "p10": 4.075,
+   "p25": 5.269,
+   "below1": 0.059,
+   "below6": 0.922
+  },
+  "props/09-lion-paw-statue.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.641,
+   "p10": 0.75,
+   "p25": 1.25,
+   "below1": 0.201,
+   "below6": 1.0
+  },
+  "props/11-cryptocom-shield-monument.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.018,
+   "p10": 0.576,
+   "p25": 1.63,
+   "below1": 0.239,
+   "below6": 0.972
+  },
+  "props/10-ring-mining-barge.glb": {
+   "ymin": -0.0,
+   "footPlane": 1.756,
+   "cellsOnGround": 0.16,
+   "p5": 2.041,
+   "p10": 7.024,
+   "p25": 7.837,
+   "below1": 0.036,
+   "below6": 0.07
+  }
+ },
+ "audit": {
+  "board": "cryptocom",
+  "track": "saturn",
+  "chunks": 97,
+  "maxKB": 1348,
+  "totalMB": 56.19,
+  "totalTris": 633474,
+  "over2MB": 0,
+  "violations": 0,
+  "terrainContact": {
+   "max": 6.097,
+   "p95": 0.09,
+   "p50": 0.05,
+   "layoutMax": 0.847,
+   "layoutP95": 0.0
+  },
+  "slopeGap": {
+   "max": 5.134,
+   "p95": 0.874,
+   "note": "raw terrain variation inside 4 m cells (informational)"
+  },
+  "unfilledSlopeGap": {
+   "max": 1.411,
+   "p95": 0.17
+  },
+  "surfaceContact": {
+   "n": 8990,
+   "absP95": 0.158,
+   "absMax": 3.914,
+   "hoverP95": 0.0,
+   "hoverMax": 3.914,
+   "embedP95": 0.133,
+   "structAbsP95": 0.111,
+   "structAbsMax": 3.914,
+   "rockCells": 219,
+   "note": "struct = all non-rock/crystal cells (abs error); rocks/crystals are half-sunk by design, judged on hover only"
+  },
+  "roadIntersections": 0,
+  "bendClimbRoadHits": 0,
+  "floating": {
+   "count": 21,
+   "worst": 0.847
+  },
+  "buried": {
+   "count": 0,
+   "worst": 0
+  },
+  "pieceOverlaps": 0,
+  "landmarks": {
+   "count": 5,
+   "facingOk": 5,
+   "nearJump": 0,
+   "detail": [
+    {
+     "x": 62.7,
+     "z": 3.12,
+     "yaw": 127.3,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.806
+    },
+    {
+     "x": -428.02,
+     "z": -213.5,
+     "yaw": 85.8,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.042
+    },
+    {
+     "x": -371.81,
+     "z": 215.69,
+     "yaw": -156.3,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.2
+    },
+    {
+     "x": -67.46,
+     "z": 285.57,
+     "yaw": -126.2,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.316
+    },
+    {
+     "x": 32.88,
+     "z": -241.33,
+     "yaw": 21.1,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.875
+    }
+   ]
+  },
+  "skyline": {
+   "nearN": 60,
+   "farN": 88,
+   "nearMedian": 4.11,
+   "farMedian": 5.25,
+   "layered": true
+  },
+  "missingModels": [],
+  "props": [
+   {
+    "file": "props/01-lion-crest-monument.glb",
+    "footR": 3.76,
+    "declared": 3.76,
+    "scaleOk": true,
+    "yErr": 0.103,
+    "ymin": 0.0,
+    "pos": [
+     31.25,
+     4.159,
+     -59.89
+    ]
+   },
+   {
+    "file": "props/02-floating-metal-cards.glb",
+    "footR": 3.24,
+    "declared": 3.24,
+    "scaleOk": true,
+    "yErr": 0.426,
+    "ymin": 0.0,
+    "pos": [
+     88.13,
+     8.26,
+     -25.37
+    ]
+   },
+   {
+    "file": "props/03-shield-crest-arch.glb",
+    "footR": 4.5,
+    "declared": 4.5,
+    "scaleOk": true,
+    "yErr": 1.212,
+    "ymin": 0.0,
+    "pos": [
+     145.27,
+     1.523,
+     -70.35
+    ]
+   },
+   {
+    "file": "props/04-ring-ice-shard-field.glb",
+    "footR": 3.3,
+    "declared": 3.3,
+    "scaleOk": true,
+    "yErr": 0.345,
+    "ymin": 0.0,
+    "pos": [
+     99.15,
+     5.354,
+     -155.8
+    ]
+   },
+   {
+    "file": "props/05-navy-arena-stadium.glb",
+    "footR": 4.36,
+    "declared": 4.36,
+    "scaleOk": true,
+    "yErr": 0.46,
+    "ymin": -2.5253410439185497e-09,
+    "pos": [
+     17.95,
+     3.634,
+     -212.41
+    ]
+   },
+   {
+    "file": "props/06-orbital-station.glb",
+    "footR": 4.1,
+    "declared": 4.1,
+    "scaleOk": true,
+    "yErr": 0.004,
+    "ymin": 0.0,
+    "pos": [
+     -22.37,
+     1.87,
+     -250.3
+    ]
+   },
+   {
+    "file": "props/07-hex-light-gate.glb",
+    "footR": 4.07,
+    "declared": 4.07,
+    "scaleOk": true,
+    "yErr": 0.008,
+    "ymin": 0.0,
+    "pos": [
+     -25.83,
+     1.82,
+     -228.17
+    ]
+   },
+   {
+    "file": "props/08-card-billboard.glb",
+    "footR": 2.76,
+    "declared": 2.76,
+    "scaleOk": true,
+    "yErr": 0.001,
+    "ymin": 0.0,
+    "pos": [
+     -56.26,
+     1.29,
+     -129.03
+    ]
+   },
+   {
+    "file": "props/09-lion-paw-statue.glb",
+    "footR": 2.27,
+    "declared": 2.27,
+    "scaleOk": true,
+    "yErr": 0.002,
+    "ymin": 0.0,
+    "pos": [
+     -106.34,
+     0.19,
+     -133.03
+    ]
+   },
+   {
+    "file": "props/11-cryptocom-shield-monument.glb",
+    "footR": 3.34,
+    "declared": 3.34,
+    "scaleOk": true,
+    "yErr": 0.123,
+    "ymin": 0.0,
+    "pos": [
+     69.78,
+     7.086,
+     -26.17
+    ]
+   },
+   {
+    "file": "props/10-ring-mining-barge.glb",
+    "footR": 15.92,
+    "declared": 15.92,
+    "scaleOk": true,
+    "yErr": 0.205,
+    "ymin": -2.3653821201730096e-07,
+    "pos": [
+     227.41,
+     1.858,
+     -72.02
+    ]
+   }
+  ],
+  "trackBarrierDecor": true,
+  "pass": true,
+  "failReasons": [],
+  "strictPass": false,
+  "strictFail": [
+   "floating 21"
+  ],
+  "unverifiedAtRuntime": [
+   "Grok Preview seating",
+   "full-lap drive-through",
+   "LOD swap",
+   "barrier mesh ownership beyond r4 decor files"
+  ],
+  "loadBudget": {
+   "chunks": 97,
+   "glbFiles": 194,
+   "totalKB": 57486,
+   "totalMB": 56.14,
+   "maxKB": 1348,
+   "totalTris": 632970,
+   "streamOrder": [
+    "district",
+    "signs",
+    "filler"
+   ],
+   "source": "merge.py (lite)"
+  },
+  "glbCount": 194,
+  "startStrip": 32
+ }
+}

@@ -1,0 +1,158 @@
+{
+ "board": "comet",
+ "track": "comet",
+ "units": "m",
+ "up": "+Y",
+ "coords": "same as track.json points [x,y,z]",
+ "propForward": "+Z (rotate yaw so +Z faces the road)",
+ "props": [
+  {
+   "file": "props/01-comet-jet-crevasse.glb",
+   "t": 0.9203,
+   "side": "right",
+   "position": [
+    -76.24,
+    -10.111,
+    11.55
+   ],
+   "rotationYDeg": 149.6,
+   "scale": 1,
+   "footprintRadiusM": 3.84,
+   "zone": "approach (outside start clear zone)"
+  },
+  {
+   "file": "props/02-ice-core-drill.glb",
+   "t": 0.14,
+   "side": "left",
+   "position": [
+    92.21,
+    4.73,
+    17.16
+   ],
+   "rotationYDeg": 27.8,
+   "scale": 1,
+   "footprintRadiusM": 3.08,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/03-cryo-geyser.glb",
+   "t": 0.212,
+   "side": "right",
+   "position": [
+    251.24,
+    -1.45,
+    -89.41
+   ],
+   "rotationYDeg": -110,
+   "scale": 1,
+   "footprintRadiusM": 3,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/04-ice-crystal-field.glb",
+   "t": 0.38,
+   "side": "left",
+   "position": [
+    212.52,
+    -1.44,
+    -198.5
+   ],
+   "rotationYDeg": 127.5,
+   "scale": 1,
+   "footprintRadiusM": 3.2,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/05-comet-tail-sculpture.glb",
+   "t": 0.0859,
+   "side": "right",
+   "position": [
+    69.54,
+    4.53,
+    25.91
+   ],
+   "rotationYDeg": -180,
+   "scale": 1,
+   "footprintRadiusM": 3.04,
+   "zone": "monument (outside start clear zone)"
+  },
+  {
+   "file": "props/06-ice-cave-mouth.glb",
+   "t": 0.46,
+   "side": "left",
+   "position": [
+    216.58,
+    -1.44,
+    -186.11
+   ],
+   "rotationYDeg": -160.2,
+   "scale": 1,
+   "footprintRadiusM": 3.34,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/07-harpoon-lander.glb",
+   "t": 0.62,
+   "side": "right",
+   "position": [
+    -48.45,
+    -0.53,
+    -148.56
+   ],
+   "rotationYDeg": 0.2,
+   "scale": 1,
+   "footprintRadiusM": 3,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/08-frost-sensor-array.glb",
+   "t": 0.74,
+   "side": "left",
+   "position": [
+    -78.27,
+    0.337,
+    -126.57
+   ],
+   "rotationYDeg": -132.9,
+   "scale": 1,
+   "footprintRadiusM": 3.56,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/09-cryo-tank-sled.glb",
+   "t": 0.86,
+   "side": "right",
+   "position": [
+    -116.19,
+    0.26,
+    -39.59
+   ],
+   "rotationYDeg": 120,
+   "scale": 1,
+   "footprintRadiusM": 3.63,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/10-dual-lobe-nucleus.glb",
+   "t": null,
+   "side": "skyline",
+   "position": [
+    270.2,
+    -1.8746360891896414,
+    -95.97
+   ],
+   "rotationYDeg": -90,
+   "scale": 2,
+   "footprintRadiusM": 8.26,
+   "zone": "skyline backdrop"
+  }
+ ],
+ "rules": {
+  "roadClearance": "footprint edge >= road half-width + 5 m off-road band + 4 m margin from every road sample (main loop, branches, overpasses)",
+  "startFinishClearZoneM": 40,
+  "jumpWindows": "no props beside jump/gap/kicker take-off or landing",
+  "archClearanceMinM": 8,
+  "ground": "y = road/band height at the nearest road point (props sit on the ground beside the road)",
+  "validated": "tools/validate_placements.py -> 0 violations"
+ }
+}

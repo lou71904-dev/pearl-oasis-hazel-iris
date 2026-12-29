@@ -1,0 +1,48 @@
+{
+ "alongMetresPerRepeat": 4.0,
+ "v": "height fraction (0 ground, 1 top)",
+ "themes": {
+  "highway": {
+   "map": "/spike/barrier/highway_barrier.png",
+   "emissive": "/spike/barrier/highway_barrier_emissive.png",
+   "mean": [
+    0.469,
+    0.279,
+    0.136
+   ],
+   "max": [
+    1.0,
+    0.761,
+    0.267
+   ]
+  },
+  "olympus": {
+   "map": "/spike/barrier/olympus_barrier.png",
+   "emissive": "/spike/barrier/olympus_barrier_emissive.png",
+   "mean": [
+    0.732,
+    0.468,
+    0.22
+   ],
+   "max": [
+    1.0,
+    0.91,
+    0.478
+   ]
+  },
+  "belt": {
+   "map": "/spike/barrier/belt_barrier.png",
+   "emissive": "/spike/barrier/belt_barrier_emissive.png",
+   "mean": [
+    0.309,
+    0.213,
+    0.418
+   ],
+   "max": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ }
+}

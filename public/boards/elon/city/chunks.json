@@ -1,0 +1,4073 @@
+{
+ "board": "elon",
+ "chunks": [
+  {
+   "name": "elon-city-m002",
+   "file": "elon-city-m002.glb",
+   "lod1": "elon-city-m002_lod1.glb",
+   "position": [
+    -69.001,
+    4.6,
+    137.919
+   ],
+   "footY": 0,
+   "groundYRange": [
+    4.64,
+    6.66
+   ],
+   "tris": 4964,
+   "kb": 486,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 18,
+   "merged": [
+    "elon-district4-k",
+    "elon-district4-h",
+    "elon-filler--1_0_y5_173",
+    "elon-filler--1_1_y5_192",
+    "elon-filler--1_0_y5_174",
+    "elon-filler--1_0_y4_171"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -4.201,
+     2.35,
+     20.879
+    ],
+    "pos0": [
+     -64.8,
+     2.25,
+     117.04
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m003",
+   "file": "elon-city-m003.glb",
+   "lod1": "elon-city-m003_lod1.glb",
+   "position": [
+    -86.78,
+    4.788,
+    146.84
+   ],
+   "footY": 0,
+   "groundYRange": [
+    4.84,
+    6.13
+   ],
+   "tris": 2608,
+   "kb": 334,
+   "kind": "district",
+   "kinds": [
+    "district"
+   ],
+   "district": 4,
+   "pieces": 3,
+   "merged": [
+    "elon-district4-m"
+   ],
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     1.618,
+     0
+    ],
+    "pos0": [
+     -86.78,
+     3.17,
+     146.84
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m006",
+   "file": "elon-city-m006.glb",
+   "lod1": "elon-city-m006_lod1.glb",
+   "position": [
+    -115.277,
+    5.892,
+    89.922
+   ],
+   "footY": 0,
+   "groundYRange": [
+    5.94,
+    7.76
+   ],
+   "tris": 3096,
+   "kb": 367,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 12,
+   "merged": [
+    "elon-district4-r",
+    "elon-district4-o",
+    "elon-filler--1_0_y7_177"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -11.297,
+     2.532,
+     6.472
+    ],
+    "pos0": [
+     -103.98,
+     3.36,
+     83.45
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m008",
+   "file": "elon-city-m008.glb",
+   "lod1": "elon-city-m008_lod1.glb",
+   "position": [
+    -125.853,
+    9.381,
+    -73.578
+   ],
+   "footY": 0,
+   "groundYRange": [
+    9.43,
+    11.03
+   ],
+   "tris": 5194,
+   "kb": 514,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 1,
+   "pieces": 9,
+   "merged": [
+    "elon-district1-g",
+    "elon-district1-f",
+    "elon-filler--1_-1_y14_150",
+    "elon-filler--1_-1_y13_149"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -20.963,
+     2.651,
+     -13.018
+    ],
+    "pos0": [
+     -104.89,
+     6.73,
+     -60.56
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m010",
+   "file": "elon-city-m010.glb",
+   "lod1": "elon-city-m010_lod1.glb",
+   "position": [
+    -97.617,
+    10.12,
+    -98.15
+   ],
+   "footY": 0,
+   "groundYRange": [
+    10.17,
+    11.98
+   ],
+   "tris": 3826,
+   "kb": 397,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 14,
+   "merged": [
+    "elon-filler--1_-1_y15_152",
+    "elon-district4-u",
+    "elon-district4-x",
+    "elon-filler--1_-1_y16_154",
+    "elon-filler--1_-1_y16_156"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     -12.247,
+     2.66,
+     -12.09
+    ],
+    "pos0": [
+     -85.37,
+     7.46,
+     -86.06
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m012",
+   "file": "elon-city-m012.glb",
+   "lod1": "elon-city-m012_lod1.glb",
+   "position": [
+    27.574,
+    10.778,
+    -188.866
+   ],
+   "footY": 0,
+   "groundYRange": [
+    10.83,
+    14.07
+   ],
+   "tris": 8152,
+   "kb": 737,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 34,
+   "merged": [
+    "elon-filler--1_-1_y18_163",
+    "elon-district4-z",
+    "elon-filler--1_-2_y19_132",
+    "elon-district2-a",
+    "elon-filler--1_-2_y20_133",
+    "elon-filler--1_-1_y19_164",
+    "elon-filler--1_-1_y19_165",
+    "elon-filler--1_-1_y19_166",
+    "elon-filler-0_-2_y20_227",
+    "elon-district1-i",
+    "elon-filler-0_-1_y19_240",
+    "elon-filler-0_-1_y20_241",
+    "elon-district2-b",
+    "elon-district4-A"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     -11.806,
+     2.968,
+     -40.946
+    ],
+    "pos0": [
+     39.38,
+     7.81,
+     -147.92
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m026",
+   "file": "elon-city-m026.glb",
+   "lod1": "elon-city-m026_lod1.glb",
+   "position": [
+    -233.617,
+    40.669,
+    12.121
+   ],
+   "footY": 0,
+   "groundYRange": [
+    40.71,
+    43.98
+   ],
+   "tris": 6298,
+   "kb": 594,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 27,
+   "merged": [
+    "elon-filler--2_0_y80_112",
+    "elon-district1-s",
+    "elon-district1-u",
+    "elon-filler--2_0_y76_108",
+    "elon-filler--2_0_y79_111",
+    "elon-filler--2_0_y81_113",
+    "elon-district1-t",
+    "elon-filler--2_0_y77_109",
+    "elon-filler--2_0_y78_110"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -1.637,
+     2.859,
+     3.171
+    ],
+    "pos0": [
+     -231.98,
+     37.81,
+     8.95
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m027",
+   "file": "elon-city-m027.glb",
+   "lod1": "elon-city-m027_lod1.glb",
+   "position": [
+    -186.311,
+    36.496,
+    -74.798
+   ],
+   "footY": 0,
+   "groundYRange": [
+    36.54,
+    39.3
+   ],
+   "tris": 2168,
+   "kb": 281,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 5,
+   "merged": [
+    "elon-filler--2_-1_y70_89",
+    "elon-filler--2_-1_y71_90",
+    "elon-district1-q"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     18.219,
+     1.906,
+     -15.228
+    ],
+    "pos0": [
+     -204.53,
+     34.59,
+     -59.57
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m032",
+   "file": "elon-city-m032.glb",
+   "lod1": "elon-city-m032_lod1.glb",
+   "position": [
+    -301.119,
+    38.087,
+    -40.871
+   ],
+   "footY": 0,
+   "groundYRange": [
+    38.14,
+    39.41
+   ],
+   "tris": 1414,
+   "kb": 227,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 4,
+   "merged": [
+    "elon-filler--3_-1_y75_34",
+    "elon-district4-E",
+    "elon-filler--3_-1_y73_31"
+   ],
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -21.749,
+     2.537,
+     -4.891
+    ],
+    "pos0": [
+     -279.37,
+     35.55,
+     -35.98
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m034",
+   "file": "elon-city-m034.glb",
+   "lod1": "elon-city-m034_lod1.glb",
+   "position": [
+    -315.609,
+    36.537,
+    -88.792
+   ],
+   "footY": 0,
+   "groundYRange": [
+    35.6,
+    39.81
+   ],
+   "tris": 4248,
+   "kb": 432,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 3,
+   "pieces": 9,
+   "merged": [
+    "elon-district3-v",
+    "elon-district3-w",
+    "elon-filler--3_-1_y69_25",
+    "elon-filler--3_-1_y67_23"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -8.589,
+     3.347,
+     0.888
+    ],
+    "pos0": [
+     -307.02,
+     33.19,
+     -89.68
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m035",
+   "file": "elon-city-m035.glb",
+   "lod1": "elon-city-m035_lod1.glb",
+   "position": [
+    -202.63,
+    34.485,
+    -113.9
+   ],
+   "footY": 0,
+   "groundYRange": [
+    34.53,
+    36.72
+   ],
+   "tris": 2632,
+   "kb": 333,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 7,
+   "merged": [
+    "elon-signs-y61-s1-0",
+    "elon-filler--2_-1_y64_83",
+    "elon-filler--2_-1_y62_82",
+    "elon-district4-D",
+    "elon-district1-o"
+   ],
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     3.825,
+     0
+    ],
+    "pos0": [
+     -202.63,
+     30.66,
+     -113.9
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m037",
+   "file": "elon-city-m037.glb",
+   "lod1": "elon-city-m037_lod1.glb",
+   "position": [
+    -314.218,
+    33.014,
+    -132.448
+   ],
+   "footY": 0,
+   "groundYRange": [
+    32.99,
+    36.41
+   ],
+   "tris": 4222,
+   "kb": 441,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 1,
+   "pieces": 13,
+   "merged": [
+    "elon-district1-p",
+    "elon-district3-t",
+    "elon-filler--3_-2_y61_15",
+    "elon-district1-m",
+    "elon-filler--3_-2_y60_14",
+    "elon-filler--3_-1_y61_18",
+    "elon-filler--3_-1_y60_17"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     -31.478,
+     3.344,
+     -8.548
+    ],
+    "pos0": [
+     -282.74,
+     29.67,
+     -123.9
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m041",
+   "file": "elon-city-m041.glb",
+   "lod1": "elon-city-m041_lod1.glb",
+   "position": [
+    -281.878,
+    29.163,
+    -242.26
+   ],
+   "footY": 0,
+   "groundYRange": [
+    29.21,
+    33.07
+   ],
+   "tris": 12190,
+   "kb": 1046,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 1,
+   "pieces": 29,
+   "merged": [
+    "elon-district1-k",
+    "elon-district3-s",
+    "elon-district3-r",
+    "elon-district3-q",
+    "elon-filler--3_-2_y57_11",
+    "elon-filler--3_-2_y56_10",
+    "elon-filler--3_-2_y55_9"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     -2.098,
+     2.133,
+     -1.48
+    ],
+    "pos0": [
+     -279.78,
+     27.03,
+     -240.78
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m048",
+   "file": "elon-city-m048.glb",
+   "lod1": "elon-city-m048_lod1.glb",
+   "position": [
+    -140.859,
+    23.276,
+    -304.584
+   ],
+   "footY": 0,
+   "groundYRange": [
+    23.32,
+    28.89
+   ],
+   "tris": 1956,
+   "kb": 294,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "elon-filler--2_-3_y47_49",
+    "elon-district3-j"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     1.791,
+     1.276,
+     -2.024
+    ],
+    "pos0": [
+     -142.65,
+     22,
+     -302.56
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m056",
+   "file": "elon-city-m056.glb",
+   "lod1": "elon-city-m056_lod1.glb",
+   "position": [
+    -88.664,
+    20.362,
+    -298.675
+   ],
+   "footY": 0,
+   "groundYRange": [
+    20.26,
+    20.93
+   ],
+   "tris": 1252,
+   "kb": 210,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 4,
+   "merged": [
+    "elon-filler--1_-3_y35_125",
+    "elon-district3-b"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0.346,
+     3.252,
+     -23.245
+    ],
+    "pos0": [
+     -89.01,
+     17.11,
+     -275.43
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m073",
+   "file": "elon-city-m073.glb",
+   "lod1": "elon-city-m073_lod1.glb",
+   "position": [
+    65.17,
+    5.523,
+    -136.71
+   ],
+   "footY": 0,
+   "groundYRange": [
+    5.57,
+    7.83
+   ],
+   "tris": 2936,
+   "kb": 351,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 4,
+   "pieces": 10,
+   "merged": [
+    "elon-district4-l",
+    "elon-district4-q",
+    "elon-filler-0_-2_y6_209",
+    "elon-filler-0_-2_y8_211",
+    "elon-filler-0_-2_y7_210",
+    "elon-signs-y6-s1-0"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     2.913,
+     0
+    ],
+    "pos0": [
+     65.17,
+     2.61,
+     -136.71
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m079",
+   "file": "elon-city-m079.glb",
+   "lod1": "elon-city-m079_lod1.glb",
+   "position": [
+    164.947,
+    -1.43,
+    -1.795
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.3,
+    3.92
+   ],
+   "tris": 10730,
+   "kb": 890,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 43,
+   "merged": [
+    "elon-signs-y-3-s-1-0",
+    "elon-filler-1_-1_y-2_284",
+    "elon-filler-1_-1_y-4_282",
+    "elon-filler-1_-1_y-3_283",
+    "elon-filler-1_-1_y-1_285",
+    "elon-district1-a",
+    "elon-district4-c",
+    "elon-district1-b",
+    "elon-district4-b"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 22
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     15.297,
+     0.31,
+     7.505
+    ],
+    "pos0": [
+     149.65,
+     -1.74,
+     -9.3
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m080",
+   "file": "elon-city-m080.glb",
+   "lod1": "elon-city-m080_lod1.glb",
+   "position": [
+    144.953,
+    -7.947739991918466,
+    4.941
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.15,
+    1
+   ],
+   "tris": 9454,
+   "kb": 813,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 23,
+   "merged": [
+    "elon-signs-y-4-s-1-0",
+    "elon-filler-1_0_y-4_290",
+    "elon-district4-a",
+    "elon-filler-1_0_y-3_293"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0.343,
+     0.501,
+     -10.549
+    ],
+    "pos0": [
+     144.61,
+     -1.71,
+     15.49
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m082",
+   "file": "elon-city-m082.glb",
+   "lod1": "elon-city-m082_lod1.glb",
+   "position": [
+    127.664,
+    0.244,
+    68.294
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.21,
+    1.84
+   ],
+   "tris": 324,
+   "kb": 64,
+   "kind": "signs",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 2,
+   "merged": [
+    "elon-signs-y-4-s-1-1",
+    "elon-filler-1_0_y-2_294"
+   ],
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0.584,
+     1.854,
+     0.874
+    ],
+    "pos0": [
+     127.08,
+     -1.61,
+     67.42
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m000",
+   "file": "elon-city-m000.glb",
+   "lod1": "elon-city-m000_lod1.glb",
+   "position": [
+    25.217,
+    3.045,
+    161.43
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.09,
+    5.35
+   ],
+   "tris": 7746,
+   "kb": 711,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 37,
+   "merged": [
+    "elon-filler--1_1_y6_193",
+    "elon-filler--1_1_y3_189",
+    "elon-district4-e",
+    "elon-filler--1_1_y2_187",
+    "elon-district4-d",
+    "elon-filler--1_1_y1_186",
+    "elon-filler-0_1_y3_260",
+    "elon-filler-0_1_y2_259",
+    "elon-filler-0_1_y1_258",
+    "elon-signs-y1-s-1-0"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 17
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     5.277,
+     2.385,
+     16.93
+    ],
+    "pos0": [
+     19.94,
+     0.66,
+     144.5
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m001",
+   "file": "elon-city-m001.glb",
+   "lod1": "elon-city-m001_lod1.glb",
+   "position": [
+    -41.303,
+    3.937,
+    168.781
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.91,
+    5.98
+   ],
+   "tris": 4304,
+   "kb": 437,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 4,
+   "pieces": 17,
+   "merged": [
+    "elon-district4-i",
+    "elon-filler--1_1_y4_190",
+    "elon-filler--1_1_y4_191",
+    "elon-filler--1_1_y3_188",
+    "elon-signs-y3-s-1-0"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     -4.173,
+     2.247,
+     28.671
+    ],
+    "pos0": [
+     -37.13,
+     1.69,
+     140.11
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m004",
+   "file": "elon-city-m004.glb",
+   "lod1": "elon-city-m004_lod1.glb",
+   "position": [
+    -88.491,
+    5.327,
+    109.657
+   ],
+   "footY": 0,
+   "groundYRange": [
+    5.38,
+    7.16
+   ],
+   "tris": 792,
+   "kb": 158,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 7,
+   "merged": [
+    "elon-filler--1_0_y6_176",
+    "elon-filler--1_0_y5_172"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -6.421,
+     2.617,
+     8.207
+    ],
+    "pos0": [
+     -82.07,
+     2.71,
+     101.45
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m005",
+   "file": "elon-city-m005.glb",
+   "lod1": "elon-city-m005_lod1.glb",
+   "position": [
+    -96.037,
+    5.933,
+    98.519
+   ],
+   "footY": 0,
+   "groundYRange": [
+    5.99,
+    7.55
+   ],
+   "tris": 616,
+   "kb": 148,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 5,
+   "merged": [
+    "elon-filler--1_0_y6_175"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -2.337,
+     2.913,
+     2.329
+    ],
+    "pos0": [
+     -93.7,
+     3.02,
+     96.19
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m007",
+   "file": "elon-city-m007.glb",
+   "lod1": "elon-city-m007_lod1.glb",
+   "position": [
+    -123.877,
+    6.171,
+    78.628
+   ],
+   "footY": 0,
+   "groundYRange": [
+    6.22,
+    9.29
+   ],
+   "tris": 4414,
+   "kb": 438,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "elon-filler--2_0_y10_103",
+    "elon-district1-d",
+    "elon-district1-c",
+    "elon-signs-y9-s-1-0",
+    "elon-filler--2_0_y9_102",
+    "elon-filler--2_0_y8_101",
+    "elon-filler--1_0_y8_178"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -6.077,
+     2.351,
+     5.428
+    ],
+    "pos0": [
+     -117.8,
+     3.82,
+     73.2
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m009",
+   "file": "elon-city-m009.glb",
+   "lod1": "elon-city-m009_lod1.glb",
+   "position": [
+    -102.849,
+    9.832,
+    -78.511
+   ],
+   "footY": 0,
+   "groundYRange": [
+    9.89,
+    11.39
+   ],
+   "tris": 1210,
+   "kb": 211,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 6,
+   "merged": [
+    "elon-district4-w",
+    "elon-filler--1_-1_y14_151"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -3.329,
+     2.782,
+     -6.341
+    ],
+    "pos0": [
+     -99.52,
+     7.05,
+     -72.17
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m011",
+   "file": "elon-city-m011.glb",
+   "lod1": "elon-city-m011_lod1.glb",
+   "position": [
+    -72.53255038770801,
+    10.684,
+    -110.42091073430085
+   ],
+   "footY": 0,
+   "groundYRange": [
+    10.73,
+    13.29
+   ],
+   "tris": 6702,
+   "kb": 618,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 24,
+   "merged": [
+    "elon-filler--1_-1_y16_153",
+    "elon-filler--1_-1_y16_155",
+    "elon-district1-h",
+    "elon-filler--1_-1_y17_158",
+    "elon-filler--1_-1_y17_159",
+    "elon-filler--1_-1_y17_160",
+    "elon-filler--1_-2_y18_131",
+    "elon-district4-y",
+    "elon-filler--1_-1_y17_161",
+    "elon-signs-y17-s-1-0"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     -1.709,
+     2.684,
+     -7.05
+    ],
+    "pos0": [
+     -69.46,
+     8,
+     -101.09
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m013",
+   "file": "elon-city-m013.glb",
+   "lod1": "elon-city-m013_lod1.glb",
+   "position": [
+    34.438,
+    13.36,
+    -112.668
+   ],
+   "footY": 0,
+   "groundYRange": [
+    13.41,
+    14.64
+   ],
+   "tris": 532,
+   "kb": 141,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 5,
+   "merged": [
+    "elon-filler-0_-1_y20_242",
+    "elon-filler-0_-1_y20_243",
+    "elon-filler-0_-1_y21_245"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     9.778,
+     3.23,
+     -5.218
+    ],
+    "pos0": [
+     24.66,
+     10.13,
+     -107.45
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m014",
+   "file": "elon-city-m014.glb",
+   "lod1": "elon-city-m014_lod1.glb",
+   "position": [
+    49.438,
+    3.29,
+    -96.601
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.34,
+    4.63
+   ],
+   "tris": 1140,
+   "kb": 205,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "elon-filler-0_-1_y6_239",
+    "elon-filler-0_-1_y5_238",
+    "elon-filler-0_-1_y4_237",
+    "elon-filler-0_-1_y3_236"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -7.152,
+     2.23,
+     3.759
+    ],
+    "pos0": [
+     56.59,
+     1.06,
+     -100.36
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m015",
+   "file": "elon-city-m015.glb",
+   "lod1": "elon-city-m015_lod1.glb",
+   "position": [
+    66.47,
+    2.652,
+    -85.12
+   ],
+   "footY": 0,
+   "groundYRange": [
+    2.7,
+    5.22
+   ],
+   "tris": 552,
+   "kb": 144,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 5,
+   "merged": [
+    "elon-filler-0_-1_y1_234",
+    "elon-filler-0_-1_y0_233"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     2.982,
+     0
+    ],
+    "pos0": [
+     66.47,
+     -0.33,
+     -85.12
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m016",
+   "file": "elon-city-m016.glb",
+   "lod1": "elon-city-m016_lod1.glb",
+   "position": [
+    -19.17,
+    9.274,
+    -32.483
+   ],
+   "footY": 0,
+   "groundYRange": [
+    9.33,
+    11.85
+   ],
+   "tris": 976,
+   "kb": 192,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 7,
+   "merged": [
+    "elon-filler--1_-1_y16_157",
+    "elon-filler--1_-1_y17_162",
+    "elon-signs-y18-s1-0",
+    "elon-filler--1_-1_y19_167",
+    "elon-filler-0_-1_y20_244",
+    "elon-filler-0_-1_y21_246"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0.38,
+     0.994,
+     1.327
+    ],
+    "pos0": [
+     -19.55,
+     8.28,
+     -33.81
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m017",
+   "file": "elon-city-m017.glb",
+   "lod1": "elon-city-m017_lod1.glb",
+   "position": [
+    9.556,
+    10.511078255904563,
+    -22.816
+   ],
+   "footY": 0,
+   "groundYRange": [
+    11.85,
+    13.66
+   ],
+   "tris": 794,
+   "kb": 179,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 7,
+   "merged": [
+    "elon-filler-0_-1_y22_247",
+    "elon-filler-0_-1_y23_248",
+    "elon-filler-0_-1_y25_250",
+    "elon-filler-0_-1_y24_249"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -1.124,
+     1.016,
+     1.344
+    ],
+    "pos0": [
+     10.68,
+     10.78,
+     -24.16
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m018",
+   "file": "elon-city-m018.glb",
+   "lod1": "elon-city-m018_lod1.glb",
+   "position": [
+    13.724,
+    13.321,
+    -8.626
+   ],
+   "footY": 0,
+   "groundYRange": [
+    13.37,
+    16.19
+   ],
+   "tris": 408,
+   "kb": 132,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 5,
+   "merged": [
+    "elon-filler-0_-1_y27_251",
+    "elon-filler-0_0_y30_254",
+    "elon-filler-0_0_y29_253",
+    "elon-filler-0_0_y28_252"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 1
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     -1.456,
+     0.731,
+     0.524
+    ],
+    "pos0": [
+     15.18,
+     12.59,
+     -9.15
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m019",
+   "file": "elon-city-m019.glb",
+   "lod1": "elon-city-m019_lod1.glb",
+   "position": [
+    13.624,
+    16.197,
+    10.77
+   ],
+   "footY": 0,
+   "groundYRange": [
+    16.22,
+    19
+   ],
+   "tris": 1092,
+   "kb": 184,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 8,
+   "merged": [
+    "elon-signs-y34-s1-0",
+    "elon-filler-0_0_y33_257",
+    "elon-filler-0_0_y32_256",
+    "elon-filler-0_0_y31_255"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     -1.356,
+     1.147,
+     -1.24
+    ],
+    "pos0": [
+     14.98,
+     15.05,
+     12.01
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m020",
+   "file": "elon-city-m020.glb",
+   "lod1": "elon-city-m020_lod1.glb",
+   "position": [
+    -4.566,
+    17.80713547460098,
+    20.626
+   ],
+   "footY": 0,
+   "groundYRange": [
+    19.57,
+    22.37
+   ],
+   "tris": 540,
+   "kb": 124,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 4,
+   "merged": [
+    "elon-filler--1_0_y41_182",
+    "elon-filler--1_0_y39_181",
+    "elon-filler--1_0_y37_180",
+    "elon-filler--1_0_y36_179"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 1
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     1.054,
+     1.635,
+     -2.544
+    ],
+    "pos0": [
+     -5.62,
+     17.88,
+     23.17
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m021",
+   "file": "elon-city-m021.glb",
+   "lod1": "elon-city-m021_lod1.glb",
+   "position": [
+    -12.02,
+    19.430021847247286,
+    9.6
+   ],
+   "footY": 0,
+   "groundYRange": [
+    22.51,
+    25.18
+   ],
+   "tris": 576,
+   "kb": 165,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 5,
+   "merged": [
+    "elon-filler--1_0_y42_183",
+    "elon-filler--1_-1_y44_168",
+    "elon-filler--1_0_y43_184",
+    "elon-filler--1_0_y44_185"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     1.972,
+     0
+    ],
+    "pos0": [
+     -12.02,
+     20.49,
+     9.6
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m022",
+   "file": "elon-city-m022.glb",
+   "lod1": "elon-city-m022_lod1.glb",
+   "position": [
+    -20.36,
+    22.395196200783186,
+    -5.24
+   ],
+   "footY": 0,
+   "groundYRange": [
+    25.05,
+    26.07
+   ],
+   "tris": 212,
+   "kb": 57,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 2,
+   "merged": [
+    "elon-filler--1_-1_y45_169",
+    "elon-filler--1_-1_y46_170"
+   ],
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0,
+     2.728,
+     0
+    ],
+    "pos0": [
+     -20.36,
+     22.27,
+     -5.24
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m023",
+   "file": "elon-city-m023.glb",
+   "lod1": "elon-city-m023_lod1.glb",
+   "position": [
+    -157.757,
+    8.651,
+    -45.827
+   ],
+   "footY": 0,
+   "groundYRange": [
+    8.7,
+    9.03
+   ],
+   "tris": 884,
+   "kb": 164,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 8,
+   "merged": [
+    "elon-filler--2_-1_y14_78",
+    "elon-filler--2_-1_y13_77"
+   ],
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -16.507,
+     2.001,
+     0.733
+    ],
+    "pos0": [
+     -141.25,
+     6.65,
+     -46.56
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m024",
+   "file": "elon-city-m024.glb",
+   "lod1": "elon-city-m024_lod1.glb",
+   "position": [
+    -158.96,
+    7.178,
+    33.53
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.23,
+    7.74
+   ],
+   "tris": 1930,
+   "kb": 259,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 8,
+   "merged": [
+    "elon-filler--2_0_y13_106",
+    "elon-filler--2_0_y12_105",
+    "elon-district1-e",
+    "elon-filler--2_0_y11_104"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     1.748,
+     0
+    ],
+    "pos0": [
+     -158.96,
+     5.43,
+     33.53
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m025",
+   "file": "elon-city-m025.glb",
+   "lod1": "elon-city-m025_lod1.glb",
+   "position": [
+    -186.374,
+    38.343,
+    -54.863
+   ],
+   "footY": 0,
+   "groundYRange": [
+    38.39,
+    40.68
+   ],
+   "tris": 884,
+   "kb": 164,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 10,
+   "merged": [
+    "elon-filler--2_-1_y73_92",
+    "elon-filler--2_-1_y74_95",
+    "elon-filler--2_-1_y75_97",
+    "elon-filler--2_-1_y75_96",
+    "elon-filler--2_-1_y76_99",
+    "elon-filler--2_-1_y77_100"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     3.956,
+     2.263,
+     -0.823
+    ],
+    "pos0": [
+     -190.33,
+     36.08,
+     -54.04
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m028",
+   "file": "elon-city-m028.glb",
+   "lod1": "elon-city-m028_lod1.glb",
+   "position": [
+    -237.26,
+    40.556,
+    3.784
+   ],
+   "footY": 0,
+   "groundYRange": [
+    40.6,
+    43.1
+   ],
+   "tris": 904,
+   "kb": 170,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 7,
+   "merged": [
+    "elon-filler--2_0_y75_107",
+    "elon-filler--2_-1_y75_98"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -17.59,
+     3.256,
+     9.294
+    ],
+    "pos0": [
+     -219.67,
+     37.3,
+     -5.51
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m029",
+   "file": "elon-city-m029.glb",
+   "lod1": "elon-city-m029_lod1.glb",
+   "position": [
+    -278.772,
+    39.207,
+    -11.336
+   ],
+   "footY": 0,
+   "groundYRange": [
+    39.17,
+    42.6
+   ],
+   "tris": 3712,
+   "kb": 399,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 1,
+   "pieces": 19,
+   "merged": [
+    "elon-district1-r",
+    "elon-filler--3_0_y77_38",
+    "elon-filler--3_0_y78_39",
+    "elon-filler--3_0_y76_37",
+    "elon-filler--3_-1_y74_33",
+    "elon-filler--3_0_y75_36",
+    "elon-filler--2_-1_y73_91",
+    "elon-filler--2_-1_y74_93",
+    "elon-filler--2_-1_y74_94",
+    "elon-signs-y74-s-1-0"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -38.752,
+     2.777,
+     5.134
+    ],
+    "pos0": [
+     -240.02,
+     36.43,
+     -16.47
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m030",
+   "file": "elon-city-m030.glb",
+   "lod1": "elon-city-m030_lod1.glb",
+   "position": [
+    -205.65488392022309,
+    35.822,
+    -81.72055875968208
+   ],
+   "footY": 0,
+   "groundYRange": [
+    35.87,
+    38.09
+   ],
+   "tris": 1388,
+   "kb": 205,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 13,
+   "merged": [
+    "elon-filler--2_-1_y65_84",
+    "elon-filler--2_-1_y66_85",
+    "elon-filler--2_-1_y68_87",
+    "elon-filler--2_-1_y69_88",
+    "elon-filler--2_-1_y67_86"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     12.439,
+     3.672,
+     -0.762
+    ],
+    "pos0": [
+     -221.48,
+     32.15,
+     -79.21
+    ]
+   },
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m031",
+   "file": "elon-city-m031.glb",
+   "lod1": "elon-city-m031_lod1.glb",
+   "position": [
+    -273.82175750048486,
+    39.138,
+    -20.65435858914534
+   ],
+   "footY": 0,
+   "groundYRange": [
+    39.19,
+    41.64
+   ],
+   "tris": 1424,
+   "kb": 207,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 14,
+   "merged": [
+    "elon-filler--3_-1_y76_35",
+    "elon-filler--3_-1_y72_30",
+    "elon-filler--3_-1_y71_29",
+    "elon-filler--3_-1_y73_32"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 15
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -11.256,
+     3.808,
+     11.957
+    ],
+    "pos0": [
+     -260.43,
+     35.33,
+     -34.08
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m033",
+   "file": "elon-city-m033.glb",
+   "lod1": "elon-city-m033_lod1.glb",
+   "position": [
+    -293.0271407394592,
+    37.848,
+    -63.65580073555636
+   ],
+   "footY": 0,
+   "groundYRange": [
+    37.89,
+    40.37
+   ],
+   "tris": 1776,
+   "kb": 249,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 18,
+   "merged": [
+    "elon-filler--3_-1_y71_28",
+    "elon-filler--3_-1_y68_24",
+    "elon-filler--3_-1_y70_27",
+    "elon-filler--3_-1_y69_26"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -1.364,
+     4.078,
+     0.36
+    ],
+    "pos0": [
+     -288.31,
+     33.77,
+     -64.79
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m036",
+   "file": "elon-city-m036.glb",
+   "lod1": "elon-city-m036_lod1.glb",
+   "position": [
+    -296.229,
+    35.038,
+    -109.102
+   ],
+   "footY": 0,
+   "groundYRange": [
+    35.08,
+    39.55
+   ],
+   "tris": 3934,
+   "kb": 408,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 3,
+   "pieces": 16,
+   "merged": [
+    "elon-district3-u",
+    "elon-filler--3_-1_y62_19",
+    "elon-filler--3_-1_y66_22",
+    "elon-filler--3_-1_y63_20",
+    "elon-filler--3_-1_y65_21"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -12.289,
+     4.298,
+     -5.872
+    ],
+    "pos0": [
+     -283.94,
+     30.74,
+     -103.23
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m038",
+   "file": "elon-city-m038.glb",
+   "lod1": "elon-city-m038_lod1.glb",
+   "position": [
+    -213.46,
+    32.042,
+    -139.855
+   ],
+   "footY": 0,
+   "groundYRange": [
+    32.09,
+    35.97
+   ],
+   "tris": 3088,
+   "kb": 344,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 17,
+   "merged": [
+    "elon-filler--2_-1_y59_79",
+    "elon-filler--2_-1_y60_80",
+    "elon-filler--2_-2_y57_74",
+    "elon-filler--2_-2_y58_75",
+    "elon-filler--2_-2_y59_76",
+    "elon-filler--2_-1_y61_81",
+    "elon-district1-n"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     9.67,
+     3.772,
+     0.195
+    ],
+    "pos0": [
+     -223.13,
+     28.27,
+     -140.05
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m039",
+   "file": "elon-city-m039.glb",
+   "lod1": "elon-city-m039_lod1.glb",
+   "position": [
+    -312.359,
+    32.11,
+    -144.691
+   ],
+   "footY": 0,
+   "groundYRange": [
+    31.36,
+    35.2
+   ],
+   "tris": 1900,
+   "kb": 261,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 12,
+   "merged": [
+    "elon-filler--3_-2_y63_16",
+    "elon-district1-l",
+    "elon-filler--3_-2_y59_13",
+    "elon-filler--3_-2_y58_12"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -25.689,
+     3.1,
+     -0.621
+    ],
+    "pos0": [
+     -286.67,
+     29.01,
+     -144.07
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m040",
+   "file": "elon-city-m040.glb",
+   "lod1": "elon-city-m040_lod1.glb",
+   "position": [
+    -198.13,
+    28.203,
+    -154.304
+   ],
+   "footY": 0,
+   "groundYRange": [
+    28.1,
+    33.48
+   ],
+   "tris": 2506,
+   "kb": 305,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 11,
+   "merged": [
+    "elon-filler--2_-2_y55_72",
+    "elon-filler--2_-2_y56_73",
+    "elon-filler--2_-2_y54_71",
+    "elon-district1-j"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     18.54,
+     1.553,
+     6.636
+    ],
+    "pos0": [
+     -216.67,
+     26.65,
+     -160.94
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m042",
+   "file": "elon-city-m042.glb",
+   "lod1": "elon-city-m042_lod1.glb",
+   "position": [
+    -197.227,
+    25.79,
+    -177.89
+   ],
+   "footY": 0,
+   "groundYRange": [
+    25.84,
+    29.05
+   ],
+   "tris": 2614,
+   "kb": 312,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 17,
+   "merged": [
+    "elon-filler--2_-2_y52_69",
+    "elon-filler--2_-2_y53_70",
+    "elon-filler--2_-2_y50_67",
+    "elon-filler--2_-2_y51_68",
+    "elon-district3-o",
+    "elon-filler--2_-2_y49_66"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     4.123,
+     1.51,
+     4.97
+    ],
+    "pos0": [
+     -201.35,
+     24.28,
+     -182.86
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m043",
+   "file": "elon-city-m043.glb",
+   "lod1": "elon-city-m043_lod1.glb",
+   "position": [
+    -264.39977558967615,
+    28.37,
+    -261.80670588868844
+   ],
+   "footY": 0,
+   "groundYRange": [
+    28.42,
+    32.43
+   ],
+   "tris": 3904,
+   "kb": 413,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 13,
+   "merged": [
+    "elon-filler--3_-2_y54_8",
+    "elon-district3-p",
+    "elon-signs-y53-s-1-0",
+    "elon-filler--3_-2_y53_7"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0,
+     2.1,
+     0
+    ],
+    "pos0": [
+     -261.8,
+     26.27,
+     -258.55
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m044",
+   "file": "elon-city-m044.glb",
+   "lod1": "elon-city-m044_lod1.glb",
+   "position": [
+    -267.373,
+    28.731,
+    -249.425
+   ],
+   "footY": 0,
+   "groundYRange": [
+    28.77,
+    31.66
+   ],
+   "tris": 1384,
+   "kb": 228,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 8,
+   "merged": [
+    "elon-filler--3_-3_y55_3",
+    "elon-district3-n",
+    "elon-filler--3_-2_y52_6"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     -10.513,
+     2.891,
+     -17.335
+    ],
+    "pos0": [
+     -256.86,
+     25.84,
+     -232.09
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m045",
+   "file": "elon-city-m045.glb",
+   "lod1": "elon-city-m045_lod1.glb",
+   "position": [
+    -245.77,
+    27.913,
+    -267.694
+   ],
+   "footY": 0,
+   "groundYRange": [
+    27.86,
+    30.64
+   ],
+   "tris": 2732,
+   "kb": 330,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 15,
+   "merged": [
+    "elon-filler--3_-2_y51_5",
+    "elon-filler--3_-3_y51_1",
+    "elon-district3-m",
+    "elon-filler--3_-2_y50_4",
+    "elon-filler--3_-3_y50_0",
+    "elon-filler--2_-3_y50_54"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     -8.28,
+     3.043,
+     -21.344
+    ],
+    "pos0": [
+     -237.49,
+     24.87,
+     -246.35
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m046",
+   "file": "elon-city-m046.glb",
+   "lod1": "elon-city-m046_lod1.glb",
+   "position": [
+    -173.81,
+    24.221,
+    -196.35
+   ],
+   "footY": 0,
+   "groundYRange": [
+    24.26,
+    27.06
+   ],
+   "tris": 1736,
+   "kb": 249,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 15,
+   "merged": [
+    "elon-filler--2_-2_y48_65",
+    "elon-filler--2_-2_y47_64",
+    "elon-filler--2_-2_y46_63",
+    "elon-filler--2_-2_y45_62"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     2.181,
+     0
+    ],
+    "pos0": [
+     -173.81,
+     22.04,
+     -196.35
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m047",
+   "file": "elon-city-m047.glb",
+   "lod1": "elon-city-m047_lod1.glb",
+   "position": [
+    -213.668,
+    27.068,
+    -278.675
+   ],
+   "footY": 0,
+   "groundYRange": [
+    27.12,
+    29.73
+   ],
+   "tris": 3162,
+   "kb": 368,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 17,
+   "merged": [
+    "elon-filler--3_-3_y52_2",
+    "elon-filler--2_-3_y50_53",
+    "elon-district3-l",
+    "elon-filler--2_-3_y49_51",
+    "elon-district3-k",
+    "elon-filler--2_-3_y48_50"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -0.038,
+     3.368,
+     -20.665
+    ],
+    "pos0": [
+     -213.63,
+     23.7,
+     -258.01
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m049",
+   "file": "elon-city-m049.glb",
+   "lod1": "elon-city-m049_lod1.glb",
+   "position": [
+    -115.341,
+    21.846,
+    -305.878
+   ],
+   "footY": 0,
+   "groundYRange": [
+    21.9,
+    28.41
+   ],
+   "tris": 5334,
+   "kb": 513,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 31,
+   "merged": [
+    "elon-filler--2_-3_y46_48",
+    "elon-filler--2_-3_y45_47",
+    "elon-filler--2_-3_y44_46",
+    "elon-district3-i",
+    "elon-filler--2_-3_y43_45",
+    "elon-filler--2_-3_y42_44",
+    "elon-district3-g",
+    "elon-filler--1_-3_y44_130"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     29.679,
+     1.416,
+     -26.478
+    ],
+    "pos0": [
+     -145.02,
+     20.43,
+     -279.4
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m050",
+   "file": "elon-city-m050.glb",
+   "lod1": "elon-city-m050_lod1.glb",
+   "position": [
+    -134.018,
+    22.896,
+    -199.159
+   ],
+   "footY": 0,
+   "groundYRange": [
+    22.94,
+    25.81
+   ],
+   "tris": 3128,
+   "kb": 349,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 19,
+   "merged": [
+    "elon-signs-y43-s1-0",
+    "elon-filler--2_-2_y44_61",
+    "elon-filler--2_-2_y43_60",
+    "elon-filler--2_-2_y42_59",
+    "elon-district3-h",
+    "elon-filler--2_-2_y41_58",
+    "elon-filler--2_-2_y40_57"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -0.058,
+     3.306,
+     4.761
+    ],
+    "pos0": [
+     -133.96,
+     19.59,
+     -203.92
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m051",
+   "file": "elon-city-m051.glb",
+   "lod1": "elon-city-m051_lod1.glb",
+   "position": [
+    -193.16,
+    24.8,
+    -302.48
+   ],
+   "footY": 0,
+   "groundYRange": [
+    26.04,
+    26.26
+   ],
+   "tris": 16,
+   "kb": 2,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 1,
+   "merged": [
+    "elon-filler--2_-3_y50_52"
+   ],
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -193.16,
+     24.8,
+     -302.48
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m052",
+   "file": "elon-city-m052.glb",
+   "lod1": "elon-city-m052_lod1.glb",
+   "position": [
+    -122.386,
+    22.248,
+    -284.325
+   ],
+   "footY": 0,
+   "groundYRange": [
+    22.29,
+    25.04
+   ],
+   "tris": 3228,
+   "kb": 353,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "elon-filler--2_-3_y41_43",
+    "elon-filler--2_-3_y40_42",
+    "elon-district3-e",
+    "elon-filler--2_-3_y39_41",
+    "elon-filler--2_-3_y38_40"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0.254,
+     3.508,
+     -18.745
+    ],
+    "pos0": [
+     -122.64,
+     18.74,
+     -265.58
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m053",
+   "file": "elon-city-m053.glb",
+   "lod1": "elon-city-m053_lod1.glb",
+   "position": [
+    -91.064,
+    20.5,
+    -189.146
+   ],
+   "footY": 0,
+   "groundYRange": [
+    20.55,
+    25.05
+   ],
+   "tris": 2856,
+   "kb": 327,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "elon-filler--2_-2_y39_56",
+    "elon-district3-f",
+    "elon-filler--2_-2_y38_55",
+    "elon-filler--1_-2_y38_147",
+    "elon-filler--1_-2_y39_148",
+    "elon-filler--1_-2_y37_146",
+    "elon-filler--1_-2_y36_145",
+    "elon-district3-c"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     7.106,
+     2.8,
+     10.734
+    ],
+    "pos0": [
+     -98.17,
+     17.7,
+     -199.88
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m054",
+   "file": "elon-city-m054.glb",
+   "lod1": "elon-city-m054_lod1.glb",
+   "position": [
+    -93.996,
+    20.66,
+    -283.472
+   ],
+   "footY": 0,
+   "groundYRange": [
+    19.06,
+    22.86
+   ],
+   "tris": 2750,
+   "kb": 320,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 17,
+   "merged": [
+    "elon-filler--1_-3_y38_128",
+    "elon-district3-d",
+    "elon-filler--1_-3_y37_127",
+    "elon-filler--1_-3_y39_129",
+    "elon-filler--1_-3_y36_126",
+    "elon-signs-y34-s-1-0"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     4.764,
+     3.3,
+     -13.882
+    ],
+    "pos0": [
+     -98.76,
+     17.36,
+     -269.59
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m055",
+   "file": "elon-city-m055.glb",
+   "lod1": "elon-city-m055_lod1.glb",
+   "position": [
+    -63.034,
+    18.93,
+    -180.78
+   ],
+   "footY": 0,
+   "groundYRange": [
+    18.98,
+    22.39
+   ],
+   "tris": 2894,
+   "kb": 349,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 19,
+   "merged": [
+    "elon-filler--1_-2_y35_144",
+    "elon-filler--1_-2_y34_143",
+    "elon-filler--1_-2_y33_142",
+    "elon-district3-a"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     2.716,
+     2.7,
+     9.06
+    ],
+    "pos0": [
+     -65.75,
+     16.23,
+     -189.84
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m057",
+   "file": "elon-city-m057.glb",
+   "lod1": "elon-city-m057_lod1.glb",
+   "position": [
+    -40.492,
+    17.666,
+    -299.723
+   ],
+   "footY": 0,
+   "groundYRange": [
+    17.72,
+    22.23
+   ],
+   "tris": 2136,
+   "kb": 276,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 23,
+   "merged": [
+    "elon-filler--1_-3_y34_124",
+    "elon-filler--1_-3_y33_123",
+    "elon-filler--1_-3_y32_122"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     19.328,
+     2.096,
+     -19.853
+    ],
+    "pos0": [
+     -59.82,
+     15.57,
+     -279.87
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m058",
+   "file": "elon-city-m058.glb",
+   "lod1": "elon-city-m058_lod1.glb",
+   "position": [
+    -28.52,
+    15.45386988470879,
+    -191.504
+   ],
+   "footY": 0,
+   "groundYRange": [
+    17.05,
+    20.71
+   ],
+   "tris": 4548,
+   "kb": 448,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 26,
+   "merged": [
+    "elon-filler--1_-2_y32_141",
+    "elon-filler--1_-2_y31_140",
+    "elon-filler--1_-2_y30_139",
+    "elon-district4-C",
+    "elon-filler--1_-2_y29_138",
+    "elon-filler--1_-2_y28_137"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 17
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     5.57,
+     3.313,
+     20.846
+    ],
+    "pos0": [
+     -34.09,
+     13.69,
+     -212.35
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m059",
+   "file": "elon-city-m059.glb",
+   "lod1": "elon-city-m059_lod1.glb",
+   "position": [
+    -0.955,
+    15.465,
+    -300.253
+   ],
+   "footY": 0,
+   "groundYRange": [
+    15.51,
+    20.88
+   ],
+   "tris": 3734,
+   "kb": 391,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 38,
+   "merged": [
+    "elon-filler--1_-3_y31_121",
+    "elon-filler--1_-3_y30_120",
+    "elon-filler--1_-3_y29_119",
+    "elon-filler--1_-3_y28_118",
+    "elon-filler--1_-3_y27_117"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 17
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     15.915,
+     2.355,
+     -25.093
+    ],
+    "pos0": [
+     -16.87,
+     13.11,
+     -275.16
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m060",
+   "file": "elon-city-m060.glb",
+   "lod1": "elon-city-m060_lod1.glb",
+   "position": [
+    -3.37,
+    15.601,
+    -176.504
+   ],
+   "footY": 0,
+   "groundYRange": [
+    15.65,
+    18.73
+   ],
+   "tris": 2692,
+   "kb": 323,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 11,
+   "merged": [
+    "elon-filler--1_-2_y27_136",
+    "elon-filler--1_-2_y26_135",
+    "elon-signs-y25-s1-0",
+    "elon-district4-B",
+    "elon-filler--1_-2_y24_134"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0.59,
+     3.661,
+     32.286
+    ],
+    "pos0": [
+     -3.96,
+     11.94,
+     -208.79
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m061",
+   "file": "elon-city-m061.glb",
+   "lod1": "elon-city-m061_lod1.glb",
+   "position": [
+    48.283,
+    13.986,
+    -290.741
+   ],
+   "footY": 0,
+   "groundYRange": [
+    14.03,
+    17.91
+   ],
+   "tris": 3324,
+   "kb": 367,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 38,
+   "merged": [
+    "elon-filler--1_-3_y26_116",
+    "elon-filler--1_-3_y25_115",
+    "elon-filler--1_-3_y24_114",
+    "elon-filler-0_-3_y25_204",
+    "elon-filler-0_-3_y24_203",
+    "elon-filler-0_-3_y23_202",
+    "elon-filler-0_-3_y26_205"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 13
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0.713,
+     2.786,
+     -1.251
+    ],
+    "pos0": [
+     47.57,
+     11.2,
+     -289.49
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m062",
+   "file": "elon-city-m062.glb",
+   "lod1": "elon-city-m062_lod1.glb",
+   "position": [
+    17.49,
+    13.139,
+    -195.503
+   ],
+   "footY": 0,
+   "groundYRange": [
+    13.16,
+    16.9
+   ],
+   "tris": 1112,
+   "kb": 187,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 10,
+   "merged": [
+    "elon-filler-0_-2_y24_231",
+    "elon-filler-0_-2_y23_230",
+    "elon-filler-0_-2_y22_229",
+    "elon-filler-0_-2_y25_232",
+    "elon-filler-0_-2_y21_228"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     2.839,
+     3.487
+    ],
+    "pos0": [
+     17.49,
+     10.3,
+     -198.99
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m063",
+   "file": "elon-city-m063.glb",
+   "lod1": "elon-city-m063_lod1.glb",
+   "position": [
+    114.009,
+    11.787,
+    -277.839
+   ],
+   "footY": 0,
+   "groundYRange": [
+    11.83,
+    15.95
+   ],
+   "tris": 4320,
+   "kb": 437,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 42,
+   "merged": [
+    "elon-filler-0_-3_y22_201",
+    "elon-filler-0_-3_y21_200",
+    "elon-filler-0_-3_y20_199",
+    "elon-filler-0_-3_y19_198"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 16
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     38.289,
+     2.627,
+     -13.129
+    ],
+    "pos0": [
+     75.72,
+     9.16,
+     -264.71
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m064",
+   "file": "elon-city-m064.glb",
+   "lod1": "elon-city-m064_lod1.glb",
+   "position": [
+    31.069,
+    10.336,
+    -191.064
+   ],
+   "footY": 0,
+   "groundYRange": [
+    10.39,
+    14.06
+   ],
+   "tris": 1008,
+   "kb": 197,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "elon-filler-0_-2_y19_226",
+    "elon-filler-0_-2_y18_225",
+    "elon-filler-0_-2_y16_224"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -14.491,
+     2.576,
+     16.016
+    ],
+    "pos0": [
+     45.56,
+     7.76,
+     -207.08
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m065",
+   "file": "elon-city-m065.glb",
+   "lod1": "elon-city-m065_lod1.glb",
+   "position": [
+    54.55,
+    8.113,
+    -187.83
+   ],
+   "footY": 0,
+   "groundYRange": [
+    8.16,
+    11.73
+   ],
+   "tris": 1698,
+   "kb": 245,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 7,
+   "merged": [
+    "elon-district4-v",
+    "elon-filler-0_-2_y15_221",
+    "elon-filler-0_-2_y14_219",
+    "elon-filler-0_-2_y13_216",
+    "elon-filler-0_-2_y13_217"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 1
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     2.063,
+     0
+    ],
+    "pos0": [
+     54.55,
+     6.05,
+     -187.83
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m066",
+   "file": "elon-city-m066.glb",
+   "lod1": "elon-city-m066_lod1.glb",
+   "position": [
+    101.37,
+    11.724,
+    -262.879
+   ],
+   "footY": 0,
+   "groundYRange": [
+    11.41,
+    15.28
+   ],
+   "tris": 1332,
+   "kb": 225,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 11,
+   "merged": [
+    "elon-filler-0_-3_y18_197"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0.73,
+     3.004,
+     -1.129
+    ],
+    "pos0": [
+     100.64,
+     8.72,
+     -261.75
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m067",
+   "file": "elon-city-m067.glb",
+   "lod1": "elon-city-m067_lod1.glb",
+   "position": [
+    119.379,
+    10.883,
+    -246.024
+   ],
+   "footY": 0,
+   "groundYRange": [
+    10.93,
+    14.46
+   ],
+   "tris": 2400,
+   "kb": 295,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 17,
+   "merged": [
+    "elon-signs-y16-s-1-0",
+    "elon-filler-0_-3_y17_196",
+    "elon-filler-0_-3_y16_195"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 14
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     8.119,
+     3.033,
+     -0.494
+    ],
+    "pos0": [
+     111.26,
+     7.85,
+     -245.53
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m068",
+   "file": "elon-city-m068.glb",
+   "lod1": "elon-city-m068_lod1.glb",
+   "position": [
+    72.856,
+    6.764,
+    -173.553
+   ],
+   "footY": 0,
+   "groundYRange": [
+    6.82,
+    10.01
+   ],
+   "tris": 1732,
+   "kb": 247,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 14,
+   "merged": [
+    "elon-filler-0_-2_y12_215",
+    "elon-filler-0_-2_y11_214",
+    "elon-filler-0_-2_y10_213",
+    "elon-filler-0_-2_y9_212"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -4.564,
+     2.474,
+     1.697
+    ],
+    "pos0": [
+     77.42,
+     4.29,
+     -175.25
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m069",
+   "file": "elon-city-m069.glb",
+   "lod1": "elon-city-m069_lod1.glb",
+   "position": [
+    119.932,
+    10.775,
+    -236.67
+   ],
+   "footY": 0,
+   "groundYRange": [
+    10.69,
+    13.1
+   ],
+   "tris": 1040,
+   "kb": 180,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 11,
+   "merged": [
+    "elon-filler-0_-2_y15_222",
+    "elon-filler-0_-3_y15_194",
+    "elon-filler-0_-2_y15_223",
+    "elon-filler-1_-3_y18_263"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     10.922,
+     3.525,
+     -0.85
+    ],
+    "pos0": [
+     109.01,
+     7.25,
+     -235.82
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m070",
+   "file": "elon-city-m070.glb",
+   "lod1": "elon-city-m070_lod1.glb",
+   "position": [
+    160.899,
+    9.089,
+    -212.853
+   ],
+   "footY": 0,
+   "groundYRange": [
+    9.14,
+    12.49
+   ],
+   "tris": 1650,
+   "kb": 246,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 15,
+   "merged": [
+    "elon-filler-0_-2_y14_220",
+    "elon-filler-0_-2_y13_218",
+    "elon-filler-1_-2_y14_278",
+    "elon-filler-1_-3_y15_261",
+    "elon-filler-1_-2_y15_280",
+    "elon-filler-1_-3_y17_262"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     40.489,
+     2.709,
+     6.357
+    ],
+    "pos0": [
+     120.41,
+     6.38,
+     -219.21
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m071",
+   "file": "elon-city-m071.glb",
+   "lod1": "elon-city-m071_lod1.glb",
+   "position": [
+    159.875,
+    8.715,
+    -202.838
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.82,
+    11.25
+   ],
+   "tris": 2806,
+   "kb": 326,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 27,
+   "merged": [
+    "elon-filler-1_-2_y13_276",
+    "elon-filler-1_-2_y11_273",
+    "elon-filler-1_-2_y14_279",
+    "elon-filler-1_-2_y12_275",
+    "elon-filler-1_-2_y13_277",
+    "elon-filler-1_-2_y16_281"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     22.645,
+     3.335,
+     -5.458
+    ],
+    "pos0": [
+     137.23,
+     5.38,
+     -197.38
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m072",
+   "file": "elon-city-m072.glb",
+   "lod1": "elon-city-m072_lod1.glb",
+   "position": [
+    169.748,
+    7.384,
+    -161.85
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.42,
+    10.28
+   ],
+   "tris": 4298,
+   "kb": 429,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 27,
+   "merged": [
+    "elon-filler-1_-2_y8_270",
+    "elon-filler-1_-2_y10_272",
+    "elon-filler-1_-2_y11_274",
+    "elon-filler-1_-2_y9_271",
+    "elon-district4-t",
+    "elon-district4-s"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     25.528,
+     3.674,
+     1.45
+    ],
+    "pos0": [
+     144.22,
+     3.71,
+     -163.3
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m074",
+   "file": "elon-city-m074.glb",
+   "lod1": "elon-city-m074_lod1.glb",
+   "position": [
+    153.78,
+    5.492,
+    -135.89
+   ],
+   "footY": 0,
+   "groundYRange": [
+    5.54,
+    8.66
+   ],
+   "tris": 2678,
+   "kb": 317,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 13,
+   "merged": [
+    "elon-filler-1_-2_y7_269",
+    "elon-filler-1_-2_y6_268",
+    "elon-district4-p"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     2.992,
+     0
+    ],
+    "pos0": [
+     153.78,
+     2.5,
+     -135.89
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m075",
+   "file": "elon-city-m075.glb",
+   "lod1": "elon-city-m075_lod1.glb",
+   "position": [
+    57.084,
+    3.287,
+    -96.523
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.33,
+    7.06
+   ],
+   "tris": 2782,
+   "kb": 324,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 4,
+   "pieces": 12,
+   "merged": [
+    "elon-district4-g",
+    "elon-filler-0_-1_y2_235",
+    "elon-filler-0_-2_y5_208",
+    "elon-filler-0_-2_y4_207",
+    "elon-signs-y0-s1-0",
+    "elon-filler-0_-2_y3_206"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     -23.586,
+     3.187,
+     8.757
+    ],
+    "pos0": [
+     80.67,
+     0.1,
+     -105.28
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m076",
+   "file": "elon-city-m076.glb",
+   "lod1": "elon-city-m076_lod1.glb",
+   "position": [
+    153.879,
+    4.658,
+    -121.158
+   ],
+   "footY": 0,
+   "groundYRange": [
+    4.71,
+    7.46
+   ],
+   "tris": 2194,
+   "kb": 279,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 14,
+   "merged": [
+    "elon-filler-1_-2_y5_267",
+    "elon-filler-1_-2_y4_266",
+    "elon-district4-n"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     9.509,
+     2.978,
+     5.782
+    ],
+    "pos0": [
+     144.37,
+     1.68,
+     -126.94
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m077",
+   "file": "elon-city-m077.glb",
+   "lod1": "elon-city-m077_lod1.glb",
+   "position": [
+    172.247,
+    3.047,
+    -92.335
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.1,
+    6.91
+   ],
+   "tris": 2024,
+   "kb": 290,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "elon-filler-1_-2_y2_264",
+    "elon-filler-1_-2_y3_265",
+    "elon-filler-1_-1_y3_289",
+    "elon-district4-j"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     37.957,
+     1.917,
+     28.745
+    ],
+    "pos0": [
+     134.29,
+     1.13,
+     -121.08
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m078",
+   "file": "elon-city-m078.glb",
+   "lod1": "elon-city-m078_lod1.glb",
+   "position": [
+    172.038,
+    1.597,
+    -66.277
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.65,
+    5.69
+   ],
+   "tris": 2216,
+   "kb": 284,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 13,
+   "merged": [
+    "elon-filler-1_-1_y2_288",
+    "elon-filler-1_-1_y1_287",
+    "elon-filler-1_-1_y0_286",
+    "elon-district4-f"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0.898,
+     1.807,
+     0.403
+    ],
+    "pos0": [
+     171.14,
+     -0.21,
+     -66.68
+    ]
+   }
+  },
+  {
+   "name": "elon-city-m081",
+   "file": "elon-city-m081.glb",
+   "lod1": "elon-city-m081_lod1.glb",
+   "position": [
+    144.781,
+    -0.452,
+    41.404
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.39,
+    1.6
+   ],
+   "tris": 1812,
+   "kb": 249,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "elon-filler-1_0_y-4_292",
+    "elon-filler-1_0_y-4_291"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     20.541,
+     1.218,
+     -14.676
+    ],
+    "pos0": [
+     124.24,
+     -1.67,
+     56.08
+    ]
+   }
+  }
+ ],
+ "pieceManifest": {
+  "district1": [
+   "habstack#26",
+   "marsantenna#25",
+   "solarray#13",
+   "raptorbay#10",
+   "starshiploader#5",
+   "starshiploader#14",
+   "marsantenna#7",
+   "xtower#9",
+   "crewdragon#12",
+   "xtower#27",
+   "raptorbay#19",
+   "habstack#17",
+   "oxygenfarm#15",
+   "starlinkdish#20",
+   "starshiploader#23",
+   "solarray#22",
+   "marsantenna#16",
+   "crewdragon#21",
+   "oxygenfarm#24",
+   "xtower#0",
+   "xtower#18",
+   "crewdragon#3",
+   "solarray#4",
+   "starlinkdish#2",
+   "oxygenfarm#6"
+  ],
+  "skybridges": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   4,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "district2": [
+   "raptorbay#1001",
+   "starlinkdish#1002"
+  ],
+  "district3": [
+   "crewdragon#2012",
+   "raptorbay#2010",
+   "solarray#2013",
+   "starshiploader#2005",
+   "xtower#2009",
+   "starlinkdish#2011",
+   "marsantenna#2016",
+   "marsantenna#2007",
+   "starlinkdish#2002",
+   "crewdragon#2003",
+   "habstack#2008",
+   "crewdragon#2021",
+   "raptorbay#2001",
+   "solarray#2004",
+   "starlinkdish#2020",
+   "billboard#9002",
+   "starshiploader#2023",
+   "xtower#2027",
+   "starshiploader#2014",
+   "oxygenfarm#2015",
+   "habstack#2017",
+   "marsantenna#2025",
+   "xtower#2018",
+   "raptorbay#2019",
+   "habstack#2026",
+   "xtower#2000",
+   "solarray#2022",
+   "oxygenfarm#2024",
+   "oxygenfarm#2006"
+  ],
+  "district4": [
+   "habstack#3026",
+   "xtower#80009",
+   "starlinkdish#80011",
+   "xtower#3009",
+   "xtower#3027",
+   "starshiploader#3014",
+   "raptorbay#80010",
+   "billboard#9012",
+   "habstack#3017",
+   "solarray#3013",
+   "xtower#80000",
+   "raptorbay#3010",
+   "crewdragon#3021",
+   "marsantenna#3025",
+   "marsantenna#3007",
+   "raptorbay#3001",
+   "starlinkdish#3002",
+   "oxygenfarm#3006",
+   "raptorbay#80001",
+   "habstack#80008",
+   "starshiploader#3005",
+   "solarray#3004",
+   "crewdragon#3012",
+   "starlinkdish#80002",
+   "oxygenfarm#3024",
+   "crewdragon#3003",
+   "marsantenna#80007",
+   "starshiploader#3023",
+   "oxygenfarm#80006",
+   "billboard#9014",
+   "crewdragon#80003",
+   "starshiploader#80005",
+   "solarray#80004",
+   "xtower#3000",
+   "billboard#9008",
+   "starlinkdish#3011",
+   "solarray#3022",
+   "raptorbay#3019",
+   "oxygenfarm#3015",
+   "habstack#3008",
+   "marsantenna#3016",
+   "xtower#3018",
+   "billboard#9013",
+   "billboard#9007"
+  ],
+  "signs": 18
+ },
+ "loadBudget": {
+  "chunks": 83,
+  "glbFiles": 166,
+  "totalKB": 26823,
+  "totalMB": 26.19,
+  "maxKB": 1044,
+  "totalTris": 233502,
+  "streamOrder": [
+   "district",
+   "signs",
+   "filler"
+  ],
+  "source": "merge.py (lite)"
+ },
+ "before": {
+  "chunks": 390,
+  "totalKB": 51166,
+  "totalMB": 49.97,
+  "maxKB": 649,
+  "totalTris": 233502,
+  "byKind": {
+   "district": 77,
+   "signs": 18,
+   "filler": 295
+  },
+  "streamOrder": [
+   "district",
+   "signs",
+   "filler"
+  ]
+ }
+}

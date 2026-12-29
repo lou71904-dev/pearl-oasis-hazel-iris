@@ -1,0 +1,1313 @@
+{
+ "board": "coinbase",
+ "violations": 0,
+ "detail": [],
+ "feet": {
+  "coinbase-city-m006.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.236,
+   "cellsOnGround": 0.242,
+   "p5": 1.162,
+   "p10": 1.376,
+   "p25": 3.889,
+   "below1": 0.039,
+   "below6": 0.346
+  },
+  "coinbase-city-m008.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.204,
+   "cellsOnGround": 0.319,
+   "p5": 0.444,
+   "p10": 0.782,
+   "p25": 2.56,
+   "below1": 0.118,
+   "below6": 0.324
+  },
+  "coinbase-city-m010.glb": {
+   "ymin": -0.004,
+   "footPlane": 0.59,
+   "cellsOnGround": 0.154,
+   "p5": 1.179,
+   "p10": 1.727,
+   "p25": 2.918,
+   "below1": 0.046,
+   "below6": 0.46
+  },
+  "coinbase-city-m014.glb": {
+   "ymin": -0.377,
+   "footPlane": 1.395,
+   "cellsOnGround": 0.025,
+   "p5": 1.497,
+   "p10": 1.734,
+   "p25": 2.243,
+   "below1": 0.021,
+   "below6": 0.595
+  },
+  "coinbase-city-m025.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.035,
+   "cellsOnGround": 0.768,
+   "p5": 0.366,
+   "p10": 0.729,
+   "p25": 2.291,
+   "below1": 0.135,
+   "below6": 0.4
+  },
+  "coinbase-city-m028.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.371,
+   "cellsOnGround": 0.194,
+   "p5": 0.925,
+   "p10": 1.134,
+   "p25": 2.093,
+   "below1": 0.066,
+   "below6": 0.548
+  },
+  "coinbase-city-m042.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.068,
+   "cellsOnGround": 0.826,
+   "p5": 0.159,
+   "p10": 0.27,
+   "p25": 0.75,
+   "below1": 0.333,
+   "below6": 0.634
+  },
+  "coinbase-city-m046.glb": {
+   "ymin": -0.335,
+   "footPlane": 0.222,
+   "cellsOnGround": 0.276,
+   "p5": 0.447,
+   "p10": 0.613,
+   "p25": 1.312,
+   "below1": 0.178,
+   "below6": 0.577
+  },
+  "coinbase-city-m052.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.133,
+   "cellsOnGround": 0.855,
+   "p5": 0.245,
+   "p10": 0.436,
+   "p25": 1.535,
+   "below1": 0.181,
+   "below6": 0.498
+  },
+  "coinbase-city-m068.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.23,
+   "cellsOnGround": 0.128,
+   "p5": 0.464,
+   "p10": 0.707,
+   "p25": 1.841,
+   "below1": 0.118,
+   "below6": 0.546
+  },
+  "coinbase-city-m070.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.113,
+   "cellsOnGround": 0.367,
+   "p5": 0.331,
+   "p10": 0.51,
+   "p25": 1.197,
+   "below1": 0.207,
+   "below6": 0.498
+  },
+  "coinbase-city-m082.glb": {
+   "ymin": -0.211,
+   "footPlane": 0.186,
+   "cellsOnGround": 0.304,
+   "p5": 0.381,
+   "p10": 0.533,
+   "p25": 1.092,
+   "below1": 0.233,
+   "below6": 0.695
+  },
+  "coinbase-city-m000.glb": {
+   "ymin": -0.32,
+   "footPlane": 0.101,
+   "cellsOnGround": 0.667,
+   "p5": 0.186,
+   "p10": 0.236,
+   "p25": 0.54,
+   "below1": 0.482,
+   "below6": 0.88
+  },
+  "coinbase-city-m001.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.024,
+   "cellsOnGround": 0.48,
+   "p5": 0.024,
+   "p10": 0.365,
+   "p25": 0.898,
+   "below1": 0.308,
+   "below6": 0.898
+  },
+  "coinbase-city-m002.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.581,
+   "p5": 0.001,
+   "p10": 0.01,
+   "p25": 0.537,
+   "below1": 0.395,
+   "below6": 0.92
+  },
+  "coinbase-city-m003.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.148,
+   "cellsOnGround": 0.148,
+   "p5": 0.853,
+   "p10": 1.319,
+   "p25": 2.148,
+   "below1": 0.069,
+   "below6": 0.488
+  },
+  "coinbase-city-m004.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.594,
+   "cellsOnGround": 0.1,
+   "p5": 0.9,
+   "p10": 1.155,
+   "p25": 1.936,
+   "below1": 0.076,
+   "below6": 0.479
+  },
+  "coinbase-city-m005.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.63,
+   "cellsOnGround": 0.053,
+   "p5": 1.754,
+   "p10": 1.918,
+   "p25": 2.596,
+   "below1": 0.017,
+   "below6": 0.565
+  },
+  "coinbase-city-m007.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.228,
+   "cellsOnGround": 0.234,
+   "p5": 0.38,
+   "p10": 0.654,
+   "p25": 1.513,
+   "below1": 0.169,
+   "below6": 0.641
+  },
+  "coinbase-city-m009.glb": {
+   "ymin": -0.74,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.639,
+   "p5": 0.0,
+   "p10": 0.041,
+   "p25": 0.65,
+   "below1": 0.361,
+   "below6": 0.952
+  },
+  "coinbase-city-m011.glb": {
+   "ymin": -0.699,
+   "footPlane": 0.028,
+   "cellsOnGround": 0.757,
+   "p5": 0.028,
+   "p10": 0.052,
+   "p25": 0.488,
+   "below1": 0.487,
+   "below6": 0.801
+  },
+  "coinbase-city-m012.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.244,
+   "cellsOnGround": 0.257,
+   "p5": 0.376,
+   "p10": 0.757,
+   "p25": 1.518,
+   "below1": 0.137,
+   "below6": 0.714
+  },
+  "coinbase-city-m013.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.14,
+   "cellsOnGround": 0.304,
+   "p5": 0.711,
+   "p10": 1.256,
+   "p25": 2.626,
+   "below1": 0.071,
+   "below6": 0.413
+  },
+  "coinbase-city-m015.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.051,
+   "cellsOnGround": 0.231,
+   "p5": 0.227,
+   "p10": 0.67,
+   "p25": 1.068,
+   "below1": 0.217,
+   "below6": 1.0
+  },
+  "coinbase-city-m016.glb": {
+   "ymin": -0.685,
+   "footPlane": 0.054,
+   "cellsOnGround": 0.469,
+   "p5": 0.113,
+   "p10": 0.334,
+   "p25": 0.821,
+   "below1": 0.286,
+   "below6": 0.897
+  },
+  "coinbase-city-m017.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.868,
+   "cellsOnGround": 0.059,
+   "p5": 0.844,
+   "p10": 1.25,
+   "p25": 1.77,
+   "below1": 0.075,
+   "below6": 0.757
+  },
+  "coinbase-city-m018.glb": {
+   "ymin": -0.361,
+   "footPlane": 0.221,
+   "cellsOnGround": 0.449,
+   "p5": 0.265,
+   "p10": 0.336,
+   "p25": 0.714,
+   "below1": 0.374,
+   "below6": 0.78
+  },
+  "coinbase-city-m019.glb": {
+   "ymin": -0.555,
+   "footPlane": 0.011,
+   "cellsOnGround": 0.847,
+   "p5": 0.087,
+   "p10": 0.243,
+   "p25": 0.885,
+   "below1": 0.271,
+   "below6": 0.59
+  },
+  "coinbase-city-m020.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.146,
+   "cellsOnGround": 0.273,
+   "p5": 0.429,
+   "p10": 0.744,
+   "p25": 1.677,
+   "below1": 0.158,
+   "below6": 0.577
+  },
+  "coinbase-city-m021.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.21,
+   "cellsOnGround": 0.261,
+   "p5": 0.547,
+   "p10": 0.935,
+   "p25": 1.645,
+   "below1": 0.119,
+   "below6": 0.447
+  },
+  "coinbase-city-m022.glb": {
+   "ymin": -0.241,
+   "footPlane": 0.814,
+   "cellsOnGround": 0.062,
+   "p5": 0.951,
+   "p10": 1.399,
+   "p25": 2.188,
+   "below1": 0.053,
+   "below6": 0.573
+  },
+  "coinbase-city-m023.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.58,
+   "cellsOnGround": 0.098,
+   "p5": 0.824,
+   "p10": 1.339,
+   "p25": 2.008,
+   "below1": 0.069,
+   "below6": 0.668
+  },
+  "coinbase-city-m024.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.172,
+   "cellsOnGround": 0.044,
+   "p5": 1.918,
+   "p10": 2.405,
+   "p25": 3.076,
+   "below1": 0.018,
+   "below6": 0.892
+  },
+  "coinbase-city-m026.glb": {
+   "ymin": -0.038,
+   "footPlane": 0.122,
+   "cellsOnGround": 0.333,
+   "p5": 0.328,
+   "p10": 0.421,
+   "p25": 0.887,
+   "below1": 0.289,
+   "below6": 0.894
+  },
+  "coinbase-city-m027.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.18,
+   "cellsOnGround": 0.241,
+   "p5": 0.682,
+   "p10": 0.935,
+   "p25": 1.918,
+   "below1": 0.119,
+   "below6": 0.486
+  },
+  "coinbase-city-m029.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.787,
+   "cellsOnGround": 0.086,
+   "p5": 0.823,
+   "p10": 1.348,
+   "p25": 2.176,
+   "below1": 0.063,
+   "below6": 0.635
+  },
+  "coinbase-city-m030.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.036,
+   "cellsOnGround": 0.367,
+   "p5": 0.891,
+   "p10": 1.358,
+   "p25": 2.754,
+   "below1": 0.064,
+   "below6": 0.423
+  },
+  "coinbase-city-m031.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.772,
+   "cellsOnGround": 0.041,
+   "p5": 0.863,
+   "p10": 1.1,
+   "p25": 1.795,
+   "below1": 0.081,
+   "below6": 0.71
+  },
+  "coinbase-city-m032.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.53,
+   "cellsOnGround": 0.156,
+   "p5": 0.71,
+   "p10": 0.924,
+   "p25": 1.305,
+   "below1": 0.126,
+   "below6": 0.898
+  },
+  "coinbase-city-m033.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.687,
+   "cellsOnGround": 0.017,
+   "p5": 1.732,
+   "p10": 2.505,
+   "p25": 4.103,
+   "below1": 0.016,
+   "below6": 0.454
+  },
+  "coinbase-city-m034.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.751,
+   "cellsOnGround": 0.047,
+   "p5": 0.77,
+   "p10": 1.059,
+   "p25": 1.62,
+   "below1": 0.093,
+   "below6": 0.797
+  },
+  "coinbase-city-m035.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.601,
+   "cellsOnGround": 0.096,
+   "p5": 0.791,
+   "p10": 1.021,
+   "p25": 1.911,
+   "below1": 0.076,
+   "below6": 0.791
+  },
+  "coinbase-city-m036.glb": {
+   "ymin": -0.474,
+   "footPlane": 0.641,
+   "cellsOnGround": 0.105,
+   "p5": 0.842,
+   "p10": 1.265,
+   "p25": 2.166,
+   "below1": 0.075,
+   "below6": 0.543
+  },
+  "coinbase-city-m037.glb": {
+   "ymin": -0.475,
+   "footPlane": 0.238,
+   "cellsOnGround": 0.234,
+   "p5": 0.225,
+   "p10": 0.504,
+   "p25": 1.529,
+   "below1": 0.152,
+   "below6": 0.826
+  },
+  "coinbase-city-m038.glb": {
+   "ymin": -0.036,
+   "footPlane": 0.635,
+   "cellsOnGround": 0.116,
+   "p5": 0.794,
+   "p10": 1.177,
+   "p25": 2.101,
+   "below1": 0.071,
+   "below6": 0.537
+  },
+  "coinbase-city-m039.glb": {
+   "ymin": -0.223,
+   "footPlane": 0.438,
+   "cellsOnGround": 0.149,
+   "p5": 0.367,
+   "p10": 0.745,
+   "p25": 1.508,
+   "below1": 0.156,
+   "below6": 0.824
+  },
+  "coinbase-city-m040.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.884,
+   "cellsOnGround": 0.085,
+   "p5": 0.851,
+   "p10": 1.367,
+   "p25": 2.135,
+   "below1": 0.071,
+   "below6": 0.828
+  },
+  "coinbase-city-m041.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.062,
+   "cellsOnGround": 0.391,
+   "p5": 0.253,
+   "p10": 0.48,
+   "p25": 1.027,
+   "below1": 0.24,
+   "below6": 0.774
+  },
+  "coinbase-city-m043.glb": {
+   "ymin": -0.627,
+   "footPlane": 0.001,
+   "cellsOnGround": 0.837,
+   "p5": 0.003,
+   "p10": 0.181,
+   "p25": 0.803,
+   "below1": 0.272,
+   "below6": 0.433
+  },
+  "coinbase-city-m044.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.008,
+   "cellsOnGround": 0.462,
+   "p5": 0.034,
+   "p10": 0.268,
+   "p25": 0.755,
+   "below1": 0.287,
+   "below6": 0.905
+  },
+  "coinbase-city-m045.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.049,
+   "cellsOnGround": 0.381,
+   "p5": 0.176,
+   "p10": 0.456,
+   "p25": 0.988,
+   "below1": 0.251,
+   "below6": 0.705
+  },
+  "coinbase-city-m047.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.04,
+   "cellsOnGround": 0.2,
+   "p5": 0.299,
+   "p10": 0.368,
+   "p25": 0.696,
+   "below1": 0.381,
+   "below6": 1.0
+  },
+  "coinbase-city-m048.glb": {
+   "ymin": -0.68,
+   "footPlane": 0.017,
+   "cellsOnGround": 0.349,
+   "p5": 0.045,
+   "p10": 0.3,
+   "p25": 0.846,
+   "below1": 0.284,
+   "below6": 0.915
+  },
+  "coinbase-city-m049.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.117,
+   "cellsOnGround": 0.041,
+   "p5": 1.419,
+   "p10": 1.618,
+   "p25": 2.752,
+   "below1": 0.014,
+   "below6": 0.45
+  },
+  "coinbase-city-m050.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.006,
+   "cellsOnGround": 0.065,
+   "p5": 1.134,
+   "p10": 1.482,
+   "p25": 2.35,
+   "below1": 0.034,
+   "below6": 0.409
+  },
+  "coinbase-city-m051.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.374,
+   "cellsOnGround": 0.126,
+   "p5": 0.624,
+   "p10": 1.21,
+   "p25": 2.984,
+   "below1": 0.078,
+   "below6": 0.565
+  },
+  "coinbase-city-m053.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.008,
+   "cellsOnGround": 0.35,
+   "p5": 0.181,
+   "p10": 0.452,
+   "p25": 0.798,
+   "below1": 0.346,
+   "below6": 0.789
+  },
+  "coinbase-city-m054.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.622,
+   "cellsOnGround": 0.009,
+   "p5": 1.648,
+   "p10": 1.958,
+   "p25": 2.824,
+   "below1": 0.007,
+   "below6": 0.621
+  },
+  "coinbase-city-m055.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.647,
+   "cellsOnGround": 0.182,
+   "p5": 0.749,
+   "p10": 1.704,
+   "p25": 3.268,
+   "below1": 0.06,
+   "below6": 0.608
+  },
+  "coinbase-city-m056.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.101,
+   "cellsOnGround": 0.469,
+   "p5": 0.128,
+   "p10": 0.311,
+   "p25": 0.839,
+   "below1": 0.302,
+   "below6": 0.884
+  },
+  "coinbase-city-m057.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.679,
+   "cellsOnGround": 0.087,
+   "p5": 1.481,
+   "p10": 2.03,
+   "p25": 3.464,
+   "below1": 0.035,
+   "below6": 0.495
+  },
+  "coinbase-city-m058.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.344,
+   "cellsOnGround": 0.022,
+   "p5": 1.655,
+   "p10": 2.251,
+   "p25": 3.692,
+   "below1": 0.005,
+   "below6": 0.374
+  },
+  "coinbase-city-m059.glb": {
+   "ymin": -0.404,
+   "footPlane": 0.08,
+   "cellsOnGround": 0.503,
+   "p5": 0.148,
+   "p10": 0.468,
+   "p25": 1.407,
+   "below1": 0.187,
+   "below6": 0.583
+  },
+  "coinbase-city-m060.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.46,
+   "cellsOnGround": 0.091,
+   "p5": 0.621,
+   "p10": 1.063,
+   "p25": 1.422,
+   "below1": 0.092,
+   "below6": 0.832
+  },
+  "coinbase-city-m061.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.291,
+   "cellsOnGround": 0.208,
+   "p5": 0.534,
+   "p10": 0.668,
+   "p25": 1.269,
+   "below1": 0.187,
+   "below6": 0.782
+  },
+  "coinbase-city-m062.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.162,
+   "cellsOnGround": 0.429,
+   "p5": 0.243,
+   "p10": 1.184,
+   "p25": 1.794,
+   "below1": 0.088,
+   "below6": 0.991
+  },
+  "coinbase-city-m063.glb": {
+   "ymin": -0.427,
+   "footPlane": 0.118,
+   "cellsOnGround": 0.327,
+   "p5": 0.338,
+   "p10": 0.821,
+   "p25": 2.139,
+   "below1": 0.12,
+   "below6": 0.549
+  },
+  "coinbase-city-m064.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.032,
+   "cellsOnGround": 0.056,
+   "p5": 1.205,
+   "p10": 1.567,
+   "p25": 2.319,
+   "below1": 0.029,
+   "below6": 0.568
+  },
+  "coinbase-city-m065.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.231,
+   "cellsOnGround": 0.231,
+   "p5": 0.528,
+   "p10": 0.855,
+   "p25": 1.309,
+   "below1": 0.133,
+   "below6": 0.811
+  },
+  "coinbase-city-m066.glb": {
+   "ymin": -0.442,
+   "footPlane": 0.542,
+   "cellsOnGround": 0.126,
+   "p5": 0.774,
+   "p10": 1.448,
+   "p25": 2.96,
+   "below1": 0.066,
+   "below6": 0.46
+  },
+  "coinbase-city-m067.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.182,
+   "cellsOnGround": 0.051,
+   "p5": 2.376,
+   "p10": 3.317,
+   "p25": 4.548,
+   "below1": 0.008,
+   "below6": 0.433
+  },
+  "coinbase-city-m069.glb": {
+   "ymin": -0.035,
+   "footPlane": 0.135,
+   "cellsOnGround": 0.5,
+   "p5": 0.211,
+   "p10": 0.322,
+   "p25": 0.604,
+   "below1": 0.447,
+   "below6": 0.92
+  },
+  "coinbase-city-m071.glb": {
+   "ymin": -0.611,
+   "footPlane": 0.25,
+   "cellsOnGround": 0.181,
+   "p5": 0.51,
+   "p10": 0.781,
+   "p25": 1.423,
+   "below1": 0.14,
+   "below6": 0.72
+  },
+  "coinbase-city-m072.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.408,
+   "cellsOnGround": 0.144,
+   "p5": 0.654,
+   "p10": 1.042,
+   "p25": 1.748,
+   "below1": 0.086,
+   "below6": 0.635
+  },
+  "coinbase-city-m073.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.533,
+   "cellsOnGround": 0.104,
+   "p5": 0.93,
+   "p10": 1.243,
+   "p25": 2.078,
+   "below1": 0.06,
+   "below6": 0.541
+  },
+  "coinbase-city-m074.glb": {
+   "ymin": -0.723,
+   "footPlane": 0.707,
+   "cellsOnGround": 0.09,
+   "p5": 0.97,
+   "p10": 1.413,
+   "p25": 2.204,
+   "below1": 0.051,
+   "below6": 0.564
+  },
+  "coinbase-city-m075.glb": {
+   "ymin": -0.231,
+   "footPlane": 0.671,
+   "cellsOnGround": 0.099,
+   "p5": 0.774,
+   "p10": 1.147,
+   "p25": 1.918,
+   "below1": 0.076,
+   "below6": 0.667
+  },
+  "coinbase-city-m076.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.029,
+   "cellsOnGround": 0.39,
+   "p5": 0.312,
+   "p10": 0.457,
+   "p25": 0.948,
+   "below1": 0.27,
+   "below6": 0.827
+  },
+  "coinbase-city-m077.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.757,
+   "cellsOnGround": 0.097,
+   "p5": 0.908,
+   "p10": 1.462,
+   "p25": 2.234,
+   "below1": 0.055,
+   "below6": 0.64
+  },
+  "coinbase-city-m078.glb": {
+   "ymin": -0.461,
+   "footPlane": 0.238,
+   "cellsOnGround": 0.231,
+   "p5": 0.423,
+   "p10": 0.653,
+   "p25": 1.241,
+   "below1": 0.174,
+   "below6": 0.5
+  },
+  "coinbase-city-m079.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.24,
+   "cellsOnGround": 0.234,
+   "p5": 0.707,
+   "p10": 0.872,
+   "p25": 1.483,
+   "below1": 0.132,
+   "below6": 0.668
+  },
+  "coinbase-city-m080.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.064,
+   "cellsOnGround": 0.537,
+   "p5": 0.331,
+   "p10": 0.552,
+   "p25": 1.634,
+   "below1": 0.165,
+   "below6": 0.582
+  },
+  "coinbase-city-m081.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.153,
+   "cellsOnGround": 0.46,
+   "p5": 0.268,
+   "p10": 0.357,
+   "p25": 0.815,
+   "below1": 0.287,
+   "below6": 0.862
+  },
+  "coinbase-city-m083.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.651,
+   "cellsOnGround": 0.103,
+   "p5": 1.036,
+   "p10": 1.603,
+   "p25": 2.764,
+   "below1": 0.045,
+   "below6": 0.419
+  },
+  "coinbase-city-m084.glb": {
+   "ymin": -0.213,
+   "footPlane": 0.132,
+   "cellsOnGround": 0.426,
+   "p5": 0.289,
+   "p10": 0.429,
+   "p25": 0.977,
+   "below1": 0.253,
+   "below6": 0.629
+  },
+  "coinbase-city-m085.glb": {
+   "ymin": -0.099,
+   "footPlane": 0.178,
+   "cellsOnGround": 0.306,
+   "p5": 0.496,
+   "p10": 0.709,
+   "p25": 1.512,
+   "below1": 0.155,
+   "below6": 0.535
+  },
+  "coinbase-city-m086.glb": {
+   "ymin": -0.249,
+   "footPlane": 0.094,
+   "cellsOnGround": 0.429,
+   "p5": 0.364,
+   "p10": 0.94,
+   "p25": 2.57,
+   "below1": 0.104,
+   "below6": 0.329
+  },
+  "props/01-coin-monument-in-ice.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.903,
+   "p10": 1.027,
+   "p25": 1.154,
+   "below1": 0.084,
+   "below6": 0.935
+  },
+  "props/02-ice-encased-coins.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.395,
+   "p10": 0.492,
+   "p25": 1.269,
+   "below1": 0.185,
+   "below6": 1.0
+  },
+  "props/03-circular-vault-portal.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.13,
+   "p10": 0.173,
+   "p25": 0.258,
+   "below1": 0.623,
+   "below6": 0.971
+  },
+  "props/04-cryo-server-racks.glb": {
+   "ymin": -0.0,
+   "footPlane": -0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.115,
+   "p10": 0.15,
+   "p25": 0.178,
+   "below1": 0.587,
+   "below6": 1.0
+  },
+  "props/05-blue-ice-spires.glb": {
+   "ymin": -0.0,
+   "footPlane": -0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.91,
+   "p10": 1.137,
+   "p25": 1.534,
+   "below1": 0.065,
+   "below6": 0.983
+  },
+  "props/06-shield-ice-wall.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 1.36,
+   "p10": 1.414,
+   "p25": 1.494,
+   "below1": 0.028,
+   "below6": 0.99
+  },
+  "props/07-hover-drone-sentry.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.06,
+   "p10": 0.06,
+   "p25": 0.24,
+   "below1": 0.438,
+   "below6": 1.0
+  },
+  "props/08-blue-light-rings.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 1.176,
+   "p10": 2.425,
+   "p25": 2.77,
+   "below1": 0.038,
+   "below6": 0.848
+  },
+  "props/09-glacier-mining-rig.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.101,
+   "p10": 0.339,
+   "p25": 0.511,
+   "below1": 0.323,
+   "below6": 0.884
+  },
+  "props/11-coinbase-logo-monument.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.562,
+   "p10": 0.582,
+   "p25": 1.582,
+   "below1": 0.208,
+   "below6": 0.966
+  },
+  "props/10-satellite-uplink-dish.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.421,
+   "p5": 0.211,
+   "p10": 0.213,
+   "p25": 1.101,
+   "below1": 0.211,
+   "below6": 0.811
+  }
+ },
+ "audit": {
+  "board": "coinbase",
+  "track": "europa",
+  "chunks": 87,
+  "maxKB": 1425,
+  "totalMB": 46.19,
+  "totalTris": 483500,
+  "over2MB": 0,
+  "violations": 0,
+  "terrainContact": {
+   "max": 5.32,
+   "p95": 0.106,
+   "p50": 0.051,
+   "layoutMax": 0.831,
+   "layoutP95": 0.0
+  },
+  "slopeGap": {
+   "max": 2.092,
+   "p95": 0.915,
+   "note": "raw terrain variation inside 4 m cells (informational)"
+  },
+  "unfilledSlopeGap": {
+   "max": 1.445,
+   "p95": 0.189
+  },
+  "surfaceContact": {
+   "n": 8001,
+   "absP95": 0.162,
+   "absMax": 5.706,
+   "hoverP95": 0.0,
+   "hoverMax": 5.706,
+   "embedP95": 0.129,
+   "structAbsP95": 0.109,
+   "structAbsMax": 5.706,
+   "rockCells": 284,
+   "note": "struct = all non-rock/crystal cells (abs error); rocks/crystals are half-sunk by design, judged on hover only"
+  },
+  "roadIntersections": 0,
+  "bendClimbRoadHits": 0,
+  "floating": {
+   "count": 17,
+   "worst": 0.831
+  },
+  "buried": {
+   "count": 0,
+   "worst": 0
+  },
+  "pieceOverlaps": 0,
+  "landmarks": {
+   "count": 11,
+   "facingOk": 11,
+   "nearJump": 0,
+   "detail": [
+    {
+     "x": 527.39,
+     "z": -308.35,
+     "yaw": 80.5,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.602
+    },
+    {
+     "x": 435.97,
+     "z": -355.67,
+     "yaw": -14.7,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.777
+    },
+    {
+     "x": 610.34,
+     "z": 94.9,
+     "yaw": -135.8,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.374
+    },
+    {
+     "x": -5.83,
+     "z": -238.0,
+     "yaw": 133.3,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.968
+    },
+    {
+     "x": 513.34,
+     "z": -135.31,
+     "yaw": 144.8,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.668
+    },
+    {
+     "x": 443.59,
+     "z": -132.5,
+     "yaw": 117.0,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.699
+    },
+    {
+     "x": 424.27,
+     "z": 75.13,
+     "yaw": -111.7,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.267
+    },
+    {
+     "x": 504.62,
+     "z": -47.45,
+     "yaw": -50.2,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.316
+    },
+    {
+     "x": 776.64,
+     "z": -212.77,
+     "yaw": -36.7,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.518
+    },
+    {
+     "x": 646.14,
+     "z": -9.96,
+     "yaw": -46.0,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.403
+    },
+    {
+     "x": 73.13,
+     "z": -371.6,
+     "yaw": 73.4,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.915
+    }
+   ]
+  },
+  "skyline": {
+   "nearN": 72,
+   "farN": 89,
+   "nearMedian": 4.33,
+   "farMedian": 5.84,
+   "layered": true
+  },
+  "missingModels": [],
+  "props": [
+   {
+    "file": "props/01-coin-monument-in-ice.glb",
+    "footR": 3.71,
+    "declared": 3.71,
+    "scaleOk": true,
+    "yErr": 0.003,
+    "ymin": 1.3074455296191445e-08,
+    "pos": [
+     -35.9,
+     13.43,
+     -123.44
+    ]
+   },
+   {
+    "file": "props/02-ice-encased-coins.glb",
+    "footR": 3.32,
+    "declared": 3.32,
+    "scaleOk": true,
+    "yErr": 0.027,
+    "ymin": 0.0,
+    "pos": [
+     267.3,
+     -2.05,
+     50.83
+    ]
+   },
+   {
+    "file": "props/03-circular-vault-portal.glb",
+    "footR": 3.88,
+    "declared": 3.88,
+    "scaleOk": true,
+    "yErr": 0.029,
+    "ymin": 0.0,
+    "pos": [
+     260.18,
+     -2.05,
+     60.33
+    ]
+   },
+   {
+    "file": "props/04-cryo-server-racks.glb",
+    "footR": 2.53,
+    "declared": 2.53,
+    "scaleOk": true,
+    "yErr": 0.002,
+    "ymin": -5.794511537260405e-09,
+    "pos": [
+     272.93,
+     -2.05,
+     76.92
+    ]
+   },
+   {
+    "file": "props/05-blue-ice-spires.glb",
+    "footR": 2.58,
+    "declared": 2.58,
+    "scaleOk": true,
+    "yErr": 0.002,
+    "ymin": -6.6703172985072e-09,
+    "pos": [
+     277.7,
+     -2.05,
+     70.82
+    ]
+   },
+   {
+    "file": "props/06-shield-ice-wall.glb",
+    "footR": 5.4,
+    "declared": 5.4,
+    "scaleOk": true,
+    "yErr": 0.0,
+    "ymin": 0.0,
+    "pos": [
+     292.93,
+     -1.372,
+     91.57
+    ]
+   },
+   {
+    "file": "props/07-hover-drone-sentry.glb",
+    "footR": 2.35,
+    "declared": 2.35,
+    "scaleOk": true,
+    "yErr": 0.116,
+    "ymin": 0.0,
+    "pos": [
+     -16.21,
+     13.657,
+     -120.26
+    ]
+   },
+   {
+    "file": "props/08-blue-light-rings.glb",
+    "footR": 2.3,
+    "declared": 2.3,
+    "scaleOk": true,
+    "yErr": 0.007,
+    "ymin": 0.0,
+    "pos": [
+     77.17,
+     13.45,
+     -104.07
+    ]
+   },
+   {
+    "file": "props/09-glacier-mining-rig.glb",
+    "footR": 3.03,
+    "declared": 3.03,
+    "scaleOk": true,
+    "yErr": 0.409,
+    "ymin": 9.889997831802333e-08,
+    "pos": [
+     5.76,
+     12.383,
+     -204.63
+    ]
+   },
+   {
+    "file": "props/11-coinbase-logo-monument.glb",
+    "footR": 3.34,
+    "declared": 3.34,
+    "scaleOk": true,
+    "yErr": 0.008,
+    "ymin": 0.0,
+    "pos": [
+     63.22,
+     13.43,
+     -106.61
+    ]
+   },
+   {
+    "file": "props/10-satellite-uplink-dish.glb",
+    "footR": 9.15,
+    "declared": 9.15,
+    "scaleOk": true,
+    "yErr": 0.222,
+    "ymin": 0.0,
+    "pos": [
+     309.25,
+     -1.016,
+     92.81
+    ]
+   }
+  ],
+  "trackBarrierDecor": true,
+  "pass": true,
+  "failReasons": [],
+  "strictPass": false,
+  "strictFail": [
+   "floating 17"
+  ],
+  "unverifiedAtRuntime": [
+   "Grok Preview seating",
+   "full-lap drive-through",
+   "LOD swap",
+   "barrier mesh ownership beyond r4 decor files"
+  ],
+  "loadBudget": {
+   "chunks": 87,
+   "glbFiles": 174,
+   "totalKB": 47241,
+   "totalMB": 46.13,
+   "maxKB": 1425,
+   "totalTris": 482888,
+   "streamOrder": [
+    "district",
+    "signs",
+    "filler"
+   ],
+   "source": "merge.py (lite)"
+  },
+  "glbCount": 174,
+  "startStrip": 24
+ }
+}

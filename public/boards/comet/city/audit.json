@@ -1,0 +1,265 @@
+{
+ "board": "comet",
+ "track": "comet",
+ "chunks": 95,
+ "maxKB": 1309,
+ "totalMB": 31.72,
+ "totalTris": 295806,
+ "over2MB": 0,
+ "violations": 0,
+ "terrainContact": {
+  "max": 3.365,
+  "p95": 0.147,
+  "p50": 0.05,
+  "layoutMax": 0.854,
+  "layoutP95": 0.0
+ },
+ "slopeGap": {
+  "max": 1.083,
+  "p95": 0.889,
+  "note": "raw terrain variation inside 4 m cells (informational)"
+ },
+ "unfilledSlopeGap": {
+  "max": 0.377,
+  "p95": 0.195
+ },
+ "surfaceContact": {
+  "n": 4697,
+  "absP95": 0.121,
+  "absMax": 5.598,
+  "hoverP95": 0.0,
+  "hoverMax": 5.598,
+  "embedP95": 0.071,
+  "structAbsP95": 0.069,
+  "structAbsMax": 5.598,
+  "rockCells": 152,
+  "note": "struct = all non-rock/crystal cells (abs error); rocks/crystals are half-sunk by design, judged on hover only"
+ },
+ "roadIntersections": 0,
+ "bendClimbRoadHits": 0,
+ "floating": {
+  "count": 19,
+  "worst": 0.854
+ },
+ "buried": {
+  "count": 0,
+  "worst": 0
+ },
+ "pieceOverlaps": 0,
+ "landmarks": {
+  "count": 5,
+  "facingOk": 5,
+  "nearJump": 0,
+  "detail": [
+   {
+    "x": 297.37,
+    "z": -213.17,
+    "yaw": 31.1,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.104
+   },
+   {
+    "x": -393.87,
+    "z": 143.87,
+    "yaw": 87.6,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.428
+   },
+   {
+    "x": -216.75,
+    "z": -272.81,
+    "yaw": -51.8,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.612
+   },
+   {
+    "x": 334.59,
+    "z": -183.94,
+    "yaw": 20.7,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.092
+   },
+   {
+    "x": -373.26,
+    "z": 187.69,
+    "yaw": 108.9,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.416
+   }
+  ]
+ },
+ "skyline": {
+  "nearN": 53,
+  "farN": 50,
+  "nearMedian": 4.15,
+  "farMedian": 5.43,
+  "layered": true
+ },
+ "missingModels": [],
+ "props": [
+  {
+   "file": "props/01-comet-jet-crevasse.glb",
+   "footR": 3.84,
+   "declared": 3.84,
+   "scaleOk": true,
+   "yErr": 0.004,
+   "ymin": 0.0,
+   "pos": [
+    -76.24,
+    -10.111,
+    11.55
+   ]
+  },
+  {
+   "file": "props/02-ice-core-drill.glb",
+   "footR": 3.08,
+   "declared": 3.08,
+   "scaleOk": true,
+   "yErr": 0.004,
+   "ymin": 0.0,
+   "pos": [
+    92.21,
+    4.73,
+    17.16
+   ]
+  },
+  {
+   "file": "props/03-cryo-geyser.glb",
+   "footR": 3.0,
+   "declared": 3.0,
+   "scaleOk": true,
+   "yErr": 0.006,
+   "ymin": 0.0,
+   "pos": [
+    251.24,
+    -1.45,
+    -89.41
+   ]
+  },
+  {
+   "file": "props/04-ice-crystal-field.glb",
+   "footR": 3.2,
+   "declared": 3.2,
+   "scaleOk": true,
+   "yErr": 0.008,
+   "ymin": 0.0,
+   "pos": [
+    212.52,
+    -1.44,
+    -198.5
+   ]
+  },
+  {
+   "file": "props/05-comet-tail-sculpture.glb",
+   "footR": 3.04,
+   "declared": 3.04,
+   "scaleOk": true,
+   "yErr": 0.02,
+   "ymin": 0.0,
+   "pos": [
+    69.54,
+    4.53,
+    25.91
+   ]
+  },
+  {
+   "file": "props/06-ice-cave-mouth.glb",
+   "footR": 3.34,
+   "declared": 3.34,
+   "scaleOk": true,
+   "yErr": 0.01,
+   "ymin": 0.0,
+   "pos": [
+    216.58,
+    -1.44,
+    -186.11
+   ]
+  },
+  {
+   "file": "props/07-harpoon-lander.glb",
+   "footR": 3.0,
+   "declared": 3.0,
+   "scaleOk": true,
+   "yErr": 0.002,
+   "ymin": 0.0,
+   "pos": [
+    -48.45,
+    -0.53,
+    -148.56
+   ]
+  },
+  {
+   "file": "props/08-frost-sensor-array.glb",
+   "footR": 3.56,
+   "declared": 3.56,
+   "scaleOk": true,
+   "yErr": 0.505,
+   "ymin": 0.0,
+   "pos": [
+    -78.27,
+    0.337,
+    -126.57
+   ]
+  },
+  {
+   "file": "props/09-cryo-tank-sled.glb",
+   "footR": 3.63,
+   "declared": 3.63,
+   "scaleOk": true,
+   "yErr": 0.002,
+   "ymin": 0.0,
+   "pos": [
+    -116.19,
+    0.26,
+    -39.59
+   ]
+  },
+  {
+   "file": "props/10-dual-lobe-nucleus.glb",
+   "footR": 8.26,
+   "declared": 8.26,
+   "scaleOk": true,
+   "yErr": 0.442,
+   "ymin": 0.0,
+   "pos": [
+    270.2,
+    -2.409,
+    -95.97
+   ]
+  }
+ ],
+ "trackBarrierDecor": true,
+ "pass": true,
+ "failReasons": [],
+ "strictPass": false,
+ "strictFail": [
+  "floating 19"
+ ],
+ "unverifiedAtRuntime": [
+  "Grok Preview seating",
+  "full-lap drive-through",
+  "LOD swap",
+  "barrier mesh ownership beyond r4 decor files"
+ ],
+ "loadBudget": {
+  "chunks": 95,
+  "glbFiles": 190,
+  "totalKB": 32437,
+  "totalMB": 31.68,
+  "maxKB": 1309,
+  "totalTris": 295386,
+  "streamOrder": [
+   "district",
+   "signs",
+   "filler"
+  ],
+  "source": "merge.py (lite)"
+ },
+ "glbCount": 190,
+ "startStrip": 3
+}

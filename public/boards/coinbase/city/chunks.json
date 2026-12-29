@@ -1,0 +1,4434 @@
+{
+ "board": "coinbase",
+ "chunks": [
+  {
+   "name": "coinbase-city-m006",
+   "file": "coinbase-city-m006.glb",
+   "lod1": "coinbase-city-m006_lod1.glb",
+   "position": [
+    442.541,
+    -2.055,
+    71.484
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.01,
+    -0.28
+   ],
+   "tris": 5362,
+   "kb": 533,
+   "kind": "district",
+   "kinds": [
+    "district"
+   ],
+   "district": 3,
+   "pieces": 4,
+   "merged": [
+    "coinbase-district3-g"
+   ],
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     47.051,
+     0.065,
+     -29.536
+    ],
+    "pos0": [
+     395.49,
+     -2.12,
+     101.02
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m008",
+   "file": "coinbase-city-m008.glb",
+   "lod1": "coinbase-city-m008_lod1.glb",
+   "position": [
+    373.568,
+    -3.730658686903559,
+    -6.21
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.41,
+    -0.56
+   ],
+   "tris": 4396,
+   "kb": 489,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 3,
+   "pieces": 8,
+   "merged": [
+    "coinbase-district3-b",
+    "coinbase-filler-3_0_y-5_188",
+    "coinbase-signs-y-5-s-1-0",
+    "coinbase-filler-3_0_y-5_191"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -11.302,
+     -0.349,
+     -7.09
+    ],
+    "pos0": [
+     384.87,
+     -2.11,
+     0.88
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m010",
+   "file": "coinbase-city-m010.glb",
+   "lod1": "coinbase-city-m010_lod1.glb",
+   "position": [
+    483.442,
+    -3.887,
+    37.21
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.84,
+    -1
+   ],
+   "tris": 5786,
+   "kb": 539,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 19,
+   "merged": [
+    "coinbase-filler-3_0_y-5_192",
+    "coinbase-filler-3_0_y-5_194",
+    "coinbase-filler-3_0_y-5_197",
+    "coinbase-district3-h"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     19.152,
+     -1.767,
+     -31.22
+    ],
+    "pos0": [
+     464.29,
+     -2.12,
+     68.43
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m014",
+   "file": "coinbase-city-m014.glb",
+   "lod1": "coinbase-city-m014_lod1.glb",
+   "position": [
+    459.379,
+    -2.108,
+    -119.176
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    1.33
+   ],
+   "tris": 17630,
+   "kb": 1425,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 71,
+   "merged": [
+    "coinbase-filler-3_-1_y-5_181",
+    "coinbase-district3-d",
+    "coinbase-filler-4_-1_y-5_233",
+    "coinbase-filler-4_-1_y-5_234",
+    "coinbase-district1-a",
+    "coinbase-district3-e"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 29
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -78.141,
+     0.082,
+     -6.666
+    ],
+    "pos0": [
+     537.52,
+     -2.19,
+     -112.51
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m025",
+   "file": "coinbase-city-m025.glb",
+   "lod1": "coinbase-city-m025_lod1.glb",
+   "position": [
+    662.079,
+    2.675,
+    80.223
+   ],
+   "footY": 0,
+   "groundYRange": [
+    2.71,
+    4.35
+   ],
+   "tris": 5718,
+   "kb": 598,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "coinbase-signs-y3-s1-0",
+    "coinbase-filler-5_0_y4_332",
+    "coinbase-district4-m",
+    "coinbase-filler-5_0_y5_336",
+    "coinbase-district4-n",
+    "coinbase-filler-5_0_y5_337",
+    "coinbase-district4-p"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     5.239,
+     1.105,
+     -19.737
+    ],
+    "pos0": [
+     656.84,
+     1.57,
+     99.96
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m028",
+   "file": "coinbase-city-m028.glb",
+   "lod1": "coinbase-city-m028_lod1.glb",
+   "position": [
+    684.214,
+    3.5,
+    68.694
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.55,
+    5.97
+   ],
+   "tris": 1878,
+   "kb": 266,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 6,
+   "merged": [
+    "coinbase-filler-5_0_y8_345",
+    "coinbase-filler-5_0_y8_346",
+    "coinbase-district4-r"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 4,
+    "reoriginShift": [
+     -4.296,
+     -0.15,
+     -0.486
+    ],
+    "pos0": [
+     688.51,
+     3.65,
+     69.18
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m042",
+   "file": "coinbase-city-m042.glb",
+   "lod1": "coinbase-city-m042_lod1.glb",
+   "position": [
+    746.41,
+    -1.9177476839306615,
+    -241.513
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.67,
+    1.15
+   ],
+   "tris": 5938,
+   "kb": 587,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 21,
+   "merged": [
+    "coinbase-filler-6_-3_y-5_351",
+    "coinbase-district1-e"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     15.2,
+     1.378,
+     27.557
+    ],
+    "pos0": [
+     731.21,
+     -2.11,
+     -269.07
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m046",
+   "file": "coinbase-city-m046.glb",
+   "lod1": "coinbase-city-m046_lod1.glb",
+   "position": [
+    682.196,
+    -1.029,
+    -326.738
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.98,
+    0.91
+   ],
+   "tris": 6716,
+   "kb": 646,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 24,
+   "merged": [
+    "coinbase-filler-5_-3_y-5_268",
+    "coinbase-filler-5_-3_y-5_262",
+    "coinbase-district1-d"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -51.214,
+     1.101,
+     -8.908
+    ],
+    "pos0": [
+     733.41,
+     -2.13,
+     -317.83
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m052",
+   "file": "coinbase-city-m052.glb",
+   "lod1": "coinbase-city-m052_lod1.glb",
+   "position": [
+    544.911442124107,
+    1.432,
+    -313.1735388708913
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.48,
+    3.47
+   ],
+   "tris": 3738,
+   "kb": 423,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 11,
+   "merged": [
+    "coinbase-filler-4_-3_y-5_200",
+    "coinbase-district1-g",
+    "coinbase-filler-4_-3_y-5_201"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     550.051,
+     1.432,
+     -307.302
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m068",
+   "file": "coinbase-city-m068.glb",
+   "lod1": "coinbase-city-m068_lod1.glb",
+   "position": [
+    443.3372016340877,
+    3.181,
+    -352.04174497725035
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.22,
+    5.09
+   ],
+   "tris": 4260,
+   "kb": 461,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 10,
+   "merged": [
+    "coinbase-filler-3_-3_y2_155",
+    "coinbase-filler-3_-3_y2_156",
+    "coinbase-filler-3_-3_y1_150",
+    "coinbase-district2-k"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     440.1,
+     3.181,
+     -350.665
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m070",
+   "file": "coinbase-city-m070.glb",
+   "lod1": "coinbase-city-m070_lod1.glb",
+   "position": [
+    370.701,
+    3.589,
+    -399.81
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.65,
+    5.7
+   ],
+   "tris": 2530,
+   "kb": 316,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 5,
+   "merged": [
+    "coinbase-district2-m",
+    "coinbase-filler-3_-4_y2_115"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 1
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -32.859,
+     2.329,
+     -30.43
+    ],
+    "pos0": [
+     403.56,
+     1.26,
+     -369.38
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m082",
+   "file": "coinbase-city-m082.glb",
+   "lod1": "coinbase-city-m082_lod1.glb",
+   "position": [
+    28.18,
+    10.001,
+    -340.57
+   ],
+   "footY": 0,
+   "groundYRange": [
+    9.99,
+    12.08
+   ],
+   "tris": 6472,
+   "kb": 614,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 26,
+   "merged": [
+    "coinbase-filler--1_-3_y19_1",
+    "coinbase-filler--1_-3_y18_0",
+    "coinbase-district4-K",
+    "coinbase-district4-I",
+    "coinbase-filler-0_-3_y18_26",
+    "coinbase-filler-0_-3_y19_34",
+    "coinbase-filler-0_-3_y18_28",
+    "coinbase-filler-0_-3_y18_29"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     1.171,
+     0
+    ],
+    "pos0": [
+     28.18,
+     8.83,
+     -340.57
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m000",
+   "file": "coinbase-city-m000.glb",
+   "lod1": "coinbase-city-m000_lod1.glb",
+   "position": [
+    342.911,
+    -2.346,
+    2.686
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.3,
+    -0.43
+   ],
+   "tris": 2332,
+   "kb": 298,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 22,
+   "merged": [
+    "coinbase-filler-2_-1_y-5_95",
+    "coinbase-filler-2_0_y-5_98",
+    "coinbase-filler-2_0_y-5_97"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     16.901,
+     -0.236,
+     -7.404
+    ],
+    "pos0": [
+     326.01,
+     -2.11,
+     10.09
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m001",
+   "file": "coinbase-city-m001.glb",
+   "lod1": "coinbase-city-m001_lod1.glb",
+   "position": [
+    277.708,
+    -2.11,
+    50.396
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    -0.56
+   ],
+   "tris": 1320,
+   "kb": 222,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 11,
+   "merged": [
+    "coinbase-filler-2_0_y-5_96",
+    "coinbase-filler-2_0_y-5_100"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -8.242,
+     0,
+     7.666
+    ],
+    "pos0": [
+     285.95,
+     -2.11,
+     42.73
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m002",
+   "file": "coinbase-city-m002.glb",
+   "lod1": "coinbase-city-m002_lod1.glb",
+   "position": [
+    290.354,
+    -2.11,
+    64.911
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    0.67
+   ],
+   "tris": 2244,
+   "kb": 291,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 23,
+   "merged": [
+    "coinbase-filler-2_0_y-5_101",
+    "coinbase-filler-2_0_y-5_105",
+    "coinbase-filler-2_0_y-5_107"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 15
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     26.364,
+     0,
+     -6.849
+    ],
+    "pos0": [
+     263.99,
+     -2.11,
+     71.76
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m003",
+   "file": "coinbase-city-m003.glb",
+   "lod1": "coinbase-city-m003_lod1.glb",
+   "position": [
+    363.055,
+    -5.284136942654012,
+    2.761
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.84,
+    -0.85
+   ],
+   "tris": 9174,
+   "kb": 803,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 31,
+   "merged": [
+    "coinbase-filler-2_0_y-5_99",
+    "coinbase-filler-2_0_y-5_104",
+    "coinbase-filler-2_0_y-5_102",
+    "coinbase-filler-2_0_y-5_103",
+    "coinbase-filler-2_0_y-5_106",
+    "coinbase-filler-2_0_y-5_111",
+    "coinbase-district3-a",
+    "coinbase-filler-2_0_y-5_110",
+    "coinbase-filler-3_0_y-5_183",
+    "coinbase-filler-3_0_y-5_182",
+    "coinbase-filler-3_0_y-5_187"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 17
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -4.185,
+     -1.761,
+     23.061
+    ],
+    "pos0": [
+     367.24,
+     -2.15,
+     -20.3
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m004",
+   "file": "coinbase-city-m004.glb",
+   "lod1": "coinbase-city-m004_lod1.glb",
+   "position": [
+    303.361,
+    -1.399,
+    76.007
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.34,
+    1.24
+   ],
+   "tris": 4580,
+   "kb": 481,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 24,
+   "merged": [
+    "coinbase-signs-y-5-s1-0",
+    "coinbase-filler-2_0_y-5_109",
+    "coinbase-filler-2_0_y-5_108"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 16
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -4.159,
+     0.711,
+     -0.503
+    ],
+    "pos0": [
+     307.52,
+     -2.11,
+     76.51
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m005",
+   "file": "coinbase-city-m005.glb",
+   "lod1": "coinbase-city-m005_lod1.glb",
+   "position": [
+    290.552,
+    -2.115,
+    67.427
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.96,
+    1.42
+   ],
+   "tris": 11096,
+   "kb": 926,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 3,
+   "pieces": 44,
+   "merged": [
+    "coinbase-district3-f",
+    "coinbase-filler-2_0_y-5_112",
+    "coinbase-filler-2_0_y-5_113",
+    "coinbase-filler-3_0_y-5_185",
+    "coinbase-filler-3_0_y-5_186",
+    "coinbase-filler-3_0_y-5_184"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 19
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -76.278,
+     0.025,
+     -39.013
+    ],
+    "pos0": [
+     366.83,
+     -2.14,
+     106.44
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m007",
+   "file": "coinbase-city-m007.glb",
+   "lod1": "coinbase-city-m007_lod1.glb",
+   "position": [
+    437.524,
+    -2.114,
+    62.682
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.02,
+    0.88
+   ],
+   "tris": 3280,
+   "kb": 364,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 19,
+   "merged": [
+    "coinbase-filler-3_0_y-5_190",
+    "coinbase-district4-b"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     12.494,
+     0.036,
+     -10.058
+    ],
+    "pos0": [
+     425.03,
+     -2.15,
+     72.74
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m009",
+   "file": "coinbase-city-m009.glb",
+   "lod1": "coinbase-city-m009_lod1.glb",
+   "position": [
+    442.633,
+    -2.11,
+    55.87
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.07,
+    -0.03
+   ],
+   "tris": 1764,
+   "kb": 256,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "coinbase-filler-3_0_y-5_189",
+    "coinbase-filler-3_0_y-5_193",
+    "coinbase-filler-3_0_y-5_195"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     7.753,
+     0,
+     9.09
+    ],
+    "pos0": [
+     434.88,
+     -2.11,
+     46.78
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m011",
+   "file": "coinbase-city-m011.glb",
+   "lod1": "coinbase-city-m011_lod1.glb",
+   "position": [
+    390.56,
+    -2.138,
+    -3.92
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.13,
+    -0.79
+   ],
+   "tris": 2122,
+   "kb": 279,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 18,
+   "merged": [
+    "coinbase-filler-3_-1_y-5_177"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     3.17,
+     -0.028,
+     2.76
+    ],
+    "pos0": [
+     387.39,
+     -2.11,
+     -6.68
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m012",
+   "file": "coinbase-city-m012.glb",
+   "lod1": "coinbase-city-m012_lod1.glb",
+   "position": [
+    400.301,
+    -2.11,
+    -28.987
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.02,
+    0.78
+   ],
+   "tris": 4840,
+   "kb": 471,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 21,
+   "merged": [
+    "coinbase-filler-3_-1_y-5_179",
+    "coinbase-district3-c",
+    "coinbase-filler-3_-1_y-5_180",
+    "coinbase-filler-3_-1_y-5_178"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -0.479,
+     0,
+     0.923
+    ],
+    "pos0": [
+     400.78,
+     -2.11,
+     -29.91
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m013",
+   "file": "coinbase-city-m013.glb",
+   "lod1": "coinbase-city-m013_lod1.glb",
+   "position": [
+    480.754,
+    -3.895,
+    31.68
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.84,
+    -1.05
+   ],
+   "tris": 3974,
+   "kb": 432,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 19,
+   "merged": [
+    "coinbase-filler-3_0_y-5_196",
+    "coinbase-filler-3_0_y-5_198",
+    "coinbase-signs-y-5-s1-1",
+    "coinbase-filler-4_0_y-5_240"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 15
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     22.734,
+     -1.785,
+     -3.38
+    ],
+    "pos0": [
+     458.02,
+     -2.11,
+     35.06
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m015",
+   "file": "coinbase-city-m015.glb",
+   "lod1": "coinbase-city-m015_lod1.glb",
+   "position": [
+    532.544,
+    -1.006,
+    -28.091
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.96,
+    0.77
+   ],
+   "tris": 520,
+   "kb": 166,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 4,
+   "merged": [
+    "coinbase-filler-4_-1_y-5_235"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     8.384,
+     1.104,
+     -0.511
+    ],
+    "pos0": [
+     524.16,
+     -2.11,
+     -27.58
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m016",
+   "file": "coinbase-city-m016.glb",
+   "lod1": "coinbase-city-m016_lod1.glb",
+   "position": [
+    551.609,
+    -1.959,
+    -18.298
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.9,
+    0.12
+   ],
+   "tris": 1474,
+   "kb": 236,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 15,
+   "merged": [
+    "coinbase-filler-4_-1_y-5_236",
+    "coinbase-filler-4_-1_y-5_237"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     17.199,
+     0.151,
+     8.832
+    ],
+    "pos0": [
+     534.41,
+     -2.11,
+     -27.13
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m017",
+   "file": "coinbase-city-m017.glb",
+   "lod1": "coinbase-city-m017_lod1.glb",
+   "position": [
+    490.225,
+    -3.587,
+    36.761
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.54,
+    -0.84
+   ],
+   "tris": 1768,
+   "kb": 256,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 18,
+   "merged": [
+    "coinbase-filler-4_0_y-5_242",
+    "coinbase-filler-4_0_y-5_241"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -0.985,
+     -1.477,
+     0.131
+    ],
+    "pos0": [
+     491.21,
+     -2.11,
+     36.63
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m018",
+   "file": "coinbase-city-m018.glb",
+   "lod1": "coinbase-city-m018_lod1.glb",
+   "position": [
+    495.475,
+    -3.4460642843724236,
+    52.905
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.27,
+    -0.52
+   ],
+   "tris": 4394,
+   "kb": 453,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 20,
+   "merged": [
+    "coinbase-district4-d",
+    "coinbase-filler-4_0_y-4_243",
+    "coinbase-filler-4_0_y-4_246"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     -2.925,
+     -0.232,
+     4.055
+    ],
+    "pos0": [
+     498.4,
+     -2.09,
+     48.85
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m019",
+   "file": "coinbase-city-m019.glb",
+   "lod1": "coinbase-city-m019_lod1.glb",
+   "position": [
+    558.474,
+    -2.065,
+    -16.162
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.01,
+    -0.4
+   ],
+   "tris": 3632,
+   "kb": 397,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "coinbase-filler-4_0_y-4_244",
+    "coinbase-filler-4_-1_y-4_239",
+    "coinbase-district4-c"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     4.594,
+     0.025,
+     3.338
+    ],
+    "pos0": [
+     553.88,
+     -2.09,
+     -19.5
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m020",
+   "file": "coinbase-city-m020.glb",
+   "lod1": "coinbase-city-m020_lod1.glb",
+   "position": [
+    533.474,
+    -1.835,
+    65.746
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.76,
+    0.61
+   ],
+   "tris": 2210,
+   "kb": 311,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 7,
+   "merged": [
+    "coinbase-district4-f",
+    "coinbase-filler-4_0_y-4_249",
+    "coinbase-filler-4_0_y-4_248",
+    "coinbase-filler-4_0_y-3_254"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 3,
+    "reoriginShift": [
+     -1.866,
+     0.035,
+     7.556
+    ],
+    "pos0": [
+     535.34,
+     -1.87,
+     58.19
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m021",
+   "file": "coinbase-city-m021.glb",
+   "lod1": "coinbase-city-m021_lod1.glb",
+   "position": [
+    595.405,
+    -2.409,
+    12.894
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.36,
+    -0.1
+   ],
+   "tris": 4516,
+   "kb": 479,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 24,
+   "merged": [
+    "coinbase-signs-y-4-s-1-0",
+    "coinbase-filler-4_0_y-4_245",
+    "coinbase-filler-4_0_y-4_247",
+    "coinbase-filler-4_0_y-3_251",
+    "coinbase-filler-4_0_y-3_253",
+    "coinbase-filler-4_0_y-3_250",
+    "coinbase-filler-4_0_y-3_252",
+    "coinbase-filler-4_0_y-2_256",
+    "coinbase-filler-5_0_y-1_318",
+    "coinbase-filler-5_0_y0_319",
+    "coinbase-filler-5_0_y1_322"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 15
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     19.115,
+     -0.509,
+     14.294
+    ],
+    "pos0": [
+     576.29,
+     -1.9,
+     -1.4
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m022",
+   "file": "coinbase-city-m022.glb",
+   "lod1": "coinbase-city-m022_lod1.glb",
+   "position": [
+    547.2,
+    -1.059,
+    67.88
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.03,
+    2.5
+   ],
+   "tris": 5444,
+   "kb": 559,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 25,
+   "merged": [
+    "coinbase-filler-4_0_y-3_255",
+    "coinbase-district4-g",
+    "coinbase-district4-h",
+    "coinbase-filler-4_0_y-2_258",
+    "coinbase-filler-4_0_y-2_257"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     0,
+     0.551,
+     0
+    ],
+    "pos0": [
+     547.2,
+     -1.61,
+     67.88
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m023",
+   "file": "coinbase-city-m023.glb",
+   "lod1": "coinbase-city-m023_lod1.glb",
+   "position": [
+    569.098,
+    0.995,
+    117.104
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.04,
+    4.3
+   ],
+   "tris": 9110,
+   "kb": 781,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 48,
+   "merged": [
+    "coinbase-filler-4_0_y-1_259",
+    "coinbase-district4-i",
+    "coinbase-filler-4_0_y0_260",
+    "coinbase-filler-5_0_y0_320",
+    "coinbase-filler-5_0_y0_321",
+    "coinbase-district4-j",
+    "coinbase-filler-5_0_y1_324",
+    "coinbase-filler-5_0_y1_323",
+    "coinbase-district4-k",
+    "coinbase-filler-5_0_y2_326",
+    "coinbase-filler-5_0_y2_327",
+    "coinbase-filler-5_0_y3_329",
+    "coinbase-district4-l",
+    "coinbase-filler-5_0_y3_330"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 20
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -9.002,
+     1.645,
+     31.714
+    ],
+    "pos0": [
+     578.1,
+     -0.65,
+     85.39
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m024",
+   "file": "coinbase-city-m024.glb",
+   "lod1": "coinbase-city-m024_lod1.glb",
+   "position": [
+    610.8,
+    -0.856,
+    15.45
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.81,
+    4.05
+   ],
+   "tris": 1954,
+   "kb": 273,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 14,
+   "merged": [
+    "coinbase-filler-5_0_y2_325",
+    "coinbase-filler-5_0_y3_328",
+    "coinbase-district4-o",
+    "coinbase-filler-5_0_y4_331",
+    "coinbase-filler-5_0_y5_333",
+    "coinbase-filler-5_0_y5_335",
+    "coinbase-filler-5_0_y5_334"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 3,
+    "reoriginShift": [
+     0,
+     -1.656,
+     0
+    ],
+    "pos0": [
+     610.8,
+     0.8,
+     15.45
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m026",
+   "file": "coinbase-city-m026.glb",
+   "lod1": "coinbase-city-m026_lod1.glb",
+   "position": [
+    671.234,
+    2.858,
+    72.064
+   ],
+   "footY": 0,
+   "groundYRange": [
+    2.91,
+    4.7
+   ],
+   "tris": 1548,
+   "kb": 243,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 14,
+   "merged": [
+    "coinbase-filler-5_0_y6_339",
+    "coinbase-filler-5_0_y6_340",
+    "coinbase-filler-5_0_y7_342"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     8.194,
+     0.128,
+     12.574
+    ],
+    "pos0": [
+     663.04,
+     2.73,
+     59.49
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m027",
+   "file": "coinbase-city-m027.glb",
+   "lod1": "coinbase-city-m027_lod1.glb",
+   "position": [
+    634.788,
+    1.4806994053857774,
+    1.797
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.07,
+    5.41
+   ],
+   "tris": 3828,
+   "kb": 439,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 15,
+   "merged": [
+    "coinbase-district4-q",
+    "coinbase-filler-5_-1_y6_302",
+    "coinbase-filler-5_0_y6_338",
+    "coinbase-filler-5_0_y7_341",
+    "coinbase-district4-s",
+    "coinbase-filler-5_0_y8_343",
+    "coinbase-filler-5_0_y8_344",
+    "coinbase-filler-5_-1_y9_311"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -3.262,
+     0.108,
+     -9.493
+    ],
+    "pos0": [
+     638.05,
+     2.91,
+     11.29
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m029",
+   "file": "coinbase-city-m029.glb",
+   "lod1": "coinbase-city-m029_lod1.glb",
+   "position": [
+    694.084,
+    3.5499445994359373,
+    55.174
+   ],
+   "footY": 0,
+   "groundYRange": [
+    4.61,
+    7.35
+   ],
+   "tris": 2386,
+   "kb": 305,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 13,
+   "merged": [
+    "coinbase-filler-5_0_y9_347",
+    "coinbase-district4-t",
+    "coinbase-filler-6_0_y10_372"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0.934,
+     0.268,
+     1.454
+    ],
+    "pos0": [
+     693.15,
+     4.29,
+     53.72
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m030",
+   "file": "coinbase-city-m030.glb",
+   "lod1": "coinbase-city-m030_lod1.glb",
+   "position": [
+    654.512,
+    -4.071180096109501,
+    -21.45
+   ],
+   "footY": 0,
+   "groundYRange": [
+    4,
+    6.17
+   ],
+   "tris": 4632,
+   "kb": 513,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 4,
+   "pieces": 13,
+   "merged": [
+    "coinbase-district4-v",
+    "coinbase-filler-5_-1_y10_313",
+    "coinbase-filler-5_-1_y11_316",
+    "coinbase-signs-y12-s-1-0"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     14.122,
+     -0.472,
+     10.82
+    ],
+    "pos0": [
+     640.39,
+     4.42,
+     -32.27
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m031",
+   "file": "coinbase-city-m031.glb",
+   "lod1": "coinbase-city-m031_lod1.glb",
+   "position": [
+    705.765,
+    4.45367320761417,
+    47.536
+   ],
+   "footY": 0,
+   "groundYRange": [
+    5.81,
+    8.64
+   ],
+   "tris": 2808,
+   "kb": 335,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "coinbase-filler-5_0_y10_348",
+    "coinbase-filler-5_0_y11_349",
+    "coinbase-district4-u"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     -1.375,
+     0.925,
+     -1.704
+    ],
+    "pos0": [
+     707.14,
+     4.84,
+     49.24
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m032",
+   "file": "coinbase-city-m032.glb",
+   "lod1": "coinbase-city-m032_lod1.glb",
+   "position": [
+    720.445,
+    5.722191383549606,
+    41.17
+   ],
+   "footY": 0,
+   "groundYRange": [
+    6.78,
+    9.06
+   ],
+   "tris": 2232,
+   "kb": 290,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 21,
+   "merged": [
+    "coinbase-filler-6_0_y11_373",
+    "coinbase-filler-6_0_y12_374"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 13
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -1.615,
+     1.397,
+     -1.48
+    ],
+    "pos0": [
+     722.06,
+     5.34,
+     42.65
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m033",
+   "file": "coinbase-city-m033.glb",
+   "lod1": "coinbase-city-m033_lod1.glb",
+   "position": [
+    752.02,
+    3.77,
+    -88.43
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.84,
+    9.34
+   ],
+   "tris": 16170,
+   "kb": 1326,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 72,
+   "merged": [
+    "coinbase-filler-6_-1_y12_371",
+    "coinbase-filler-6_-1_y9_368",
+    "coinbase-filler-6_-1_y8_367",
+    "coinbase-filler-6_-1_y10_369",
+    "coinbase-filler-6_-1_y11_370",
+    "coinbase-district4-x"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 39
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     752.02,
+     3.77,
+     -88.43
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m034",
+   "file": "coinbase-city-m034.glb",
+   "lod1": "coinbase-city-m034_lod1.glb",
+   "position": [
+    658.518,
+    3.976,
+    -21.678
+   ],
+   "footY": 0,
+   "groundYRange": [
+    4.02,
+    6.92
+   ],
+   "tris": 4542,
+   "kb": 445,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 44,
+   "merged": [
+    "coinbase-filler-5_-1_y9_309",
+    "coinbase-filler-5_-1_y11_314",
+    "coinbase-filler-5_-1_y9_310",
+    "coinbase-filler-5_-1_y12_317",
+    "coinbase-filler-5_-1_y11_315",
+    "coinbase-filler-5_-1_y10_312"
+   ],
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 28
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     -21.022,
+     -0.464,
+     54.512
+    ],
+    "pos0": [
+     679.54,
+     4.44,
+     -76.19
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m035",
+   "file": "coinbase-city-m035.glb",
+   "lod1": "coinbase-city-m035_lod1.glb",
+   "position": [
+    668.71,
+    1.82,
+    -123.98
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.89,
+    6.04
+   ],
+   "tris": 2348,
+   "kb": 297,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 24,
+   "merged": [
+    "coinbase-filler-5_-1_y8_308",
+    "coinbase-filler-5_-1_y5_299",
+    "coinbase-filler-5_-2_y4_297"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 16
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     668.71,
+     1.82,
+     -123.98
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m036",
+   "file": "coinbase-city-m036.glb",
+   "lod1": "coinbase-city-m036_lod1.glb",
+   "position": [
+    754.55,
+    1.38,
+    -132.17
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.44,
+    5.47
+   ],
+   "tris": 6202,
+   "kb": 594,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 47,
+   "merged": [
+    "coinbase-signs-y7-s1-0",
+    "coinbase-filler-6_-2_y4_362",
+    "coinbase-filler-6_-1_y5_364",
+    "coinbase-filler-6_-1_y7_366",
+    "coinbase-filler-6_-1_y6_365",
+    "coinbase-filler-6_-2_y3_361",
+    "coinbase-filler-6_-1_y4_363"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 22
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     754.55,
+     1.38,
+     -132.17
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m037",
+   "file": "coinbase-city-m037.glb",
+   "lod1": "coinbase-city-m037_lod1.glb",
+   "position": [
+    668.153,
+    1.963,
+    -121.414
+   ],
+   "footY": 0,
+   "groundYRange": [
+    2.03,
+    4.75
+   ],
+   "tris": 2056,
+   "kb": 281,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 21,
+   "merged": [
+    "coinbase-filler-5_-1_y4_298",
+    "coinbase-filler-5_-1_y7_304",
+    "coinbase-filler-5_-1_y7_305",
+    "coinbase-filler-5_-1_y6_300",
+    "coinbase-filler-5_-1_y6_303",
+    "coinbase-filler-5_-1_y7_307",
+    "coinbase-filler-5_-1_y7_306",
+    "coinbase-filler-5_-1_y6_301"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -4.397,
+     0.003,
+     0.046
+    ],
+    "pos0": [
+     672.55,
+     1.96,
+     -121.46
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m038",
+   "file": "coinbase-city-m038.glb",
+   "lod1": "coinbase-city-m038_lod1.glb",
+   "position": [
+    666.899,
+    -0.707,
+    -172.504
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.65,
+    3.05
+   ],
+   "tris": 6304,
+   "kb": 604,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 43,
+   "merged": [
+    "coinbase-filler-5_-2_y3_296",
+    "coinbase-filler-5_-2_y-1_292",
+    "coinbase-filler-5_-2_y2_295",
+    "coinbase-filler-5_-2_y0_293",
+    "coinbase-filler-5_-2_y1_294",
+    "coinbase-signs-y-2-s-1-0"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 29
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     -13.911,
+     0.043,
+     0.546
+    ],
+    "pos0": [
+     680.81,
+     -0.75,
+     -173.05
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m039",
+   "file": "coinbase-city-m039.glb",
+   "lod1": "coinbase-city-m039_lod1.glb",
+   "position": [
+    755.34,
+    -1.12,
+    -182.51
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.07,
+    2.38
+   ],
+   "tris": 4588,
+   "kb": 452,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 49,
+   "merged": [
+    "coinbase-filler-6_-2_y2_360",
+    "coinbase-filler-6_-2_y1_359",
+    "coinbase-filler-6_-2_y0_358",
+    "coinbase-filler-6_-2_y-2_356",
+    "coinbase-filler-6_-2_y-1_357"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 21
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     755.34,
+     -1.12,
+     -182.51
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m040",
+   "file": "coinbase-city-m040.glb",
+   "lod1": "coinbase-city-m040_lod1.glb",
+   "position": [
+    673.709,
+    -3.472,
+    -227.143
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.42,
+    0.07
+   ],
+   "tris": 5380,
+   "kb": 503,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 54,
+   "merged": [
+    "coinbase-filler-5_-2_y-3_290",
+    "coinbase-filler-5_-2_y-2_291",
+    "coinbase-filler-5_-2_y-4_289"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 20
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     -9.391,
+     -1.402,
+     2.747
+    ],
+    "pos0": [
+     683.1,
+     -2.07,
+     -229.89
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m041",
+   "file": "coinbase-city-m041.glb",
+   "lod1": "coinbase-city-m041_lod1.glb",
+   "position": [
+    766.713,
+    -4.228145890404468,
+    -202.28
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.65,
+    0.67
+   ],
+   "tris": 6930,
+   "kb": 620,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 54,
+   "merged": [
+    "coinbase-filler-6_-2_y-5_353",
+    "coinbase-filler-6_-2_y-3_355",
+    "coinbase-filler-6_-2_y-4_354",
+    "coinbase-district1-k",
+    "coinbase-filler-6_-3_y-4_352",
+    "coinbase-district4-e"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 24
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     25.583,
+     0.349,
+     37.37
+    ],
+    "pos0": [
+     741.13,
+     -2.07,
+     -239.65
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m043",
+   "file": "coinbase-city-m043.glb",
+   "lod1": "coinbase-city-m043_lod1.glb",
+   "position": [
+    756.991,
+    -0.579,
+    -278.07
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.52,
+    1.16
+   ],
+   "tris": 3558,
+   "kb": 414,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 17,
+   "merged": [
+    "coinbase-signs-y-5-s1-2",
+    "coinbase-filler-6_-3_y-5_350"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     29.771,
+     1.531,
+     26.05
+    ],
+    "pos0": [
+     727.22,
+     -2.11,
+     -304.12
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m044",
+   "file": "coinbase-city-m044.glb",
+   "lod1": "coinbase-city-m044_lod1.glb",
+   "position": [
+    716.694,
+    -0.58,
+    -299.837
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.52,
+    0.92
+   ],
+   "tris": 580,
+   "kb": 169,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 5,
+   "merged": [
+    "coinbase-filler-5_-3_y-5_265"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     3.824,
+     1.53,
+     -11.227
+    ],
+    "pos0": [
+     712.87,
+     -2.11,
+     -288.61
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m045",
+   "file": "coinbase-city-m045.glb",
+   "lod1": "coinbase-city-m045_lod1.glb",
+   "position": [
+    661.999,
+    -3.636,
+    -244.022
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.58,
+    -1.97
+   ],
+   "tris": 1012,
+   "kb": 201,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "coinbase-filler-5_-3_y-5_263"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -8.601,
+     -1.526,
+     2.758
+    ],
+    "pos0": [
+     670.6,
+     -2.11,
+     -246.78
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m047",
+   "file": "coinbase-city-m047.glb",
+   "lod1": "coinbase-city-m047_lod1.glb",
+   "position": [
+    711.115,
+    -0.273,
+    -294.578
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.22,
+    1.03
+   ],
+   "tris": 456,
+   "kb": 99,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 4,
+   "merged": [
+    "coinbase-filler-5_-3_y-5_264"
+   ],
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     17.545,
+     1.837,
+     4.282
+    ],
+    "pos0": [
+     693.57,
+     -2.11,
+     -298.86
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m048",
+   "file": "coinbase-city-m048.glb",
+   "lod1": "coinbase-city-m048_lod1.glb",
+   "position": [
+    654.063,
+    -2.11,
+    -329.639
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    0.28
+   ],
+   "tris": 3362,
+   "kb": 379,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 31,
+   "merged": [
+    "coinbase-filler-5_-3_y-5_275",
+    "coinbase-filler-5_-3_y-5_277",
+    "coinbase-filler-5_-3_y-5_272",
+    "coinbase-filler-5_-3_y-5_271",
+    "coinbase-filler-5_-3_y-5_266",
+    "coinbase-filler-5_-3_y-5_267"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 23
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     14.223,
+     0,
+     0.441
+    ],
+    "pos0": [
+     639.84,
+     -2.11,
+     -330.08
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m049",
+   "file": "coinbase-city-m049.glb",
+   "lod1": "coinbase-city-m049_lod1.glb",
+   "position": [
+    654.746,
+    -4.6700807499991015,
+    -242.028
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.47,
+    1.41
+   ],
+   "tris": 9320,
+   "kb": 813,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 25,
+   "merged": [
+    "coinbase-filler-5_-3_y-5_276",
+    "coinbase-district1-b",
+    "coinbase-filler-5_-3_y-5_274",
+    "coinbase-filler-5_-3_y-5_273",
+    "coinbase-filler-5_-3_y-5_269",
+    "coinbase-filler-5_-3_y-5_270"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 13
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     4.636,
+     -1.418,
+     4.702
+    ],
+    "pos0": [
+     650.11,
+     -2.13,
+     -246.73
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m050",
+   "file": "coinbase-city-m050.glb",
+   "lod1": "coinbase-city-m050_lod1.glb",
+   "position": [
+    604.55,
+    -3.539,
+    -269.906
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.49,
+    -0.5
+   ],
+   "tris": 4028,
+   "kb": 440,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 20,
+   "merged": [
+    "coinbase-filler-5_-3_y-5_284",
+    "coinbase-filler-5_-3_y-5_286",
+    "coinbase-filler-5_-3_y-5_285",
+    "coinbase-filler-5_-3_y-5_280",
+    "coinbase-signs-y-5-s-1-1"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 14
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -3.65,
+     -1.429,
+     -0.056
+    ],
+    "pos0": [
+     608.2,
+     -2.11,
+     -269.85
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m051",
+   "file": "coinbase-city-m051.glb",
+   "lod1": "coinbase-city-m051_lod1.glb",
+   "position": [
+    640.841,
+    -6.816847385822356,
+    -337.248
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    3.39
+   ],
+   "tris": 9304,
+   "kb": 831,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 56,
+   "merged": [
+    "coinbase-filler-4_-3_y-5_199",
+    "coinbase-filler-4_-3_y-5_202",
+    "coinbase-filler-5_-3_y-5_283",
+    "coinbase-filler-5_-3_y-5_281",
+    "coinbase-filler-5_-3_y-5_282",
+    "coinbase-filler-5_-4_y-5_261",
+    "coinbase-filler-5_-3_y-5_279",
+    "coinbase-filler-5_-3_y-5_278",
+    "coinbase-district1-f"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 28
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     640.841,
+     -2.1,
+     -337.248
+    ]
+   },
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m053",
+   "file": "coinbase-city-m053.glb",
+   "lod1": "coinbase-city-m053_lod1.glb",
+   "position": [
+    542.216431448723,
+    4.20415774912083,
+    -300.08361081949005
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.24,
+    3.41
+   ],
+   "tris": 1152,
+   "kb": 212,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "coinbase-filler-4_-3_y-5_204"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     546.883,
+     1.191,
+     -297.629
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m054",
+   "file": "coinbase-city-m054.glb",
+   "lod1": "coinbase-city-m054_lod1.glb",
+   "position": [
+    543.177,
+    -3.733,
+    -209.456
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.68,
+    3.31
+   ],
+   "tris": 12818,
+   "kb": 1070,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 79,
+   "merged": [
+    "coinbase-filler-4_-2_y-5_224",
+    "coinbase-district1-i",
+    "coinbase-district1-h",
+    "coinbase-filler-4_-2_y-5_217",
+    "coinbase-filler-4_-2_y-5_218",
+    "coinbase-filler-4_-3_y-5_206",
+    "coinbase-filler-4_-3_y-5_203",
+    "coinbase-filler-4_-2_y-5_207",
+    "coinbase-filler-4_-2_y-5_211",
+    "coinbase-filler-4_-3_y-5_205"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 38
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     543.177,
+     -3.733,
+     -209.456
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m055",
+   "file": "coinbase-city-m055.glb",
+   "lod1": "coinbase-city-m055_lod1.glb",
+   "position": [
+    666.57,
+    -3.644,
+    -238.224
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.58,
+    2.95
+   ],
+   "tris": 8988,
+   "kb": 797,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 67,
+   "merged": [
+    "coinbase-filler-4_-2_y-5_208",
+    "coinbase-filler-5_-2_y-5_288",
+    "coinbase-filler-5_-2_y-5_287",
+    "coinbase-district1-j"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 44
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     65.04,
+     -1.534,
+     -47.024
+    ],
+    "pos0": [
+     601.53,
+     -2.11,
+     -191.2
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m056",
+   "file": "coinbase-city-m056.glb",
+   "lod1": "coinbase-city-m056_lod1.glb",
+   "position": [
+    599.921,
+    1.242,
+    -169.573
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.3,
+    3.04
+   ],
+   "tris": 2146,
+   "kb": 286,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 17,
+   "merged": [
+    "coinbase-filler-4_-2_y-5_212",
+    "coinbase-filler-4_-2_y-5_213",
+    "coinbase-filler-4_-2_y-5_209",
+    "coinbase-filler-4_-2_y-5_210"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     599.921,
+     1.242,
+     -169.573
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m057",
+   "file": "coinbase-city-m057.glb",
+   "lod1": "coinbase-city-m057_lod1.glb",
+   "position": [
+    507.577,
+    -2.114,
+    -114.066
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    3.03
+   ],
+   "tris": 11840,
+   "kb": 1037,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 66,
+   "merged": [
+    "coinbase-filler-4_-2_y-5_225",
+    "coinbase-filler-4_-2_y-5_219",
+    "coinbase-filler-4_-2_y-5_221",
+    "coinbase-filler-4_-2_y-5_220",
+    "coinbase-filler-4_-2_y-5_222",
+    "coinbase-filler-4_-1_y-5_238",
+    "coinbase-district1-c",
+    "coinbase-signs-y-5-s-1-2",
+    "coinbase-filler-4_-2_y-5_216",
+    "coinbase-filler-4_-2_y-5_214",
+    "coinbase-filler-4_-2_y-5_215"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 27
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     507.577,
+     -2.114,
+     -114.066
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m058",
+   "file": "coinbase-city-m058.glb",
+   "lod1": "coinbase-city-m058_lod1.glb",
+   "position": [
+    440.55448464941213,
+    -3.454,
+    -216.6046446394222
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.78,
+    0.19
+   ],
+   "tris": 10838,
+   "kb": 966,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 47,
+   "merged": [
+    "coinbase-filler-3_-2_y-3_176",
+    "coinbase-filler-3_-2_y-4_174",
+    "coinbase-filler-3_-2_y-4_166",
+    "coinbase-filler-3_-2_y-5_161",
+    "coinbase-filler-3_-2_y-5_158",
+    "coinbase-district1-l",
+    "coinbase-filler-4_-2_y-5_229",
+    "coinbase-filler-4_-2_y-5_230",
+    "coinbase-district2-a",
+    "coinbase-filler-4_-2_y-5_223",
+    "coinbase-signs-y-5-s1-3"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 37
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -62.106,
+     -1.294,
+     28.234
+    ],
+    "pos0": [
+     501.26,
+     -2.16,
+     -241.14
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m059",
+   "file": "coinbase-city-m059.glb",
+   "lod1": "coinbase-city-m059_lod1.glb",
+   "position": [
+    491.97,
+    -2.19,
+    -126.91
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.05,
+    2.06
+   ],
+   "tris": 12458,
+   "kb": 1030,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 67,
+   "merged": [
+    "coinbase-filler-3_-2_y-5_164",
+    "coinbase-filler-3_-2_y-5_163",
+    "coinbase-filler-3_-2_y-5_159",
+    "coinbase-filler-3_-2_y-5_160",
+    "coinbase-filler-4_-2_y-5_231",
+    "coinbase-filler-4_-2_y-5_232",
+    "coinbase-district4-a",
+    "coinbase-filler-4_-2_y-5_228",
+    "coinbase-filler-4_-2_y-5_226",
+    "coinbase-filler-4_-2_y-5_227"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 37
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     491.97,
+     -2.19,
+     -126.91
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m060",
+   "file": "coinbase-city-m060.glb",
+   "lod1": "coinbase-city-m060_lod1.glb",
+   "position": [
+    429.08,
+    0.207,
+    -154.177
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.26,
+    3.21
+   ],
+   "tris": 2480,
+   "kb": 306,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 26,
+   "merged": [
+    "coinbase-filler-3_-2_y-4_169",
+    "coinbase-filler-3_-2_y-4_168",
+    "coinbase-filler-3_-2_y-5_162"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     429.08,
+     0.207,
+     -154.177
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m061",
+   "file": "coinbase-city-m061.glb",
+   "lod1": "coinbase-city-m061_lod1.glb",
+   "position": [
+    341.46734340052575,
+    -0.8030410668479824,
+    -179.45484646206324
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.88,
+    2.93
+   ],
+   "tris": 2548,
+   "kb": 335,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 13,
+   "merged": [
+    "coinbase-district2-c",
+    "coinbase-filler-3_-2_y-4_165",
+    "coinbase-filler-3_-2_y-4_167"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 1
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     350.277,
+     0.841,
+     -181.424
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m062",
+   "file": "coinbase-city-m062.glb",
+   "lod1": "coinbase-city-m062_lod1.glb",
+   "position": [
+    377.3731777128451,
+    3.752055439245317,
+    -194.38906250601153
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.33,
+    3.25
+   ],
+   "tris": 682,
+   "kb": 178,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 6,
+   "merged": [
+    "coinbase-filler-3_-2_y-4_172",
+    "coinbase-filler-3_-2_y-4_173"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     382.142,
+     1.265,
+     -195.455
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m063",
+   "file": "coinbase-city-m063.glb",
+   "lod1": "coinbase-city-m063_lod1.glb",
+   "position": [
+    368.438,
+    -1.362,
+    -230.275
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.33,
+    2.34
+   ],
+   "tris": 9344,
+   "kb": 853,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 54,
+   "merged": [
+    "coinbase-filler-2_-3_y-3_84",
+    "coinbase-filler-2_-2_y-4_93",
+    "coinbase-filler-2_-2_y-3_94",
+    "coinbase-district2-b",
+    "coinbase-district2-d",
+    "coinbase-filler-3_-3_y-2_123",
+    "coinbase-filler-3_-3_y-3_119",
+    "coinbase-filler-3_-2_y-4_170",
+    "coinbase-filler-3_-2_y-3_175",
+    "coinbase-filler-3_-3_y-2_127",
+    "coinbase-filler-3_-2_y-4_171",
+    "coinbase-signs-y-3-s-1-0",
+    "coinbase-filler-3_-3_y-3_120"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 29
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     3.468,
+     0.618,
+     -77.575
+    ],
+    "pos0": [
+     364.97,
+     -1.98,
+     -152.7
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m064",
+   "file": "coinbase-city-m064.glb",
+   "lod1": "coinbase-city-m064_lod1.glb",
+   "position": [
+    453.921,
+    -2.367,
+    -227.172
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.32,
+    1.21
+   ],
+   "tris": 8130,
+   "kb": 741,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 35,
+   "merged": [
+    "coinbase-filler-3_-3_y-1_139",
+    "coinbase-filler-3_-3_y-2_128",
+    "coinbase-filler-3_-3_y-1_142",
+    "coinbase-filler-3_-3_y-2_129",
+    "coinbase-filler-3_-3_y-3_121",
+    "coinbase-filler-3_-3_y-1_140",
+    "coinbase-filler-3_-3_y-2_124",
+    "coinbase-filler-3_-3_y-2_130",
+    "coinbase-filler-3_-3_y-3_122",
+    "coinbase-filler-3_-3_y-1_133",
+    "coinbase-filler-3_-3_y-1_135",
+    "coinbase-district2-e",
+    "coinbase-district2-h",
+    "coinbase-district1-m",
+    "coinbase-filler-3_-3_y-2_125"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 3,
+    "reoriginShift": [
+     -7.339,
+     -0.267,
+     -10.022
+    ],
+    "pos0": [
+     461.26,
+     -2.1,
+     -217.15
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m065",
+   "file": "coinbase-city-m065.glb",
+   "lod1": "coinbase-city-m065_lod1.glb",
+   "position": [
+    347.7,
+    -1.04,
+    -247.58
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.97,
+    1.47
+   ],
+   "tris": 6216,
+   "kb": 568,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 40,
+   "merged": [
+    "coinbase-filler-2_-3_y-1_85",
+    "coinbase-district2-g",
+    "coinbase-district2-f",
+    "coinbase-filler-2_-3_y0_86",
+    "coinbase-filler-3_-3_y-1_136",
+    "coinbase-filler-3_-3_y0_144",
+    "coinbase-filler-3_-3_y-1_131",
+    "coinbase-filler-3_-3_y-2_126",
+    "coinbase-filler-3_-3_y-1_141",
+    "coinbase-filler-3_-3_y0_145",
+    "coinbase-filler-3_-3_y-1_137",
+    "coinbase-filler-3_-3_y-1_134",
+    "coinbase-filler-3_-3_y0_146",
+    "coinbase-filler-3_-3_y-1_132",
+    "coinbase-filler-3_-3_y-1_138"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 19
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     347.7,
+     -1.04,
+     -247.58
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m066",
+   "file": "coinbase-city-m066.glb",
+   "lod1": "coinbase-city-m066_lod1.glb",
+   "position": [
+    441.5,
+    -0.12,
+    -292.9
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.13,
+    4.82
+   ],
+   "tris": 10340,
+   "kb": 932,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 38,
+   "merged": [
+    "coinbase-filler-3_-3_y1_151",
+    "coinbase-filler-3_-3_y0_147",
+    "coinbase-signs-y0-s1-0",
+    "coinbase-filler-3_-3_y1_152",
+    "coinbase-filler-3_-3_y0_148",
+    "coinbase-filler-3_-3_y-1_143",
+    "coinbase-district2-j",
+    "coinbase-district2-i"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 20
+   },
+   "heightAt": {
+    "posts": 6,
+    "reoriginShift": [
+     0,
+     0.01,
+     0
+    ],
+    "pos0": [
+     441.5,
+     -0.13,
+     -292.9
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m067",
+   "file": "coinbase-city-m067.glb",
+   "lod1": "coinbase-city-m067_lod1.glb",
+   "position": [
+    359.95658592727744,
+    -1.447,
+    -311.69373938640996
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.47,
+    4.52
+   ],
+   "tris": 7176,
+   "kb": 677,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 35,
+   "merged": [
+    "coinbase-filler-2_-3_y5_88",
+    "coinbase-signs-y4-s-1-0",
+    "coinbase-filler-2_-3_y4_87",
+    "coinbase-district2-l",
+    "coinbase-filler-3_-3_y3_157",
+    "coinbase-filler-3_-3_y2_153",
+    "coinbase-filler-3_-3_y1_149",
+    "coinbase-filler-3_-3_y2_154"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 3,
+    "reoriginShift": [
+     -1.795,
+     -1.557,
+     -14.811
+    ],
+    "pos0": [
+     364.99,
+     0.11,
+     -298.26
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m069",
+   "file": "coinbase-city-m069.glb",
+   "lod1": "coinbase-city-m069_lod1.glb",
+   "position": [
+    437.2921908570332,
+    3.606,
+    -370.5852928333845
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.65,
+    5.52
+   ],
+   "tris": 3050,
+   "kb": 350,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 26,
+   "merged": [
+    "coinbase-filler-3_-4_y2_114",
+    "coinbase-filler-3_-4_y2_116",
+    "coinbase-filler-3_-4_y2_117"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     430.93,
+     3.606,
+     -365.73
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m071",
+   "file": "coinbase-city-m071.glb",
+   "lod1": "coinbase-city-m071_lod1.glb",
+   "position": [
+    339.185,
+    -4.5757666440490885,
+    -400.916
+   ],
+   "footY": 0,
+   "groundYRange": [
+    2.41,
+    5.54
+   ],
+   "tris": 11142,
+   "kb": 979,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 83,
+   "merged": [
+    "coinbase-filler-2_-4_y6_80",
+    "coinbase-district2-q",
+    "coinbase-filler-2_-4_y5_79",
+    "coinbase-district2-o",
+    "coinbase-filler-2_-4_y4_78",
+    "coinbase-district2-n",
+    "coinbase-filler-3_-4_y3_118"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 45
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -67.805,
+     0.925,
+     1.434
+    ],
+    "pos0": [
+     406.99,
+     1.33,
+     -402.35
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m072",
+   "file": "coinbase-city-m072.glb",
+   "lod1": "coinbase-city-m072_lod1.glb",
+   "position": [
+    324.12,
+    2.81,
+    -286.4
+   ],
+   "footY": 0,
+   "groundYRange": [
+    2.86,
+    6.02
+   ],
+   "tris": 11594,
+   "kb": 1002,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 60,
+   "merged": [
+    "coinbase-filler-2_-3_y9_92",
+    "coinbase-district2-v",
+    "coinbase-filler-2_-3_y8_91",
+    "coinbase-district2-t",
+    "coinbase-filler-2_-3_y7_90",
+    "coinbase-district2-r",
+    "coinbase-filler-2_-3_y6_89",
+    "coinbase-district2-p"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 19
+   },
+   "heightAt": {
+    "posts": 3,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     324.12,
+     2.81,
+     -286.4
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m073",
+   "file": "coinbase-city-m073.glb",
+   "lod1": "coinbase-city-m073_lod1.glb",
+   "position": [
+    300.49,
+    3.12,
+    -413.78
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.17,
+    6.34
+   ],
+   "tris": 12044,
+   "kb": 1059,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 55,
+   "merged": [
+    "coinbase-filler-1_-4_y9_65",
+    "coinbase-district2-w",
+    "coinbase-filler-2_-4_y9_83",
+    "coinbase-signs-y8-s1-0",
+    "coinbase-district2-u",
+    "coinbase-filler-2_-4_y8_82",
+    "coinbase-filler-2_-4_y7_81",
+    "coinbase-district2-s"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 15
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     300.49,
+     3.12,
+     -413.78
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m074",
+   "file": "coinbase-city-m074.glb",
+   "lod1": "coinbase-city-m074_lod1.glb",
+   "position": [
+    240.626,
+    4.701,
+    -299.443
+   ],
+   "footY": 0,
+   "groundYRange": [
+    4.75,
+    8.57
+   ],
+   "tris": 14784,
+   "kb": 1226,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 85,
+   "merged": [
+    "coinbase-filler-1_-3_y13_75",
+    "coinbase-district4-z",
+    "coinbase-signs-y12-s-1-1",
+    "coinbase-filler-1_-3_y12_74",
+    "coinbase-district4-w",
+    "coinbase-filler-1_-3_y11_73",
+    "coinbase-filler-1_-3_y10_72",
+    "coinbase-filler-1_-3_y9_71"
+   ],
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 35
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0.536,
+     0.011,
+     14.097
+    ],
+    "pos0": [
+     240.09,
+     4.69,
+     -313.54
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m075",
+   "file": "coinbase-city-m075.glb",
+   "lod1": "coinbase-city-m075_lod1.glb",
+   "position": [
+    227.51,
+    3.3973473931864415,
+    -384.82
+   ],
+   "footY": 0,
+   "groundYRange": [
+    4.89,
+    8.08
+   ],
+   "tris": 12628,
+   "kb": 1065,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 83,
+   "merged": [
+    "coinbase-district4-C",
+    "coinbase-filler-1_-4_y13_69",
+    "coinbase-district4-A",
+    "coinbase-filler-1_-4_y12_68",
+    "coinbase-district4-y",
+    "coinbase-filler-1_-4_y11_67",
+    "coinbase-filler-1_-4_y10_66"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 39
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     227.51,
+     4.83,
+     -384.82
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m076",
+   "file": "coinbase-city-m076.glb",
+   "lod1": "coinbase-city-m076_lod1.glb",
+   "position": [
+    120.194,
+    6.608,
+    -283.124
+   ],
+   "footY": 0,
+   "groundYRange": [
+    6.65,
+    8.53
+   ],
+   "tris": 5576,
+   "kb": 551,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 40,
+   "merged": [
+    "coinbase-filler-0_-3_y16_15",
+    "coinbase-filler-0_-3_y16_16",
+    "coinbase-filler-0_-3_y16_17",
+    "coinbase-filler-0_-3_y15_9",
+    "coinbase-filler-1_-3_y15_77",
+    "coinbase-district4-E",
+    "coinbase-filler-1_-3_y14_76",
+    "coinbase-district4-B"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 16
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -27.986,
+     -0.232,
+     -2.904
+    ],
+    "pos0": [
+     148.18,
+     6.84,
+     -280.22
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m077",
+   "file": "coinbase-city-m077.glb",
+   "lod1": "coinbase-city-m077_lod1.glb",
+   "position": [
+    138.16,
+    4.860741167984626,
+    -378.21
+   ],
+   "footY": 0,
+   "groundYRange": [
+    6.97,
+    10.7
+   ],
+   "tris": 8906,
+   "kb": 782,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 48,
+   "merged": [
+    "coinbase-district4-F",
+    "coinbase-filler-0_-3_y15_8",
+    "coinbase-district4-D",
+    "coinbase-filler-0_-4_y15_6",
+    "coinbase-filler-0_-4_y14_5",
+    "coinbase-filler-1_-4_y14_70"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 19
+   },
+   "heightAt": {
+    "posts": 5,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     138.16,
+     6.89,
+     -378.21
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m078",
+   "file": "coinbase-city-m078.glb",
+   "lod1": "coinbase-city-m078_lod1.glb",
+   "position": [
+    84.97,
+    9.041,
+    -367.93
+   ],
+   "footY": 0,
+   "groundYRange": [
+    9.08,
+    11.11
+   ],
+   "tris": 3990,
+   "kb": 427,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 21,
+   "merged": [
+    "coinbase-filler-0_-3_y16_10",
+    "coinbase-filler-0_-3_y16_11",
+    "coinbase-filler-0_-4_y16_7",
+    "coinbase-filler-0_-3_y16_13",
+    "coinbase-signs-y16-s1-0",
+    "coinbase-filler-0_-3_y16_12"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     1.161,
+     0
+    ],
+    "pos0": [
+     84.97,
+     7.88,
+     -367.93
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m079",
+   "file": "coinbase-city-m079.glb",
+   "lod1": "coinbase-city-m079_lod1.glb",
+   "position": [
+    117.63,
+    6.992,
+    -269.75
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.05,
+    9.27
+   ],
+   "tris": 3364,
+   "kb": 372,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 20,
+   "merged": [
+    "coinbase-filler-0_-3_y18_31",
+    "coinbase-filler-0_-3_y17_24",
+    "coinbase-filler-0_-3_y17_23",
+    "coinbase-district4-H"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     0,
+     -1.188,
+     0
+    ],
+    "pos0": [
+     117.63,
+     8.18,
+     -269.75
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m080",
+   "file": "coinbase-city-m080.glb",
+   "lod1": "coinbase-city-m080_lod1.glb",
+   "position": [
+    49.789,
+    9.536,
+    -365.465
+   ],
+   "footY": 0,
+   "groundYRange": [
+    9.51,
+    11.48
+   ],
+   "tris": 2826,
+   "kb": 358,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 10,
+   "merged": [
+    "coinbase-district4-G",
+    "coinbase-filler-0_-3_y17_20",
+    "coinbase-filler-0_-3_y17_19",
+    "coinbase-filler-0_-3_y17_21",
+    "coinbase-filler-0_-3_y16_14"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -1.311,
+     1.176,
+     -1.865
+    ],
+    "pos0": [
+     51.1,
+     8.36,
+     -363.6
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m081",
+   "file": "coinbase-city-m081.glb",
+   "lod1": "coinbase-city-m081_lod1.glb",
+   "position": [
+    48.68,
+    9.692,
+    -348.83
+   ],
+   "footY": 0,
+   "groundYRange": [
+    9.74,
+    11.42
+   ],
+   "tris": 2840,
+   "kb": 331,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 26,
+   "merged": [
+    "coinbase-filler-0_-3_y17_25",
+    "coinbase-filler-0_-3_y18_27",
+    "coinbase-filler-0_-3_y17_18",
+    "coinbase-filler-0_-3_y17_22"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 17
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     1.212,
+     0
+    ],
+    "pos0": [
+     48.68,
+     8.48,
+     -348.83
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m083",
+   "file": "coinbase-city-m083.glb",
+   "lod1": "coinbase-city-m083_lod1.glb",
+   "position": [
+    107.71,
+    7.956,
+    -260.96
+   ],
+   "footY": 0,
+   "groundYRange": [
+    8,
+    11.86
+   ],
+   "tris": 9524,
+   "kb": 852,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 36,
+   "merged": [
+    "coinbase-filler-0_-2_y21_51",
+    "coinbase-filler-0_-3_y20_42",
+    "coinbase-filler-0_-3_y19_35",
+    "coinbase-signs-y20-s-1-0",
+    "coinbase-filler-0_-2_y20_48",
+    "coinbase-filler-0_-3_y19_36",
+    "coinbase-filler-0_-3_y18_30",
+    "coinbase-filler-0_-3_y20_40",
+    "coinbase-filler-0_-3_y20_46",
+    "coinbase-filler-0_-3_y20_43",
+    "coinbase-filler-0_-3_y19_37",
+    "coinbase-district4-M",
+    "coinbase-district4-J"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 15
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     0,
+     -1.234,
+     0
+    ],
+    "pos0": [
+     107.71,
+     9.19,
+     -260.96
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m084",
+   "file": "coinbase-city-m084.glb",
+   "lod1": "coinbase-city-m084_lod1.glb",
+   "position": [
+    -2.835,
+    10.287,
+    -254.784
+   ],
+   "footY": 0,
+   "groundYRange": [
+    10.39,
+    12.06
+   ],
+   "tris": 10194,
+   "kb": 874,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 53,
+   "merged": [
+    "coinbase-district4-L",
+    "coinbase-district4-N",
+    "coinbase-filler--1_-3_y20_2",
+    "coinbase-filler--1_-3_y21_3",
+    "coinbase-filler-0_-3_y20_44",
+    "coinbase-filler-0_-3_y20_38",
+    "coinbase-filler-0_-3_y21_47",
+    "coinbase-filler-0_-3_y20_45",
+    "coinbase-filler-0_-2_y21_49",
+    "coinbase-filler-0_-3_y19_32",
+    "coinbase-filler-0_-3_y20_39",
+    "coinbase-filler-0_-3_y20_41",
+    "coinbase-filler-0_-3_y19_33"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 28
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -10.775,
+     0.917,
+     51.166
+    ],
+    "pos0": [
+     7.94,
+     9.37,
+     -305.95
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m085",
+   "file": "coinbase-city-m085.glb",
+   "lod1": "coinbase-city-m085_lod1.glb",
+   "position": [
+    81.363,
+    10.396,
+    -235.841
+   ],
+   "footY": 0,
+   "groundYRange": [
+    10.42,
+    12.79
+   ],
+   "tris": 4954,
+   "kb": 501,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 29,
+   "merged": [
+    "coinbase-filler-0_-2_y22_59",
+    "coinbase-filler-0_-2_y21_50",
+    "coinbase-filler-0_-2_y22_63",
+    "coinbase-signs-y22-s-1-0",
+    "coinbase-filler-0_-2_y21_52",
+    "coinbase-filler-0_-2_y21_55",
+    "coinbase-filler-0_-2_y22_60",
+    "coinbase-filler-0_-2_y21_53",
+    "coinbase-filler-0_-2_y22_64"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 19
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     7.993,
+     0.006,
+     1.339
+    ],
+    "pos0": [
+     73.37,
+     10.39,
+     -237.18
+    ]
+   }
+  },
+  {
+   "name": "coinbase-city-m086",
+   "file": "coinbase-city-m086.glb",
+   "lod1": "coinbase-city-m086_lod1.glb",
+   "position": [
+    -0.061,
+    10.852,
+    -229.227
+   ],
+   "footY": 0,
+   "groundYRange": [
+    10.91,
+    12.64
+   ],
+   "tris": 3182,
+   "kb": 358,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 13,
+   "merged": [
+    "coinbase-filler--1_-2_y22_4",
+    "coinbase-signs-y22-s1-0",
+    "coinbase-filler-0_-2_y22_56",
+    "coinbase-filler-0_-2_y22_61",
+    "coinbase-filler-0_-2_y22_57",
+    "coinbase-filler-0_-2_y21_54",
+    "coinbase-filler-0_-2_y22_62",
+    "coinbase-filler-0_-2_y22_58"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -6.681,
+     0.132,
+     4.853
+    ],
+    "pos0": [
+     6.62,
+     10.72,
+     -234.08
+    ]
+   }
+  }
+ ],
+ "pieceManifest": {
+  "district1": [
+   "icespire#28",
+   "frozencolumn#31",
+   "frozencolumn#22",
+   "icebridge#23",
+   "crystaltower#27",
+   "frostpad#15",
+   "shardarch#11",
+   "saltspire#26",
+   "frozencolumn#13",
+   "icespire#1",
+   "shardarch#29",
+   "icebridge#5",
+   "crystaltower#9",
+   "frostpad#24",
+   "crystaltower#0",
+   "impactcrater#25",
+   "icespire#10",
+   "icebridge#14",
+   "icevault#21",
+   "frostpad#6",
+   "shardarch#2",
+   "frozencolumn#4",
+   "crystaltower#18",
+   "billboard#9000",
+   "icevault#3",
+   "impactcrater#16",
+   "shardarch#20",
+   "saltspire#8",
+   "icevault#12",
+   "saltspire#17",
+   "impactcrater#7",
+   "icespire#19",
+   "icevault#30"
+  ],
+  "skybridges": [
+   0,
+   5,
+   1,
+   3,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0,
+   3,
+   0,
+   3,
+   3,
+   3,
+   2,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   5,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0
+  ],
+  "district2": [
+   "shardarch#1029",
+   "icevault#1012",
+   "impactcrater#1025",
+   "icevault#1030",
+   "crystaltower#1000",
+   "shardarch#1020",
+   "frostpad#1024",
+   "icespire#1028",
+   "impactcrater#1016",
+   "shardarch#1011",
+   "frozencolumn#1013",
+   "icebridge#1014",
+   "crystaltower#1027",
+   "icespire#1019",
+   "saltspire#1008",
+   "billboard#9001",
+   "impactcrater#1007",
+   "crystaltower#1018",
+   "icebridge#1023",
+   "frostpad#1015",
+   "frozencolumn#1004",
+   "frostpad#1006",
+   "icevault#1003",
+   "frozencolumn#1022",
+   "frozencolumn#1031",
+   "icespire#1010",
+   "saltspire#1017",
+   "icespire#1001",
+   "icevault#1021",
+   "saltspire#1026",
+   "crystaltower#1009",
+   "icebridge#1005"
+  ],
+  "district3": [
+   "saltspire#2008",
+   "icevault#2003",
+   "crystaltower#2000",
+   "crystaltower#2009",
+   "saltspire#2026",
+   "icevault#2012",
+   "frostpad#2024",
+   "icebridge#2014",
+   "impactcrater#2025",
+   "frozencolumn#2022",
+   "crystaltower#2018",
+   "frozencolumn#2013",
+   "impactcrater#2016",
+   "shardarch#2020",
+   "icevault#2021",
+   "icespire#2028",
+   "frostpad#2015",
+   "icevault#2030",
+   "icebridge#2005",
+   "impactcrater#2007",
+   "frozencolumn#2004",
+   "frostpad#2006",
+   "icespire#2001",
+   "crystaltower#2027",
+   "shardarch#2002",
+   "frozencolumn#2031",
+   "icespire#2019",
+   "saltspire#2017",
+   "shardarch#2011",
+   "icebridge#2023",
+   "icespire#2010",
+   "shardarch#2029"
+  ],
+  "district4": [
+   "billboard#9010",
+   "billboard#9007",
+   "frozencolumn#3031",
+   "billboard#9008",
+   "billboard#9009",
+   "icespire#3019",
+   "icespire#3001",
+   "frostpad#3006",
+   "icespire#3010",
+   "frostpad#3024",
+   "billboard#9012",
+   "crystaltower#3009",
+   "icevault#3003",
+   "icebridge#3023",
+   "icevault#3021",
+   "impactcrater#3007",
+   "billboard#9003",
+   "impactcrater#3016",
+   "shardarch#3029",
+   "frozencolumn#3004",
+   "shardarch#3020",
+   "icebridge#3014",
+   "frostpad#3015",
+   "saltspire#3017",
+   "saltspire#3008",
+   "icebridge#3005",
+   "billboard#9013",
+   "shardarch#3002",
+   "icespire#3028",
+   "icevault#3012",
+   "impactcrater#3025",
+   "icespire#80001",
+   "shardarch#3011",
+   "saltspire#3026",
+   "crystaltower#3018",
+   "crystaltower#3000",
+   "icevault#3030",
+   "crystaltower#3027",
+   "frozencolumn#3013",
+   "crystaltower#80000",
+   "shardarch#80002",
+   "frozencolumn#80004",
+   "icevault#80003",
+   "frostpad#80006",
+   "icebridge#80005",
+   "impactcrater#80007",
+   "crystaltower#80009",
+   "icespire#80010",
+   "saltspire#80008",
+   "billboard#9014",
+   "shardarch#80011",
+   "icevault#80012",
+   "frozencolumn#80013",
+   "icebridge#80014",
+   "frostpad#80015",
+   "saltspire#80017",
+   "impactcrater#80016",
+   "crystaltower#80018",
+   "icespire#80019",
+   "shardarch#80020",
+   "frozencolumn#80022",
+   "icebridge#80023",
+   "icevault#80021",
+   "billboard#9006"
+  ],
+  "signs": 22
+ },
+ "loadBudget": {
+  "chunks": 87,
+  "glbFiles": 174,
+  "totalKB": 47241,
+  "totalMB": 46.13,
+  "maxKB": 1425,
+  "totalTris": 482888,
+  "streamOrder": [
+   "district",
+   "signs",
+   "filler"
+  ],
+  "source": "merge.py (lite)"
+ },
+ "before": {
+  "chunks": 480,
+  "totalKB": 81964,
+  "totalMB": 80.04,
+  "maxKB": 809,
+  "totalTris": 482888,
+  "byKind": {
+   "district": 84,
+   "signs": 21,
+   "filler": 375
+  },
+  "streamOrder": [
+   "district",
+   "signs",
+   "filler"
+  ]
+ }
+}

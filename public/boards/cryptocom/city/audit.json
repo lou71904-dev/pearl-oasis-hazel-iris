@@ -1,0 +1,278 @@
+{
+ "board": "cryptocom",
+ "track": "saturn",
+ "chunks": 97,
+ "maxKB": 1348,
+ "totalMB": 56.19,
+ "totalTris": 633474,
+ "over2MB": 0,
+ "violations": 0,
+ "terrainContact": {
+  "max": 6.097,
+  "p95": 0.09,
+  "p50": 0.05,
+  "layoutMax": 0.847,
+  "layoutP95": 0.0
+ },
+ "slopeGap": {
+  "max": 5.134,
+  "p95": 0.874,
+  "note": "raw terrain variation inside 4 m cells (informational)"
+ },
+ "unfilledSlopeGap": {
+  "max": 1.411,
+  "p95": 0.17
+ },
+ "surfaceContact": {
+  "n": 8990,
+  "absP95": 0.158,
+  "absMax": 3.914,
+  "hoverP95": 0.0,
+  "hoverMax": 3.914,
+  "embedP95": 0.133,
+  "structAbsP95": 0.111,
+  "structAbsMax": 3.914,
+  "rockCells": 219,
+  "note": "struct = all non-rock/crystal cells (abs error); rocks/crystals are half-sunk by design, judged on hover only"
+ },
+ "roadIntersections": 0,
+ "bendClimbRoadHits": 0,
+ "floating": {
+  "count": 21,
+  "worst": 0.847
+ },
+ "buried": {
+  "count": 0,
+  "worst": 0
+ },
+ "pieceOverlaps": 0,
+ "landmarks": {
+  "count": 5,
+  "facingOk": 5,
+  "nearJump": 0,
+  "detail": [
+   {
+    "x": 62.7,
+    "z": 3.12,
+    "yaw": 127.3,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.806
+   },
+   {
+    "x": -428.02,
+    "z": -213.5,
+    "yaw": 85.8,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.042
+   },
+   {
+    "x": -371.81,
+    "z": 215.69,
+    "yaw": -156.3,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.2
+   },
+   {
+    "x": -67.46,
+    "z": 285.57,
+    "yaw": -126.2,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.316
+   },
+   {
+    "x": 32.88,
+    "z": -241.33,
+    "yaw": 21.1,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.875
+   }
+  ]
+ },
+ "skyline": {
+  "nearN": 60,
+  "farN": 88,
+  "nearMedian": 4.11,
+  "farMedian": 5.25,
+  "layered": true
+ },
+ "missingModels": [],
+ "props": [
+  {
+   "file": "props/01-lion-crest-monument.glb",
+   "footR": 3.76,
+   "declared": 3.76,
+   "scaleOk": true,
+   "yErr": 0.103,
+   "ymin": 0.0,
+   "pos": [
+    31.25,
+    4.159,
+    -59.89
+   ]
+  },
+  {
+   "file": "props/02-floating-metal-cards.glb",
+   "footR": 3.24,
+   "declared": 3.24,
+   "scaleOk": true,
+   "yErr": 0.426,
+   "ymin": 0.0,
+   "pos": [
+    88.13,
+    8.26,
+    -25.37
+   ]
+  },
+  {
+   "file": "props/03-shield-crest-arch.glb",
+   "footR": 4.5,
+   "declared": 4.5,
+   "scaleOk": true,
+   "yErr": 1.212,
+   "ymin": 0.0,
+   "pos": [
+    145.27,
+    1.523,
+    -70.35
+   ]
+  },
+  {
+   "file": "props/04-ring-ice-shard-field.glb",
+   "footR": 3.3,
+   "declared": 3.3,
+   "scaleOk": true,
+   "yErr": 0.345,
+   "ymin": 0.0,
+   "pos": [
+    99.15,
+    5.354,
+    -155.8
+   ]
+  },
+  {
+   "file": "props/05-navy-arena-stadium.glb",
+   "footR": 4.36,
+   "declared": 4.36,
+   "scaleOk": true,
+   "yErr": 0.46,
+   "ymin": -2.5253410439185497e-09,
+   "pos": [
+    17.95,
+    3.634,
+    -212.41
+   ]
+  },
+  {
+   "file": "props/06-orbital-station.glb",
+   "footR": 4.1,
+   "declared": 4.1,
+   "scaleOk": true,
+   "yErr": 0.004,
+   "ymin": 0.0,
+   "pos": [
+    -22.37,
+    1.87,
+    -250.3
+   ]
+  },
+  {
+   "file": "props/07-hex-light-gate.glb",
+   "footR": 4.07,
+   "declared": 4.07,
+   "scaleOk": true,
+   "yErr": 0.008,
+   "ymin": 0.0,
+   "pos": [
+    -25.83,
+    1.82,
+    -228.17
+   ]
+  },
+  {
+   "file": "props/08-card-billboard.glb",
+   "footR": 2.76,
+   "declared": 2.76,
+   "scaleOk": true,
+   "yErr": 0.001,
+   "ymin": 0.0,
+   "pos": [
+    -56.26,
+    1.29,
+    -129.03
+   ]
+  },
+  {
+   "file": "props/09-lion-paw-statue.glb",
+   "footR": 2.27,
+   "declared": 2.27,
+   "scaleOk": true,
+   "yErr": 0.002,
+   "ymin": 0.0,
+   "pos": [
+    -106.34,
+    0.19,
+    -133.03
+   ]
+  },
+  {
+   "file": "props/11-cryptocom-shield-monument.glb",
+   "footR": 3.34,
+   "declared": 3.34,
+   "scaleOk": true,
+   "yErr": 0.123,
+   "ymin": 0.0,
+   "pos": [
+    69.78,
+    7.086,
+    -26.17
+   ]
+  },
+  {
+   "file": "props/10-ring-mining-barge.glb",
+   "footR": 15.92,
+   "declared": 15.92,
+   "scaleOk": true,
+   "yErr": 0.205,
+   "ymin": -2.3653821201730096e-07,
+   "pos": [
+    227.41,
+    1.858,
+    -72.02
+   ]
+  }
+ ],
+ "trackBarrierDecor": true,
+ "pass": true,
+ "failReasons": [],
+ "strictPass": false,
+ "strictFail": [
+  "floating 21"
+ ],
+ "unverifiedAtRuntime": [
+  "Grok Preview seating",
+  "full-lap drive-through",
+  "LOD swap",
+  "barrier mesh ownership beyond r4 decor files"
+ ],
+ "loadBudget": {
+  "chunks": 97,
+  "glbFiles": 194,
+  "totalKB": 57486,
+  "totalMB": 56.14,
+  "maxKB": 1348,
+  "totalTris": 632970,
+  "streamOrder": [
+   "district",
+   "signs",
+   "filler"
+  ],
+  "source": "merge.py (lite)"
+ },
+ "glbCount": 194,
+ "startStrip": 32
+}

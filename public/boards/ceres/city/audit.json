@@ -1,0 +1,313 @@
+{
+ "board": "ceres",
+ "track": "ceres",
+ "chunks": 137,
+ "maxKB": 1177,
+ "totalMB": 53.72,
+ "totalTris": 544902,
+ "over2MB": 0,
+ "violations": 0,
+ "terrainContact": {
+  "max": 2.959,
+  "p95": 0.192,
+  "p50": 0.055,
+  "layoutMax": 0.985,
+  "layoutP95": 0.0
+ },
+ "slopeGap": {
+  "max": 8.885,
+  "p95": 0.872,
+  "note": "raw terrain variation inside 4 m cells (informational)"
+ },
+ "unfilledSlopeGap": {
+  "max": 0.402,
+  "p95": 0.202
+ },
+ "surfaceContact": {
+  "n": 8948,
+  "absP95": 0.25,
+  "absMax": 4.287,
+  "hoverP95": 0.0,
+  "hoverMax": 4.287,
+  "embedP95": 0.125,
+  "structAbsP95": 0.094,
+  "structAbsMax": 2.57,
+  "rockCells": 631,
+  "note": "struct = all non-rock/crystal cells (abs error); rocks/crystals are half-sunk by design, judged on hover only"
+ },
+ "roadIntersections": 0,
+ "bendClimbRoadHits": 0,
+ "floating": {
+  "count": 29,
+  "worst": 0.985
+ },
+ "buried": {
+  "count": 0,
+  "worst": 0
+ },
+ "pieceOverlaps": 0,
+ "landmarks": {
+  "count": 11,
+  "facingOk": 11,
+  "nearJump": 0,
+  "detail": [
+   {
+    "x": -33.18,
+    "z": -31.29,
+    "yaw": -43.5,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.703
+   },
+   {
+    "x": -43.34,
+    "z": 372.26,
+    "yaw": 125.6,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.463
+   },
+   {
+    "x": -226.05,
+    "z": -307.76,
+    "yaw": -32.3,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.9
+   },
+   {
+    "x": 300.17,
+    "z": -256.11,
+    "yaw": -82.1,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.117
+   },
+   {
+    "x": -195.16,
+    "z": 180.41,
+    "yaw": 21.6,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.557
+   },
+   {
+    "x": -342.29,
+    "z": -36.61,
+    "yaw": 102.0,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.803
+   },
+   {
+    "x": -149.64,
+    "z": 155.5,
+    "yaw": -97.5,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.634
+   },
+   {
+    "x": 155.05,
+    "z": 344.85,
+    "yaw": 152.7,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.382
+   },
+   {
+    "x": 289.97,
+    "z": 44.46,
+    "yaw": 160.0,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.231
+   },
+   {
+    "x": -118.45,
+    "z": -325.41,
+    "yaw": -45.7,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.948
+   },
+   {
+    "x": 264.83,
+    "z": -93.7,
+    "yaw": 167.5,
+    "align": 1.0,
+    "nearJump": false,
+    "t": 0.169
+   }
+  ]
+ },
+ "skyline": {
+  "nearN": 67,
+  "farN": 72,
+  "nearMedian": 5.48,
+  "farMedian": 5.37,
+  "layered": true
+ },
+ "missingModels": [],
+ "props": [
+  {
+   "file": "props/01-deflector-turret.glb",
+   "footR": 4.19,
+   "declared": 4.19,
+   "scaleOk": true,
+   "yErr": 0.345,
+   "ymin": 0.0,
+   "pos": [
+    -50.92,
+    0.116,
+    22.22
+   ]
+  },
+  {
+   "file": "props/02-shield-dome-generator.glb",
+   "footR": 3.3,
+   "declared": 3.3,
+   "scaleOk": true,
+   "yErr": 0.084,
+   "ymin": 0.0,
+   "pos": [
+    -31.35,
+    4.076,
+    -8.44
+   ]
+  },
+  {
+   "file": "props/03-smoking-meteor.glb",
+   "footR": 4.84,
+   "declared": 4.84,
+   "scaleOk": true,
+   "yErr": 0.363,
+   "ymin": 5.985793904983439e-08,
+   "pos": [
+    -39.88,
+    3.927,
+    -12.11
+   ]
+  },
+  {
+   "file": "props/04-warning-beacons.glb",
+   "footR": 3.15,
+   "declared": 3.15,
+   "scaleOk": true,
+   "yErr": 0.0,
+   "ymin": 0.0,
+   "pos": [
+    230.31,
+    7.95,
+    133.02
+   ]
+  },
+  {
+   "file": "props/05-missile-battery.glb",
+   "footR": 2.4,
+   "declared": 2.4,
+   "scaleOk": true,
+   "yErr": 0.0,
+   "ymin": 0.0,
+   "pos": [
+    185.96,
+    7.95,
+    208.5
+   ]
+  },
+  {
+   "file": "props/06-phased-radar-array.glb",
+   "footR": 2.57,
+   "declared": 2.57,
+   "scaleOk": true,
+   "yErr": 0.0,
+   "ymin": 0.0,
+   "pos": [
+    119.85,
+    6.883,
+    239.05
+   ]
+  },
+  {
+   "file": "props/07-debris-crater.glb",
+   "footR": 5.13,
+   "declared": 5.13,
+   "scaleOk": true,
+   "yErr": 0.0,
+   "ymin": -2.5361039712734623e-08,
+   "pos": [
+    172.42,
+    7.95,
+    190.92
+   ]
+  },
+  {
+   "file": "props/08-blast-bunker.glb",
+   "footR": 5.46,
+   "declared": 5.46,
+   "scaleOk": true,
+   "yErr": 0.001,
+   "ymin": 0.0,
+   "pos": [
+    -82.34,
+    -3.491,
+    113.05
+   ]
+  },
+  {
+   "file": "props/09-tracking-laser.glb",
+   "footR": 9.03,
+   "declared": 9.03,
+   "scaleOk": true,
+   "yErr": 0.717,
+   "ymin": 0.0,
+   "pos": [
+    -35.78,
+    1.945,
+    6.96
+   ]
+  },
+  {
+   "file": "props/10-giant-impactor.glb",
+   "footR": 21.1,
+   "declared": 21.1,
+   "scaleOk": true,
+   "yErr": 0.0,
+   "ymin": -7.450580596923828e-08,
+   "pos": [
+    284.63,
+    7.11,
+    102.49
+   ]
+  }
+ ],
+ "trackBarrierDecor": true,
+ "pass": true,
+ "failReasons": [],
+ "strictPass": false,
+ "strictFail": [
+  "floating 29"
+ ],
+ "unverifiedAtRuntime": [
+  "Grok Preview seating",
+  "full-lap drive-through",
+  "LOD swap",
+  "barrier mesh ownership beyond r4 decor files"
+ ],
+ "loadBudget": {
+  "chunks": 137,
+  "glbFiles": 274,
+  "totalKB": 54970,
+  "totalMB": 53.68,
+  "maxKB": 1177,
+  "totalTris": 544482,
+  "streamOrder": [
+   "district",
+   "signs",
+   "filler"
+  ],
+  "source": "merge.py (lite)"
+ },
+ "glbCount": 274,
+ "startStrip": 32
+}

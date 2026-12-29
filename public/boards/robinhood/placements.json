@@ -1,0 +1,172 @@
+{
+ "board": "robinhood",
+ "track": "hyperlane",
+ "units": "m",
+ "up": "+Y",
+ "coords": "same as track.json points [x,y,z]; y = track centreline height at that t",
+ "propForward": "+Z (rotate yaw so +Z faces the road)",
+ "props": [
+  {
+   "file": "props/01-giant-feather-sculpture.glb",
+   "t": 0.928,
+   "side": "right",
+   "position": [
+    -79.91,
+    1.7400164299644365,
+    30.25
+   ],
+   "rotationYDeg": -162,
+   "scale": 1,
+   "footprintRadiusM": 3.94,
+   "zone": "approach (outside start clear zone)"
+  },
+  {
+   "file": "props/02-frozen-arrow-volley.glb",
+   "t": 0.1325,
+   "side": "right",
+   "position": [
+    116.83,
+    -2.05,
+    50.66
+   ],
+   "rotationYDeg": 163.9,
+   "scale": 1,
+   "footprintRadiusM": 4.7,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/03-up-chart-light-ribbons.glb",
+   "t": 0.2375,
+   "side": "left",
+   "position": [
+    215.12,
+    -1.177,
+    26.21
+   ],
+   "rotationYDeg": -16.1,
+   "scale": 1,
+   "footprintRadiusM": 4.33,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/04-sherwood-hover-tree.glb",
+   "t": 0.3425,
+   "side": "right",
+   "position": [
+    260.76,
+    -2.05,
+    61.82
+   ],
+   "rotationYDeg": 111.8,
+   "scale": 1,
+   "footprintRadiusM": 3.05,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/05-archery-target-rings.glb",
+   "t": 0.4475,
+   "side": "right",
+   "position": [
+    219.51,
+    -2.05,
+    60.94
+   ],
+   "rotationYDeg": -8.1,
+   "scale": 1,
+   "footprintRadiusM": 3.63,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/06-quiver-tower.glb",
+   "t": 0.5525,
+   "side": "left",
+   "position": [
+    145.12,
+    -2.05,
+    188.01
+   ],
+   "rotationYDeg": -161.8,
+   "scale": 1,
+   "footprintRadiusM": 1.62,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/07-leaf-boost-pad.glb",
+   "t": 0.6575,
+   "side": "right",
+   "position": [
+    1.45,
+    1.57,
+    124.55
+   ],
+   "rotationYDeg": -32.1,
+   "scale": 1,
+   "footprintRadiusM": 2.1,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/08-hover-longbow-arch.glb",
+   "t": 0.7625,
+   "side": "right",
+   "position": [
+    -32.33,
+    -0.5798330876825253,
+    69.1
+   ],
+   "rotationYDeg": -22.1,
+   "scale": 1,
+   "footprintRadiusM": 6.26,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/09-stock-candle-pillars.glb",
+   "t": 0.8675,
+   "side": "left",
+   "position": [
+    -118.03,
+    -0.367,
+    31.68
+   ],
+   "rotationYDeg": 68.5,
+   "scale": 1,
+   "footprintRadiusM": 3.68,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/11-robinhood-feather-monument.glb",
+   "t": 0.0775,
+   "side": "right",
+   "position": [
+    35.44,
+    -2.05,
+    46.11
+   ],
+   "rotationYDeg": 163.9,
+   "scale": 1,
+   "footprintRadiusM": 3.34,
+   "zone": "monument (outside start clear zone)"
+  },
+  {
+   "file": "props/10-feather-drone-flock.glb",
+   "t": null,
+   "side": "skyline",
+   "position": [
+    397.17,
+    -2.05,
+    61.63
+   ],
+   "rotationYDeg": -90,
+   "scale": 3,
+   "footprintRadiusM": 12.13,
+   "zone": "skyline backdrop"
+  }
+ ],
+ "rules": {
+  "roadClearance": "footprint edge >= road half-width + 5 m off-road band + 4 m margin from every road sample (main loop, branches, overpasses)",
+  "startFinishClearZoneM": 40,
+  "jumpWindows": "no props beside jump/gap/kicker take-off or landing",
+  "archClearanceMinM": 8,
+  "ground": "y = road/band height at the nearest road point (props sit on the ground beside the road)",
+  "validated": "tools/validate_placements.py -> 0 violations"
+ }
+}

@@ -1,0 +1,17 @@
+# Never pack these. The publish limit is 2 GB, and these blew past it.
+attachments
+artifacts
+screenshots
+docs
+notes
+qa
+test-results
+tools
+.vercel
+node_modules
+*.zip
+*.tar.gz
+*.tgz
+*.mp4
+*.webm
+*.mov

@@ -1,0 +1,274 @@
+{
+  "coins": {
+    "preSpeed": 16.6,
+    "samples": [
+      {
+        "coins": 0,
+        "phase": "race",
+        "t": 0.214,
+        "speed": 26,
+        "lat": 1.42,
+        "ahead": 3.3428571428571425,
+        "rivals": []
+      },
+      {
+        "coins": 0,
+        "phase": "race",
+        "t": 0.226,
+        "speed": 26,
+        "lat": 5.21,
+        "ahead": 3.3428571428571425,
+        "rivals": []
+      },
+      {
+        "coins": 0,
+        "phase": "race",
+        "t": 0.236,
+        "speed": 15.1,
+        "lat": 9.58,
+        "ahead": 3.3428571428571425,
+        "rivals": []
+      },
+      {
+        "coins": 0,
+        "phase": "race",
+        "t": 0.242,
+        "speed": 7.8,
+        "lat": 9.41,
+        "ahead": 3.3428571428571425,
+        "rivals": []
+      },
+      {
+        "coins": 0,
+        "phase": "race",
+        "t": 0.247,
+        "speed": 7.8,
+        "lat": 9.83,
+        "ahead": 3.3428571428571425,
+        "rivals": []
+      },
+      {
+        "coins": 0,
+        "phase": "race",
+        "t": 0.251,
+        "speed": 7.8,
+        "lat": 9.83,
+        "ahead": 3.3428571428571425,
+        "rivals": []
+      }
+    ],
+    "got": 0,
+    "atCoins": 1,
+    "atPhase": "finished",
+    "afterCoins": 1,
+    "afterPhase": "done",
+    "pAt": {
+      "coins": 1,
+      "boxes": 0
+    },
+    "pAfter": {
+      "coins": 1,
+      "boxes": 0
+    }
+  },
+  "items": {
+    "phase": "race",
+    "out": [
+      {
+        "id": "boost",
+        "slot": null,
+        "toast": "Rocket Boost",
+        "badge": "ROCKET BOOST",
+        "boosting": true
+      },
+      {
+        "id": "shield",
+        "slot": null,
+        "toast": "Shiba Shield",
+        "badge": "ROCKET BOOST",
+        "boosting": true
+      },
+      {
+        "id": "emp",
+        "slot": null,
+        "toast": "EMP · 8 HIT",
+        "badge": "ROCKET BOOST",
+        "boosting": true
+      },
+      {
+        "id": "star",
+        "slot": null,
+        "toast": "Doge Star",
+        "badge": "ROCKET BOOST",
+        "boosting": true
+      },
+      {
+        "id": "slick",
+        "slot": null,
+        "toast": "Mars Slick",
+        "badge": "ROCKET BOOST",
+        "boosting": true
+      },
+      {
+        "id": "mine",
+        "slot": null,
+        "toast": "Moon Mine",
+        "badge": "ROCKET BOOST",
+        "boosting": true
+      },
+      {
+        "id": "magnet",
+        "slot": "magnet",
+        "toast": "NO ONE AHEAD",
+        "badge": "",
+        "boosting": false
+      },
+      {
+        "id": "laser",
+        "slot": "laser",
+        "toast": "MINE · KRAKEN",
+        "badge": "",
+        "boosting": false
+      },
+      {
+        "id": "bone",
+        "slot": "bone",
+        "toast": "Bone Toss",
+        "badge": "",
+        "boosting": false
+      },
+      {
+        "id": "bark",
+        "slot": null,
+        "toast": "WOOF! · ELON",
+        "badge": "",
+        "boosting": false
+      }
+    ]
+  },
+  "ridersOff": {
+    "flag": false,
+    "riderReqs": []
+  },
+  "drift": {
+    "on": true,
+    "touch": 1,
+    "coarse": true,
+    "pressed": {
+      "go": true,
+      "right": true,
+      "shown": [
+        "Sky: H/O/B",
+        "Back",
+        "◀",
+        "▼",
+        "▲",
+        "▶",
+        "⚡",
+        "BOOST",
+        "❚❚",
+        "—E",
+        "Resume",
+        "Restart"
+      ]
+    },
+    "mid": [
+      {
+        "held": false,
+        "starts": 0,
+        "speed": 0,
+        "charge": 0,
+        "active": false,
+        "accel": false,
+        "right": false
+      },
+      {
+        "held": false,
+        "starts": 0,
+        "speed": 0,
+        "charge": 0,
+        "active": false,
+        "accel": false,
+        "right": false
+      },
+      {
+        "held": false,
+        "starts": 0,
+        "speed": 0,
+        "charge": 0,
+        "active": false,
+        "accel": false,
+        "right": false
+      },
+      {
+        "held": false,
+        "starts": 0,
+        "speed": 0,
+        "charge": 0,
+        "active": false,
+        "accel": false,
+        "right": false
+      },
+      {
+        "held": false,
+        "starts": 0,
+        "speed": 0,
+        "charge": 0,
+        "active": false,
+        "accel": false,
+        "right": false
+      },
+      {
+        "held": false,
+        "starts": 0,
+        "speed": 0,
+        "charge": 0,
+        "active": false,
+        "accel": false,
+        "right": false
+      },
+      {
+        "held": false,
+        "starts": 0,
+        "speed": 0,
+        "charge": 0,
+        "active": false,
+        "accel": false,
+        "right": false
+      },
+      {
+        "held": false,
+        "starts": 0,
+        "speed": 0,
+        "charge": 0,
+        "active": false,
+        "accel": false,
+        "right": false
+      },
+      {
+        "held": false,
+        "starts": 0,
+        "speed": 0,
+        "charge": 0,
+        "active": false,
+        "accel": false,
+        "right": false
+      },
+      {
+        "held": false,
+        "starts": 0,
+        "speed": 0,
+        "charge": 0,
+        "active": false,
+        "accel": false,
+        "right": false
+      }
+    ],
+    "after": {
+      "held": false,
+      "starts": 0,
+      "releases": 0
+    }
+  },
+  "errors": []
+}

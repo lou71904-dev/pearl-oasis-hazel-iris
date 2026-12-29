@@ -1,0 +1,4596 @@
+{
+ "board": "comet",
+ "chunks": [
+  {
+   "name": "comet-city-m000",
+   "file": "comet-city-m000.glb",
+   "lod1": "comet-city-m000_lod1.glb",
+   "position": [
+    432.029,
+    -7.327,
+    -40.336
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -7.28,
+    -5.44
+   ],
+   "tris": 11886,
+   "kb": 963,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 26,
+   "merged": [
+    "comet-signs-y-15-s1-0",
+    "comet-filler-3_-1_y-15_272",
+    "comet-district1-b",
+    "comet-district4-a",
+    "comet-district3-b"
+   ],
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     15.409,
+     0.003,
+     0.104
+    ],
+    "pos0": [
+     416.62,
+     -7.33,
+     -40.44
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m003",
+   "file": "comet-city-m003.glb",
+   "lod1": "comet-city-m003_lod1.glb",
+   "position": [
+    413.87,
+    -7.06,
+    -82.4
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -7.01,
+    -4.62
+   ],
+   "tris": 5222,
+   "kb": 483,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "comet-filler-3_-1_y-14_274",
+    "comet-filler-3_-1_y-14_275",
+    "comet-district1-c",
+    "comet-district4-b"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     0,
+     0.03,
+     0
+    ],
+    "pos0": [
+     413.87,
+     -7.09,
+     -82.4
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m004",
+   "file": "comet-city-m004.glb",
+   "lod1": "comet-city-m004_lod1.glb",
+   "position": [
+    326.745,
+    -8.194838663282871,
+    -79.954
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -7.13,
+    -5.61
+   ],
+   "tris": 3630,
+   "kb": 387,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 1,
+   "pieces": 21,
+   "merged": [
+    "comet-district1-d",
+    "comet-district1-g",
+    "comet-filler-2_-1_y-13_230",
+    "comet-filler-2_-1_y-14_229"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -22.125,
+     -0.096,
+     -15.894
+    ],
+    "pos0": [
+     348.87,
+     -7.09,
+     -64.06
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m005",
+   "file": "comet-city-m005.glb",
+   "lod1": "comet-city-m005_lod1.glb",
+   "position": [
+    408.52,
+    -6.414,
+    -104.4
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -6.36,
+    -3.72
+   ],
+   "tris": 5542,
+   "kb": 541,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 18,
+   "merged": [
+    "comet-filler-3_-2_y-13_266",
+    "comet-filler-3_-1_y-13_276",
+    "comet-district1-f",
+    "comet-district1-e"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     0,
+     0.356,
+     0
+    ],
+    "pos0": [
+     408.52,
+     -6.77,
+     -104.4
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m007",
+   "file": "comet-city-m007.glb",
+   "lod1": "comet-city-m007_lod1.glb",
+   "position": [
+    391.72,
+    -5.202,
+    -128.47
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -5.14,
+    -3.13
+   ],
+   "tris": 1968,
+   "kb": 269,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 10,
+   "merged": [
+    "comet-filler-3_-2_y-12_267",
+    "comet-district1-h"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.938,
+     0
+    ],
+    "pos0": [
+     391.72,
+     -6.14,
+     -128.47
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m010",
+   "file": "comet-city-m010.glb",
+   "lod1": "comet-city-m010_lod1.glb",
+   "position": [
+    379.745,
+    -3.987,
+    -164.04
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.94,
+    -1.85
+   ],
+   "tris": 5628,
+   "kb": 546,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 1,
+   "pieces": 14,
+   "merged": [
+    "comet-district1-j",
+    "comet-filler-2_-2_y-10_203",
+    "comet-signs-y-11-s1-0",
+    "comet-filler-3_-2_y-10_269",
+    "comet-district1-i"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 13
+   },
+   "heightAt": {
+    "posts": 4,
+    "reoriginShift": [
+     -0.155,
+     1.323,
+     -0.15
+    ],
+    "pos0": [
+     379.9,
+     -5.31,
+     -163.89
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m012",
+   "file": "comet-city-m012.glb",
+   "lod1": "comet-city-m012_lod1.glb",
+   "position": [
+    357.21,
+    -3.312,
+    -163.73
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.27,
+    -0.63
+   ],
+   "tris": 4952,
+   "kb": 476,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 13,
+   "merged": [
+    "comet-filler-2_-2_y-8_206",
+    "comet-filler-2_-2_y-8_205",
+    "comet-district4-d",
+    "comet-filler-2_-2_y-8_207",
+    "comet-district1-k",
+    "comet-filler-2_-2_y-9_204",
+    "comet-filler-3_-2_y-9_270"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 1
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0,
+     1.458,
+     0
+    ],
+    "pos0": [
+     357.21,
+     -4.77,
+     -163.73
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m031",
+   "file": "comet-city-m031.glb",
+   "lod1": "comet-city-m031_lod1.glb",
+   "position": [
+    -197.626,
+    -11.45,
+    76.019
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -11.4,
+    -9.96
+   ],
+   "tris": 5350,
+   "kb": 494,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 17,
+   "merged": [
+    "comet-district2-b",
+    "comet-filler--2_0_y-23_109"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -10.146,
+     0,
+     -16.121
+    ],
+    "pos0": [
+     -187.48,
+     -11.45,
+     92.14
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m032",
+   "file": "comet-city-m032.glb",
+   "lod1": "comet-city-m032_lod1.glb",
+   "position": [
+    -140.1,
+    -16.23158058952163,
+    173.75
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -11.4,
+    -9.69
+   ],
+   "tris": 8520,
+   "kb": 738,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 15,
+   "merged": [
+    "comet-district2-c",
+    "comet-filler--2_1_y-23_118",
+    "comet-district2-a"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -140.1,
+     -11.45,
+     173.75
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m040",
+   "file": "comet-city-m040.glb",
+   "lod1": "comet-city-m040_lod1.glb",
+   "position": [
+    -338.47,
+    -4.32,
+    181.71
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -4.27,
+    -1.46
+   ],
+   "tris": 6838,
+   "kb": 590,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 4,
+   "pieces": 17,
+   "merged": [
+    "comet-district4-c",
+    "comet-district2-n",
+    "comet-filler--4_1_y-10_7",
+    "comet-filler--3_1_y-9_69",
+    "comet-district2-m",
+    "comet-signs-y-10-s-1-0",
+    "comet-filler--3_1_y-10_68",
+    "comet-filler--3_1_y-11_67"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -338.47,
+     -4.32,
+     181.71
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m047",
+   "file": "comet-city-m047.glb",
+   "lod1": "comet-city-m047_lod1.glb",
+   "position": [
+    -416.779,
+    -1.2664610900278264,
+    107.342
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.18,
+    1.99
+   ],
+   "tris": 4180,
+   "kb": 425,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 16,
+   "merged": [
+    "comet-district2-t",
+    "comet-district2-r",
+    "comet-filler--4_0_y1_4",
+    "comet-filler--4_0_y0_3"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -19.509,
+     0.527,
+     5.152
+    ],
+    "pos0": [
+     -397.27,
+     -0.32,
+     102.19
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m051",
+   "file": "comet-city-m051.glb",
+   "lod1": "comet-city-m051_lod1.glb",
+   "position": [
+    -210.499,
+    -2.04,
+    -269.331
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.98,
+    0.57
+   ],
+   "tris": 16328,
+   "kb": 1309,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 44,
+   "merged": [
+    "comet-filler--3_-3_y-5_15",
+    "comet-district4-g",
+    "comet-filler--2_-3_y-5_72",
+    "comet-filler--2_-2_y-5_83"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 18
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     3.281,
+     0.57,
+     0.779
+    ],
+    "pos0": [
+     -213.78,
+     -2.61,
+     -270.11
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m055",
+   "file": "comet-city-m055.glb",
+   "lod1": "comet-city-m055_lod1.glb",
+   "position": [
+    -181.41,
+    -2.68,
+    -238.9
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.63,
+    -1.95
+   ],
+   "tris": 5350,
+   "kb": 492,
+   "kind": "district",
+   "kinds": [
+    "district"
+   ],
+   "district": 4,
+   "pieces": 4,
+   "merged": [
+    "comet-district4-e"
+   ],
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -181.41,
+     -2.68,
+     -238.9
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m056",
+   "file": "comet-city-m056.glb",
+   "lod1": "comet-city-m056_lod1.glb",
+   "position": [
+    -170.716,
+    -2.646,
+    -222.319
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.59,
+    -0.81
+   ],
+   "tris": 4810,
+   "kb": 458,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 10,
+   "merged": [
+    "comet-signs-y-6-s-1-0",
+    "comet-filler--2_-2_y-6_81",
+    "comet-filler--2_-2_y-5_84",
+    "comet-district4-h"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     5.834,
+     0.004,
+     -6.419
+    ],
+    "pos0": [
+     -176.55,
+     -2.65,
+     -215.9
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m059",
+   "file": "comet-city-m059.glb",
+   "lod1": "comet-city-m059_lod1.glb",
+   "position": [
+    -127.143,
+    -3.33211980743478,
+    -202.155
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.2,
+    -0.82
+   ],
+   "tris": 3932,
+   "kb": 404,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 12,
+   "merged": [
+    "comet-filler--2_-2_y-5_89",
+    "comet-filler--2_-2_y-4_91",
+    "comet-district4-k"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     13.157,
+     0.045,
+     -10.925
+    ],
+    "pos0": [
+     -140.3,
+     -2.29,
+     -191.23
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m081",
+   "file": "comet-city-m081.glb",
+   "lod1": "comet-city-m081_lod1.glb",
+   "position": [
+    76.73,
+    4.579,
+    25.269
+   ],
+   "footY": 0,
+   "groundYRange": [
+    4.63,
+    6.61
+   ],
+   "tris": 4532,
+   "kb": 439,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 10,
+   "merged": [
+    "comet-filler-0_0_y9_189",
+    "comet-signs-y9-s-1-0",
+    "comet-filler-0_0_y10_194",
+    "comet-filler-0_0_y9_191",
+    "comet-filler-0_0_y10_195",
+    "comet-district3-p",
+    "comet-district3-r"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     14.25,
+     0.039,
+     -10.341
+    ],
+    "pos0": [
+     62.48,
+     4.54,
+     35.61
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m089",
+   "file": "comet-city-m089.glb",
+   "lod1": "comet-city-m089_lod1.glb",
+   "position": [
+    378.9703805479278,
+    0.409,
+    183.58080630032194
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.35,
+    3.03
+   ],
+   "tris": 2708,
+   "kb": 321,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 11,
+   "merged": [
+    "comet-filler-2_1_y2_254",
+    "comet-filler-3_1_y1_288",
+    "comet-district3-l",
+    "comet-district3-k"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     0,
+     0.099,
+     0
+    ],
+    "pos0": [
+     376.73,
+     0.31,
+     182.17
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m090",
+   "file": "comet-city-m090.glb",
+   "lod1": "comet-city-m090_lod1.glb",
+   "position": [
+    399.8831328133312,
+    -1.12,
+    158.156455548581
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.09,
+    1.84
+   ],
+   "tris": 5330,
+   "kb": 505,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "comet-filler-3_1_y0_287",
+    "comet-filler-3_1_y-1_286",
+    "comet-district3-i",
+    "comet-district3-h"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     395.84,
+     -1.12,
+     156.36
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m001",
+   "file": "comet-city-m001.glb",
+   "lod1": "comet-city-m001_lod1.glb",
+   "position": [
+    346.843,
+    -7.325,
+    -31.579
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -7.28,
+    -5.37
+   ],
+   "tris": 8022,
+   "kb": 679,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 1,
+   "pieces": 41,
+   "merged": [
+    "comet-district1-a",
+    "comet-district3-c",
+    "comet-filler-2_-1_y-15_228",
+    "comet-signs-y-15-s-1-0"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 14
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -8.737,
+     0.005,
+     4.311
+    ],
+    "pos0": [
+     355.58,
+     -7.33,
+     -35.89
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m002",
+   "file": "comet-city-m002.glb",
+   "lod1": "comet-city-m002_lod1.glb",
+   "position": [
+    420.076,
+    -7.335,
+    -46.09
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -7.28,
+    -5.36
+   ],
+   "tris": 2466,
+   "kb": 298,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 24,
+   "merged": [
+    "comet-filler-3_-1_y-15_273",
+    "comet-filler-3_-1_y-15_271"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     8.206,
+     -0.005,
+     2.97
+    ],
+    "pos0": [
+     411.87,
+     -7.33,
+     -49.06
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m006",
+   "file": "comet-city-m006.glb",
+   "lod1": "comet-city-m006_lod1.glb",
+   "position": [
+    328.961,
+    -7.037,
+    -91.515
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -7.14,
+    -5.53
+   ],
+   "tris": 576,
+   "kb": 150,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 4,
+   "merged": [
+    "comet-filler-2_-1_y-12_231"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 1
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -9.089,
+     -0.827,
+     1.785
+    ],
+    "pos0": [
+     338.05,
+     -6.21,
+     -93.3
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m008",
+   "file": "comet-city-m008.glb",
+   "lod1": "comet-city-m008_lod1.glb",
+   "position": [
+    325.274,
+    -6.824,
+    -96.542
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -6.77,
+    -4.67
+   ],
+   "tris": 1092,
+   "kb": 185,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 11,
+   "merged": [
+    "comet-filler-2_-1_y-10_233",
+    "comet-filler-2_-1_y-11_232"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -3.546,
+     -0.994,
+     1.128
+    ],
+    "pos0": [
+     328.82,
+     -5.83,
+     -97.67
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m009",
+   "file": "comet-city-m009.glb",
+   "lod1": "comet-city-m009_lod1.glb",
+   "position": [
+    379.03,
+    -4.41,
+    -144.371
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -4.36,
+    -2.53
+   ],
+   "tris": 744,
+   "kb": 161,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 8,
+   "merged": [
+    "comet-filler-3_-2_y-11_268"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     3.66,
+     1.27,
+     -5.181
+    ],
+    "pos0": [
+     375.37,
+     -5.68,
+     -139.19
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m011",
+   "file": "comet-city-m011.glb",
+   "lod1": "comet-city-m011_lod1.glb",
+   "position": [
+    313.54,
+    -6.154,
+    -101.14
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -6.1,
+    -1.86
+   ],
+   "tris": 3942,
+   "kb": 406,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 27,
+   "merged": [
+    "comet-filler-2_-1_y-5_238",
+    "comet-filler-2_-2_y-5_222",
+    "comet-filler-2_-1_y-6_237",
+    "comet-filler-2_-2_y-6_217",
+    "comet-district1-l",
+    "comet-filler-2_-1_y-7_236",
+    "comet-filler-2_-2_y-7_213",
+    "comet-filler-2_-1_y-8_235",
+    "comet-filler-2_-2_y-8_208",
+    "comet-filler-2_-1_y-9_234"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 14
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     0,
+     -1.304,
+     0
+    ],
+    "pos0": [
+     313.54,
+     -4.85,
+     -101.14
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m013",
+   "file": "comet-city-m013.glb",
+   "lod1": "comet-city-m013_lod1.glb",
+   "position": [
+    324.66,
+    -2.258,
+    -192.659
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.21,
+    0.2
+   ],
+   "tris": 11006,
+   "kb": 894,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 37,
+   "merged": [
+    "comet-filler-2_-2_y-5_221",
+    "comet-filler-2_-2_y-5_220",
+    "comet-filler-2_-2_y-5_218",
+    "comet-district1-n",
+    "comet-filler-2_-2_y-5_219",
+    "comet-filler-2_-2_y-6_215",
+    "comet-district1-m",
+    "comet-filler-2_-2_y-6_214",
+    "comet-filler-2_-2_y-6_216",
+    "comet-filler-2_-2_y-7_210",
+    "comet-filler-2_-2_y-7_212",
+    "comet-filler-2_-2_y-7_211",
+    "comet-filler-2_-2_y-7_209"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 17
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -0.34,
+     1.322,
+     1.461
+    ],
+    "pos0": [
+     325,
+     -3.58,
+     -194.12
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m014",
+   "file": "comet-city-m014.glb",
+   "lod1": "comet-city-m014_lod1.glb",
+   "position": [
+    244.775,
+    -5.200511771735645,
+    -185.671
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.67,
+    0.2
+   ],
+   "tris": 5812,
+   "kb": 531,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 1,
+   "pieces": 28,
+   "merged": [
+    "comet-district1-p",
+    "comet-filler-1_-2_y-3_202",
+    "comet-filler-1_-2_y-4_201",
+    "comet-filler-2_-2_y-4_226",
+    "comet-district1-o",
+    "comet-filler-2_-2_y-4_225",
+    "comet-filler-2_-2_y-4_224",
+    "comet-filler-2_-2_y-4_223"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 15
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -18.595,
+     0.424,
+     20.989
+    ],
+    "pos0": [
+     263.37,
+     -2.15,
+     -206.66
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m015",
+   "file": "comet-city-m015.glb",
+   "lod1": "comet-city-m015_lod1.glb",
+   "position": [
+    276.69,
+    -2.707,
+    -112.92
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.67,
+    -0.16
+   ],
+   "tris": 2380,
+   "kb": 275,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 15,
+   "merged": [
+    "comet-filler-2_-1_y-3_240",
+    "comet-filler-2_-1_y-4_239",
+    "comet-filler-2_-2_y-4_227",
+    "comet-signs-y-4-s-1-0"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     0,
+     -0.557,
+     0
+    ],
+    "pos0": [
+     276.69,
+     -2.15,
+     -112.92
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m016",
+   "file": "comet-city-m016.glb",
+   "lod1": "comet-city-m016_lod1.glb",
+   "position": [
+    -32.62,
+    -10.31,
+    84.79
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -10.27,
+    -8.79
+   ],
+   "tris": 2036,
+   "kb": 268,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 12,
+   "merged": [
+    "comet-filler--1_0_y-21_172",
+    "comet-district3-a",
+    "comet-filler--1_0_y-21_171"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -32.62,
+     -10.31,
+     84.79
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m017",
+   "file": "comet-city-m017.glb",
+   "lod1": "comet-city-m017_lod1.glb",
+   "position": [
+    -98.45,
+    -10.36,
+    -0.57
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -10.3,
+    -8.56
+   ],
+   "tris": 884,
+   "kb": 192,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "comet-filler--1_-1_y-21_130",
+    "comet-filler--1_0_y-21_168",
+    "comet-filler--1_0_y-21_170",
+    "comet-filler--1_0_y-21_169"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -98.45,
+     -10.36,
+     -0.57
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m018",
+   "file": "comet-city-m018.glb",
+   "lod1": "comet-city-m018_lod1.glb",
+   "position": [
+    -47.413,
+    -10.411,
+    86.723
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -10.36,
+    -8.82
+   ],
+   "tris": 1490,
+   "kb": 228,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 11,
+   "merged": [
+    "comet-filler--1_0_y-21_177",
+    "comet-filler--1_0_y-21_173"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     13.967,
+     0.039,
+     11.643
+    ],
+    "pos0": [
+     -61.38,
+     -10.45,
+     75.08
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m019",
+   "file": "comet-city-m019.glb",
+   "lod1": "comet-city-m019_lod1.glb",
+   "position": [
+    -107.78,
+    -10.52,
+    21.39
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -10.48,
+    -8.75
+   ],
+   "tris": 2086,
+   "kb": 271,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 18,
+   "merged": [
+    "comet-filler--1_0_y-21_174",
+    "comet-filler--1_0_y-21_175",
+    "comet-filler--1_0_y-21_167"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -107.78,
+     -10.52,
+     21.39
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m020",
+   "file": "comet-city-m020.glb",
+   "lod1": "comet-city-m020_lod1.glb",
+   "position": [
+    -63.309,
+    -10.592,
+    100.178
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -10.54,
+    -9.31
+   ],
+   "tris": 2268,
+   "kb": 286,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 20,
+   "merged": [
+    "comet-filler--1_0_y-22_163",
+    "comet-filler--1_0_y-21_180",
+    "comet-filler--1_0_y-21_178"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     19.721,
+     0.098,
+     10.308
+    ],
+    "pos0": [
+     -83.03,
+     -10.69,
+     89.87
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m021",
+   "file": "comet-city-m021.glb",
+   "lod1": "comet-city-m021_lod1.glb",
+   "position": [
+    -121.02,
+    -10.718,
+    36.28
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -10.67,
+    -9.23
+   ],
+   "tris": 1356,
+   "kb": 200,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 12,
+   "merged": [
+    "comet-filler--1_0_y-22_161",
+    "comet-filler--1_0_y-22_162",
+    "comet-filler--1_0_y-21_179",
+    "comet-filler--1_0_y-21_176"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.002,
+     0
+    ],
+    "pos0": [
+     -121.02,
+     -10.72,
+     36.28
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m022",
+   "file": "comet-city-m022.glb",
+   "lod1": "comet-city-m022_lod1.glb",
+   "position": [
+    -154.11,
+    -12.304636907017432,
+    31.62
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -10.96,
+    -8.92
+   ],
+   "tris": 2360,
+   "kb": 288,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 17,
+   "merged": [
+    "comet-filler--2_0_y-22_110",
+    "comet-filler--2_0_y-22_113",
+    "comet-signs-y-22-s1-0"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -154.11,
+     -10.99,
+     31.62
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m023",
+   "file": "comet-city-m023.glb",
+   "lod1": "comet-city-m023_lod1.glb",
+   "position": [
+    -81.07,
+    -10.756,
+    103.336
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -10.7,
+    -9.25
+   ],
+   "tris": 1020,
+   "kb": 196,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "comet-filler--1_0_y-22_164"
+   ],
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     22.09,
+     0.184,
+     2.456
+    ],
+    "pos0": [
+     -103.16,
+     -10.94,
+     100.88
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m024",
+   "file": "comet-city-m024.glb",
+   "lod1": "comet-city-m024_lod1.glb",
+   "position": [
+    -110.3,
+    -11.082,
+    118.39
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -11.03,
+    -9.54
+   ],
+   "tris": 2624,
+   "kb": 319,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 28,
+   "merged": [
+    "comet-filler--1_0_y-22_166",
+    "comet-filler--1_0_y-22_165",
+    "comet-filler--1_1_y-22_182"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.018,
+     0
+    ],
+    "pos0": [
+     -110.3,
+     -11.1,
+     118.39
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m025",
+   "file": "comet-city-m025.glb",
+   "lod1": "comet-city-m025_lod1.glb",
+   "position": [
+    -187.07,
+    -11.4,
+    58.14
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -11.35,
+    -9.5
+   ],
+   "tris": 2494,
+   "kb": 305,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 27,
+   "merged": [
+    "comet-filler--2_0_y-23_102",
+    "comet-filler--2_0_y-22_111",
+    "comet-filler--2_0_y-22_112"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -187.07,
+     -11.4,
+     58.14
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m026",
+   "file": "comet-city-m026.glb",
+   "lod1": "comet-city-m026_lod1.glb",
+   "position": [
+    -133.38,
+    -11.348,
+    134.12
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -11.3,
+    -9.75
+   ],
+   "tris": 2120,
+   "kb": 275,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 20,
+   "merged": [
+    "comet-filler--2_0_y-23_107",
+    "comet-filler--2_1_y-23_116",
+    "comet-filler--1_1_y-23_181"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.002,
+     0
+    ],
+    "pos0": [
+     -133.38,
+     -11.35,
+     134.12
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m027",
+   "file": "comet-city-m027.glb",
+   "lod1": "comet-city-m027_lod1.glb",
+   "position": [
+    -163.101,
+    -11.251,
+    66.312
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -11.2,
+    -9.76
+   ],
+   "tris": 680,
+   "kb": 152,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 7,
+   "merged": [
+    "comet-filler--2_0_y-23_106",
+    "comet-filler--2_0_y-23_105",
+    "comet-filler--2_0_y-23_104"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     5.059,
+     0.119,
+     -13.178
+    ],
+    "pos0": [
+     -168.16,
+     -11.37,
+     79.49
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m028",
+   "file": "comet-city-m028.glb",
+   "lod1": "comet-city-m028_lod1.glb",
+   "position": [
+    -142.504,
+    -11.402,
+    138.13
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -11.35,
+    -9.65
+   ],
+   "tris": 1128,
+   "kb": 187,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "comet-filler--2_1_y-23_115"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     10.486,
+     0.028,
+     2.88
+    ],
+    "pos0": [
+     -152.99,
+     -11.43,
+     135.25
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m029",
+   "file": "comet-city-m029.glb",
+   "lod1": "comet-city-m029_lod1.glb",
+   "position": [
+    -186.886,
+    -11.425,
+    65.571
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -11.37,
+    -9.79
+   ],
+   "tris": 1000,
+   "kb": 177,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "comet-filler--2_0_y-23_103"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -8.726,
+     0.005,
+     -19.169
+    ],
+    "pos0": [
+     -178.16,
+     -11.43,
+     84.74
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m030",
+   "file": "comet-city-m030.glb",
+   "lod1": "comet-city-m030_lod1.glb",
+   "position": [
+    -156.171,
+    -11.45,
+    149.716
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -11.4,
+    -9.64
+   ],
+   "tris": 3964,
+   "kb": 407,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 29,
+   "merged": [
+    "comet-filler--2_1_y-23_119",
+    "comet-signs-y-23-s-1-0",
+    "comet-filler--2_1_y-23_117"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 14
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     7.969,
+     0,
+     10.016
+    ],
+    "pos0": [
+     -164.14,
+     -11.45,
+     139.7
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m033",
+   "file": "comet-city-m033.glb",
+   "lod1": "comet-city-m033_lod1.glb",
+   "position": [
+    -203.96,
+    -11.42,
+    82.06
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -11.37,
+    -9.87
+   ],
+   "tris": 2492,
+   "kb": 304,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 16,
+   "merged": [
+    "comet-district2-d",
+    "comet-filler--2_0_y-23_108"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -203.96,
+     -11.42,
+     82.06
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m034",
+   "file": "comet-city-m034.glb",
+   "lod1": "comet-city-m034_lod1.glb",
+   "position": [
+    -230.272,
+    -10.898,
+    102.842
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -11.06,
+    -9.17
+   ],
+   "tris": 3138,
+   "kb": 347,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 14,
+   "merged": [
+    "comet-district2-f",
+    "comet-filler--3_0_y-21_21",
+    "comet-filler--3_0_y-22_20",
+    "comet-filler--2_0_y-22_114"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -5.182,
+     0.242,
+     0.482
+    ],
+    "pos0": [
+     -225.09,
+     -11.14,
+     102.36
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m035",
+   "file": "comet-city-m035.glb",
+   "lod1": "comet-city-m035_lod1.glb",
+   "position": [
+    -199.58,
+    -11.086,
+    165.59
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -11.04,
+    -9
+   ],
+   "tris": 3662,
+   "kb": 389,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 25,
+   "merged": [
+    "comet-filler--2_1_y-21_121",
+    "comet-district2-e",
+    "comet-filler--2_1_y-22_120"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.024,
+     0
+    ],
+    "pos0": [
+     -199.58,
+     -11.11,
+     165.59
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m036",
+   "file": "comet-city-m036.glb",
+   "lod1": "comet-city-m036_lod1.glb",
+   "position": [
+    -238.258,
+    -10.148,
+    185.378
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -10.09,
+    -5.01
+   ],
+   "tris": 7958,
+   "kb": 725,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 39,
+   "merged": [
+    "comet-district2-k",
+    "comet-filler--3_1_y-16_57",
+    "comet-filler--3_1_y-17_56",
+    "comet-filler--3_1_y-17_55",
+    "comet-district2-j",
+    "comet-filler--3_1_y-18_53",
+    "comet-filler--3_1_y-18_52",
+    "comet-district2-h",
+    "comet-filler--3_1_y-19_50",
+    "comet-filler--3_1_y-19_48",
+    "comet-filler--3_1_y-19_49",
+    "comet-filler--3_1_y-20_46",
+    "comet-district2-g",
+    "comet-filler--3_1_y-21_45"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 13
+   },
+   "heightAt": {
+    "posts": 3,
+    "reoriginShift": [
+     1.552,
+     0.082,
+     15.118
+    ],
+    "pos0": [
+     -239.81,
+     -10.23,
+     170.26
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m037",
+   "file": "comet-city-m037.glb",
+   "lod1": "comet-city-m037_lod1.glb",
+   "position": [
+    -264.18,
+    -10.19,
+    81.6
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -10.18,
+    -7.34
+   ],
+   "tris": 4090,
+   "kb": 407,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 18,
+   "merged": [
+    "comet-filler--3_0_y-16_26",
+    "comet-filler--3_1_y-17_54",
+    "comet-filler--3_0_y-17_25",
+    "comet-filler--3_0_y-18_24",
+    "comet-filler--3_1_y-18_51",
+    "comet-district2-i",
+    "comet-filler--3_0_y-19_23",
+    "comet-filler--3_1_y-19_47",
+    "comet-filler--3_0_y-20_22",
+    "comet-signs-y-21-s1-0"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -264.18,
+     -10.19,
+     81.6
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m038",
+   "file": "comet-city-m038.glb",
+   "lod1": "comet-city-m038_lod1.glb",
+   "position": [
+    -292.69,
+    -8.771,
+    109.75
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -8.72,
+    -6.03
+   ],
+   "tris": 1512,
+   "kb": 234,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 12,
+   "merged": [
+    "comet-filler--3_0_y-10_31",
+    "comet-filler--3_0_y-11_30",
+    "comet-filler--3_1_y-12_63",
+    "comet-filler--3_0_y-13_28",
+    "comet-filler--3_0_y-12_29",
+    "comet-filler--3_1_y-14_59",
+    "comet-filler--3_0_y-14_27"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     -1.131,
+     0
+    ],
+    "pos0": [
+     -292.69,
+     -7.64,
+     109.75
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m039",
+   "file": "comet-city-m039.glb",
+   "lod1": "comet-city-m039_lod1.glb",
+   "position": [
+    -300.924,
+    -6.525,
+    187.728
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -6.48,
+    -3.44
+   ],
+   "tris": 2846,
+   "kb": 329,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 22,
+   "merged": [
+    "comet-filler--3_1_y-12_65",
+    "comet-filler--3_1_y-12_66",
+    "comet-filler--3_1_y-12_64",
+    "comet-district2-l",
+    "comet-filler--3_1_y-13_62",
+    "comet-filler--3_1_y-14_61",
+    "comet-filler--3_1_y-14_60",
+    "comet-filler--3_1_y-15_58"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -2.604,
+     1.275,
+     4.458
+    ],
+    "pos0": [
+     -298.32,
+     -7.8,
+     183.27
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m041",
+   "file": "comet-city-m041.glb",
+   "lod1": "comet-city-m041_lod1.glb",
+   "position": [
+    -311.492,
+    -6.398,
+    107.396
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -6.34,
+    -2.51
+   ],
+   "tris": 928,
+   "kb": 173,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 7,
+   "merged": [
+    "comet-filler--3_0_y-6_35",
+    "comet-filler--3_0_y-7_34",
+    "comet-filler--3_0_y-8_33",
+    "comet-filler--3_0_y-9_32"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     3.048,
+     -1.228,
+     -6.804
+    ],
+    "pos0": [
+     -314.54,
+     -5.17,
+     114.2
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m042",
+   "file": "comet-city-m042.glb",
+   "lod1": "comet-city-m042_lod1.glb",
+   "position": [
+    -355.36,
+    -2.735,
+    162.65
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.68,
+    -0.61
+   ],
+   "tris": 3024,
+   "kb": 347,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 16,
+   "merged": [
+    "comet-district2-o",
+    "comet-filler--4_1_y-6_10",
+    "comet-filler--4_1_y-7_9",
+    "comet-filler--4_1_y-8_8",
+    "comet-filler--3_1_y-8_70"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     1.635,
+     0
+    ],
+    "pos0": [
+     -355.36,
+     -4.37,
+     162.65
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m043",
+   "file": "comet-city-m043.glb",
+   "lod1": "comet-city-m043_lod1.glb",
+   "position": [
+    -324.4,
+    -4.104,
+    102.07
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -4.06,
+    -0.17
+   ],
+   "tris": 1008,
+   "kb": 197,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "comet-filler--3_0_y-3_38",
+    "comet-filler--3_0_y-2_39",
+    "comet-filler--3_0_y-5_36",
+    "comet-filler--3_0_y-4_37"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     -1.064,
+     0
+    ],
+    "pos0": [
+     -324.4,
+     -3.04,
+     102.07
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m044",
+   "file": "comet-city-m044.glb",
+   "lod1": "comet-city-m044_lod1.glb",
+   "position": [
+    -381.576,
+    -1.573,
+    147.722
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.52,
+    0.35
+   ],
+   "tris": 2688,
+   "kb": 315,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 12,
+   "merged": [
+    "comet-district2-p",
+    "comet-filler--4_1_y-4_12",
+    "comet-filler--4_1_y-5_11"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -10.346,
+     1.187,
+     7.942
+    ],
+    "pos0": [
+     -371.23,
+     -2.76,
+     139.78
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m045",
+   "file": "comet-city-m045.glb",
+   "lod1": "comet-city-m045_lod1.glb",
+   "position": [
+    -398.38,
+    -1.6731924208671987,
+    132.076
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.57,
+    1.44
+   ],
+   "tris": 2686,
+   "kb": 317,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 16,
+   "merged": [
+    "comet-district2-q",
+    "comet-filler--4_1_y-2_14",
+    "comet-filler--4_0_y-1_2",
+    "comet-filler--4_0_y-2_1",
+    "comet-filler--4_1_y-3_13",
+    "comet-filler--4_0_y-3_0"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -13.02,
+     1.119,
+     4.436
+    ],
+    "pos0": [
+     -385.36,
+     -1.74,
+     127.64
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m046",
+   "file": "comet-city-m046.glb",
+   "lod1": "comet-city-m046_lod1.glb",
+   "position": [
+    -314.43,
+    -1.908,
+    75.68
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.86,
+    2.58
+   ],
+   "tris": 4870,
+   "kb": 460,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 21,
+   "merged": [
+    "comet-signs-y1-s1-0",
+    "comet-filler--3_0_y3_44",
+    "comet-filler--3_0_y0_41",
+    "comet-filler--3_0_y1_42",
+    "comet-filler--3_0_y-1_40",
+    "comet-filler--3_0_y2_43",
+    "comet-district2-s"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0,
+     -0.748,
+     0
+    ],
+    "pos0": [
+     -314.43,
+     -1.16,
+     75.68
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m048",
+   "file": "comet-city-m048.glb",
+   "lod1": "comet-city-m048_lod1.glb",
+   "position": [
+    -420.88,
+    0.83,
+    81.78
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.92,
+    3.15
+   ],
+   "tris": 1688,
+   "kb": 247,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 15,
+   "merged": [
+    "comet-filler--4_0_y2_5",
+    "comet-filler--4_0_y3_6"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -420.88,
+     0.83,
+     81.78
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m049",
+   "file": "comet-city-m049.glb",
+   "lod1": "comet-city-m049_lod1.glb",
+   "position": [
+    -316.209,
+    -0.854,
+    -235.632
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.8,
+    0.62
+   ],
+   "tris": 652,
+   "kb": 170,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 6,
+   "merged": [
+    "comet-filler--3_-2_y-5_17"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -21.069,
+     1.376,
+     4.788
+    ],
+    "pos0": [
+     -295.14,
+     -2.23,
+     -240.42
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m050",
+   "file": "comet-city-m050.glb",
+   "lod1": "comet-city-m050_lod1.glb",
+   "position": [
+    -262.528,
+    -3.572,
+    -151.27
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.52,
+    -1.56
+   ],
+   "tris": 6694,
+   "kb": 630,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 30,
+   "merged": [
+    "comet-filler--3_-2_y-5_19",
+    "comet-filler--3_-2_y-5_18",
+    "comet-signs-y-5-s1-0",
+    "comet-district4-i",
+    "comet-filler--3_-2_y-6_16",
+    "comet-filler--2_-2_y-6_75"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -37.658,
+     -0.892,
+     21.87
+    ],
+    "pos0": [
+     -224.87,
+     -2.68,
+     -173.14
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m052",
+   "file": "comet-city-m052.glb",
+   "lod1": "comet-city-m052_lod1.glb",
+   "position": [
+    -174.44,
+    -2.69,
+    -254.64
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.63,
+    -0.68
+   ],
+   "tris": 1784,
+   "kb": 250,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "comet-filler--2_-3_y-6_71",
+    "comet-filler--2_-2_y-6_73"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -174.44,
+     -2.69,
+     -254.64
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m053",
+   "file": "comet-city-m053.glb",
+   "lod1": "comet-city-m053_lod1.glb",
+   "position": [
+    -236.831,
+    -2.923,
+    -168.654
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.87,
+    -1.08
+   ],
+   "tris": 5202,
+   "kb": 484,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 23,
+   "merged": [
+    "comet-filler--2_-2_y-6_80",
+    "comet-district4-f",
+    "comet-filler--2_-2_y-6_79",
+    "comet-filler--2_-2_y-6_82",
+    "comet-filler--2_-2_y-5_87"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -15.451,
+     -0.243,
+     1.996
+    ],
+    "pos0": [
+     -221.38,
+     -2.68,
+     -170.65
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m054",
+   "file": "comet-city-m054.glb",
+   "lod1": "comet-city-m054_lod1.glb",
+   "position": [
+    -189.47,
+    -2.669,
+    -231
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.62,
+    -1.1
+   ],
+   "tris": 1506,
+   "kb": 231,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 13,
+   "merged": [
+    "comet-filler--2_-2_y-6_74",
+    "comet-filler--2_-2_y-6_76",
+    "comet-filler--2_-2_y-6_78",
+    "comet-filler--2_-2_y-6_77"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.021,
+     0
+    ],
+    "pos0": [
+     -189.47,
+     -2.69,
+     -231
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m057",
+   "file": "comet-city-m057.glb",
+   "lod1": "comet-city-m057_lod1.glb",
+   "position": [
+    -151.428,
+    -2.501,
+    -210.933
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.46,
+    -0.62
+   ],
+   "tris": 1286,
+   "kb": 216,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 12,
+   "merged": [
+    "comet-filler--2_-2_y-5_85",
+    "comet-filler--2_-2_y-5_86"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     1.162,
+     -0.001,
+     -1.653
+    ],
+    "pos0": [
+     -152.59,
+     -2.5,
+     -209.28
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m058",
+   "file": "comet-city-m058.glb",
+   "lod1": "comet-city-m058_lod1.glb",
+   "position": [
+    -220.13,
+    -2.6,
+    -131.57
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.55,
+    -0.73
+   ],
+   "tris": 2206,
+   "kb": 279,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 11,
+   "merged": [
+    "comet-filler--2_-1_y-5_97",
+    "comet-district4-j",
+    "comet-filler--2_-2_y-5_88"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -220.13,
+     -2.6,
+     -131.57
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m060",
+   "file": "comet-city-m060.glb",
+   "lod1": "comet-city-m060_lod1.glb",
+   "position": [
+    -183.58,
+    -2.312,
+    -138.68
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.26,
+    -0.56
+   ],
+   "tris": 1844,
+   "kb": 256,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 10,
+   "merged": [
+    "comet-district4-l",
+    "comet-filler--2_-2_y-5_90",
+    "comet-filler--2_-2_y-4_92",
+    "comet-filler--2_-2_y-4_94"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     -0.002,
+     0
+    ],
+    "pos0": [
+     -183.58,
+     -2.31,
+     -138.68
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m061",
+   "file": "comet-city-m061.glb",
+   "lod1": "comet-city-m061_lod1.glb",
+   "position": [
+    -128.39,
+    -0.92,
+    -177.67
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.88,
+    -0.45
+   ],
+   "tris": 124,
+   "kb": 71,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 1,
+   "merged": [
+    "comet-filler--2_-2_y-4_93"
+   ],
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     1.12,
+     0
+    ],
+    "pos0": [
+     -128.39,
+     -2.04,
+     -177.67
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m062",
+   "file": "comet-city-m062.glb",
+   "lod1": "comet-city-m062_lod1.glb",
+   "position": [
+    -167.977,
+    -1.967,
+    -124.83
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.92,
+    -0.01
+   ],
+   "tris": 1312,
+   "kb": 198,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 11,
+   "merged": [
+    "comet-filler--2_-1_y-4_98",
+    "comet-filler--2_-2_y-4_95",
+    "comet-filler--2_-2_y-3_96"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -2.877,
+     0.053,
+     7.86
+    ],
+    "pos0": [
+     -165.1,
+     -2.02,
+     -132.69
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m063",
+   "file": "comet-city-m063.glb",
+   "lod1": "comet-city-m063_lod1.glb",
+   "position": [
+    -101.815,
+    -1.77,
+    -182.241
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.91,
+    -0.11
+   ],
+   "tris": 2318,
+   "kb": 296,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 19,
+   "merged": [
+    "comet-filler--1_-2_y-4_122",
+    "comet-filler--1_-2_y-3_124",
+    "comet-filler--1_-2_y-3_123"
+   ],
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     18.065,
+     0.15,
+     -7.141
+    ],
+    "pos0": [
+     -119.88,
+     -1.92,
+     -175.1
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m064",
+   "file": "comet-city-m064.glb",
+   "lod1": "comet-city-m064_lod1.glb",
+   "position": [
+    -157.7,
+    -1.63,
+    -110.09
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.58,
+    0.48
+   ],
+   "tris": 2564,
+   "kb": 300,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 18,
+   "merged": [
+    "comet-filler--2_-1_y-3_99",
+    "comet-signs-y-3-s1-0"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -157.7,
+     -1.63,
+     -110.09
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m065",
+   "file": "comet-city-m065.glb",
+   "lod1": "comet-city-m065_lod1.glb",
+   "position": [
+    -89.06,
+    -1.62,
+    -182.88
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.57,
+    0
+   ],
+   "tris": 1218,
+   "kb": 214,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 14,
+   "merged": [
+    "comet-filler--1_-2_y-3_125",
+    "comet-filler--1_-2_y-3_126"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -89.06,
+     -1.62,
+     -182.88
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m066",
+   "file": "comet-city-m066.glb",
+   "lod1": "comet-city-m066_lod1.glb",
+   "position": [
+    -82.62,
+    -1.11,
+    -150.15
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.05,
+    0.72
+   ],
+   "tris": 1456,
+   "kb": 230,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 14,
+   "merged": [
+    "comet-filler--1_-2_y-2_127"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -82.62,
+     -1.11,
+     -150.15
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m067",
+   "file": "comet-city-m067.glb",
+   "lod1": "comet-city-m067_lod1.glb",
+   "position": [
+    -137.649,
+    -1.108,
+    -95.532
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.06,
+    0.84
+   ],
+   "tris": 3462,
+   "kb": 373,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 29,
+   "merged": [
+    "comet-filler--2_-1_y-2_100",
+    "comet-filler--2_-1_y-1_101",
+    "comet-filler--1_-1_y-2_131",
+    "comet-filler--1_-1_y-1_132"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -1.559,
+     0.002,
+     1.538
+    ],
+    "pos0": [
+     -136.09,
+     -1.11,
+     -97.07
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m068",
+   "file": "comet-city-m068.glb",
+   "lod1": "comet-city-m068_lod1.glb",
+   "position": [
+    -61.19,
+    -0.63,
+    -139.7
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.58,
+    1.1
+   ],
+   "tris": 2012,
+   "kb": 267,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 19,
+   "merged": [
+    "comet-filler--1_-1_y-1_135",
+    "comet-filler--1_-2_y-1_128",
+    "comet-filler--1_-1_y-1_136",
+    "comet-filler--1_-1_y0_138",
+    "comet-filler--1_-2_y0_129"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -61.19,
+     -0.63,
+     -139.7
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m069",
+   "file": "comet-city-m069.glb",
+   "lod1": "comet-city-m069_lod1.glb",
+   "position": [
+    -110.328,
+    -0.12,
+    -62.638
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.06,
+    1.25
+   ],
+   "tris": 696,
+   "kb": 173,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 8,
+   "merged": [
+    "comet-filler--1_-1_y-1_133",
+    "comet-filler--1_-1_y-1_134",
+    "comet-filler--1_-1_y0_137"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0.872,
+     0.39,
+     21.452
+    ],
+    "pos0": [
+     -111.2,
+     -0.51,
+     -84.09
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m070",
+   "file": "comet-city-m070.glb",
+   "lod1": "comet-city-m070_lod1.glb",
+   "position": [
+    -112.773,
+    -0.013,
+    -55.259
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.03,
+    1.68
+   ],
+   "tris": 1272,
+   "kb": 193,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 11,
+   "merged": [
+    "comet-filler--1_-1_y0_141",
+    "comet-filler--1_-1_y0_139",
+    "comet-filler--1_-1_y0_140"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -14.563,
+     0.017,
+     13.881
+    ],
+    "pos0": [
+     -98.21,
+     -0.03,
+     -69.14
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m071",
+   "file": "comet-city-m071.glb",
+   "lod1": "comet-city-m071_lod1.glb",
+   "position": [
+    -51.325,
+    -0.094,
+    -115.579
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.04,
+    1.93
+   ],
+   "tris": 1626,
+   "kb": 238,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "comet-filler--1_-1_y0_142"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     1.025,
+     0.006,
+     -0.959
+    ],
+    "pos0": [
+     -52.35,
+     -0.1,
+     -114.62
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m072",
+   "file": "comet-city-m072.glb",
+   "lod1": "comet-city-m072_lod1.glb",
+   "position": [
+    -93.132,
+    0.382,
+    -53.625
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.43,
+    2.26
+   ],
+   "tris": 1676,
+   "kb": 248,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 18,
+   "merged": [
+    "comet-filler--1_-1_y1_143",
+    "comet-filler--1_-1_y1_149",
+    "comet-filler--1_-1_y1_145",
+    "comet-filler--1_-1_y1_146",
+    "comet-filler--1_-1_y1_150"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -7.182,
+     0.042,
+     6.005
+    ],
+    "pos0": [
+     -85.95,
+     0.34,
+     -59.63
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m073",
+   "file": "comet-city-m073.glb",
+   "lod1": "comet-city-m073_lod1.glb",
+   "position": [
+    -32.66,
+    0.42,
+    -103.48
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.47,
+    2.62
+   ],
+   "tris": 2512,
+   "kb": 275,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 17,
+   "merged": [
+    "comet-signs-y1-s-1-0",
+    "comet-filler--1_-1_y1_147",
+    "comet-filler--1_-1_y1_144",
+    "comet-filler--1_-1_y2_153",
+    "comet-filler--1_-1_y1_148",
+    "comet-filler--1_-1_y1_151"
+   ],
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -32.66,
+     0.42,
+     -103.48
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m074",
+   "file": "comet-city-m074.glb",
+   "lod1": "comet-city-m074_lod1.glb",
+   "position": [
+    -86.805,
+    0.865,
+    -31.228
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.91,
+    2.41
+   ],
+   "tris": 1216,
+   "kb": 209,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 11,
+   "merged": [
+    "comet-filler--1_-1_y2_152",
+    "comet-filler--1_-1_y2_154"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -10.755,
+     0.015,
+     9.932
+    ],
+    "pos0": [
+     -76.05,
+     0.85,
+     -41.16
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m075",
+   "file": "comet-city-m075.glb",
+   "lod1": "comet-city-m075_lod1.glb",
+   "position": [
+    -19.505,
+    0.876,
+    -90.18
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.91,
+    2.64
+   ],
+   "tris": 1972,
+   "kb": 261,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "comet-filler--1_-1_y2_155",
+    "comet-filler--1_-1_y3_158",
+    "comet-filler--1_-1_y3_157"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 10
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     8.435,
+     0.026,
+     -6.37
+    ],
+    "pos0": [
+     -27.94,
+     0.85,
+     -83.81
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m076",
+   "file": "comet-city-m076.glb",
+   "lod1": "comet-city-m076_lod1.glb",
+   "position": [
+    -67.241,
+    1.357,
+    -23.053
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.41,
+    3.27
+   ],
+   "tris": 1416,
+   "kb": 194,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 5,
+   "merged": [
+    "comet-filler--1_-1_y3_156",
+    "comet-signs-y3-s1-0",
+    "comet-filler--1_-1_y3_159"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -1.271,
+     0.017,
+     1.117
+    ],
+    "pos0": [
+     -65.97,
+     1.34,
+     -24.17
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m077",
+   "file": "comet-city-m077.glb",
+   "lod1": "comet-city-m077_lod1.glb",
+   "position": [
+    -7.08,
+    1.38,
+    -73.53
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.43,
+    2.97
+   ],
+   "tris": 792,
+   "kb": 180,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 7,
+   "merged": [
+    "comet-filler--1_-1_y3_160"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     -7.08,
+     1.38,
+     -73.53
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m078",
+   "file": "comet-city-m078.glb",
+   "lod1": "comet-city-m078_lod1.glb",
+   "position": [
+    2.238,
+    4.042,
+    58.775
+   ],
+   "footY": 0,
+   "groundYRange": [
+    4.09,
+    5.54
+   ],
+   "tris": 1208,
+   "kb": 208,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 10,
+   "merged": [
+    "comet-filler-0_0_y8_183",
+    "comet-filler-0_0_y8_184",
+    "comet-filler-0_0_y8_186"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -1.042,
+     0.162,
+     9.355
+    ],
+    "pos0": [
+     3.28,
+     3.88,
+     49.42
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m079",
+   "file": "comet-city-m079.glb",
+   "lod1": "comet-city-m079_lod1.glb",
+   "position": [
+    59.597,
+    4.483,
+    19.277
+   ],
+   "footY": 0,
+   "groundYRange": [
+    4.53,
+    5.88
+   ],
+   "tris": 376,
+   "kb": 130,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 3,
+   "merged": [
+    "comet-filler-0_0_y8_185",
+    "comet-filler-0_0_y8_187"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 1
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     9.357,
+     0.373,
+     -2.703
+    ],
+    "pos0": [
+     50.24,
+     4.11,
+     21.98
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m080",
+   "file": "comet-city-m080.glb",
+   "lod1": "comet-city-m080_lod1.glb",
+   "position": [
+    5.36,
+    4.471,
+    81.353
+   ],
+   "footY": 0,
+   "groundYRange": [
+    4.53,
+    6.08
+   ],
+   "tris": 1550,
+   "kb": 230,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 3,
+   "pieces": 8,
+   "merged": [
+    "comet-district3-q",
+    "comet-filler-0_0_y9_188",
+    "comet-filler-0_0_y9_190"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -12.92,
+     0.071,
+     15.633
+    ],
+    "pos0": [
+     18.28,
+     4.4,
+     65.72
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m082",
+   "file": "comet-city-m082.glb",
+   "lod1": "comet-city-m082_lod1.glb",
+   "position": [
+    4.49,
+    4.79,
+    100.63
+   ],
+   "footY": 0,
+   "groundYRange": [
+    4.84,
+    6.43
+   ],
+   "tris": 3328,
+   "kb": 357,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 3,
+   "pieces": 16,
+   "merged": [
+    "comet-district3-s",
+    "comet-filler-0_1_y11_200",
+    "comet-filler-0_0_y10_192",
+    "comet-district3-t",
+    "comet-filler-0_0_y10_196",
+    "comet-filler-0_0_y10_193"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     4.49,
+     4.79,
+     100.63
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m083",
+   "file": "comet-city-m083.glb",
+   "lod1": "comet-city-m083_lod1.glb",
+   "position": [
+    82.84,
+    4.84,
+    34.78
+   ],
+   "footY": 0,
+   "groundYRange": [
+    4.89,
+    6.68
+   ],
+   "tris": 1912,
+   "kb": 259,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 18,
+   "merged": [
+    "comet-filler-0_0_y10_197",
+    "comet-filler-0_0_y11_199"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     82.84,
+     4.84,
+     34.78
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m084",
+   "file": "comet-city-m084.glb",
+   "lod1": "comet-city-m084_lod1.glb",
+   "position": [
+    43.188,
+    5.418,
+    105.584
+   ],
+   "footY": 0,
+   "groundYRange": [
+    5.47,
+    6.5
+   ],
+   "tris": 176,
+   "kb": 75,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 2,
+   "merged": [
+    "comet-filler-0_0_y11_198"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -4.442,
+     0.018,
+     4.364
+    ],
+    "pos0": [
+     47.63,
+     5.4,
+     101.22
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m085",
+   "file": "comet-city-m085.glb",
+   "lod1": "comet-city-m085_lod1.glb",
+   "position": [
+    353.12,
+    2.74,
+    228.71
+   ],
+   "footY": 0,
+   "groundYRange": [
+    2.79,
+    4.7
+   ],
+   "tris": 1824,
+   "kb": 256,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 13,
+   "merged": [
+    "comet-filler-2_1_y4_263",
+    "comet-filler-2_1_y4_264",
+    "comet-filler-2_2_y4_265",
+    "comet-filler-2_1_y3_260",
+    "comet-district3-o"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     1,
+     0
+    ],
+    "pos0": [
+     353.12,
+     1.74,
+     228.71
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m086",
+   "file": "comet-city-m086.glb",
+   "lod1": "comet-city-m086_lod1.glb",
+   "position": [
+    287.86,
+    0.494,
+    134.12
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.45,
+    2.45
+   ],
+   "tris": 4108,
+   "kb": 424,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 4,
+   "pieces": 12,
+   "merged": [
+    "comet-district4-m",
+    "comet-filler-2_1_y4_261",
+    "comet-filler-2_1_y3_255",
+    "comet-district3-m",
+    "comet-filler-2_1_y4_262",
+    "comet-signs-y3-s-1-0",
+    "comet-filler-2_1_y2_252",
+    "comet-filler-2_1_y3_256"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     -0.306,
+     0
+    ],
+    "pos0": [
+     287.86,
+     0.8,
+     134.12
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m087",
+   "file": "comet-city-m087.glb",
+   "lod1": "comet-city-m087_lod1.glb",
+   "position": [
+    361.81,
+    1.759,
+    201.3
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.82,
+    4.15
+   ],
+   "tris": 3510,
+   "kb": 376,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 11,
+   "merged": [
+    "comet-filler-2_1_y3_257",
+    "comet-filler-2_1_y3_259",
+    "comet-filler-2_1_y3_258",
+    "comet-district3-n",
+    "comet-filler-3_1_y2_289"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.599,
+     0
+    ],
+    "pos0": [
+     361.81,
+     1.16,
+     201.3
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m088",
+   "file": "comet-city-m088.glb",
+   "lod1": "comet-city-m088_lod1.glb",
+   "position": [
+    315.06,
+    0.352,
+    144.27
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.4,
+    1.84
+   ],
+   "tris": 604,
+   "kb": 167,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 6,
+   "merged": [
+    "comet-filler-2_1_y1_251",
+    "comet-filler-2_1_y2_253"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0,
+     -0.008,
+     0
+    ],
+    "pos0": [
+     315.06,
+     0.36,
+     144.27
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m091",
+   "file": "comet-city-m091.glb",
+   "lod1": "comet-city-m091_lod1.glb",
+   "position": [
+    324.0597259716322,
+    -1.763,
+    113.6144248686609
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.71,
+    1.55
+   ],
+   "tris": 2782,
+   "kb": 332,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 15,
+   "merged": [
+    "comet-filler-2_0_y-1_247",
+    "comet-district3-j",
+    "comet-filler-2_1_y-1_249",
+    "comet-filler-2_1_y0_250",
+    "comet-filler-2_1_y-2_248",
+    "comet-filler-2_0_y-3_246"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -2.789,
+     0.047,
+     -1.065
+    ],
+    "pos0": [
+     329.77,
+     -1.81,
+     115.84
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m092",
+   "file": "comet-city-m092.glb",
+   "lod1": "comet-city-m092_lod1.glb",
+   "position": [
+    404.22028300893936,
+    -2.282,
+    135.99918630844317
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.23,
+    0.83
+   ],
+   "tris": 2970,
+   "kb": 342,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 15,
+   "merged": [
+    "comet-filler-3_1_y-2_285",
+    "comet-filler-3_1_y-3_284",
+    "comet-filler-3_1_y-4_283",
+    "comet-district3-g"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     -0.012,
+     0
+    ],
+    "pos0": [
+     400.12,
+     -2.27,
+     134.54
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m093",
+   "file": "comet-city-m093.glb",
+   "lod1": "comet-city-m093_lod1.glb",
+   "position": [
+    334.33289333550505,
+    -3.918,
+    84.84206687268798
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.85,
+    -0.4
+   ],
+   "tris": 3746,
+   "kb": 379,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 22,
+   "merged": [
+    "comet-filler-2_0_y-8_241",
+    "comet-district3-f",
+    "comet-filler-2_0_y-4_245",
+    "comet-filler-2_0_y-6_243",
+    "comet-filler-2_0_y-5_244",
+    "comet-filler-2_0_y-7_242",
+    "comet-signs-y-8-s-1-0"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     -0.468,
+     -0.028,
+     -0.941
+    ],
+    "pos0": [
+     338.07,
+     -3.89,
+     86.71
+    ]
+   }
+  },
+  {
+   "name": "comet-city-m094",
+   "file": "comet-city-m094.glb",
+   "lod1": "comet-city-m094_lod1.glb",
+   "position": [
+    416.6346238314904,
+    -4.04,
+    104.62534957296188
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -4,
+    -1.08
+   ],
+   "tris": 6048,
+   "kb": 549,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 21,
+   "merged": [
+    "comet-signs-y-6-s1-0",
+    "comet-filler-3_0_y-6_279",
+    "comet-signs-y-8-s1-0",
+    "comet-filler-3_1_y-5_282",
+    "comet-filler-3_1_y-6_281",
+    "comet-filler-3_0_y-7_278",
+    "comet-filler-3_0_y-8_277",
+    "comet-district3-e",
+    "comet-filler-3_1_y-7_280",
+    "comet-district3-d"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     413.9,
+     -4.04,
+     103.94
+    ]
+   }
+  }
+ ],
+ "pieceManifest": {
+  "district1": [
+   "shardarch#21",
+   "impactcrater#6",
+   "iceshelter#23",
+   "geyser#9",
+   "icespire#1",
+   "impactcrater#15",
+   "comettail#4",
+   "shardarch#12",
+   "frostpad#16",
+   "saltspire#8",
+   "drill#20",
+   "iceshelter#14",
+   "shardarch#3",
+   "saltspire#17",
+   "geyser#0",
+   "icespire#19",
+   "frostpad#7",
+   "drill#2",
+   "comettail#13",
+   "drill#11",
+   "billboard#9000",
+   "icespire#10",
+   "geyser#18",
+   "iceshelter#5",
+   "comettail#22"
+  ],
+  "skybridges": [
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   1,
+   5,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  "district2": [
+   "comettail#1013",
+   "comettail#1022",
+   "iceshelter#1023",
+   "shardarch#1012",
+   "icespire#1019",
+   "geyser#1000",
+   "saltspire#1017",
+   "iceshelter#1014",
+   "icespire#1001",
+   "icespire#1010",
+   "drill#1002",
+   "shardarch#1021",
+   "drill#1011",
+   "saltspire#1008",
+   "frostpad#1007",
+   "impactcrater#1015",
+   "frostpad#1016",
+   "comettail#1004",
+   "geyser#1009",
+   "billboard#9001",
+   "iceshelter#1005",
+   "shardarch#1003",
+   "geyser#1018",
+   "drill#1020"
+  ],
+  "district3": [
+   "frostpad#2016",
+   "geyser#2018",
+   "icespire#2019",
+   "drill#2020",
+   "icespire#2010",
+   "icespire#2001",
+   "iceshelter#2005",
+   "geyser#2009",
+   "saltspire#2008",
+   "comettail#2004",
+   "comettail#2013",
+   "drill#2002",
+   "shardarch#2003",
+   "shardarch#2012",
+   "drill#2011",
+   "geyser#2000",
+   "impactcrater#2006",
+   "iceshelter#2023",
+   "frostpad#2007",
+   "comettail#2022",
+   "iceshelter#2014",
+   "saltspire#2017",
+   "impactcrater#2015",
+   "shardarch#2021"
+  ],
+  "district4": [
+   "geyser#80000",
+   "icespire#80001",
+   "billboard#9005",
+   "billboard#9004",
+   "icespire#3010",
+   "iceshelter#3005",
+   "icespire#3019",
+   "comettail#3013",
+   "drill#3011",
+   "comettail#3022",
+   "drill#3020",
+   "shardarch#3012",
+   "geyser#3000",
+   "shardarch#3021",
+   "saltspire#3017",
+   "comettail#3004",
+   "frostpad#3016",
+   "shardarch#3003",
+   "billboard#9003",
+   "icespire#3001",
+   "iceshelter#3023",
+   "impactcrater#3006",
+   "iceshelter#3014",
+   "saltspire#3008",
+   "frostpad#3007",
+   "impactcrater#3015",
+   "geyser#3018",
+   "drill#3002",
+   "geyser#3009",
+   "drill#80002"
+  ],
+  "signs": 20
+ },
+ "loadBudget": {
+  "chunks": 95,
+  "glbFiles": 190,
+  "totalKB": 32437,
+  "totalMB": 31.68,
+  "maxKB": 1309,
+  "totalTris": 295386,
+  "streamOrder": [
+   "district",
+   "signs",
+   "filler"
+  ],
+  "source": "merge.py (lite)"
+ },
+ "before": {
+  "chunks": 378,
+  "totalKB": 55239,
+  "totalMB": 53.94,
+  "maxKB": 975,
+  "totalTris": 295386,
+  "byKind": {
+   "district": 69,
+   "signs": 19,
+   "filler": 290
+  },
+  "streamOrder": [
+   "district",
+   "signs",
+   "filler"
+  ]
+ }
+}

@@ -1,0 +1,1322 @@
+{
+ "board": "comet",
+ "violations": 0,
+ "detail": [],
+ "feet": {
+  "comet-city-m000.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.004,
+   "cellsOnGround": 0.921,
+   "p5": 0.093,
+   "p10": 0.227,
+   "p25": 1.178,
+   "below1": 0.22,
+   "below6": 0.508
+  },
+  "comet-city-m003.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.208,
+   "cellsOnGround": 0.286,
+   "p5": 0.697,
+   "p10": 1.004,
+   "p25": 1.785,
+   "below1": 0.1,
+   "below6": 0.47
+  },
+  "comet-city-m004.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.076,
+   "cellsOnGround": 0.623,
+   "p5": 0.193,
+   "p10": 0.478,
+   "p25": 1.387,
+   "below1": 0.198,
+   "below6": 0.678
+  },
+  "comet-city-m005.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.478,
+   "cellsOnGround": 0.127,
+   "p5": 0.754,
+   "p10": 1.113,
+   "p25": 1.762,
+   "below1": 0.082,
+   "below6": 0.486
+  },
+  "comet-city-m007.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.351,
+   "cellsOnGround": 0.121,
+   "p5": 0.697,
+   "p10": 0.933,
+   "p25": 2.078,
+   "below1": 0.111,
+   "below6": 0.551
+  },
+  "comet-city-m010.glb": {
+   "ymin": -0.41,
+   "footPlane": 0.127,
+   "cellsOnGround": 0.382,
+   "p5": 0.472,
+   "p10": 0.769,
+   "p25": 1.735,
+   "below1": 0.142,
+   "below6": 0.42
+  },
+  "comet-city-m012.glb": {
+   "ymin": -0.458,
+   "footPlane": 0.449,
+   "cellsOnGround": 0.068,
+   "p5": 0.796,
+   "p10": 1.033,
+   "p25": 1.921,
+   "below1": 0.09,
+   "below6": 0.471
+  },
+  "comet-city-m031.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.003,
+   "cellsOnGround": 0.74,
+   "p5": 0.028,
+   "p10": 0.32,
+   "p25": 1.075,
+   "below1": 0.238,
+   "below6": 0.502
+  },
+  "comet-city-m032.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.006,
+   "cellsOnGround": 0.634,
+   "p5": 0.294,
+   "p10": 0.505,
+   "p25": 1.632,
+   "below1": 0.185,
+   "below6": 0.401
+  },
+  "comet-city-m040.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.483,
+   "cellsOnGround": 0.13,
+   "p5": 1.044,
+   "p10": 1.586,
+   "p25": 2.796,
+   "below1": 0.047,
+   "below6": 0.335
+  },
+  "comet-city-m047.glb": {
+   "ymin": -0.121,
+   "footPlane": 0.073,
+   "cellsOnGround": 0.138,
+   "p5": 0.56,
+   "p10": 0.833,
+   "p25": 1.59,
+   "below1": 0.14,
+   "below6": 0.537
+  },
+  "comet-city-m051.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.518,
+   "cellsOnGround": 0.061,
+   "p5": 0.929,
+   "p10": 1.111,
+   "p25": 2.114,
+   "below1": 0.063,
+   "below6": 0.452
+  },
+  "comet-city-m055.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.005,
+   "cellsOnGround": 0.8,
+   "p5": 0.054,
+   "p10": 0.309,
+   "p25": 1.413,
+   "below1": 0.214,
+   "below6": 0.383
+  },
+  "comet-city-m056.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.074,
+   "cellsOnGround": 0.73,
+   "p5": 0.196,
+   "p10": 0.401,
+   "p25": 1.349,
+   "below1": 0.203,
+   "below6": 0.465
+  },
+  "comet-city-m059.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.049,
+   "cellsOnGround": 0.632,
+   "p5": 0.217,
+   "p10": 0.532,
+   "p25": 1.644,
+   "below1": 0.17,
+   "below6": 0.504
+  },
+  "comet-city-m081.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.184,
+   "cellsOnGround": 0.326,
+   "p5": 0.523,
+   "p10": 0.856,
+   "p25": 2.164,
+   "below1": 0.118,
+   "below6": 0.379
+  },
+  "comet-city-m089.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.188,
+   "cellsOnGround": 0.19,
+   "p5": 0.618,
+   "p10": 0.856,
+   "p25": 1.681,
+   "below1": 0.11,
+   "below6": 0.749
+  },
+  "comet-city-m090.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.181,
+   "cellsOnGround": 0.154,
+   "p5": 0.912,
+   "p10": 1.263,
+   "p25": 2.616,
+   "below1": 0.063,
+   "below6": 0.359
+  },
+  "comet-city-m001.glb": {
+   "ymin": -0.68,
+   "footPlane": 0.013,
+   "cellsOnGround": 0.716,
+   "p5": 0.065,
+   "p10": 0.245,
+   "p25": 0.905,
+   "below1": 0.272,
+   "below6": 0.677
+  },
+  "comet-city-m002.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.118,
+   "cellsOnGround": 0.471,
+   "p5": 0.169,
+   "p10": 0.295,
+   "p25": 0.954,
+   "below1": 0.267,
+   "below6": 0.853
+  },
+  "comet-city-m006.glb": {
+   "ymin": -0.847,
+   "footPlane": -0.216,
+   "cellsOnGround": 0.6,
+   "p5": -0.292,
+   "p10": 0.089,
+   "p25": 0.462,
+   "below1": 0.42,
+   "below6": 0.846
+  },
+  "comet-city-m008.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.158,
+   "cellsOnGround": 0.35,
+   "p5": 0.491,
+   "p10": 0.662,
+   "p25": 1.382,
+   "below1": 0.173,
+   "below6": 0.82
+  },
+  "comet-city-m009.glb": {
+   "ymin": -0.53,
+   "footPlane": 0.08,
+   "cellsOnGround": 0.318,
+   "p5": -0.082,
+   "p10": 0.465,
+   "p25": 1.297,
+   "below1": 0.195,
+   "below6": 0.903
+  },
+  "comet-city-m011.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.821,
+   "cellsOnGround": 0.068,
+   "p5": 1.215,
+   "p10": 1.749,
+   "p25": 2.702,
+   "below1": 0.034,
+   "below6": 0.714
+  },
+  "comet-city-m013.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.291,
+   "cellsOnGround": 0.217,
+   "p5": 0.605,
+   "p10": 0.854,
+   "p25": 1.827,
+   "below1": 0.134,
+   "below6": 0.492
+  },
+  "comet-city-m014.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.023,
+   "cellsOnGround": 0.788,
+   "p5": 0.125,
+   "p10": 0.279,
+   "p25": 0.967,
+   "below1": 0.263,
+   "below6": 0.651
+  },
+  "comet-city-m015.glb": {
+   "ymin": -0.145,
+   "footPlane": 0.635,
+   "cellsOnGround": 0.171,
+   "p5": 1.016,
+   "p10": 1.211,
+   "p25": 2.182,
+   "below1": 0.048,
+   "below6": 0.562
+  },
+  "comet-city-m016.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.031,
+   "cellsOnGround": 0.762,
+   "p5": 0.045,
+   "p10": 0.196,
+   "p25": 0.68,
+   "below1": 0.35,
+   "below6": 0.853
+  },
+  "comet-city-m017.glb": {
+   "ymin": -0.572,
+   "footPlane": 0.033,
+   "cellsOnGround": 0.409,
+   "p5": -0.007,
+   "p10": 0.121,
+   "p25": 0.621,
+   "below1": 0.384,
+   "below6": 0.934
+  },
+  "comet-city-m018.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.038,
+   "cellsOnGround": 0.516,
+   "p5": 0.068,
+   "p10": 0.17,
+   "p25": 0.7,
+   "below1": 0.36,
+   "below6": 0.818
+  },
+  "comet-city-m019.glb": {
+   "ymin": -0.675,
+   "footPlane": 0.036,
+   "cellsOnGround": 0.773,
+   "p5": 0.096,
+   "p10": 0.197,
+   "p25": 0.502,
+   "below1": 0.482,
+   "below6": 0.854
+  },
+  "comet-city-m020.glb": {
+   "ymin": -0.698,
+   "footPlane": 0.056,
+   "cellsOnGround": 0.786,
+   "p5": 0.105,
+   "p10": 0.165,
+   "p25": 0.567,
+   "below1": 0.417,
+   "below6": 0.873
+  },
+  "comet-city-m021.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.084,
+   "cellsOnGround": 0.731,
+   "p5": 0.158,
+   "p10": 0.199,
+   "p25": 0.734,
+   "below1": 0.377,
+   "below6": 0.81
+  },
+  "comet-city-m022.glb": {
+   "ymin": -0.594,
+   "footPlane": 0.074,
+   "cellsOnGround": 0.548,
+   "p5": 0.186,
+   "p10": 0.286,
+   "p25": 1.142,
+   "below1": 0.228,
+   "below6": 0.545
+  },
+  "comet-city-m023.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.074,
+   "cellsOnGround": 0.591,
+   "p5": 0.142,
+   "p10": 0.272,
+   "p25": 0.638,
+   "below1": 0.38,
+   "below6": 0.946
+  },
+  "comet-city-m024.glb": {
+   "ymin": -0.657,
+   "footPlane": 0.028,
+   "cellsOnGround": 0.646,
+   "p5": 0.096,
+   "p10": 0.219,
+   "p25": 0.519,
+   "below1": 0.374,
+   "below6": 0.826
+  },
+  "comet-city-m025.glb": {
+   "ymin": -0.542,
+   "footPlane": 0.053,
+   "cellsOnGround": 0.473,
+   "p5": 0.081,
+   "p10": 0.181,
+   "p25": 0.464,
+   "below1": 0.474,
+   "below6": 0.932
+  },
+  "comet-city-m026.glb": {
+   "ymin": -0.703,
+   "footPlane": 0.054,
+   "cellsOnGround": 0.769,
+   "p5": 0.082,
+   "p10": 0.174,
+   "p25": 0.467,
+   "below1": 0.43,
+   "below6": 0.847
+  },
+  "comet-city-m027.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.112,
+   "cellsOnGround": 0.353,
+   "p5": 0.314,
+   "p10": 0.498,
+   "p25": 0.887,
+   "below1": 0.264,
+   "below6": 0.719
+  },
+  "comet-city-m028.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.057,
+   "cellsOnGround": 0.35,
+   "p5": 0.252,
+   "p10": 0.523,
+   "p25": 0.93,
+   "below1": 0.278,
+   "below6": 1.0
+  },
+  "comet-city-m029.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.009,
+   "cellsOnGround": 0.667,
+   "p5": 0.009,
+   "p10": 0.058,
+   "p25": 1.036,
+   "below1": 0.246,
+   "below6": 0.952
+  },
+  "comet-city-m030.glb": {
+   "ymin": -0.449,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.781,
+   "p5": 0.01,
+   "p10": 0.04,
+   "p25": 0.393,
+   "below1": 0.408,
+   "below6": 0.699
+  },
+  "comet-city-m033.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.06,
+   "cellsOnGround": 0.562,
+   "p5": 0.129,
+   "p10": 0.29,
+   "p25": 0.765,
+   "below1": 0.326,
+   "below6": 0.739
+  },
+  "comet-city-m034.glb": {
+   "ymin": -0.424,
+   "footPlane": 0.232,
+   "cellsOnGround": 0.327,
+   "p5": 0.348,
+   "p10": 0.652,
+   "p25": 1.25,
+   "below1": 0.172,
+   "below6": 0.548
+  },
+  "comet-city-m035.glb": {
+   "ymin": -0.332,
+   "footPlane": 0.217,
+   "cellsOnGround": 0.265,
+   "p5": 0.352,
+   "p10": 0.701,
+   "p25": 1.347,
+   "below1": 0.166,
+   "below6": 0.72
+  },
+  "comet-city-m036.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.481,
+   "cellsOnGround": 0.086,
+   "p5": 0.964,
+   "p10": 1.463,
+   "p25": 2.543,
+   "below1": 0.055,
+   "below6": 0.644
+  },
+  "comet-city-m037.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.469,
+   "cellsOnGround": 0.073,
+   "p5": 0.883,
+   "p10": 1.426,
+   "p25": 3.144,
+   "below1": 0.06,
+   "below6": 0.461
+  },
+  "comet-city-m038.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.513,
+   "cellsOnGround": 0.067,
+   "p5": 0.883,
+   "p10": 1.343,
+   "p25": 2.07,
+   "below1": 0.057,
+   "below6": 0.828
+  },
+  "comet-city-m039.glb": {
+   "ymin": -0.079,
+   "footPlane": 0.681,
+   "cellsOnGround": 0.092,
+   "p5": 0.771,
+   "p10": 1.222,
+   "p25": 1.98,
+   "below1": 0.082,
+   "below6": 0.852
+  },
+  "comet-city-m041.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.257,
+   "cellsOnGround": 0.2,
+   "p5": 0.833,
+   "p10": 1.057,
+   "p25": 2.313,
+   "below1": 0.084,
+   "below6": 0.753
+  },
+  "comet-city-m042.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.448,
+   "cellsOnGround": 0.104,
+   "p5": 0.769,
+   "p10": 1.041,
+   "p25": 1.721,
+   "below1": 0.094,
+   "below6": 0.675
+  },
+  "comet-city-m043.glb": {
+   "ymin": 0.0,
+   "footPlane": 1.053,
+   "cellsOnGround": 0.125,
+   "p5": 0.594,
+   "p10": 1.416,
+   "p25": 2.901,
+   "below1": 0.069,
+   "below6": 0.724
+  },
+  "comet-city-m044.glb": {
+   "ymin": -0.302,
+   "footPlane": 0.241,
+   "cellsOnGround": 0.235,
+   "p5": 0.827,
+   "p10": 1.069,
+   "p25": 1.865,
+   "below1": 0.08,
+   "below6": 0.524
+  },
+  "comet-city-m045.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.121,
+   "cellsOnGround": 0.294,
+   "p5": 0.467,
+   "p10": 0.659,
+   "p25": 1.491,
+   "below1": 0.169,
+   "below6": 0.697
+  },
+  "comet-city-m046.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.908,
+   "cellsOnGround": 0.062,
+   "p5": 1.948,
+   "p10": 2.551,
+   "p25": 3.605,
+   "below1": 0.007,
+   "below6": 0.503
+  },
+  "comet-city-m048.glb": {
+   "ymin": -0.075,
+   "footPlane": 0.169,
+   "cellsOnGround": 0.421,
+   "p5": 0.29,
+   "p10": 0.444,
+   "p25": 0.809,
+   "below1": 0.292,
+   "below6": 0.955
+  },
+  "comet-city-m049.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.362,
+   "cellsOnGround": 0.2,
+   "p5": 0.48,
+   "p10": 0.697,
+   "p25": 1.122,
+   "below1": 0.226,
+   "below6": 0.878
+  },
+  "comet-city-m050.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.046,
+   "cellsOnGround": 0.533,
+   "p5": 0.163,
+   "p10": 0.396,
+   "p25": 1.02,
+   "below1": 0.245,
+   "below6": 0.575
+  },
+  "comet-city-m052.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.352,
+   "cellsOnGround": 0.212,
+   "p5": 0.555,
+   "p10": 0.754,
+   "p25": 1.177,
+   "below1": 0.183,
+   "below6": 0.909
+  },
+  "comet-city-m053.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.245,
+   "cellsOnGround": 0.544,
+   "p5": 0.277,
+   "p10": 0.402,
+   "p25": 0.875,
+   "below1": 0.288,
+   "below6": 0.619
+  },
+  "comet-city-m054.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.033,
+   "cellsOnGround": 0.536,
+   "p5": 0.12,
+   "p10": 0.205,
+   "p25": 0.63,
+   "below1": 0.406,
+   "below6": 0.788
+  },
+  "comet-city-m057.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.064,
+   "cellsOnGround": 0.552,
+   "p5": 0.127,
+   "p10": 0.246,
+   "p25": 0.735,
+   "below1": 0.325,
+   "below6": 0.909
+  },
+  "comet-city-m058.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.074,
+   "cellsOnGround": 0.667,
+   "p5": 0.165,
+   "p10": 0.247,
+   "p25": 0.536,
+   "below1": 0.353,
+   "below6": 0.962
+  },
+  "comet-city-m060.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.155,
+   "cellsOnGround": 0.5,
+   "p5": 0.233,
+   "p10": 0.402,
+   "p25": 0.991,
+   "below1": 0.256,
+   "below6": 0.666
+  },
+  "comet-city-m061.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 0.333,
+   "p5": 0.103,
+   "p10": 0.266,
+   "p25": 0.615,
+   "below1": 0.533,
+   "below6": 1.0
+  },
+  "comet-city-m062.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.115,
+   "cellsOnGround": 0.458,
+   "p5": 0.293,
+   "p10": 0.44,
+   "p25": 1.078,
+   "below1": 0.226,
+   "below6": 0.921
+  },
+  "comet-city-m063.glb": {
+   "ymin": -0.923,
+   "footPlane": 0.031,
+   "cellsOnGround": 0.6,
+   "p5": 0.099,
+   "p10": 0.274,
+   "p25": 0.629,
+   "below1": 0.378,
+   "below6": 0.913
+  },
+  "comet-city-m064.glb": {
+   "ymin": -0.715,
+   "footPlane": 0.108,
+   "cellsOnGround": 0.356,
+   "p5": 0.162,
+   "p10": 0.361,
+   "p25": 0.788,
+   "below1": 0.307,
+   "below6": 0.588
+  },
+  "comet-city-m065.glb": {
+   "ymin": -0.505,
+   "footPlane": 0.167,
+   "cellsOnGround": 0.31,
+   "p5": 0.238,
+   "p10": 0.339,
+   "p25": 0.665,
+   "below1": 0.341,
+   "below6": 0.95
+  },
+  "comet-city-m066.glb": {
+   "ymin": -0.527,
+   "footPlane": 0.05,
+   "cellsOnGround": 0.531,
+   "p5": 0.085,
+   "p10": 0.253,
+   "p25": 0.595,
+   "below1": 0.396,
+   "below6": 0.842
+  },
+  "comet-city-m067.glb": {
+   "ymin": -0.191,
+   "footPlane": 0.092,
+   "cellsOnGround": 0.348,
+   "p5": 0.255,
+   "p10": 0.384,
+   "p25": 0.734,
+   "below1": 0.419,
+   "below6": 0.885
+  },
+  "comet-city-m068.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.147,
+   "cellsOnGround": 0.37,
+   "p5": 0.293,
+   "p10": 0.443,
+   "p25": 0.911,
+   "below1": 0.273,
+   "below6": 0.838
+  },
+  "comet-city-m069.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.08,
+   "cellsOnGround": 0.556,
+   "p5": 0.228,
+   "p10": 0.446,
+   "p25": 0.877,
+   "below1": 0.259,
+   "below6": 0.88
+  },
+  "comet-city-m070.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.168,
+   "cellsOnGround": 0.48,
+   "p5": 0.296,
+   "p10": 0.386,
+   "p25": 0.766,
+   "below1": 0.304,
+   "below6": 1.0
+  },
+  "comet-city-m071.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.093,
+   "cellsOnGround": 0.303,
+   "p5": 0.178,
+   "p10": 0.396,
+   "p25": 0.922,
+   "below1": 0.255,
+   "below6": 0.93
+  },
+  "comet-city-m072.glb": {
+   "ymin": -0.688,
+   "footPlane": 0.1,
+   "cellsOnGround": 0.511,
+   "p5": 0.124,
+   "p10": 0.278,
+   "p25": 0.642,
+   "below1": 0.317,
+   "below6": 0.914
+  },
+  "comet-city-m073.glb": {
+   "ymin": -0.64,
+   "footPlane": 0.05,
+   "cellsOnGround": 0.368,
+   "p5": 0.148,
+   "p10": 0.394,
+   "p25": 1.409,
+   "below1": 0.208,
+   "below6": 0.656
+  },
+  "comet-city-m074.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.168,
+   "cellsOnGround": 0.419,
+   "p5": 0.266,
+   "p10": 0.38,
+   "p25": 0.881,
+   "below1": 0.297,
+   "below6": 1.0
+  },
+  "comet-city-m075.glb": {
+   "ymin": -0.612,
+   "footPlane": 0.134,
+   "cellsOnGround": 0.472,
+   "p5": 0.186,
+   "p10": 0.39,
+   "p25": 0.76,
+   "below1": 0.353,
+   "below6": 0.888
+  },
+  "comet-city-m076.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.113,
+   "cellsOnGround": 0.333,
+   "p5": 0.362,
+   "p10": 1.372,
+   "p25": 2.462,
+   "below1": 0.078,
+   "below6": 0.352
+  },
+  "comet-city-m077.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.106,
+   "cellsOnGround": 0.438,
+   "p5": 0.214,
+   "p10": 0.291,
+   "p25": 0.82,
+   "below1": 0.325,
+   "below6": 0.993
+  },
+  "comet-city-m078.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.123,
+   "cellsOnGround": 0.458,
+   "p5": 0.272,
+   "p10": 0.388,
+   "p25": 0.861,
+   "below1": 0.342,
+   "below6": 0.896
+  },
+  "comet-city-m079.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.084,
+   "cellsOnGround": 0.222,
+   "p5": 0.298,
+   "p10": 0.583,
+   "p25": 0.856,
+   "below1": 0.327,
+   "below6": 0.814
+  },
+  "comet-city-m080.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.087,
+   "cellsOnGround": 0.571,
+   "p5": 0.406,
+   "p10": 0.545,
+   "p25": 1.128,
+   "below1": 0.21,
+   "below6": 0.648
+  },
+  "comet-city-m082.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.134,
+   "cellsOnGround": 0.431,
+   "p5": 0.368,
+   "p10": 0.528,
+   "p25": 1.081,
+   "below1": 0.234,
+   "below6": 0.852
+  },
+  "comet-city-m083.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.168,
+   "cellsOnGround": 0.27,
+   "p5": 0.269,
+   "p10": 0.411,
+   "p25": 0.791,
+   "below1": 0.313,
+   "below6": 0.854
+  },
+  "comet-city-m084.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.045,
+   "cellsOnGround": 0.5,
+   "p5": 0.128,
+   "p10": 0.329,
+   "p25": 1.024,
+   "below1": 0.246,
+   "below6": 1.0
+  },
+  "comet-city-m085.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.132,
+   "cellsOnGround": 0.522,
+   "p5": 0.226,
+   "p10": 0.348,
+   "p25": 0.616,
+   "below1": 0.328,
+   "below6": 0.93
+  },
+  "comet-city-m086.glb": {
+   "ymin": -0.519,
+   "footPlane": 0.065,
+   "cellsOnGround": 0.586,
+   "p5": 0.392,
+   "p10": 0.604,
+   "p25": 1.587,
+   "below1": 0.144,
+   "below6": 0.442
+  },
+  "comet-city-m087.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.37,
+   "cellsOnGround": 0.157,
+   "p5": 0.572,
+   "p10": 0.823,
+   "p25": 1.483,
+   "below1": 0.154,
+   "below6": 0.693
+  },
+  "comet-city-m088.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.067,
+   "cellsOnGround": 0.455,
+   "p5": 0.239,
+   "p10": 0.421,
+   "p25": 1.158,
+   "below1": 0.228,
+   "below6": 0.881
+  },
+  "comet-city-m091.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.956,
+   "cellsOnGround": 0.036,
+   "p5": 0.964,
+   "p10": 1.206,
+   "p25": 2.128,
+   "below1": 0.056,
+   "below6": 0.628
+  },
+  "comet-city-m092.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.566,
+   "cellsOnGround": 0.085,
+   "p5": 0.741,
+   "p10": 1.003,
+   "p25": 1.667,
+   "below1": 0.098,
+   "below6": 0.721
+  },
+  "comet-city-m093.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.764,
+   "cellsOnGround": 0.119,
+   "p5": 1.151,
+   "p10": 1.43,
+   "p25": 2.234,
+   "below1": 0.032,
+   "below6": 0.55
+  },
+  "comet-city-m094.glb": {
+   "ymin": -0.39,
+   "footPlane": 0.43,
+   "cellsOnGround": 0.132,
+   "p5": 0.773,
+   "p10": 1.243,
+   "p25": 2.493,
+   "below1": 0.072,
+   "below6": 0.399
+  },
+  "props/01-comet-jet-crevasse.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.0,
+   "p10": 0.8,
+   "p25": 2.53,
+   "below1": 0.108,
+   "below6": 0.673
+  },
+  "props/02-ice-core-drill.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.071,
+   "p10": 0.279,
+   "p25": 0.38,
+   "below1": 0.388,
+   "below6": 0.898
+  },
+  "props/03-cryo-geyser.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.178,
+   "p10": 0.665,
+   "p25": 1.55,
+   "below1": 0.187,
+   "below6": 0.751
+  },
+  "props/04-ice-crystal-field.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.251,
+   "p10": 0.3,
+   "p25": 1.045,
+   "below1": 0.244,
+   "below6": 1.0
+  },
+  "props/05-comet-tail-sculpture.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.985,
+   "p10": 1.048,
+   "p25": 2.679,
+   "below1": 0.051,
+   "below6": 0.639
+  },
+  "props/06-ice-cave-mouth.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.0,
+   "p10": 0.08,
+   "p25": 0.37,
+   "below1": 0.341,
+   "below6": 1.0
+  },
+  "props/07-harpoon-lander.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.177,
+   "p10": 0.275,
+   "p25": 0.623,
+   "below1": 0.432,
+   "below6": 1.0
+  },
+  "props/08-frost-sensor-array.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.003,
+   "p10": 0.235,
+   "p25": 0.24,
+   "below1": 0.377,
+   "below6": 1.0
+  },
+  "props/09-cryo-tank-sled.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.0,
+   "cellsOnGround": 1.0,
+   "p5": 0.47,
+   "p10": 0.549,
+   "p25": 0.692,
+   "below1": 0.431,
+   "below6": 1.0
+  },
+  "props/10-dual-lobe-nucleus.glb": {
+   "ymin": 0.0,
+   "footPlane": 0.1,
+   "cellsOnGround": 0.231,
+   "p5": 1.368,
+   "p10": 2.321,
+   "p25": 5.157,
+   "below1": 0.034,
+   "below6": 0.377
+  }
+ },
+ "audit": {
+  "board": "comet",
+  "track": "comet",
+  "chunks": 95,
+  "maxKB": 1309,
+  "totalMB": 31.72,
+  "totalTris": 295806,
+  "over2MB": 0,
+  "violations": 0,
+  "terrainContact": {
+   "max": 3.365,
+   "p95": 0.147,
+   "p50": 0.05,
+   "layoutMax": 0.854,
+   "layoutP95": 0.0
+  },
+  "slopeGap": {
+   "max": 1.083,
+   "p95": 0.889,
+   "note": "raw terrain variation inside 4 m cells (informational)"
+  },
+  "unfilledSlopeGap": {
+   "max": 0.377,
+   "p95": 0.195
+  },
+  "surfaceContact": {
+   "n": 4697,
+   "absP95": 0.121,
+   "absMax": 5.598,
+   "hoverP95": 0.0,
+   "hoverMax": 5.598,
+   "embedP95": 0.071,
+   "structAbsP95": 0.069,
+   "structAbsMax": 5.598,
+   "rockCells": 152,
+   "note": "struct = all non-rock/crystal cells (abs error); rocks/crystals are half-sunk by design, judged on hover only"
+  },
+  "roadIntersections": 0,
+  "bendClimbRoadHits": 0,
+  "floating": {
+   "count": 19,
+   "worst": 0.854
+  },
+  "buried": {
+   "count": 0,
+   "worst": 0
+  },
+  "pieceOverlaps": 0,
+  "landmarks": {
+   "count": 5,
+   "facingOk": 5,
+   "nearJump": 0,
+   "detail": [
+    {
+     "x": 297.37,
+     "z": -213.17,
+     "yaw": 31.1,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.104
+    },
+    {
+     "x": -393.87,
+     "z": 143.87,
+     "yaw": 87.6,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.428
+    },
+    {
+     "x": -216.75,
+     "z": -272.81,
+     "yaw": -51.8,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.612
+    },
+    {
+     "x": 334.59,
+     "z": -183.94,
+     "yaw": 20.7,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.092
+    },
+    {
+     "x": -373.26,
+     "z": 187.69,
+     "yaw": 108.9,
+     "align": 1.0,
+     "nearJump": false,
+     "t": 0.416
+    }
+   ]
+  },
+  "skyline": {
+   "nearN": 53,
+   "farN": 50,
+   "nearMedian": 4.15,
+   "farMedian": 5.43,
+   "layered": true
+  },
+  "missingModels": [],
+  "props": [
+   {
+    "file": "props/01-comet-jet-crevasse.glb",
+    "footR": 3.84,
+    "declared": 3.84,
+    "scaleOk": true,
+    "yErr": 0.004,
+    "ymin": 0.0,
+    "pos": [
+     -76.24,
+     -10.111,
+     11.55
+    ]
+   },
+   {
+    "file": "props/02-ice-core-drill.glb",
+    "footR": 3.08,
+    "declared": 3.08,
+    "scaleOk": true,
+    "yErr": 0.004,
+    "ymin": 0.0,
+    "pos": [
+     92.21,
+     4.73,
+     17.16
+    ]
+   },
+   {
+    "file": "props/03-cryo-geyser.glb",
+    "footR": 3.0,
+    "declared": 3.0,
+    "scaleOk": true,
+    "yErr": 0.006,
+    "ymin": 0.0,
+    "pos": [
+     251.24,
+     -1.45,
+     -89.41
+    ]
+   },
+   {
+    "file": "props/04-ice-crystal-field.glb",
+    "footR": 3.2,
+    "declared": 3.2,
+    "scaleOk": true,
+    "yErr": 0.008,
+    "ymin": 0.0,
+    "pos": [
+     212.52,
+     -1.44,
+     -198.5
+    ]
+   },
+   {
+    "file": "props/05-comet-tail-sculpture.glb",
+    "footR": 3.04,
+    "declared": 3.04,
+    "scaleOk": true,
+    "yErr": 0.02,
+    "ymin": 0.0,
+    "pos": [
+     69.54,
+     4.53,
+     25.91
+    ]
+   },
+   {
+    "file": "props/06-ice-cave-mouth.glb",
+    "footR": 3.34,
+    "declared": 3.34,
+    "scaleOk": true,
+    "yErr": 0.01,
+    "ymin": 0.0,
+    "pos": [
+     216.58,
+     -1.44,
+     -186.11
+    ]
+   },
+   {
+    "file": "props/07-harpoon-lander.glb",
+    "footR": 3.0,
+    "declared": 3.0,
+    "scaleOk": true,
+    "yErr": 0.002,
+    "ymin": 0.0,
+    "pos": [
+     -48.45,
+     -0.53,
+     -148.56
+    ]
+   },
+   {
+    "file": "props/08-frost-sensor-array.glb",
+    "footR": 3.56,
+    "declared": 3.56,
+    "scaleOk": true,
+    "yErr": 0.505,
+    "ymin": 0.0,
+    "pos": [
+     -78.27,
+     0.337,
+     -126.57
+    ]
+   },
+   {
+    "file": "props/09-cryo-tank-sled.glb",
+    "footR": 3.63,
+    "declared": 3.63,
+    "scaleOk": true,
+    "yErr": 0.002,
+    "ymin": 0.0,
+    "pos": [
+     -116.19,
+     0.26,
+     -39.59
+    ]
+   },
+   {
+    "file": "props/10-dual-lobe-nucleus.glb",
+    "footR": 8.26,
+    "declared": 8.26,
+    "scaleOk": true,
+    "yErr": 0.442,
+    "ymin": 0.0,
+    "pos": [
+     270.2,
+     -2.409,
+     -95.97
+    ]
+   }
+  ],
+  "trackBarrierDecor": true,
+  "pass": true,
+  "failReasons": [],
+  "strictPass": false,
+  "strictFail": [
+   "floating 19"
+  ],
+  "unverifiedAtRuntime": [
+   "Grok Preview seating",
+   "full-lap drive-through",
+   "LOD swap",
+   "barrier mesh ownership beyond r4 decor files"
+  ],
+  "loadBudget": {
+   "chunks": 95,
+   "glbFiles": 190,
+   "totalKB": 32437,
+   "totalMB": 31.68,
+   "maxKB": 1309,
+   "totalTris": 295386,
+   "streamOrder": [
+    "district",
+    "signs",
+    "filler"
+   ],
+   "source": "merge.py (lite)"
+  },
+  "glbCount": 190,
+  "startStrip": 3
+ }
+}

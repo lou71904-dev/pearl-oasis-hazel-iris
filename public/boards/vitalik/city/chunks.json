@@ -1,0 +1,3947 @@
+{
+ "board": "vitalik",
+ "chunks": [
+  {
+   "name": "vitalik-city-m002",
+   "file": "vitalik-city-m002.glb",
+   "lod1": "vitalik-city-m002_lod1.glb",
+   "position": [
+    111.03,
+    -0.61,
+    -29.31
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.56,
+    1.79
+   ],
+   "tris": 14670,
+   "kb": 1186,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 65,
+   "merged": [
+    "vitalik-filler-0_-1_y-1_49",
+    "vitalik-district4-g",
+    "vitalik-filler-1_-1_y-1_59",
+    "vitalik-district4-j",
+    "vitalik-filler-1_-1_y0_60",
+    "vitalik-district4-n",
+    "vitalik-filler-1_-1_y1_61",
+    "vitalik-district4-p"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 27
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     111.03,
+     -0.61,
+     -29.31
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m017",
+   "file": "vitalik-city-m017.glb",
+   "lod1": "vitalik-city-m017_lod1.glb",
+   "position": [
+    943.46,
+    -2.548,
+    44.105
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.5,
+    -1.07
+   ],
+   "tris": 4716,
+   "kb": 481,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 14,
+   "merged": [
+    "vitalik-district2-k",
+    "vitalik-district2-j",
+    "vitalik-filler-7_0_y-3_261",
+    "vitalik-filler-7_0_y-3_262"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     3.96,
+     -0.908,
+     -29.655
+    ],
+    "pos0": [
+     939.5,
+     -1.64,
+     73.76
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m024",
+   "file": "vitalik-city-m024.glb",
+   "lod1": "vitalik-city-m024_lod1.glb",
+   "position": [
+    1051.475,
+    -1.776,
+    38.941
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.7,
+    -0.42
+   ],
+   "tris": 4446,
+   "kb": 459,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 20,
+   "merged": [
+    "vitalik-filler-8_0_y-4_298",
+    "vitalik-district2-b"
+   ],
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     -2.285,
+     0,
+     1.804
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -9.88,
+     0.004,
+     -15.143
+    ],
+    "pos0": [
+     1061.355,
+     -1.78,
+     54.084
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m027",
+   "file": "vitalik-city-m027.glb",
+   "lod1": "vitalik-city-m027_lod1.glb",
+   "position": [
+    1059.458,
+    -1.099,
+    179.845
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.05,
+    2.04
+   ],
+   "tris": 15308,
+   "kb": 1262,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 52,
+   "merged": [
+    "vitalik-signs-y-4-s-1-0",
+    "vitalik-filler-8_0_y-4_303",
+    "vitalik-filler-8_1_y-4_311",
+    "vitalik-filler-8_0_y-4_305",
+    "vitalik-filler-9_1_y-4_343",
+    "vitalik-filler-9_0_y-4_342",
+    "vitalik-district2-d",
+    "vitalik-district2-c"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 33
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -25.312,
+     0.691,
+     81.265
+    ],
+    "pos0": [
+     1084.77,
+     -1.79,
+     98.58
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m033",
+   "file": "vitalik-city-m033.glb",
+   "lod1": "vitalik-city-m033_lod1.glb",
+   "position": [
+    1055.65,
+    -1.51,
+    195.89
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.44,
+    0.22
+   ],
+   "tris": 4912,
+   "kb": 499,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "vitalik-filler-8_1_y-3_327",
+    "vitalik-filler-8_1_y-3_329",
+    "vitalik-district2-i"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     1055.65,
+     -1.51,
+     195.89
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m056",
+   "file": "vitalik-city-m056.glb",
+   "lod1": "vitalik-city-m056_lod1.glb",
+   "position": [
+    77.663,
+    -1.657,
+    267.206
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.59,
+    0.6
+   ],
+   "tris": 14936,
+   "kb": 1241,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 1,
+   "pieces": 62,
+   "merged": [
+    "vitalik-district1-a",
+    "vitalik-filler-0_2_y-4_57",
+    "vitalik-filler-0_2_y-4_56",
+    "vitalik-district4-a",
+    "vitalik-signs-y-4-s-1-1"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 25
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     128.123,
+     0.333,
+     10.836
+    ],
+    "pos0": [
+     -50.46,
+     -1.99,
+     256.37
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m058",
+   "file": "vitalik-city-m058.glb",
+   "lod1": "vitalik-city-m058_lod1.glb",
+   "position": [
+    8.885,
+    -2.867,
+    157.245
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.81,
+    -1.32
+   ],
+   "tris": 4546,
+   "kb": 453,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 11,
+   "merged": [
+    "vitalik-filler--1_1_y-4_17",
+    "vitalik-filler--1_1_y-4_16",
+    "vitalik-filler--1_1_y-4_18",
+    "vitalik-filler--1_1_y-4_19",
+    "vitalik-district1-j"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     10.955,
+     -0.857,
+     8.255
+    ],
+    "pos0": [
+     -2.07,
+     -2.01,
+     148.99
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m061",
+   "file": "vitalik-city-m061.glb",
+   "lod1": "vitalik-city-m061_lod1.glb",
+   "position": [
+    -85.521,
+    -1.959,
+    210.722
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.97,
+    -0.07
+   ],
+   "tris": 3174,
+   "kb": 362,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 1,
+   "pieces": 11,
+   "merged": [
+    "vitalik-district1-d",
+    "vitalik-filler--1_1_y-4_27",
+    "vitalik-filler--1_1_y-4_29"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -14.681,
+     0.061,
+     14.492
+    ],
+    "pos0": [
+     -70.84,
+     -2.02,
+     196.23
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m070",
+   "file": "vitalik-city-m070.glb",
+   "lod1": "vitalik-city-m070_lod1.glb",
+   "position": [
+    -103.468,
+    -1.942,
+    26.654
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.89,
+    -0.52
+   ],
+   "tris": 4142,
+   "kb": 427,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 1,
+   "pieces": 7,
+   "merged": [
+    "vitalik-district1-e",
+    "vitalik-filler--1_0_y-4_4"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     25.152,
+     0.078,
+     -16.426
+    ],
+    "pos0": [
+     -128.62,
+     -2.02,
+     43.08
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m071",
+   "file": "vitalik-city-m071.glb",
+   "lod1": "vitalik-city-m071_lod1.glb",
+   "position": [
+    -42.304,
+    -4.161,
+    115.679
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -4.11,
+    -0.38
+   ],
+   "tris": 6480,
+   "kb": 585,
+   "kind": "district",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "vitalik-filler--1_0_y-4_9",
+    "vitalik-district1-h"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 11
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -7.054,
+     -2.131,
+     -3.431
+    ],
+    "pos0": [
+     -35.25,
+     -2.03,
+     119.11
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m000",
+   "file": "vitalik-city-m000.glb",
+   "lod1": "vitalik-city-m000_lod1.glb",
+   "position": [
+    48.688,
+    -12.028374723364998,
+    44.785
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.01,
+    1.32
+   ],
+   "tris": 12852,
+   "kb": 1043,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 67,
+   "merged": [
+    "vitalik-signs-y-3-s1-0",
+    "vitalik-filler-0_0_y-3_50",
+    "vitalik-district4-e",
+    "vitalik-filler-0_0_y-2_51",
+    "vitalik-filler-0_0_y-1_52",
+    "vitalik-district4-i",
+    "vitalik-filler-1_0_y-1_65",
+    "vitalik-district4-l"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 35
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -2.762,
+     -0.72,
+     -3.955
+    ],
+    "pos0": [
+     51.45,
+     -1.26,
+     48.74
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m001",
+   "file": "vitalik-city-m001.glb",
+   "lod1": "vitalik-city-m001_lod1.glb",
+   "position": [
+    73.665,
+    -1.098,
+    -54.409
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.01,
+    1.11
+   ],
+   "tris": 10008,
+   "kb": 819,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 54,
+   "merged": [
+    "vitalik-signs-y-3-s-1-0",
+    "vitalik-filler-0_-1_y-3_47",
+    "vitalik-filler-0_-1_y-2_48",
+    "vitalik-district4-d",
+    "vitalik-signs-y-2-s-1-0"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 27
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     24.105,
+     0.192,
+     -21.129
+    ],
+    "pos0": [
+     49.56,
+     -1.29,
+     -33.28
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m003",
+   "file": "vitalik-city-m003.glb",
+   "lod1": "vitalik-city-m003_lod1.glb",
+   "position": [
+    136.527,
+    -1.5387158981339686,
+    52.602
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.03,
+    3.39
+   ],
+   "tris": 10534,
+   "kb": 881,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 62,
+   "merged": [
+    "vitalik-filler-1_0_y0_66",
+    "vitalik-filler-1_0_y1_67",
+    "vitalik-signs-y1-s1-0",
+    "vitalik-district4-q",
+    "vitalik-filler-1_0_y2_68",
+    "vitalik-district4-r",
+    "vitalik-filler-1_0_y3_69"
+   ],
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 32
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0.877,
+     0.024,
+     5.322
+    ],
+    "pos0": [
+     135.65,
+     -0.1,
+     47.28
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m004",
+   "file": "vitalik-city-m004.glb",
+   "lod1": "vitalik-city-m004_lod1.glb",
+   "position": [
+    190.56,
+    -2.718235263846128,
+    -27.48
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.93,
+    4.97
+   ],
+   "tris": 12514,
+   "kb": 1029,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 79,
+   "merged": [
+    "vitalik-filler-1_-1_y2_62",
+    "vitalik-filler-1_-1_y3_63",
+    "vitalik-district4-s",
+    "vitalik-filler-1_-1_y4_64",
+    "vitalik-filler-2_-1_y4_105",
+    "vitalik-filler-2_-1_y5_106",
+    "vitalik-district4-u",
+    "vitalik-filler-2_-1_y6_107",
+    "vitalik-signs-y6-s-1-0"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 40
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     190.56,
+     0.88,
+     -27.48
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m005",
+   "file": "vitalik-city-m005.glb",
+   "lod1": "vitalik-city-m005_lod1.glb",
+   "position": [
+    221.68,
+    1.85,
+    61.6
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.91,
+    5.32
+   ],
+   "tris": 11764,
+   "kb": 979,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 67,
+   "merged": [
+    "vitalik-filler-1_0_y4_70",
+    "vitalik-district4-t",
+    "vitalik-filler-2_0_y5_113",
+    "vitalik-district4-x",
+    "vitalik-filler-2_0_y6_114",
+    "vitalik-district4-y",
+    "vitalik-filler-2_0_y7_115",
+    "vitalik-filler-2_0_y8_117",
+    "vitalik-district3-k",
+    "vitalik-filler-2_0_y8_118"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 48
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     221.68,
+     1.85,
+     61.6
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m006",
+   "file": "vitalik-city-m006.glb",
+   "lod1": "vitalik-city-m006_lod1.glb",
+   "position": [
+    268.76,
+    2.95,
+    -28.52
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.01,
+    6.47
+   ],
+   "tris": 11304,
+   "kb": 961,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 48,
+   "merged": [
+    "vitalik-district4-w",
+    "vitalik-filler-2_-1_y7_108",
+    "vitalik-filler-2_-1_y8_109",
+    "vitalik-district4-z",
+    "vitalik-filler-2_0_y8_116",
+    "vitalik-filler-2_0_y9_120",
+    "vitalik-district4-A",
+    "vitalik-filler-2_-1_y9_110",
+    "vitalik-filler-2_-1_y10_111",
+    "vitalik-filler-2_0_y10_124",
+    "vitalik-district4-C"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 26
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     268.76,
+     2.95,
+     -28.52
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m007",
+   "file": "vitalik-city-m007.glb",
+   "lod1": "vitalik-city-m007_lod1.glb",
+   "position": [
+    289.72,
+    3.85,
+    70.97
+   ],
+   "footY": 0,
+   "groundYRange": [
+    3.9,
+    7.65
+   ],
+   "tris": 8702,
+   "kb": 751,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 44,
+   "merged": [
+    "vitalik-filler-2_0_y8_119",
+    "vitalik-filler-2_0_y9_121",
+    "vitalik-filler-2_0_y9_122",
+    "vitalik-district4-B",
+    "vitalik-filler-2_0_y9_123",
+    "vitalik-filler-2_0_y10_125",
+    "vitalik-filler-2_0_y10_126",
+    "vitalik-district3-o",
+    "vitalik-filler-2_0_y11_129",
+    "vitalik-signs-y11-s1-0",
+    "vitalik-filler-2_0_y11_128",
+    "vitalik-district4-F",
+    "vitalik-filler-3_0_y12_167",
+    "vitalik-filler-3_0_y12_168"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 27
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     289.72,
+     3.85,
+     70.97
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m008",
+   "file": "vitalik-city-m008.glb",
+   "lod1": "vitalik-city-m008_lod1.glb",
+   "position": [
+    351.552,
+    5.455,
+    -9.682
+   ],
+   "footY": 0,
+   "groundYRange": [
+    5.5,
+    8.04
+   ],
+   "tris": 10434,
+   "kb": 901,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 34,
+   "merged": [
+    "vitalik-filler-2_0_y11_127",
+    "vitalik-filler-2_-1_y11_112",
+    "vitalik-filler-3_0_y11_163",
+    "vitalik-filler-3_-1_y11_159",
+    "vitalik-district4-E",
+    "vitalik-filler-3_-1_y12_160",
+    "vitalik-filler-3_0_y12_164",
+    "vitalik-filler-3_0_y12_165",
+    "vitalik-district4-G",
+    "vitalik-filler-3_0_y13_169",
+    "vitalik-filler-3_0_y13_170",
+    "vitalik-filler-3_-1_y14_161",
+    "vitalik-district4-I"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 16
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     2.112,
+     0.035,
+     -9.642
+    ],
+    "pos0": [
+     349.44,
+     5.42,
+     -0.04
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m009",
+   "file": "vitalik-city-m009.glb",
+   "lod1": "vitalik-city-m009_lod1.glb",
+   "position": [
+    380.828,
+    6.415,
+    77.012
+   ],
+   "footY": 0,
+   "groundYRange": [
+    6.47,
+    9.35
+   ],
+   "tris": 7142,
+   "kb": 642,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 48,
+   "merged": [
+    "vitalik-filler-3_0_y12_166",
+    "vitalik-filler-3_0_y13_172",
+    "vitalik-filler-3_0_y13_173",
+    "vitalik-district4-H",
+    "vitalik-filler-3_0_y13_171",
+    "vitalik-filler-3_0_y14_177",
+    "vitalik-filler-3_0_y14_178",
+    "vitalik-district4-J",
+    "vitalik-filler-3_0_y15_181",
+    "vitalik-filler-3_0_y15_183",
+    "vitalik-filler-3_0_y15_182"
+   ],
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 25
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     5.598,
+     0.175,
+     18.192
+    ],
+    "pos0": [
+     375.23,
+     6.24,
+     58.82
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m010",
+   "file": "vitalik-city-m010.glb",
+   "lod1": "vitalik-city-m010_lod1.glb",
+   "position": [
+    421.181,
+    7.126,
+    -0.049
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.17,
+    9.29
+   ],
+   "tris": 3796,
+   "kb": 396,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 23,
+   "merged": [
+    "vitalik-filler-3_0_y14_174",
+    "vitalik-filler-3_0_y14_175",
+    "vitalik-filler-3_0_y14_176",
+    "vitalik-district4-K",
+    "vitalik-signs-y15-s-1-0",
+    "vitalik-filler-3_0_y15_179",
+    "vitalik-filler-3_-1_y15_162",
+    "vitalik-filler-3_0_y15_180"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     10.921,
+     0.206,
+     -5.339
+    ],
+    "pos0": [
+     410.26,
+     6.92,
+     5.29
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m011",
+   "file": "vitalik-city-m011.glb",
+   "lod1": "vitalik-city-m011_lod1.glb",
+   "position": [
+    824.14,
+    -0.08,
+    -46.73
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.03,
+    1.98
+   ],
+   "tris": 8250,
+   "kb": 727,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 52,
+   "merged": [
+    "vitalik-signs-y0-s-1-0",
+    "vitalik-filler-6_-1_y0_220",
+    "vitalik-district4-k",
+    "vitalik-filler-6_-1_y0_221"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 21
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     824.14,
+     -0.08,
+     -46.73
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m012",
+   "file": "vitalik-city-m012.glb",
+   "lod1": "vitalik-city-m012_lod1.glb",
+   "position": [
+    840.06,
+    -0.129,
+    35.93
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.08,
+    1.77
+   ],
+   "tris": 8434,
+   "kb": 753,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 55,
+   "merged": [
+    "vitalik-filler-6_0_y0_223",
+    "vitalik-district4-m",
+    "vitalik-filler-6_0_y0_224",
+    "vitalik-filler-6_0_y-1_222"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 21
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.001,
+     0
+    ],
+    "pos0": [
+     840.06,
+     -0.13,
+     35.93
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m013",
+   "file": "vitalik-city-m013.glb",
+   "lod1": "vitalik-city-m013_lod1.glb",
+   "position": [
+    880.028,
+    -0.643,
+    -50.596
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.55,
+    1.5
+   ],
+   "tris": 11510,
+   "kb": 977,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 95,
+   "merged": [
+    "vitalik-filler-6_-1_y-1_219",
+    "vitalik-filler-7_-1_y-1_258",
+    "vitalik-district4-h",
+    "vitalik-filler-7_-1_y-2_256",
+    "vitalik-filler-7_-1_y-2_257",
+    "vitalik-filler-7_-1_y-3_255",
+    "vitalik-district2-f"
+   ],
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 56
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -74.872,
+     0.637,
+     -11.166
+    ],
+    "pos0": [
+     954.9,
+     -1.28,
+     -39.43
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m014",
+   "file": "vitalik-city-m014.glb",
+   "lod1": "vitalik-city-m014_lod1.glb",
+   "position": [
+    936.76,
+    -2.432,
+    33.33
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.38,
+    1.44
+   ],
+   "tris": 8858,
+   "kb": 782,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 64,
+   "merged": [
+    "vitalik-filler-7_0_y-1_264",
+    "vitalik-signs-y-1-s1-0",
+    "vitalik-filler-7_0_y-1_265",
+    "vitalik-filler-7_0_y-2_263",
+    "vitalik-district4-f",
+    "vitalik-filler-7_0_y-3_260"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 33
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     -1.052,
+     0
+    ],
+    "pos0": [
+     936.76,
+     -1.38,
+     33.33
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m015",
+   "file": "vitalik-city-m015.glb",
+   "lod1": "vitalik-city-m015_lod1.glb",
+   "position": [
+    1003.43,
+    -0.514,
+    -23.36
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.47,
+    1.52
+   ],
+   "tris": 3870,
+   "kb": 417,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 21,
+   "merged": [
+    "vitalik-signs-y-3-s-1-1",
+    "vitalik-filler-8_-1_y-3_282",
+    "vitalik-district2-g",
+    "vitalik-filler-8_-1_y-3_281"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     1.006,
+     0
+    ],
+    "pos0": [
+     1003.43,
+     -1.52,
+     -23.36
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m016",
+   "file": "vitalik-city-m016.glb",
+   "lod1": "vitalik-city-m016_lod1.glb",
+   "position": [
+    975.947,
+    0.215,
+    -21.505
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.26,
+    1
+   ],
+   "tris": 92,
+   "kb": 43,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 2,
+   "merged": [
+    "vitalik-filler-8_-1_y-3_283"
+   ],
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -6.793,
+     1.695,
+     -10.285
+    ],
+    "pos0": [
+     982.74,
+     -1.48,
+     -11.22
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m018",
+   "file": "vitalik-city-m018.glb",
+   "lod1": "vitalik-city-m018_lod1.glb",
+   "position": [
+    1013.413,
+    -0.908,
+    -7.736
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1,
+    1.16
+   ],
+   "tris": 2502,
+   "kb": 313,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 14,
+   "merged": [
+    "vitalik-filler-8_-1_y-3_284",
+    "vitalik-filler-8_-1_y-3_285",
+    "vitalik-district2-h"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -2.377,
+     0.692,
+     2.344
+    ],
+    "pos0": [
+     1015.79,
+     -1.6,
+     -10.08
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m019",
+   "file": "vitalik-city-m019.glb",
+   "lod1": "vitalik-city-m019_lod1.glb",
+   "position": [
+    1016.785,
+    -1.355,
+    6.628
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.31,
+    0.5
+   ],
+   "tris": 1244,
+   "kb": 216,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 12,
+   "merged": [
+    "vitalik-filler-8_0_y-4_286",
+    "vitalik-filler-8_0_y-4_287",
+    "vitalik-filler-8_-1_y-4_280"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     2.845,
+     0.295,
+     -8.332
+    ],
+    "pos0": [
+     1013.94,
+     -1.65,
+     14.96
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m020",
+   "file": "vitalik-city-m020.glb",
+   "lod1": "vitalik-city-m020_lod1.glb",
+   "position": [
+    956.623,
+    -2.14,
+    50.137
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.09,
+    -0.42
+   ],
+   "tris": 1462,
+   "kb": 231,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 15,
+   "merged": [
+    "vitalik-filler-7_0_y-4_259",
+    "vitalik-filler-8_0_y-4_289"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -5.947,
+     -0.44,
+     -23.153
+    ],
+    "pos0": [
+     962.57,
+     -1.7,
+     73.29
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m021",
+   "file": "vitalik-city-m021.glb",
+   "lod1": "vitalik-city-m021_lod1.glb",
+   "position": [
+    1034.487,
+    -1.717,
+    25.836
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.67,
+    -0.24
+   ],
+   "tris": 3264,
+   "kb": 368,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 20,
+   "merged": [
+    "vitalik-filler-8_0_y-4_288",
+    "vitalik-filler-8_0_y-4_291",
+    "vitalik-filler-8_0_y-4_292",
+    "vitalik-filler-8_0_y-4_296",
+    "vitalik-district2-a"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     1.827,
+     0.023,
+     -12.594
+    ],
+    "pos0": [
+     1032.66,
+     -1.74,
+     38.43
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m022",
+   "file": "vitalik-city-m022.glb",
+   "lod1": "vitalik-city-m022_lod1.glb",
+   "position": [
+    980.13,
+    -1.74,
+    80.59
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.69,
+    -0.15
+   ],
+   "tris": 1512,
+   "kb": 189,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 7,
+   "merged": [
+    "vitalik-filler-8_0_y-4_290",
+    "vitalik-filler-8_0_y-4_293",
+    "vitalik-signs-y-4-s1-0"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     980.13,
+     -1.74,
+     80.59
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m023",
+   "file": "vitalik-city-m023.glb",
+   "lod1": "vitalik-city-m023_lod1.glb",
+   "position": [
+    982.92,
+    -1.909,
+    105.692
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.86,
+    -0.52
+   ],
+   "tris": 3678,
+   "kb": 402,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 13,
+   "merged": [
+    "vitalik-district2-e",
+    "vitalik-filler-8_0_y-4_294",
+    "vitalik-filler-8_0_y-4_295",
+    "vitalik-filler-8_0_y-4_297"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -3.52,
+     -0.139,
+     14.872
+    ],
+    "pos0": [
+     986.44,
+     -1.77,
+     90.82
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m025",
+   "file": "vitalik-city-m025.glb",
+   "lod1": "vitalik-city-m025_lod1.glb",
+   "position": [
+    1004.57,
+    -7.1827230163430125,
+    115.293
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -3.84,
+    -0.06
+   ],
+   "tris": 4614,
+   "kb": 456,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 29,
+   "merged": [
+    "vitalik-district2-l",
+    "vitalik-filler-8_1_y-3_316",
+    "vitalik-filler-8_1_y-4_312",
+    "vitalik-filler-8_0_y-4_301",
+    "vitalik-filler-8_1_y-4_306",
+    "vitalik-filler-8_1_y-3_317",
+    "vitalik-filler-8_0_y-4_299",
+    "vitalik-filler-8_0_y-4_304",
+    "vitalik-filler-8_1_y-4_307",
+    "vitalik-filler-8_1_y-4_308"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 15
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     7.27,
+     -2.107,
+     19.163
+    ],
+    "pos0": [
+     997.3,
+     -1.78,
+     96.13
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m026",
+   "file": "vitalik-city-m026.glb",
+   "lod1": "vitalik-city-m026_lod1.glb",
+   "position": [
+    1053.063,
+    -1.616,
+    49.936
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.57,
+    0.85
+   ],
+   "tris": 1620,
+   "kb": 242,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 14,
+   "merged": [
+    "vitalik-filler-8_0_y-4_300",
+    "vitalik-filler-8_0_y-4_302"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     6.523,
+     0.164,
+     -6.964
+    ],
+    "pos0": [
+     1046.54,
+     -1.78,
+     56.9
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m028",
+   "file": "vitalik-city-m028.glb",
+   "lod1": "vitalik-city-m028_lod1.glb",
+   "position": [
+    1058.079,
+    -0.982,
+    174.381
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.93,
+    1.71
+   ],
+   "tris": 1064,
+   "kb": 184,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "vitalik-filler-8_1_y-4_310"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -5.091,
+     0.698,
+     30.221
+    ],
+    "pos0": [
+     1063.17,
+     -1.68,
+     144.16
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m029",
+   "file": "vitalik-city-m029.glb",
+   "lod1": "vitalik-city-m029_lod1.glb",
+   "position": [
+    1057.117,
+    -1.543,
+    189.529
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.44,
+    0.27
+   ],
+   "tris": 2002,
+   "kb": 275,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 18,
+   "merged": [
+    "vitalik-filler-8_1_y-3_320",
+    "vitalik-filler-8_1_y-4_313",
+    "vitalik-filler-8_1_y-4_309",
+    "vitalik-filler-8_1_y-4_314"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     3.427,
+     0.067,
+     24.249
+    ],
+    "pos0": [
+     1053.69,
+     -1.61,
+     165.28
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m030",
+   "file": "vitalik-city-m030.glb",
+   "lod1": "vitalik-city-m030_lod1.glb",
+   "position": [
+    992.185,
+    -1.574,
+    138.854
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.53,
+    0.12
+   ],
+   "tris": 944,
+   "kb": 195,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "vitalik-filler-8_1_y-3_315",
+    "vitalik-filler-8_1_y-3_324",
+    "vitalik-filler-8_1_y-3_325",
+    "vitalik-filler-8_1_y-3_318"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -5.505,
+     -0.044,
+     -4.636
+    ],
+    "pos0": [
+     997.69,
+     -1.53,
+     143.49
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m031",
+   "file": "vitalik-city-m031.glb",
+   "lod1": "vitalik-city-m031_lod1.glb",
+   "position": [
+    1039.67,
+    -1.434,
+    194.313
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.39,
+    -0.12
+   ],
+   "tris": 844,
+   "kb": 186,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 7,
+   "merged": [
+    "vitalik-filler-8_1_y-3_326",
+    "vitalik-filler-8_1_y-3_328",
+    "vitalik-filler-8_1_y-3_319"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     1.81,
+     0.066,
+     9.963
+    ],
+    "pos0": [
+     1037.86,
+     -1.5,
+     184.35
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m032",
+   "file": "vitalik-city-m032.glb",
+   "lod1": "vitalik-city-m032_lod1.glb",
+   "position": [
+    970.81,
+    -1.47,
+    133.13
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.42,
+    -0.16
+   ],
+   "tris": 2652,
+   "kb": 321,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 2,
+   "pieces": 17,
+   "merged": [
+    "vitalik-district2-m",
+    "vitalik-filler-8_1_y-3_331",
+    "vitalik-filler-8_1_y-3_321",
+    "vitalik-filler-8_1_y-3_322",
+    "vitalik-filler-8_1_y-3_323"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     970.81,
+     -1.47,
+     133.13
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m034",
+   "file": "vitalik-city-m034.glb",
+   "lod1": "vitalik-city-m034_lod1.glb",
+   "position": [
+    950.457,
+    -1.954,
+    180.493
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.91,
+    0.17
+   ],
+   "tris": 3188,
+   "kb": 354,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 2,
+   "pieces": 15,
+   "merged": [
+    "vitalik-district2-o",
+    "vitalik-filler-7_1_y-2_268",
+    "vitalik-filler-7_1_y-3_266",
+    "vitalik-filler-8_1_y-3_330",
+    "vitalik-filler-8_1_y-2_335",
+    "vitalik-signs-y-3-s1-1"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -0.013,
+     -0.654,
+     32.713
+    ],
+    "pos0": [
+     950.47,
+     -1.3,
+     147.78
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m035",
+   "file": "vitalik-city-m035.glb",
+   "lod1": "vitalik-city-m035_lod1.glb",
+   "position": [
+    1037.94,
+    -1.27,
+    223.25
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.21,
+    0.86
+   ],
+   "tris": 1924,
+   "kb": 266,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 17,
+   "merged": [
+    "vitalik-filler-8_1_y-2_337",
+    "vitalik-filler-8_1_y-3_333",
+    "vitalik-filler-8_1_y-3_332",
+    "vitalik-filler-8_1_y-3_334"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 13
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     1037.94,
+     -1.27,
+     223.25
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m036",
+   "file": "vitalik-city-m036.glb",
+   "lod1": "vitalik-city-m036_lod1.glb",
+   "position": [
+    1013.109,
+    -0.355,
+    237.436
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.31,
+    1.68
+   ],
+   "tris": 4060,
+   "kb": 431,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 21,
+   "merged": [
+    "vitalik-filler-8_1_y-2_338",
+    "vitalik-filler-8_2_y-2_340",
+    "vitalik-filler-8_1_y-2_336",
+    "vitalik-district2-n"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -1.401,
+     0.725,
+     -1.524
+    ],
+    "pos0": [
+     1014.51,
+     -1.08,
+     238.96
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m037",
+   "file": "vitalik-city-m037.glb",
+   "lod1": "vitalik-city-m037_lod1.glb",
+   "position": [
+    948.282,
+    -1.867,
+    188.272
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.81,
+    3.1
+   ],
+   "tris": 9186,
+   "kb": 799,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 80,
+   "merged": [
+    "vitalik-filler-7_1_y3_273",
+    "vitalik-filler-7_1_y2_272",
+    "vitalik-filler-7_1_y1_271",
+    "vitalik-filler-7_1_y0_270",
+    "vitalik-district2-q",
+    "vitalik-filler-7_1_y-1_269",
+    "vitalik-filler-7_1_y-2_267"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 47
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     -2.068,
+     -1.007,
+     -3.348
+    ],
+    "pos0": [
+     950.35,
+     -0.86,
+     191.62
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m038",
+   "file": "vitalik-city-m038.glb",
+   "lod1": "vitalik-city-m038_lod1.glb",
+   "position": [
+    984.844,
+    0.256,
+    251.237
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.31,
+    1.96
+   ],
+   "tris": 1728,
+   "kb": 247,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 18,
+   "merged": [
+    "vitalik-filler-8_2_y-1_341",
+    "vitalik-filler-8_2_y-2_339"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0.204,
+     1.106,
+     5.857
+    ],
+    "pos0": [
+     984.64,
+     -0.85,
+     245.38
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m039",
+   "file": "vitalik-city-m039.glb",
+   "lod1": "vitalik-city-m039_lod1.glb",
+   "position": [
+    972.561,
+    0.491,
+    284.354
+   ],
+   "footY": 0,
+   "groundYRange": [
+    0.5,
+    2.79
+   ],
+   "tris": 11330,
+   "kb": 969,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 80,
+   "merged": [
+    "vitalik-filler-7_2_y2_278",
+    "vitalik-filler-7_2_y1_277",
+    "vitalik-district4-o",
+    "vitalik-filler-7_2_y0_276",
+    "vitalik-signs-y-1-s-1-0",
+    "vitalik-filler-7_2_y-1_275",
+    "vitalik-district2-p"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 40
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     0.911,
+     1.081,
+     2.374
+    ],
+    "pos0": [
+     971.65,
+     -0.59,
+     281.98
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m040",
+   "file": "vitalik-city-m040.glb",
+   "lod1": "vitalik-city-m040_lod1.glb",
+   "position": [
+    844.443,
+    1.411,
+    266.323
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.47,
+    4.2
+   ],
+   "tris": 4864,
+   "kb": 478,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 3,
+   "pieces": 40,
+   "merged": [
+    "vitalik-district3-g",
+    "vitalik-filler-6_2_y5_249",
+    "vitalik-filler-6_2_y4_248",
+    "vitalik-filler-6_2_y3_247",
+    "vitalik-filler-7_2_y3_279"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 20
+   },
+   "heightAt": {
+    "posts": 1,
+    "reoriginShift": [
+     -3.947,
+     0.021,
+     16.393
+    ],
+    "pos0": [
+     848.39,
+     1.39,
+     249.93
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m041",
+   "file": "vitalik-city-m041.glb",
+   "lod1": "vitalik-city-m041_lod1.glb",
+   "position": [
+    843.583,
+    1.819,
+    183.231
+   ],
+   "footY": 0,
+   "groundYRange": [
+    1.87,
+    3.93
+   ],
+   "tris": 5482,
+   "kb": 522,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 3,
+   "pieces": 26,
+   "merged": [
+    "vitalik-district3-h",
+    "vitalik-filler-6_1_y5_226",
+    "vitalik-district4-v",
+    "vitalik-filler-6_1_y4_225",
+    "vitalik-signs-y3-s1-0",
+    "vitalik-filler-7_1_y4_274"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 16
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -0.617,
+     -0.001,
+     3.331
+    ],
+    "pos0": [
+     844.2,
+     1.82,
+     179.9
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m042",
+   "file": "vitalik-city-m042.glb",
+   "lod1": "vitalik-city-m042_lod1.glb",
+   "position": [
+    807.6,
+    2.83,
+    176.3
+   ],
+   "footY": 0,
+   "groundYRange": [
+    2.89,
+    6.09
+   ],
+   "tris": 7808,
+   "kb": 704,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 50,
+   "merged": [
+    "vitalik-filler-6_1_y10_243",
+    "vitalik-filler-6_1_y9_237",
+    "vitalik-filler-6_1_y9_236",
+    "vitalik-filler-6_1_y9_238",
+    "vitalik-district3-n",
+    "vitalik-filler-6_1_y8_234",
+    "vitalik-filler-6_1_y8_233",
+    "vitalik-filler-6_1_y8_232",
+    "vitalik-district3-l",
+    "vitalik-filler-6_1_y7_228",
+    "vitalik-filler-6_1_y7_230",
+    "vitalik-filler-6_1_y7_229",
+    "vitalik-district3-j",
+    "vitalik-filler-6_1_y6_227"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 35
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     807.6,
+     2.83,
+     176.3
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m043",
+   "file": "vitalik-city-m043.glb",
+   "lod1": "vitalik-city-m043_lod1.glb",
+   "position": [
+    793.64,
+    2.854,
+    252.48
+   ],
+   "footY": 0,
+   "groundYRange": [
+    2.91,
+    5.41
+   ],
+   "tris": 4848,
+   "kb": 488,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 37,
+   "merged": [
+    "vitalik-filler-6_2_y8_252",
+    "vitalik-filler-6_1_y8_235",
+    "vitalik-filler-6_2_y7_251",
+    "vitalik-filler-6_1_y7_231",
+    "vitalik-district3-i",
+    "vitalik-filler-6_2_y6_250"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 22
+   },
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     -0.006,
+     0
+    ],
+    "pos0": [
+     793.64,
+     2.86,
+     252.48
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m044",
+   "file": "vitalik-city-m044.glb",
+   "lod1": "vitalik-city-m044_lod1.glb",
+   "position": [
+    743.16,
+    3.3273672563378778,
+    251.95
+   ],
+   "footY": 0,
+   "groundYRange": [
+    4.4,
+    7.33
+   ],
+   "tris": 8904,
+   "kb": 784,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 3,
+   "pieces": 42,
+   "merged": [
+    "vitalik-district3-p",
+    "vitalik-filler-5_2_y11_214",
+    "vitalik-filler-5_1_y11_186",
+    "vitalik-district4-D",
+    "vitalik-filler-5_2_y10_213",
+    "vitalik-filler-5_1_y10_184",
+    "vitalik-filler-6_2_y10_254",
+    "vitalik-filler-6_1_y10_245",
+    "vitalik-filler-6_1_y10_244",
+    "vitalik-district3-m",
+    "vitalik-filler-6_1_y9_239",
+    "vitalik-filler-6_2_y9_253",
+    "vitalik-filler-6_1_y9_240",
+    "vitalik-signs-y8-s-1-0"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 25
+   },
+   "heightAt": {
+    "posts": 2,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     743.16,
+     4.35,
+     251.95
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m045",
+   "file": "vitalik-city-m045.glb",
+   "lod1": "vitalik-city-m045_lod1.glb",
+   "position": [
+    740.62,
+    4.859,
+    168.84
+   ],
+   "footY": 0,
+   "groundYRange": [
+    4.92,
+    8.51
+   ],
+   "tris": 8264,
+   "kb": 741,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 51,
+   "merged": [
+    "vitalik-filler-5_1_y13_196",
+    "vitalik-signs-y13-s1-0",
+    "vitalik-filler-5_1_y13_191",
+    "vitalik-filler-5_1_y13_192",
+    "vitalik-filler-5_1_y12_189",
+    "vitalik-district3-s",
+    "vitalik-filler-5_1_y12_187",
+    "vitalik-filler-5_1_y11_185",
+    "vitalik-district3-q",
+    "vitalik-filler-6_1_y11_246",
+    "vitalik-filler-6_1_y10_242",
+    "vitalik-filler-6_1_y10_241"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 33
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.009,
+     0
+    ],
+    "pos0": [
+     740.62,
+     4.85,
+     168.84
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m046",
+   "file": "vitalik-city-m046.glb",
+   "lod1": "vitalik-city-m046_lod1.glb",
+   "position": [
+    694.45,
+    5.832,
+    234.22
+   ],
+   "footY": 0,
+   "groundYRange": [
+    5.88,
+    8.45
+   ],
+   "tris": 5640,
+   "kb": 547,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 35,
+   "merged": [
+    "vitalik-filler-5_2_y14_217",
+    "vitalik-filler-5_1_y14_203",
+    "vitalik-filler-5_1_y14_202",
+    "vitalik-filler-5_1_y13_199",
+    "vitalik-filler-5_1_y13_194",
+    "vitalik-district3-r",
+    "vitalik-filler-5_2_y13_216",
+    "vitalik-filler-5_1_y13_195",
+    "vitalik-filler-5_1_y13_193",
+    "vitalik-filler-5_1_y12_190",
+    "vitalik-filler-5_2_y12_215",
+    "vitalik-filler-5_1_y12_188"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 18
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.022,
+     0
+    ],
+    "pos0": [
+     694.45,
+     5.81,
+     234.22
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m047",
+   "file": "vitalik-city-m047.glb",
+   "lod1": "vitalik-city-m047_lod1.glb",
+   "position": [
+    663.612,
+    6.877,
+    154.43
+   ],
+   "footY": 0,
+   "groundYRange": [
+    6.93,
+    9.13
+   ],
+   "tris": 4920,
+   "kb": 492,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 28,
+   "merged": [
+    "vitalik-filler-5_1_y15_211",
+    "vitalik-filler-5_1_y15_210",
+    "vitalik-filler-5_1_y15_208",
+    "vitalik-district3-v",
+    "vitalik-filler-5_1_y14_205",
+    "vitalik-filler-5_1_y14_204",
+    "vitalik-district3-t",
+    "vitalik-filler-5_1_y14_201",
+    "vitalik-filler-5_1_y14_200",
+    "vitalik-filler-5_1_y13_197",
+    "vitalik-filler-5_1_y13_198"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 13
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -1.368,
+     0.067,
+     -9.59
+    ],
+    "pos0": [
+     664.98,
+     6.81,
+     164.02
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m048",
+   "file": "vitalik-city-m048.glb",
+   "lod1": "vitalik-city-m048_lod1.glb",
+   "position": [
+    632.341,
+    7.179,
+    239.713
+   ],
+   "footY": 0,
+   "groundYRange": [
+    7.23,
+    9.27
+   ],
+   "tris": 3092,
+   "kb": 357,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 18,
+   "merged": [
+    "vitalik-filler-5_1_y15_212",
+    "vitalik-filler-5_2_y15_218",
+    "vitalik-filler-5_1_y15_209",
+    "vitalik-district3-u",
+    "vitalik-filler-5_1_y14_207",
+    "vitalik-filler-5_1_y14_206"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -10.809,
+     0.129,
+     22.163
+    ],
+    "pos0": [
+     643.15,
+     7.05,
+     217.55
+    ]
+   },
+   "grokfix2": {
+    "posts": 1,
+    "vertEdits": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m049",
+   "file": "vitalik-city-m049.glb",
+   "lod1": "vitalik-city-m049_lod1.glb",
+   "position": [
+    222.07,
+    -0.12,
+    146.69
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.07,
+    1.79
+   ],
+   "tris": 9466,
+   "kb": 821,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 3,
+   "pieces": 47,
+   "merged": [
+    "vitalik-district3-f",
+    "vitalik-filler-2_1_y0_151",
+    "vitalik-filler-2_1_y0_152",
+    "vitalik-filler-2_1_y0_153",
+    "vitalik-filler-2_1_y0_150",
+    "vitalik-filler-2_1_y0_146",
+    "vitalik-filler-2_1_y0_147",
+    "vitalik-filler-2_1_y0_142",
+    "vitalik-filler-2_1_y0_143",
+    "vitalik-filler-2_1_y0_140",
+    "vitalik-filler-2_1_y0_139",
+    "vitalik-filler-2_1_y0_136",
+    "vitalik-filler-2_1_y0_134",
+    "vitalik-filler-2_1_y0_135",
+    "vitalik-filler-2_1_y0_133",
+    "vitalik-filler-2_1_y0_130",
+    "vitalik-filler-2_1_y0_131"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 23
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0,
+     0
+    ],
+    "pos0": [
+     222.07,
+     -0.12,
+     146.69
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m050",
+   "file": "vitalik-city-m050.glb",
+   "lod1": "vitalik-city-m050_lod1.glb",
+   "position": [
+    237.154,
+    -0.108,
+    232.987
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.06,
+    1.83
+   ],
+   "tris": 8256,
+   "kb": 732,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 48,
+   "merged": [
+    "vitalik-filler-1_1_y-1_85",
+    "vitalik-filler-2_2_y-1_157",
+    "vitalik-signs-y0-s-1-1",
+    "vitalik-filler-2_1_y0_156",
+    "vitalik-filler-2_1_y0_155",
+    "vitalik-filler-2_1_y0_148",
+    "vitalik-filler-2_1_y0_149",
+    "vitalik-district3-e",
+    "vitalik-filler-2_2_y0_158",
+    "vitalik-filler-2_1_y0_145",
+    "vitalik-filler-2_1_y0_144",
+    "vitalik-filler-2_1_y0_141",
+    "vitalik-filler-2_1_y0_137",
+    "vitalik-filler-2_1_y0_138",
+    "vitalik-filler-2_1_y0_132"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 23
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0.304,
+     0.002,
+     2.107
+    ],
+    "pos0": [
+     236.85,
+     -0.11,
+     230.88
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m051",
+   "file": "vitalik-city-m051.glb",
+   "lod1": "vitalik-city-m051_lod1.glb",
+   "position": [
+    165.41,
+    -0.744,
+    169.94
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.7,
+    1.73
+   ],
+   "tris": 6056,
+   "kb": 567,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 50,
+   "merged": [
+    "vitalik-filler-1_1_y-2_74",
+    "vitalik-filler-1_1_y-2_72",
+    "vitalik-filler-1_1_y-2_73",
+    "vitalik-filler-1_1_y-1_98",
+    "vitalik-district3-d",
+    "vitalik-filler-1_1_y-1_97",
+    "vitalik-filler-1_1_y-1_94",
+    "vitalik-filler-1_1_y-1_93",
+    "vitalik-filler-1_1_y-1_95",
+    "vitalik-filler-1_1_y-1_89",
+    "vitalik-filler-1_1_y-1_87",
+    "vitalik-filler-1_1_y-1_88",
+    "vitalik-filler-1_1_y-1_86",
+    "vitalik-filler-1_1_y-1_84",
+    "vitalik-filler-1_1_y0_101",
+    "vitalik-filler-2_1_y0_154"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 20
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.006,
+     0
+    ],
+    "pos0": [
+     165.41,
+     -0.75,
+     169.94
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m052",
+   "file": "vitalik-city-m052.glb",
+   "lod1": "vitalik-city-m052_lod1.glb",
+   "position": [
+    177.767,
+    -0.651,
+    240.268
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.6,
+    1.41
+   ],
+   "tris": 7690,
+   "kb": 691,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 41,
+   "merged": [
+    "vitalik-filler-1_1_y-2_79",
+    "vitalik-filler-1_1_y-2_76",
+    "vitalik-filler-1_1_y-2_75",
+    "vitalik-filler-1_1_y-1_100",
+    "vitalik-filler-1_1_y-1_99",
+    "vitalik-filler-1_1_y-1_96",
+    "vitalik-filler-1_2_y-1_104",
+    "vitalik-district3-c",
+    "vitalik-filler-1_1_y-1_92",
+    "vitalik-filler-1_1_y-1_90",
+    "vitalik-filler-1_1_y-1_91"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 21
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     11.177,
+     0.209,
+     5.438
+    ],
+    "pos0": [
+     166.59,
+     -0.86,
+     234.83
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m053",
+   "file": "vitalik-city-m053.glb",
+   "lod1": "vitalik-city-m053_lod1.glb",
+   "position": [
+    122.126,
+    -1.244,
+    176.152
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.19,
+    0.97
+   ],
+   "tris": 6692,
+   "kb": 612,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 28,
+   "merged": [
+    "vitalik-filler-1_1_y-3_71",
+    "vitalik-district3-b",
+    "vitalik-filler-1_1_y-2_80",
+    "vitalik-filler-1_1_y-2_81",
+    "vitalik-filler-1_1_y-2_82",
+    "vitalik-filler-1_1_y-2_77",
+    "vitalik-signs-y-2-s1-0",
+    "vitalik-filler-1_1_y-2_78"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 12
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     1.456,
+     0.016,
+     -2.718
+    ],
+    "pos0": [
+     120.67,
+     -1.26,
+     178.87
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m054",
+   "file": "vitalik-city-m054.glb",
+   "lod1": "vitalik-city-m054_lod1.glb",
+   "position": [
+    91.38,
+    -1.579,
+    258.17
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.53,
+    0.35
+   ],
+   "tris": 8940,
+   "kb": 776,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 71,
+   "merged": [
+    "vitalik-filler-0_2_y-3_58",
+    "vitalik-district4-c",
+    "vitalik-filler-1_2_y-3_102",
+    "vitalik-filler-1_1_y-2_83",
+    "vitalik-district3-a",
+    "vitalik-filler-1_2_y-2_103"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 24
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0,
+     0.001,
+     0
+    ],
+    "pos0": [
+     91.38,
+     -1.58,
+     258.17
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m055",
+   "file": "vitalik-city-m055.glb",
+   "lod1": "vitalik-city-m055_lod1.glb",
+   "position": [
+    2.017,
+    -2.862,
+    168.615
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.81,
+    -0.02
+   ],
+   "tris": 9382,
+   "kb": 789,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 80,
+   "merged": [
+    "vitalik-signs-y-4-s1-2",
+    "vitalik-filler-0_1_y-4_54",
+    "vitalik-filler-0_1_y-4_53",
+    "vitalik-filler-0_1_y-3_55"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 34
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -5.913,
+     -0.852,
+     27.155
+    ],
+    "pos0": [
+     7.93,
+     -2.01,
+     141.46
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m057",
+   "file": "vitalik-city-m057.glb",
+   "lod1": "vitalik-city-m057_lod1.glb",
+   "position": [
+    -41.522,
+    -1.081,
+    244.619
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.11,
+    0.4
+   ],
+   "tris": 1776,
+   "kb": 254,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 16,
+   "merged": [
+    "vitalik-filler--1_2_y-4_46",
+    "vitalik-filler--1_1_y-4_24"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 8
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     0.608,
+     0.889,
+     -3.451
+    ],
+    "pos0": [
+     -42.13,
+     -1.97,
+     248.07
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m059",
+   "file": "vitalik-city-m059.glb",
+   "lod1": "vitalik-city-m059_lod1.glb",
+   "position": [
+    -60.099,
+    -1.302,
+    226.234
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.24,
+    0.45
+   ],
+   "tris": 2924,
+   "kb": 330,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 4,
+   "pieces": 17,
+   "merged": [
+    "vitalik-district4-b",
+    "vitalik-filler--1_1_y-4_21",
+    "vitalik-filler--1_1_y-4_22",
+    "vitalik-filler--1_1_y-4_20",
+    "vitalik-filler--1_1_y-4_23"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 9
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -3.109,
+     0.698,
+     -0.176
+    ],
+    "pos0": [
+     -56.99,
+     -2,
+     226.41
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m060",
+   "file": "vitalik-city-m060.glb",
+   "lod1": "vitalik-city-m060_lod1.glb",
+   "position": [
+    -71.297,
+    -1.631,
+    218.639
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.58,
+    0.35
+   ],
+   "tris": 916,
+   "kb": 189,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 9,
+   "merged": [
+    "vitalik-filler--1_1_y-4_15"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -1.747,
+     0.379,
+     -1.741
+    ],
+    "pos0": [
+     -69.55,
+     -2.01,
+     220.38
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m062",
+   "file": "vitalik-city-m062.glb",
+   "lod1": "vitalik-city-m062_lod1.glb",
+   "position": [
+    8.983,
+    -2.436,
+    139.424
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.37,
+    -0.57
+   ],
+   "tris": 3474,
+   "kb": 374,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 17,
+   "merged": [
+    "vitalik-filler--1_1_y-4_28",
+    "vitalik-filler--1_1_y-4_25",
+    "vitalik-district1-i"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     44.433,
+     -0.406,
+     8.834
+    ],
+    "pos0": [
+     -35.45,
+     -2.03,
+     130.59
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m063",
+   "file": "vitalik-city-m063.glb",
+   "lod1": "vitalik-city-m063_lod1.glb",
+   "position": [
+    -80.299,
+    -2.028,
+    200.146
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.97,
+    -0.43
+   ],
+   "tris": 1200,
+   "kb": 189,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 11,
+   "merged": [
+    "vitalik-filler--1_1_y-4_34",
+    "vitalik-filler--1_1_y-4_31",
+    "vitalik-filler--1_1_y-4_33",
+    "vitalik-filler--1_1_y-4_26"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 6
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     2.291,
+     0.012,
+     19.896
+    ],
+    "pos0": [
+     -82.59,
+     -2.04,
+     180.25
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m064",
+   "file": "vitalik-city-m064.glb",
+   "lod1": "vitalik-city-m064_lod1.glb",
+   "position": [
+    -35.435,
+    -2.405,
+    126.008
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2.36,
+    -0.54
+   ],
+   "tris": 1392,
+   "kb": 224,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 12,
+   "merged": [
+    "vitalik-filler--1_1_y-4_32",
+    "vitalik-filler--1_1_y-4_35"
+   ],
+   "grokfix2": {
+    "posts": 2,
+    "vertEdits": 0,
+    "reoriginShift": [
+     -0.168,
+     0,
+     -0.185
+    ]
+   },
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     9.693,
+     -0.365,
+     -18.437
+    ],
+    "pos0": [
+     -45.128,
+     -2.04,
+     144.445
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m065",
+   "file": "vitalik-city-m065.glb",
+   "lod1": "vitalik-city-m065_lod1.glb",
+   "position": [
+    -101.494,
+    -2.044,
+    209.039
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.97,
+    0.51
+   ],
+   "tris": 4654,
+   "kb": 457,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler",
+    "signs"
+   ],
+   "district": 1,
+   "pieces": 16,
+   "merged": [
+    "vitalik-district1-c",
+    "vitalik-filler--1_1_y-4_44",
+    "vitalik-filler--1_1_y-4_30",
+    "vitalik-filler--1_1_y-4_43",
+    "vitalik-signs-y-4-s-1-2"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 5
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     15.706,
+     0.016,
+     19.419
+    ],
+    "pos0": [
+     -117.2,
+     -2.06,
+     189.62
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m066",
+   "file": "vitalik-city-m066.glb",
+   "lod1": "vitalik-city-m066_lod1.glb",
+   "position": [
+    -46.214,
+    -4.167,
+    115.678
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -4.12,
+    -0.69
+   ],
+   "tris": 3312,
+   "kb": 348,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 22,
+   "merged": [
+    "vitalik-filler--1_1_y-4_38",
+    "vitalik-filler--1_0_y-4_7",
+    "vitalik-signs-y-4-s1-1",
+    "vitalik-filler--1_1_y-4_39"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 14
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     8.606,
+     -2.127,
+     -10.202
+    ],
+    "pos0": [
+     -54.82,
+     -2.04,
+     125.88
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m067",
+   "file": "vitalik-city-m067.glb",
+   "lod1": "vitalik-city-m067_lod1.glb",
+   "position": [
+    -99.42,
+    -1.816,
+    188.35
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.77,
+    1.64
+   ],
+   "tris": 3880,
+   "kb": 400,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 1,
+   "pieces": 12,
+   "merged": [
+    "vitalik-district1-b",
+    "vitalik-filler--1_1_y-4_40",
+    "vitalik-filler--1_1_y-4_37",
+    "vitalik-filler--1_1_y-4_41",
+    "vitalik-filler--1_1_y-4_42"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 7
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     6.67,
+     0.224,
+     41.6
+    ],
+    "pos0": [
+     -106.09,
+     -2.04,
+     146.75
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m068",
+   "file": "vitalik-city-m068.glb",
+   "lod1": "vitalik-city-m068_lod1.glb",
+   "position": [
+    -107.744,
+    -0.623,
+    64.976
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.57,
+    1.87
+   ],
+   "tris": 10482,
+   "kb": 884,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": 1,
+   "pieces": 47,
+   "merged": [
+    "vitalik-district1-f",
+    "vitalik-filler--2_0_y-4_0",
+    "vitalik-filler--2_1_y-4_1",
+    "vitalik-filler--1_1_y-4_36",
+    "vitalik-filler--1_1_y-4_45",
+    "vitalik-filler--1_0_y-4_3"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 18
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     14.666,
+     1.417,
+     -97.154
+    ],
+    "pos0": [
+     -122.41,
+     -2.04,
+     162.13
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m069",
+   "file": "vitalik-city-m069.glb",
+   "lod1": "vitalik-city-m069_lod1.glb",
+   "position": [
+    -96.971,
+    -0.764,
+    60.36
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -0.71,
+    1.62
+   ],
+   "tris": 588,
+   "kb": 128,
+   "kind": "filler",
+   "kinds": [
+    "filler"
+   ],
+   "district": null,
+   "pieces": 5,
+   "merged": [
+    "vitalik-filler--1_0_y-4_6",
+    "vitalik-filler--1_0_y-4_5"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 4
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     10.249,
+     1.246,
+     -23.98
+    ],
+    "pos0": [
+     -107.22,
+     -2.01,
+     84.34
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m072",
+   "file": "vitalik-city-m072.glb",
+   "lod1": "vitalik-city-m072_lod1.glb",
+   "position": [
+    -112.806,
+    -1.95,
+    24.736
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.88,
+    -0.72
+   ],
+   "tris": 2258,
+   "kb": 287,
+   "kind": "filler",
+   "kinds": [
+    "district",
+    "filler"
+   ],
+   "district": null,
+   "pieces": 12,
+   "merged": [
+    "vitalik-filler--1_0_y-4_8",
+    "vitalik-district1-g"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 3
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -14.526,
+     0.02,
+     -23.964
+    ],
+    "pos0": [
+     -98.28,
+     -1.97,
+     48.7
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m073",
+   "file": "vitalik-city-m073.glb",
+   "lod1": "vitalik-city-m073_lod1.glb",
+   "position": [
+    -75.463,
+    -1.844,
+    30.408
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -1.84,
+    -0.31
+   ],
+   "tris": 1460,
+   "kb": 202,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 8,
+   "merged": [
+    "vitalik-filler--1_-1_y-4_2",
+    "vitalik-filler--1_0_y-4_10",
+    "vitalik-signs-y-4-s-1-3",
+    "vitalik-filler--1_0_y-4_11",
+    "vitalik-filler--1_0_y-4_12"
+   ],
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -5.713,
+     0.066,
+     -6.442
+    ],
+    "pos0": [
+     -69.75,
+     -1.91,
+     36.85
+    ]
+   }
+  },
+  {
+   "name": "vitalik-city-m074",
+   "file": "vitalik-city-m074.glb",
+   "lod1": "vitalik-city-m074_lod1.glb",
+   "position": [
+    -12.307,
+    -2.022,
+    75.064
+   ],
+   "footY": 0,
+   "groundYRange": [
+    -2,
+    -0.41
+   ],
+   "tris": 1772,
+   "kb": 242,
+   "kind": "filler",
+   "kinds": [
+    "filler",
+    "signs"
+   ],
+   "district": null,
+   "pieces": 10,
+   "merged": [
+    "vitalik-filler--1_0_y-4_13",
+    "vitalik-filler--1_0_y-4_14",
+    "vitalik-signs-y-4-s1-3"
+   ],
+   "lampfix": {
+    "droppedDecorParts": 2
+   },
+   "heightAt": {
+    "posts": 0,
+    "reoriginShift": [
+     -5.747,
+     -0.112,
+     -24.516
+    ],
+    "pos0": [
+     -6.56,
+     -1.91,
+     99.58
+    ]
+   }
+  }
+ ],
+ "pieceManifest": {
+  "district1": [
+   "geodenode#8",
+   "nodespire#9",
+   "nodespire#0",
+   "portal#16",
+   "lattice#28",
+   "portal#25",
+   "shardcluster#6",
+   "tetra#2",
+   "tetra#20",
+   "prismstack#22",
+   "portal#7",
+   "lattice#10",
+   "geodenode#17",
+   "lattice#1",
+   "prismstack#13",
+   "billboard#9000",
+   "merkle#21",
+   "merkle#3",
+   "nodespire#18",
+   "beacon#23",
+   "prismstack#4",
+   "lattice#19",
+   "nodespire#27",
+   "shardcluster#24",
+   "beacon#5",
+   "tetra#11",
+   "geodenode#26",
+   "beacon#14",
+   "tetra#29",
+   "shardcluster#15",
+   "merkle#12"
+  ],
+  "skybridges": [
+   5,
+   1,
+   1,
+   0,
+   3,
+   5,
+   0,
+   5,
+   0,
+   3,
+   0,
+   1,
+   3,
+   2,
+   0,
+   0,
+   0,
+   0,
+   3,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   3,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0
+  ],
+  "district2": [
+   "prismstack#1013",
+   "prismstack#1022",
+   "nodespire#1018",
+   "portal#1016",
+   "beacon#1014",
+   "billboard#9001",
+   "tetra#1020",
+   "lattice#1028",
+   "merkle#1012",
+   "lattice#1001",
+   "shardcluster#1006",
+   "shardcluster#1024",
+   "geodenode#1017",
+   "merkle#1003",
+   "lattice#1019",
+   "geodenode#1008",
+   "nodespire#1000",
+   "nodespire#1027",
+   "shardcluster#1015",
+   "lattice#1010",
+   "tetra#1002",
+   "portal#1025",
+   "merkle#1021",
+   "beacon#1005",
+   "beacon#1023",
+   "tetra#1011",
+   "tetra#1029",
+   "prismstack#1004",
+   "geodenode#1026",
+   "nodespire#1009",
+   "portal#1007"
+  ],
+  "district3": [
+   "geodenode#2017",
+   "merkle#2003",
+   "nodespire#2009",
+   "lattice#2028",
+   "beacon#2014",
+   "geodenode#2008",
+   "nodespire#2027",
+   "prismstack#2022",
+   "nodespire#2018",
+   "beacon#2005",
+   "beacon#2023",
+   "prismstack#2013",
+   "lattice#2010",
+   "tetra#2011",
+   "tetra#2029",
+   "geodenode#2026",
+   "portal#2007",
+   "lattice#2019",
+   "portal#2016",
+   "shardcluster#2006",
+   "portal#2025",
+   "shardcluster#2024",
+   "merkle#2021",
+   "prismstack#2004",
+   "shardcluster#2015",
+   "tetra#2020",
+   "merkle#2012",
+   "lattice#2001",
+   "nodespire#2000",
+   "tetra#2002"
+  ],
+  "district4": [
+   "billboard#9009",
+   "beacon#80014",
+   "billboard#9011",
+   "lattice#80001",
+   "tetra#80002",
+   "merkle#80003",
+   "nodespire#80000",
+   "billboard#9008",
+   "prismstack#80004",
+   "billboard#9013",
+   "billboard#9010",
+   "nodespire#3018",
+   "beacon#80005",
+   "shardcluster#80006",
+   "tetra#3020",
+   "beacon#3014",
+   "geodenode#3026",
+   "portal#80007",
+   "shardcluster#3024",
+   "geodenode#3017",
+   "prismstack#3022",
+   "merkle#3021",
+   "nodespire#3027",
+   "billboard#9007",
+   "geodenode#80008",
+   "nodespire#80009",
+   "portal#3025",
+   "tetra#3029",
+   "lattice#3028",
+   "lattice#3019",
+   "tetra#80011",
+   "lattice#80010",
+   "merkle#80012",
+   "billboard#9012",
+   "beacon#3023",
+   "shardcluster#3015",
+   "portal#3016",
+   "prismstack#80013",
+   "geodenode#3008",
+   "lattice#3010",
+   "portal#3007",
+   "beacon#3005",
+   "merkle#3003",
+   "billboard#9005",
+   "prismstack#3013",
+   "tetra#3002",
+   "prismstack#3004",
+   "billboard#9004",
+   "merkle#3012",
+   "shardcluster#3006",
+   "lattice#3001",
+   "nodespire#3009",
+   "tetra#3011",
+   "nodespire#3000"
+  ],
+  "signs": 25
+ },
+ "loadBudget": {
+  "chunks": 75,
+  "glbFiles": 150,
+  "totalKB": 40287,
+  "totalMB": 39.34,
+  "maxKB": 1262,
+  "totalTris": 426400,
+  "streamOrder": [
+   "district",
+   "signs",
+   "filler"
+  ],
+  "source": "merge.py (lite)"
+ },
+ "before": {
+  "chunks": 455,
+  "totalKB": 73018,
+  "totalMB": 71.31,
+  "maxKB": 669,
+  "totalTris": 426400,
+  "byKind": {
+   "district": 86,
+   "signs": 25,
+   "filler": 344
+  },
+  "streamOrder": [
+   "district",
+   "signs",
+   "filler"
+  ]
+ }
+}

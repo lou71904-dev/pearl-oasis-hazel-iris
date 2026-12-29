@@ -1,0 +1,72 @@
+{
+  "preSpeed": 16.6,
+  "samples": [
+    {
+      "coins": 0,
+      "phase": "race",
+      "t": 0.214,
+      "speed": 26,
+      "lat": 1.42,
+      "ahead": 3.3428571428571425,
+      "rivals": []
+    },
+    {
+      "coins": 0,
+      "phase": "race",
+      "t": 0.226,
+      "speed": 26,
+      "lat": 5.21,
+      "ahead": 3.3428571428571425,
+      "rivals": []
+    },
+    {
+      "coins": 0,
+      "phase": "race",
+      "t": 0.236,
+      "speed": 15.1,
+      "lat": 9.58,
+      "ahead": 3.3428571428571425,
+      "rivals": []
+    },
+    {
+      "coins": 0,
+      "phase": "race",
+      "t": 0.242,
+      "speed": 7.8,
+      "lat": 9.41,
+      "ahead": 3.3428571428571425,
+      "rivals": []
+    },
+    {
+      "coins": 0,
+      "phase": "race",
+      "t": 0.247,
+      "speed": 7.8,
+      "lat": 9.83,
+      "ahead": 3.3428571428571425,
+      "rivals": []
+    },
+    {
+      "coins": 0,
+      "phase": "race",
+      "t": 0.251,
+      "speed": 7.8,
+      "lat": 9.83,
+      "ahead": 3.3428571428571425,
+      "rivals": []
+    }
+  ],
+  "got": 0,
+  "atCoins": 1,
+  "atPhase": "finished",
+  "afterCoins": 1,
+  "afterPhase": "done",
+  "pAt": {
+    "coins": 1,
+    "boxes": 0
+  },
+  "pAfter": {
+    "coins": 1,
+    "boxes": 0
+  }
+}
