@@ -352,8 +352,7 @@ function runPhone<T>(job: () => Promise<T>): Promise<T> {
 }
 
 /** Shrink a loaded image to the same cap the city worker uses. */
-export async function capTexture(tex: THREE.Texture): Promise<THREE.Texture> {
-  const edge = isPhoneDevice() ? 32 : 128;
+export async function capTexture(tex: THREE.Texture, edge = isPhoneDevice() ? 32 : 128): Promise<THREE.Texture> {
   const img = tex.image as (CanvasImageSource & { width?: number; height?: number; src?: string }) | undefined;
   const w0 = img?.width ?? 0;
   const h0 = img?.height ?? 0;
@@ -385,7 +384,9 @@ export async function capTexture(tex: THREE.Texture): Promise<THREE.Texture> {
       createImageBitmap(img, {
         resizeWidth: w,
         resizeHeight: h,
-        resizeQuality: "low",
+        resizeQuality: edge > 128 ? "high" : "low",
+        // WebGL cannot flip an ImageBitmap on upload, so flip it here.
+        imageOrientation: tex.flipY ? "flipY" : "from-image",
       }),
       new Promise<ImageBitmap>((_, reject) => {
         window.setTimeout(() => reject(new Error("texture cap timed out")), 4000);
@@ -609,7 +610,9 @@ const phoneTexEdge = (url?: string) => {
   const u = url ?? "";
   if (u.includes("/glb/ship-")) return 512;
   if (u.includes("/glb/rider-")) return 256;
-  return 32;
+  // A whole city shares about a dozen 128 px textures, so full size costs a phone roughly 1 MB.
+  if (u.includes("/tracks/")) return 256;
+  return 128;
 };
 
 /**
@@ -625,7 +628,8 @@ export async function parseGlbPhone(buf: ArrayBuffer, baseUrl?: string): Promise
   const texByImage = new Map<number, THREE.Texture | null>();
   const matCache = new Map<number, THREE.Material>();
   const texEdge = phoneTexEdge(baseUrl);
-  const hero = texEdge > 32;
+  const hero = (baseUrl ?? "").includes("/glb/");
+  const mips = texEdge > 32;
 
   const imageBytes = async (index: number) => {
     const img = json.images?.[index];
@@ -686,7 +690,7 @@ export async function parseGlbPhone(buf: ArrayBuffer, baseUrl?: string): Promise
     tex.colorSpace = colorSpace;
     tex.wrapS = wrapS;
     tex.wrapT = wrapT;
-    if (hero) {
+    if (mips) {
       tex.generateMipmaps = true;
       tex.minFilter = THREE.LinearMipmapLinearFilter;
       tex.magFilter = THREE.LinearFilter;
@@ -806,7 +810,7 @@ export async function parseGlbPhone(buf: ArrayBuffer, baseUrl?: string): Promise
 }
 
 /** Main-thread parse for desktop when the worker is dead. Phones never use this. */
-function parseGlbMain(buf: ArrayBuffer): Promise<THREE.Group> {
+function parseGlbMain(buf: ArrayBuffer, base = ""): Promise<THREE.Group> {
   const g = globalThis as { createImageBitmap?: typeof createImageBitmap };
   const prev = g.createImageBitmap;
   g.createImageBitmap = undefined;
@@ -817,7 +821,7 @@ function parseGlbMain(buf: ArrayBuffer): Promise<THREE.Group> {
     try {
       new GLTFLoader().parse(
         buf,
-        "",
+        base,
         (gltf) => {
           restore();
           resolve(gltf.scene);
@@ -834,11 +838,11 @@ function parseGlbMain(buf: ArrayBuffer): Promise<THREE.Group> {
   });
 }
 
-async function parseAndCap(buf: ArrayBuffer): Promise<THREE.Group> {
+async function parseAndCap(buf: ArrayBuffer, base = ""): Promise<THREE.Group> {
   let last: unknown;
   for (let i = 0; i < 3; i++) {
     try {
-      const root = await parseGlbMain(buf.slice(0));
+      const root = await parseGlbMain(buf.slice(0), base);
       await capScene(root);
       return root;
     } catch (err) {
@@ -880,7 +884,7 @@ const payloadGroup = (payload: GlbPayload) => {
     const mats = (spec.mats ?? []).map((m) => {
       const map = m.map >= 0 ? textures[m.map] ?? null : null;
       const sharp = Math.max((map?.image as { width?: number } | undefined)?.width ?? 0, (map?.image as { height?: number } | undefined)?.height ?? 0) >= 192;
-      const key = `${sharp ? "p" : "l"}|${m.color}|${m.transparent}|${m.opacity}|${m.depthWrite}|${m.side}|${map?.uuid ?? ""}`;
+      const key = `${sharp ? "p" : "l"}|${m.rough.toFixed(1)}|${m.metal.toFixed(1)}|${m.color}|${m.transparent}|${m.opacity}|${m.depthWrite}|${m.side}|${map?.uuid ?? ""}`;
       let mat = matPool.get(key);
       if (!mat) {
         mat = sharp
@@ -902,6 +906,8 @@ const payloadGroup = (payload: GlbPayload) => {
               depthWrite: m.depthWrite,
               side: m.side as THREE.Side,
             });
+        mat.userData.rough = m.rough;
+        mat.userData.metal = m.metal;
         if (map) {
           map.wrapS = m.wrapS as THREE.Wrapping;
           map.wrapT = m.wrapT as THREE.Wrapping;
@@ -933,6 +939,7 @@ type DecodeJob = {
   id: number;
   buf: ArrayBuffer;
   maxTex: number;
+  base: string;
   pending: { resolve: (g: THREE.Group) => void; reject: (e: Error) => void };
 };
 const waiting: DecodeJob[] = [];
@@ -945,7 +952,7 @@ const pumpDecode = () => {
   if (workerBroken) {
     const job = waiting.shift();
     if (!job) return;
-    parseAndCap(job.buf).then(job.pending.resolve, (err: unknown) => job.pending.reject(err instanceof Error ? err : new Error(String(err))));
+    parseAndCap(job.buf, job.base).then(job.pending.resolve, (err: unknown) => job.pending.reject(err instanceof Error ? err : new Error(String(err))));
     pumpDecode();
     return;
   }
@@ -985,7 +992,7 @@ const pumpDecode = () => {
     slot.busy = true;
     inflightDecode.set(job.id, job.pending);
     try {
-      slot.worker.postMessage({ id: job.id, buf: job.buf, maxTex: job.maxTex }, [job.buf]);
+      slot.worker.postMessage({ id: job.id, buf: job.buf, maxTex: job.maxTex, base: job.base }, [job.buf]);
     } catch (err) {
       slot.busy = false;
       inflightDecode.delete(job.id);
@@ -996,10 +1003,10 @@ const pumpDecode = () => {
 
 const decodeGlb = (buf: ArrayBuffer, baseUrl?: string) => {
   if (phoneDevice()) return runPhone(() => parseGlbPhone(buf, baseUrl));
-  const asked = phoneTexEdge(baseUrl);
-  const maxTex = asked > 32 ? asked : 128;
+  const maxTex = (baseUrl ?? "").includes("/tracks/") ? 512 : phoneTexEdge(baseUrl);
+  const base = baseUrl ? new URL(".", new URL(baseUrl, window.location.href)).href : "";
   return new Promise<THREE.Group>((resolve, reject) => {
-    waiting.push({ id: ++decodeId, buf, maxTex, pending: { resolve, reject } });
+    waiting.push({ id: ++decodeId, buf, maxTex, base, pending: { resolve, reject } });
     pumpDecode();
   });
 };

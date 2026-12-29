@@ -39,6 +39,7 @@ import { createOffroad } from "./spikeOffroad";
 import { buildCourseDecor, type CourseDecor } from "./spikeDecor3d";
 import { buildPackDecor } from "./spikePackDecor";
 import { startZoneMoves, loadSlimGlb, capTexture, isPhoneDevice, releaseBoardGpu } from "./spikeRacerBoards";
+import { createMarsLook, MARS_THEMES, type MarsLook } from "./spikeMars";
 import { onCoinsDropped } from "./spikeItems"; // Arcade HUD final: coin count = pickups − dropped
 import { coinTargetFor, createSpikeRace, type SpikeRace } from "./spikeRace"; // Arcade HUD final: mode rules + results
 import { createSpikeRaceHud, type SpikeRaceHud } from "./spikeHud"; // Arcade HUD final: race chrome
@@ -290,7 +291,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     alpha: false,
     powerPreference: "default",
   });
-  renderer.debug.checkShaderErrors = false; // sync info-log checks stall the tab for seconds on race load
+  renderer.debug.checkShaderErrors = import.meta.env.DEV; // sync info-log checks stall the tab for seconds on race load
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.setPixelRatio(1);
   {
@@ -612,7 +613,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       loader.load(
         THEMES[theme].sky,
         (tex) => {
-          void capTexture(tex).then((capped) => {
+          void capTexture(tex, isPhoneDevice() ? 1024 : 2048).then((capped) => {
             trackOwned(capped);
             skyCache[theme] = capped;
             applySkyTexture(theme, capped);
@@ -659,7 +660,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       else resolve(tex);
     };
     loader.load(url, (tex) => {
-      void capTexture(tex).then((capped) => {
+      void capTexture(tex, isPhoneDevice() ? 512 : 1024).then((capped) => {
         trackOwned(capped);
         finish(null, capped);
       }).catch((err: unknown) => finish(err instanceof Error ? err : new Error(`Texture failed: ${url}`)));
@@ -676,9 +677,9 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
         tex.wrapS = THREE.RepeatWrapping;
         tex.wrapT = THREE.RepeatWrapping;
         tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-        tex.minFilter = THREE.LinearFilter;
+        tex.minFilter = THREE.LinearMipmapLinearFilter;
         tex.magFilter = THREE.LinearFilter;
-        tex.generateMipmaps = false;
+        tex.generateMipmaps = true;
         const mesh = kenneyTrack.getObjectByName(name) as THREE.Mesh | undefined;
         const mat = mesh?.material as THREE.MeshStandardMaterial | undefined;
         if (!mat) throw new Error(`Road piece missing: ${name}`);
@@ -3168,6 +3169,38 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     onDash: () => { if (debugNoDash) return false; if (!boosting) boostCooldown = 0; return startBoost(0.85, 1.2, "DASH!"); }, // 1.2 = +20% surge (was 1.6)
   });
   spikeTrack.lap.holdCountdown(true);
+  const mars: MarsLook | null = MARS_THEMES.has(currentTheme)
+    ? createMarsLook({
+        scene, camera, renderer, curve: trackCurve, sun,
+        oldSkies: [skydomeProc, skydomeTex],
+        ship: shipGroup,
+        rivals: aiRacerGroups.map((a) => a.group),
+        dustPower: () => (fd.airborne ? 0 : Math.min(1.3, Math.abs(speed) / MAX_SPEED)),
+        phone: isPhoneDevice(),
+        softwareGL,
+        center: { x: courseCenter.x, z: courseCenter.z },
+        radius: courseSpan * 0.75 + 80,
+        cityUrl: "/boards/dogelon/city/chunks.json",
+      })
+    : null;
+  // The chase camera is as high as the START banner. Drop the overhead parts while it passes through.
+  const gateParts = ["gateGantry", "gateGantryTrim", "gateSignStart", "gateSignFinish", "gateCountLights"]
+    .map((name) => scene.getObjectByName(name))
+    .filter((part): part is THREE.Object3D => !!part);
+  const gateAt = trackCurve.getPointAt(0);
+  const gateDir = trackCurve.getTangentAt(0).setY(0).normalize();
+  const clearGate = () => {
+    const dx = camera.position.x - gateAt.x;
+    const dz = camera.position.z - gateAt.z;
+    const along = dx * gateDir.x + dz * gateDir.z;
+    const show = !(Math.abs(along) < 5 && dx * dx + dz * dz < 40 * 40);
+    for (const part of gateParts) part.visible = show;
+  };
+  const drawFrame = () => {
+    clearGate();
+    if (mars && countdownArmed) mars.render();
+    else renderer.render(scene, camera);
+  };
   const countdownFrameMs: number[] = [];
   let countdownArmed = false;
   // Phones die if the first frame compiles a unique PBR shader per city piece.
@@ -3224,13 +3257,15 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     void (async () => {
       try {
         if (phone) shareLambert(scene);
+        await mars?.apply();
+        if (disposed) return;
         if (phone) opts.onReady?.();
         if (phone) {
           await nextFrame();
           await nextFrame();
         }
         if (disposed) return;
-        renderer.render(scene, camera);
+        drawFrame();
       } catch {
         gpuDead = true;
         if (phone) gpuBanner.style.display = "grid";
@@ -3242,7 +3277,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
         await nextFrame();
         if (disposed || gpuDead) return;
         try {
-          renderer.render(scene, camera);
+          drawFrame();
         } catch {
           gpuDead = true;
           opts.onProgress?.({ ratio: 0, label: "Failed", error: "This device couldn't draw the race. Go back and try again." });
@@ -3416,7 +3451,10 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       }
       renderer.setSize(bw, bh, false);
     } else {
-      renderer.setSize(w, h, false);
+      // Desktop: supersample up to 1.5x on high-density screens, long side capped.
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const s = Math.min(dpr, Math.max(1, 2560 / Math.max(w, h)));
+      renderer.setSize(Math.floor(w * s), Math.floor(h * s), false);
     }
     renderer.domElement.style.width = "100%";
     renderer.domElement.style.height = "100%";
@@ -3440,6 +3478,50 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     setTheme(THEME_ORDER[themeIdx]!);
   };
   cycleBtn.addEventListener("click", cycleTheme);
+
+  // Impact feedback: camera shake, phone vibration, pad rumble, drift tier cue.
+  const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+  let shake = 0, lastBump = 0, wasAir = false, wasSpin = false, lastTier = 0;
+  const impact = (power: number) => {
+    shake = Math.max(shake, power);
+    if (coarsePointer) navigator.vibrate?.(Math.round(60 * power));
+    const pad = navigator.getGamepads?.().find((g) => g);
+    void pad?.vibrationActuator?.playEffect("dual-rumble", { duration: 160, strongMagnitude: power, weakMagnitude: power * 0.6 }).catch(() => {});
+  };
+  const applyFeel = (dt: number) => {
+    if (bumpAmt > lastBump + 0.05) impact(Math.min(1, bumpAmt / BUMP_PUNCH) * 0.7);
+    if (wasAir && !fd.airborne) impact(0.45);
+    const spin = fd.spinPhase === "start";
+    if (spin && !wasSpin) impact(1);
+    lastBump = bumpAmt; wasAir = fd.airborne; wasSpin = spin;
+    const tier = driftCharge >= DRIFT_CHARGE_PINK ? 3 : driftCharge >= DRIFT_CHARGE_ORANGE ? 2 : driftCharge >= DRIFT_CHARGE_BLUE ? 1 : 0;
+    if (tier > lastTier) Sfx.sfxDriftTier(tier);
+    lastTier = tier;
+    shake = Math.max(0, shake - dt * 3);
+    if (calm || shake <= 0) return;
+    const amp = shake * shake * 0.3;
+    camera.position.x += (Math.random() - 0.5) * amp;
+    camera.position.y += (Math.random() - 0.5) * amp;
+  };
+
+  // Gamepad (standard layout): A gas, B brake, RB drift, Y boost, X item, LB hop, stick / d-pad steer.
+  // Only changes are forwarded, so keyboard and touch keep working.
+  const padHeld: Record<string, boolean> = {};
+  const pollGamepad = () => {
+    const pad = navigator.getGamepads?.().find((g) => g && g.mapping === "standard");
+    const b = (i: number) => !!pad?.buttons[i]?.pressed;
+    const x = pad?.axes[0] ?? 0;
+    const now: Record<string, boolean> = {
+      KeyW: b(0) || b(7), KeyS: b(1) || b(6), ShiftLeft: b(5), KeyE: b(3), Space: b(4),
+      KeyA: x < -0.35 || b(14), KeyD: x > 0.35 || b(15), item: b(2),
+    };
+    for (const [code, down] of Object.entries(now)) {
+      if (down === !!padHeld[code]) continue;
+      padHeld[code] = down;
+      if (code !== "item") setKeyFromCode(code, down);
+      else if (down && !racePaused) spikeItems.useItem();
+    }
+  };
 
   const setKeyFromCode = (code: string, down: boolean) => {
     switch (code) {
@@ -3641,8 +3723,6 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       onPauseToggle: () => setRacePaused(!racePaused),
       onRestart: () => opts.onRestart?.(),
       onQuit: () => exitEvent(),
-      onRespawn: () => { spikeTrack.requestRespawn("stuck"); setRacePaused(false); },
-      onMute: () => { Sfx.setMuted(!Sfx.isMuted()); return Sfx.isMuted() ? "Sound off" : "Sound on"; },
       onItem: () => {
         const now = performance.now();
         if (now - itemTapAt < 280) return;
@@ -3750,6 +3830,8 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       return true;
     }
     boosting = true;
+    if (badge === "MINI-TURBO" || badge === DRIFT_MT_PINK_BADGE) Sfx.sfxMiniTurbo();
+    else Sfx.sfxBoost();
     boostTimer = Math.min(duration, 3.2);
     boostDurationActive = boostTimer;
     boostMultActive = mult;
@@ -3783,10 +3865,11 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
   let mtDbgUnsub: (() => void) | null = null;
   const simStep = (dt: number, now: number, render: boolean) => {
     if (debugInput) Object.assign(keys, debugInput);
+    pollGamepad();
     // Arcade HUD final: pause freezes the sim (render only).
     if (racePaused) {
       Sfx.setEngine(0, false, "asphalt");
-      if (render) renderer.render(scene, camera);
+      if (render) drawFrame();
       return;
     }
     packGuided = false;
@@ -4722,6 +4805,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     if (!debugHoldCam) {
       camera.position.copy(camPosSmooth);
       camera.lookAt(camLookSmooth);
+      applyFeel(dt);
     }
     decorHandle?.tick?.(camera.position);
 
@@ -4784,7 +4868,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     }
     spikeItems.update(dt); // Item Juice: after ship/cam placement (visual-only spin on top)
     Object.assign(keys, heldKeys); // Track Mesh: restore physically-held keys after the input lock
-    if (render) renderer.render(scene, camera);
+    if (render) drawFrame();
   };
 
   const tick = (now: number) => {
@@ -5196,7 +5280,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
         camera.position.set(px, py, pz);
         camera.lookAt(tx, ty, tz);
         camera.updateMatrixWorld();
-        renderer.render(scene, camera);
+        drawFrame();
       },
     });
   }
@@ -5212,6 +5296,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       if (host.__spikeRace === raceToken) host.__spikeRace = undefined;
       window.clearInterval(bootTimer);
       cancelAnimationFrame(raf);
+      mars?.dispose();
       window.removeEventListener("resize", onResize);
       document.removeEventListener("keydown", onKeyDown, true);
       document.removeEventListener("keyup", onKeyUp, true);

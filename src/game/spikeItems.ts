@@ -459,6 +459,8 @@ export type SpikeItemsHandle = {
   clearItem: (alsoBuffs?: boolean) => void;
   /** True only while this race's shield timer is still running. The bubble reads this every frame. */
   shielding: () => boolean;
+  /** Asteroid hit: true if star or shield absorbed it. */
+  crackShield: () => boolean;
   stats: () => {
     coins: number;
     boxes: number;

@@ -97,7 +97,7 @@ export function mountPackMech(curve: THREE.Curve<THREE.Vector3>, scene: THREE.Sc
   const branchGeom = branches.map((b) => {
     const pts = b.points.map((p) => new THREE.Vector3(p[0], p[1], p[2]));
     const u = b.pointU ?? pts.map((_, i) => (i / Math.max(1, pts.length - 1)) * b.lengthM);
-    const mesh = new THREE.Mesh(
+    const mesh = new THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>(
       new THREE.BoxGeometry(0.01, 0.01, 0.01),
       new THREE.MeshStandardMaterial({ color: b.surface === "dust" ? 0x8a5a32 : 0x3a4a62, roughness: 0.85, metalness: 0.05 }),
     );
@@ -126,6 +126,7 @@ export function mountPackMech(curve: THREE.Curve<THREE.Vector3>, scene: THREE.Sc
     geo.computeVertexNormals();
     mesh.geometry.dispose();
     mesh.geometry = geo;
+    mesh.name = "packBranch";
     group.add(mesh);
     return { b, pts, u, segs };
   });

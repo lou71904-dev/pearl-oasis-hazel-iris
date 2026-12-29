@@ -146,9 +146,19 @@ export function sfxItemGet() {
 }
 
 /** Boost / mini-turbo one-shots silenced — engine rev via setEngine handles feedback. */
-export function sfxBoost() {}
+export function sfxBoost() {
+  noiseBurst(0.3, 0.09, 500);
+  tone(110, 0.3, "sawtooth", 0.08, 260);
+}
 
-export function sfxMiniTurbo() {}
+export function sfxMiniTurbo() {
+  noiseBurst(0.18, 0.06, 900);
+  tone(220, 0.16, "triangle", 0.07, 330);
+}
+
+export function sfxDriftTier(tier: number) {
+  tone(520 + tier * 220, 0.09, "square", 0.05, 160);
+}
 
 export function sfxDrift() {
   noiseBurst(0.08, 0.03, 1400);

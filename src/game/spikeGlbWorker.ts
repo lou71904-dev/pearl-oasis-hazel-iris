@@ -32,7 +32,7 @@ export type GlbPayload = {
 };
 
 const ctx = self as unknown as {
-  onmessage: ((e: MessageEvent<{ id: number; buf: ArrayBuffer; maxTex?: number }>) => void) | null;
+  onmessage: ((e: MessageEvent<{ id: number; buf: ArrayBuffer; maxTex?: number; base?: string }>) => void) | null;
   postMessage: (msg: GlbPayload, transfers?: Transferable[]) => void;
 };
 
@@ -54,11 +54,11 @@ const fnv = (bytes: Uint8Array) => {
   return `${h >>> 0}:${bytes.length}`;
 };
 
-const imageHashes = (buf: ArrayBuffer) => {
+const imageHashes = (buf: ArrayBuffer, base: string) => {
   const view = new DataView(buf);
   const jsonLen = view.getUint32(12, true);
   const json = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, jsonLen))) as {
-    images?: { bufferView?: number }[];
+    images?: { bufferView?: number; uri?: string }[];
     bufferViews?: { byteOffset?: number; byteLength?: number }[];
   };
   const binStart = 20 + jsonLen + 8;
@@ -66,7 +66,7 @@ const imageHashes = (buf: ArrayBuffer) => {
   for (const img of json.images ?? []) {
     const bv = img.bufferView == null ? undefined : json.bufferViews?.[img.bufferView];
     if (!bv) {
-      out.push("missing");
+      out.push(`uri:${base}${img.uri ?? ""}`);
       continue;
     }
     const start = binStart + (bv.byteOffset ?? 0);
@@ -76,13 +76,13 @@ const imageHashes = (buf: ArrayBuffer) => {
 };
 
 ctx.onmessage = (e) => {
-  const { id, buf, maxTex } = e.data;
+  const { id, buf, maxTex, base = "" } = e.data;
   const edge = Math.max(16, Math.min(512, maxTex || 128));
-  const hashes = imageHashes(buf);
+  const hashes = imageHashes(buf, base);
   const loader = new GLTFLoader();
   loader.parse(
     buf,
-    "",
+    base, // folder of the GLB, so textures stored beside it resolve
     (gltf) => {
       void (async () => {
         const parser = (gltf as unknown as {
