@@ -28,6 +28,8 @@ const BOARD_OF: Partial<Record<PackThemeId | "highway" | "olympus" | "belt", str
   belt: "belt",
 };
 
+export const boardCityUrl = (theme: string) => `/boards/${BOARD_OF[theme as keyof typeof BOARD_OF] ?? "none"}/city/chunks.json`;
+
 export const isPhoneDevice = () => {
   try {
     // Android Chrome and the in-app browser are phones even when the page is
@@ -442,7 +444,7 @@ type GltfJson = {
   materials?: {
     doubleSided?: boolean;
     alphaMode?: string;
-    pbrMetallicRoughness?: { baseColorFactor?: number[]; baseColorTexture?: { index: number } };
+    pbrMetallicRoughness?: { baseColorFactor?: number[]; baseColorTexture?: { index: number }; metallicRoughnessTexture?: { index: number }; metallicFactor?: number; roughnessFactor?: number; };
     emissiveFactor?: number[];
     emissiveTexture?: { index: number };
     normalTexture?: { index: number };
@@ -608,8 +610,8 @@ const rasterImage = (bytes: Uint8Array, mime: string, edge: number) => new Promi
 /** City stays tiny so a phone can finish the pack. Ships and riders are on camera. */
 const phoneTexEdge = (url?: string) => {
   const u = url ?? "";
-  if (u.includes("/glb/ship-")) return 512;
-  if (u.includes("/glb/rider-")) return 256;
+  if (u.includes("/glb/ship-dogelon")) return 1024;
+  if (u.includes("/glb/")) return 512;
   // A whole city shares about a dozen 128 px textures, so full size costs a phone roughly 1 MB.
   if (u.includes("/tracks/")) return 256;
   return 128;
@@ -721,19 +723,25 @@ export async function parseGlbPhone(buf: ArrayBuffer, baseUrl?: string): Promise
     let mat: THREE.Material;
     if (hero) {
       const normalMap = await textureFor(src?.normalTexture?.index, THREE.NoColorSpace);
-      const phong = new THREE.MeshPhongMaterial({
+      const gloss = await textureFor(pbr?.metallicRoughnessTexture?.index, THREE.NoColorSpace);
+      const paint = new THREE.MeshStandardMaterial({
         map,
         normalMap,
+        // No tangents in these files, so the green channel flips, as in three's own loader.
+        normalScale: new THREE.Vector2(1, -1),
+        roughnessMap: gloss,
+        metalnessMap: gloss,
+        roughness: pbr?.roughnessFactor ?? 1,
+        metalness: pbr?.metallicFactor ?? 1,
         emissiveMap: emMap,
         transparent,
         opacity,
         depthWrite: !transparent,
         side,
-        shininess: 30,
-        specular: new THREE.Color(0x3a3a3a),
       });
-      phong.color.setRGB(factor[0] ?? 1, factor[1] ?? 1, factor[2] ?? 1, THREE.LinearSRGBColorSpace);
-      mat = phong;
+      paint.color.setRGB(factor[0] ?? 1, factor[1] ?? 1, factor[2] ?? 1, THREE.LinearSRGBColorSpace);
+      paint.userData.keep = true;
+      mat = paint;
     } else {
       const lambert = new THREE.MeshLambertMaterial({
         map,
@@ -769,11 +777,6 @@ export async function parseGlbPhone(buf: ArrayBuffer, baseUrl?: string): Promise
       if (prim.attributes.TEXCOORD_0 != null) geo.setAttribute("uv", new THREE.BufferAttribute(readScalars(bin, json, prim.attributes.TEXCOORD_0), 2));
       if (prim.indices != null) geo.setIndex(new THREE.BufferAttribute(readIndex(bin, json, prim.indices), 1));
       const mesh = new THREE.Mesh(geo, await materialFor(prim.material));
-      const phong = mesh.material as THREE.MeshPhongMaterial;
-      if (phong.normalMap) {
-        if (geo.index && geo.getAttribute("normal") && geo.getAttribute("uv")) geo.computeTangents();
-        else phong.normalMap = null;
-      }
       if (name) mesh.name = name;
       mesh.matrixAutoUpdate = false;
       mesh.matrix.copy(world);
@@ -862,7 +865,7 @@ const payloadGroup = (payload: GlbPayload) => {
       return hit;
     }
     const tex = new THREE.Texture(bmp);
-    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.colorSpace = payload.linear?.[i] ? THREE.NoColorSpace : THREE.SRGBColorSpace;
     tex.needsUpdate = true;
     const sharp = Math.max(bmp.width || 0, bmp.height || 0) >= 192;
     tex.generateMipmaps = sharp;
@@ -884,11 +887,31 @@ const payloadGroup = (payload: GlbPayload) => {
     const mats = (spec.mats ?? []).map((m) => {
       const map = m.map >= 0 ? textures[m.map] ?? null : null;
       const sharp = Math.max((map?.image as { width?: number } | undefined)?.width ?? 0, (map?.image as { height?: number } | undefined)?.height ?? 0) >= 192;
-      const key = `${sharp ? "p" : "l"}|${m.rough.toFixed(1)}|${m.metal.toFixed(1)}|${m.color}|${m.transparent}|${m.opacity}|${m.depthWrite}|${m.side}|${map?.uuid ?? ""}`;
+      const key = `${sharp ? "p" : "l"}|${m.rough.toFixed(1)}|${m.metal.toFixed(1)}|${m.color}|${m.transparent}|${m.opacity}|${m.depthWrite}|${m.side}|${map?.uuid ?? ""}|${m.emissive}|${m.emissiveIntensity.toFixed(1)}|${m.emMap >= 0 ? textures[m.emMap]?.uuid : ""}|${payload.pbr ? 1 : 0}`;
       let mat = matPool.get(key);
       if (!mat) {
-        mat = sharp
+        const lamp = { emissive: m.emissive, emissiveIntensity: m.emissiveIntensity, emissiveMap: m.emMap >= 0 ? textures[m.emMap] ?? null : null };
+        const gloss = m.mrMap >= 0 ? textures[m.mrMap] ?? null : null;
+        if (payload.pbr) {
+          mat = new THREE.MeshStandardMaterial({
+            ...lamp,
+            color: m.color,
+            map,
+            normalMap: m.nMap >= 0 ? textures[m.nMap] ?? null : null,
+            normalScale: new THREE.Vector2(...m.nScale),
+            roughnessMap: gloss,
+            metalnessMap: gloss,
+            roughness: m.rough,
+            metalness: m.metal,
+            transparent: m.transparent,
+            opacity: m.opacity,
+            depthWrite: m.depthWrite,
+            side: m.side as THREE.Side,
+          });
+          mat.userData.keep = true;
+        } else mat = sharp
           ? new THREE.MeshPhongMaterial({
+              ...lamp,
               color: m.color,
               map,
               transparent: m.transparent,
@@ -899,6 +922,7 @@ const payloadGroup = (payload: GlbPayload) => {
               specular: new THREE.Color(0x3a3a3a),
             })
           : new THREE.MeshLambertMaterial({
+              ...lamp,
               color: m.color,
               map,
               transparent: m.transparent,
@@ -940,6 +964,7 @@ type DecodeJob = {
   buf: ArrayBuffer;
   maxTex: number;
   base: string;
+  pbr: boolean;
   pending: { resolve: (g: THREE.Group) => void; reject: (e: Error) => void };
 };
 const waiting: DecodeJob[] = [];
@@ -992,7 +1017,7 @@ const pumpDecode = () => {
     slot.busy = true;
     inflightDecode.set(job.id, job.pending);
     try {
-      slot.worker.postMessage({ id: job.id, buf: job.buf, maxTex: job.maxTex, base: job.base }, [job.buf]);
+      slot.worker.postMessage({ id: job.id, buf: job.buf, maxTex: job.maxTex, base: job.base, pbr: job.pbr }, [job.buf]);
     } catch (err) {
       slot.busy = false;
       inflightDecode.delete(job.id);
@@ -1003,10 +1028,11 @@ const pumpDecode = () => {
 
 const decodeGlb = (buf: ArrayBuffer, baseUrl?: string) => {
   if (phoneDevice()) return runPhone(() => parseGlbPhone(buf, baseUrl));
-  const maxTex = (baseUrl ?? "").includes("/tracks/") ? 512 : phoneTexEdge(baseUrl);
+  const maxTex = (baseUrl ?? "").includes("/tracks/") ? 512 : (baseUrl ?? "").includes("/glb/ship-") ? 1024 : phoneTexEdge(baseUrl);
+  const pbr = (baseUrl ?? "").includes("/glb/");
   const base = baseUrl ? new URL(".", new URL(baseUrl, window.location.href)).href : "";
   return new Promise<THREE.Group>((resolve, reject) => {
-    waiting.push({ id: ++decodeId, buf, maxTex, base, pending: { resolve, reject } });
+    waiting.push({ id: ++decodeId, buf, maxTex, base, pbr, pending: { resolve, reject } });
     pumpDecode();
   });
 };
@@ -1146,6 +1172,11 @@ export function loadRacerBoard(
         const mesh = obj as THREE.Mesh;
         if (!mesh.isMesh || !mesh.visible || !mesh.geometry) return;
         const geo = mesh.geometry.clone();
+        // A piece with a broken transform can black out the whole bloom pass. Leave it out.
+        if (!mesh.matrixWorld.elements.every(Number.isFinite)) {
+          geo.dispose();
+          return;
+        }
         geo.applyMatrix4(mesh.matrixWorld);
         const mat = (Array.isArray(mesh.material) ? mesh.material[0] : mesh.material) as THREE.Material | undefined;
         if (!mat) {

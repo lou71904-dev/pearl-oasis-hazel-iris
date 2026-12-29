@@ -38,8 +38,8 @@ import { createSpeedFx } from "./spikeSpeedFx";
 import { createOffroad } from "./spikeOffroad";
 import { buildCourseDecor, type CourseDecor } from "./spikeDecor3d";
 import { buildPackDecor } from "./spikePackDecor";
-import { startZoneMoves, loadSlimGlb, capTexture, isPhoneDevice, releaseBoardGpu } from "./spikeRacerBoards";
-import { createMarsLook, MARS_THEMES, type MarsLook } from "./spikeMars";
+import { startZoneMoves, loadSlimGlb, capTexture, isPhoneDevice, releaseBoardGpu, boardCityUrl } from "./spikeRacerBoards";
+import { createWorldLook, WORLDS, type WorldLook } from "./spikeWorlds";
 import { onCoinsDropped } from "./spikeItems"; // Arcade HUD final: coin count = pickups − dropped
 import { coinTargetFor, createSpikeRace, type SpikeRace } from "./spikeRace"; // Arcade HUD final: mode rules + results
 import { createSpikeRaceHud, type SpikeRaceHud } from "./spikeHud"; // Arcade HUD final: race chrome
@@ -361,7 +361,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       let changed = false;
       const next = list.map((m) => {
         const std = m as THREE.MeshStandardMaterial;
-        if (!std?.isMeshStandardMaterial) return m;
+        if (!std?.isMeshStandardMaterial || std.userData.keep) return m;
         changed = true;
         const lambert = new THREE.MeshLambertMaterial({
           name: std.name,
@@ -595,6 +595,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
   };
 
   const loadSky = (theme: ThemeId): Promise<void> => {
+    if (WORLDS[theme]) return Promise.resolve(); // these worlds generate their own sky
     const cached = skyCache[theme];
     if (cached) {
       applySkyTexture(theme, cached);
@@ -695,7 +696,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
         mat.needsUpdate = true;
       });
       return Promise.all([
-        paint("roadSurface", `${base}/road.png`, 12, 12),
+        ...(WORLDS[theme] ? [] : [paint("roadSurface", `${base}/road.png`, 12, 12)]),
         paint("roadCurbs", `${base}/road_edge.png`, 2, 8),
         paint("roadCenter", `${base}/road_centre.png`, 0.5, 8),
       ]).then(() => undefined);
@@ -2515,7 +2516,9 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
   const courseBox = new THREE.Box3().setFromPoints(trackCurve.getPoints(64));
   const courseSpan = Math.max(courseBox.max.x - courseBox.min.x, courseBox.max.z - courseBox.min.z);
   const courseCenter = courseBox.getCenter(new THREE.Vector3());
-  const offroad = createOffroad(scene, loader, {
+  // Generated worlds replace every ground texture, so do not download the old set (about 18 MB).
+  const noTextures = { load: () => new THREE.Texture() } as unknown as THREE.TextureLoader;
+  const offroad = createOffroad(scene, WORLDS[opts.theme ?? "highway"] ? noTextures : loader, {
     curve: trackCurve,
     radius: courseSpan * 0.75 + 80,
     center: { x: courseCenter.x, z: courseCenter.z },
@@ -3169,8 +3172,9 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     onDash: () => { if (debugNoDash) return false; if (!boosting) boostCooldown = 0; return startBoost(0.85, 1.2, "DASH!"); }, // 1.2 = +20% surge (was 1.6)
   });
   spikeTrack.lap.holdCountdown(true);
-  const mars: MarsLook | null = MARS_THEMES.has(currentTheme)
-    ? createMarsLook({
+  const world = WORLDS[currentTheme];
+  const look: WorldLook | null = world
+    ? createWorldLook(world, {
         scene, camera, renderer, curve: trackCurve, sun,
         oldSkies: [skydomeProc, skydomeTex],
         ship: shipGroup,
@@ -3180,7 +3184,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
         softwareGL,
         center: { x: courseCenter.x, z: courseCenter.z },
         radius: courseSpan * 0.75 + 80,
-        cityUrl: "/boards/dogelon/city/chunks.json",
+        cityUrl: boardCityUrl(currentTheme),
       })
     : null;
   // The chase camera is as high as the START banner. Drop the overhead parts while it passes through.
@@ -3198,7 +3202,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
   };
   const drawFrame = () => {
     clearGate();
-    if (mars && countdownArmed) mars.render();
+    if (look && countdownArmed) look.render();
     else renderer.render(scene, camera);
   };
   const countdownFrameMs: number[] = [];
@@ -3215,7 +3219,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       let changed = false;
       const next = list.map((src) => {
         const std = src as THREE.MeshStandardMaterial;
-        if (!std?.isMeshStandardMaterial) return src;
+        if (!std?.isMeshStandardMaterial || std.userData.keep) return src;
         const map = std.map ?? null;
         const key = `${std.color?.getHex?.() ?? 0xffffff}|${map?.uuid ?? ""}|${std.transparent ? 1 : 0}|${std.opacity}|${std.side}|${std.alphaTest}|${std.depthWrite ? 1 : 0}`;
         let mat = pool.get(key);
@@ -3257,7 +3261,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     void (async () => {
       try {
         if (phone) shareLambert(scene);
-        await mars?.apply();
+        await look?.apply();
         if (disposed) return;
         if (phone) opts.onReady?.();
         if (phone) {
@@ -5296,7 +5300,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       if (host.__spikeRace === raceToken) host.__spikeRace = undefined;
       window.clearInterval(bootTimer);
       cancelAnimationFrame(raf);
-      mars?.dispose();
+      look?.dispose();
       window.removeEventListener("resize", onResize);
       document.removeEventListener("keydown", onKeyDown, true);
       document.removeEventListener("keyup", onKeyUp, true);

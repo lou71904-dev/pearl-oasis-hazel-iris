@@ -81,22 +81,46 @@ export function createOffroad(
   const pos = geo.attributes.position as THREE.BufferAttribute;
   const colors = new Float32Array(pos.count * 3);
   const roadDist = new Float32Array(pos.count);
-  const P = { t: 0, lateral: 0, hw: 0, edgeDist: 0, side: 1 as 1 | -1 };
+  // One lookup per vertex, then a blur across neighbouring vertices. Blurring by resampling the field
+  // 26 times per vertex froze desktops for a minute or more, long enough for file loads to time out.
+  const raw = new Float32Array(pos.count).fill(-0.5);
+  if (field) for (let i = 0; i < pos.count; i++) {
+    const s = field.sampleQuick(pos.getX(i), pos.getZ(i));
+    raw[i] = s.y;
+    roadDist[i] = s.edgeDist;
+  }
+  const hard = (opts.curve as unknown as { userData?: { groundDeck?: string } } | undefined)?.userData?.groundDeck === "lowest";
+  const row = segs + 1;
+  const reach = Math.max(1, Math.round(4 / ((radius * 2) / segs)));
+  const blurred = (i: number) => {
+    const y = raw[i]!;
+    // Road, wall band and the station's stacked decks stay exact. A neighbour over 6 m off is another deck.
+    if (!field || phone || hard || roadDist[i]! <= field.wallM + 2) return y;
+    const cx0 = i % row;
+    const cy0 = Math.floor(i / row);
+    let acc = y;
+    let wt = 1;
+    for (let b = -reach; b <= reach; b++) for (let a = -reach; a <= reach; a++) {
+      const xx = cx0 + a;
+      const yy = cy0 + b;
+      if (xx < 0 || yy < 0 || xx >= row || yy >= row) continue;
+      const p = raw[yy * row + xx]!;
+      if (Math.abs(p - y) > 6) continue;
+      acc += p;
+      wt += 1;
+    }
+    return acc / wt;
+  };
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i);
     const z = pos.getZ(i);
-    let y = -0.5;
-    if (field) {
-      y = (phone ? field.heightAtQuick : field.heightAt)(x, z);
-      field.project(x, z, P);
-      roadDist[i] = Math.max(0, P.edgeDist);
-    } else roadDist[i] = 1e3;
-    pos.setY(i, y);
+    pos.setY(i, blurred(i));
     // Radial darkening toward the rim so the disc edge melts into the horizon.
     const r = Math.hypot(x - cx, z - cz) / radius;
     const shade = 1 - 0.7 * THREE.MathUtils.smoothstep(r, 0.45, 1.0);
     colors[i * 3] = colors[i * 3 + 1] = colors[i * 3 + 2] = shade;
   }
+  for (let i = 0; i < pos.count; i++) roadDist[i] = field ? Math.max(0, roadDist[i]!) : 1e3;
   pos.needsUpdate = true;
   geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
   geo.setAttribute("aRoadDist", new THREE.BufferAttribute(roadDist, 1));

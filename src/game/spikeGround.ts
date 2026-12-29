@@ -32,6 +32,8 @@ export type GroundField = {
   heightAt: (x: number, z: number) => number;
   /** One sample, no off-road blur. The disc uses this so a phone can leave the loading screen. */
   heightAtQuick: (x: number, z: number) => number;
+  /** heightAtQuick plus the distance past the road edge, from the same lookup. */
+  sampleQuick: (x: number, z: number) => { y: number; edgeDist: number };
   /** Road-plane (surfaceAt) height at the projection of (x, z) — for flush road-edge markings. */
   surfaceYAt: (x: number, z: number) => number;
   project: (x: number, z: number, out?: GroundProjection) => GroundProjection;
@@ -63,8 +65,9 @@ function buildField(curve: THREE.Curve<THREE.Vector3>, over: SweepApi, wallM: nu
   const rx = new Float64Array(N), rz = new Float64Array(N), hwA = new Float64Array(N);
   const fr = newSweepFrame();
   const CELL = 8;
-  const grid = new Map<string, number[]>();
-  const key = (gx: number, gz: number) => `${gx},${gz}`;
+  // Number keys: this lookup runs millions of times while the ground is built.
+  const grid = new Map<number, number[]>();
+  const key = (gx: number, gz: number) => (gx + 8192) * 16384 + (gz + 8192);
   for (let i = 0; i < N; i++) {
     sweepFrame(curve, api, i / N, fr);
     px[i] = fr.pos.x; py[i] = fr.pos.y; pz[i] = fr.pos.z;
@@ -337,5 +340,11 @@ function buildField(curve: THREE.Curve<THREE.Vector3>, over: SweepApi, wallM: nu
   // One sample. The ground disc was calling heightAt, and the off-road blur
   // turned ninety thousand vertices into a multi-minute freeze on a phone.
   const heightAtQuick = (x: number, z: number) => rawAt(x, z);
-  return { wallM, heightAt, heightAtQuick, surfaceYAt, project };
+  const quick = { y: 0, edgeDist: 0 };
+  const sampleQuick = (x: number, z: number) => {
+    quick.y = rawAt(x, z);
+    quick.edgeDist = P.edgeDist;
+    return quick;
+  };
+  return { wallM, heightAt, heightAtQuick, sampleQuick, surfaceYAt, project };
 }

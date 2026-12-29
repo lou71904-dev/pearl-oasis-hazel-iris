@@ -1,10 +1,11 @@
 /**
- * Realistic Mars look (Valles). Everything here is generated at runtime, so it adds no downloads.
+ * Realistic look for every pack track. One set of shaders, one settings block per world.
+ * All of it is generated at runtime, so it adds no downloads.
  *
- *  - low afternoon sun, dusty sky with the blue glow Mars has around its sun, matching haze
- *  - sand, rock strata, basalt road and wind-blown dust shaded from one tiling height/normal texture
- *  - canyon walls round the horizon, scattered boulders, drifting dust, dust kicked up by the ship
- *  - desktop only: real sun shadows, reflections, bloom and film grade
+ *  - physically based light from one sun, matching sky, haze and reflections
+ *  - ground, rock, road and dust shaded from two small tiling textures
+ *  - hills or canyon walls on the horizon, boulders, drifting particles, dust behind every racer
+ *  - desktop only: sun shadows, clear-coated paint, bloom and film grade
  *
  * Quality: phones and software GL get "low" (no shadow map, no post). Desktop starts on "high" and
  * steps down by itself if the frame time stays bad. Force either with ?gfx=high or ?gfx=low.
@@ -16,24 +17,250 @@ import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPa
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
 import { groundFieldFor } from "./spikeGround";
+import { buildSky, type SkySpec } from "./spikeSkies";
 
-export const MARS_THEMES = new Set<string>(["valles"]);
-
-type Kind = "sand" | "verge" | "cliff" | "rock" | "road" | "built" | "ship";
+type Kind = "sand" | "verge" | "cliff" | "rock" | "road" | "built" | "trim" | "ship";
 type LitMaterial = THREE.MeshLambertMaterial | THREE.MeshPhongMaterial | THREE.MeshStandardMaterial;
 
-export type MarsLook = {
+export type WorldLook = {
   /** Call once every asset is in the scene, before the first visible frame. */
   apply: () => Promise<void>;
   render: () => void;
   dispose: () => void;
 };
 
-const SUN_DIR = new THREE.Vector3(0.55, 0.36, -0.72).normalize();
-const SUN_COLOR = new THREE.Color(1.0, 0.8, 0.6);
-const HAZE = new THREE.Color(0.6, 0.345, 0.2);
-const HAZE_SUN = new THREE.Color(0.95, 0.72, 0.55);
-const HAZE_DENSITY = 0.0017;
+type RGB = [number, number, number];
+
+export type World = {
+  /** Omit for Mars, which has its own live dust sky. */
+  sky?: SkySpec;
+  sun: RGB;
+  sunColor: RGB;
+  sunPower: number;
+  hemiSky: RGB;
+  hemiGround: RGB;
+  hemiPower: number;
+  exposure: number;
+  reflections: number;
+  bloom: number;
+  haze: RGB;
+  hazeSun: RGB;
+  hazeDensity: number;
+  /** Ground: hollows, high spots, loose stones, bare rock. */
+  lo: RGB;
+  hi: RGB;
+  stone: RGB;
+  rock: RGB;
+  rockHi: RGB;
+  /** What settles on roads and roofs, and how much of it. */
+  dust: RGB;
+  roadDust: number;
+  roofDust: number;
+  ripples: number;
+  craters: number;
+  /** Fracture lines: strength, colour, size in metres, and light coming out of them. */
+  cracks: number;
+  crackColor: RGB;
+  crackSize: number;
+  glow: RGB;
+  /** Built decks rather than natural ground: plate size in metres, 0 for none. */
+  plates: number;
+  /** 1 = powder, 0.2 = wet ice. */
+  groundRough: number;
+  road: RGB;
+  roadRough: number;
+  roadPlates: number;
+  edgeGlow: number;
+  relief: "mesa" | "peaks" | "hills" | "none";
+  reliefHeight: number;
+  rocks: number;
+  air: RGB;
+  airAmount: number;
+  wake: RGB;
+  wakeAmount: number;
+  /** Rim light that keeps racers readable on dark worlds. */
+  rim: RGB;
+};
+
+const MARS: World = {
+  sun: [0.55, 0.36, -0.72], sunColor: [1, 0.8, 0.6], sunPower: 5,
+  hemiSky: [0.95, 0.72, 0.56], hemiGround: [0.5, 0.25, 0.14], hemiPower: 1.5,
+  exposure: 1.05, reflections: 0.55, bloom: 0.32,
+  haze: [0.6, 0.345, 0.2], hazeSun: [0.95, 0.72, 0.55], hazeDensity: 0.0017,
+  lo: [0.27, 0.112, 0.052], hi: [0.5, 0.235, 0.112], stone: [0.155, 0.088, 0.062], rock: [0.15, 0.062, 0.036], rockHi: [0.42, 0.2, 0.105],
+  dust: [0.4, 0.19, 0.095], roadDust: 0.62, roofDust: 1, ripples: 1, craters: 0,
+  cracks: 0, crackColor: [0, 0, 0], crackSize: 20, glow: [0, 0, 0], plates: 0, groundRough: 0.95,
+  road: [0.066, 0.053, 0.047], roadRough: 0.8, roadPlates: 0, edgeGlow: 0,
+  relief: "mesa", reliefHeight: 1, rocks: 1,
+  air: [0.95, 0.66, 0.44], airAmount: 0.42, wake: [0.72, 0.42, 0.25], wakeAmount: 0.5, rim: [0.02, 0.012, 0.008],
+};
+
+/** Shared starting point for worlds with no air: hard sun, black sky, grey powder. */
+const VACUUM: World = {
+  ...MARS,
+  sunColor: [1, 0.96, 0.9], sunPower: 4.6, hemiSky: [0.42, 0.48, 0.62], hemiGround: [0.22, 0.21, 0.2], hemiPower: 0.85,
+  exposure: 1.05, reflections: 0.7, bloom: 0.42,
+  haze: [0.012, 0.014, 0.02], hazeSun: [0.03, 0.03, 0.032], hazeDensity: 0.0006,
+  lo: [0.105, 0.102, 0.1], hi: [0.21, 0.205, 0.2], stone: [0.07, 0.068, 0.066], rock: [0.075, 0.072, 0.07], rockHi: [0.19, 0.185, 0.18],
+  dust: [0.17, 0.165, 0.16], roadDust: 0.35, roofDust: 0.35, ripples: 0, craters: 1,
+  road: [0.075, 0.08, 0.092], roadRough: 0.55, edgeGlow: 1.1, relief: "hills", reliefHeight: 0.8,
+  air: [0.6, 0.66, 0.8], airAmount: 0.12, wake: [0.42, 0.42, 0.42], wakeAmount: 0.32, rim: [0.05, 0.065, 0.09],
+};
+
+export const WORLDS: Partial<Record<string, World>> = {
+  valles: MARS,
+
+  // Orbital ring: metal decks under hard sunlight with Earth filling the view.
+  station: {
+    ...VACUUM,
+    sky: {
+      top: [0.002, 0.003, 0.006], horizon: [0.004, 0.008, 0.016], floor: [0.006, 0.009, 0.014], air: 0, stars: 3200, galaxy: 0.5, sunSize: 0.00006,
+      planet: { dir: [-0.62, 0.3, 0.72], size: 0.42, kind: "earth", a: [0.012, 0.05, 0.13], b: [0.07, 0.11, 0.035], c: [0.26, 0.18, 0.09], air: [0.2, 0.46, 1] },
+    },
+    sun: [0.5, 0.62, -0.6], hemiSky: [0.4, 0.55, 0.75], hemiPower: 1.15,
+    lo: [0.085, 0.095, 0.11], hi: [0.15, 0.165, 0.185], stone: [0.07, 0.075, 0.085], rock: [0.08, 0.09, 0.105], rockHi: [0.17, 0.185, 0.2],
+    dust: [0.12, 0.125, 0.13], roadDust: 0.12, roofDust: 0, craters: 0, plates: 6, glow: [0.02, 0.55, 0.62], groundRough: 0.42,
+    road: [0.07, 0.078, 0.09], roadRough: 0.4, roadPlates: 1, relief: "none", rocks: 0, airAmount: 0.05, wakeAmount: 0.12,
+  },
+
+  // Sulphur plains cracked over lava, Jupiter overhead.
+  io: {
+    ...VACUUM,
+    sky: {
+      top: [0.004, 0.003, 0.004], horizon: [0.2, 0.075, 0.02], floor: [0.05, 0.018, 0.006], air: 0.55, stars: 1800, sunSize: 0.00004,
+      planet: { dir: [0.3, 0.42, 0.85], size: 0.38, kind: "gas", a: [0.5, 0.33, 0.2], b: [0.72, 0.58, 0.42], c: [0.36, 0.15, 0.07], air: [0.5, 0.35, 0.22] },
+    },
+    sun: [0.78, 0.36, -0.4], sunColor: [1, 0.88, 0.7], sunPower: 4.2, hemiSky: [0.75, 0.48, 0.26], hemiGround: [0.7, 0.24, 0.07], hemiPower: 0.95,
+    haze: [0.17, 0.07, 0.024], hazeSun: [0.4, 0.2, 0.07], hazeDensity: 0.0014, bloom: 0.5,
+    lo: [0.15, 0.085, 0.03], hi: [0.44, 0.33, 0.1], stone: [0.05, 0.035, 0.028], rock: [0.05, 0.034, 0.028], rockHi: [0.25, 0.16, 0.06],
+    dust: [0.34, 0.24, 0.075], roadDust: 0.4, roofDust: 0.6, craters: 0.25, cracks: 1, crackColor: [0.02, 0.011, 0.009], crackSize: 26, glow: [2.6, 0.52, 0.05],
+    road: [0.042, 0.034, 0.032], roadRough: 0.72, relief: "peaks", reliefHeight: 1,
+    air: [1, 0.42, 0.12], airAmount: 0.5, wake: [0.42, 0.3, 0.13], wakeAmount: 0.45, rim: [0.1, 0.04, 0.012],
+  },
+
+  // Blue ice laced with rust-red fractures under Jupiter and a green aurora.
+  europa: {
+    ...VACUUM,
+    sky: {
+      top: [0.003, 0.007, 0.018], horizon: [0.05, 0.15, 0.21], floor: [0.03, 0.08, 0.11], air: 0.45, stars: 2600, galaxy: 0.35, sunSize: 0.00004,
+      aurora: { low: [0.1, 1, 0.55], high: [0.14, 0.3, 0.85], amount: 0.95 },
+      planet: { dir: [0.45, 0.3, -0.84], size: 0.27, kind: "gas", a: [0.5, 0.33, 0.2], b: [0.72, 0.58, 0.42], c: [0.36, 0.15, 0.07], air: [0.5, 0.42, 0.35] },
+    },
+    sun: [-0.55, 0.32, -0.62], sunColor: [0.86, 0.94, 1], sunPower: 4, hemiSky: [0.32, 0.62, 0.75], hemiGround: [0.2, 0.36, 0.44], hemiPower: 1.2,
+    haze: [0.045, 0.125, 0.17], hazeSun: [0.18, 0.28, 0.33], hazeDensity: 0.0012,
+    lo: [0.17, 0.34, 0.44], hi: [0.6, 0.72, 0.78], stone: [0.3, 0.44, 0.52], rock: [0.16, 0.33, 0.43], rockHi: [0.58, 0.72, 0.78],
+    dust: [0.62, 0.72, 0.77], roadDust: 0.45, roofDust: 0.95, ripples: 0.35, craters: 0.12, cracks: 0.85, crackColor: [0.2, 0.085, 0.045], crackSize: 34, groundRough: 0.34,
+    road: [0.05, 0.095, 0.125], roadRough: 0.26, relief: "peaks", reliefHeight: 0.55,
+    air: [0.85, 0.95, 1], airAmount: 0.5, wake: [0.62, 0.74, 0.8], wakeAmount: 0.45, rim: [0.03, 0.1, 0.13],
+  },
+
+  // The Moon, with Earth over the domes.
+  tranquility: {
+    ...VACUUM,
+    sky: {
+      top: [0.0015, 0.0015, 0.002], horizon: [0.002, 0.002, 0.003], floor: [0.05, 0.05, 0.05], air: 0, stars: 3400, galaxy: 0.55, sunSize: 0.00007,
+      planet: { dir: [0.74, 0.42, 0.5], size: 0.11, kind: "earth", a: [0.012, 0.05, 0.13], b: [0.07, 0.11, 0.035], c: [0.26, 0.18, 0.09], air: [0.2, 0.46, 1] },
+    },
+    sun: [0.45, 0.33, -0.8], sunPower: 5.4, roadPlates: 1, road: [0.1, 0.105, 0.115],
+  },
+
+  // Titan-like violet dusk on a ringed giant's moon.
+  saturn: {
+    ...VACUUM,
+    sky: {
+      top: [0.012, 0.01, 0.026], horizon: [0.2, 0.135, 0.22], floor: [0.08, 0.058, 0.08], air: 0.7, stars: 2200, galaxy: 0.25, sunSize: 0.00004,
+      planet: { dir: [0.62, 0.3, 0.72], size: 0.21, kind: "gas", a: [0.6, 0.45, 0.27], b: [0.82, 0.68, 0.46], c: [0.42, 0.29, 0.17], air: [0.6, 0.48, 0.34], rings: true },
+    },
+    sun: [-0.35, 0.3, 0.88], sunColor: [1, 0.85, 0.72], sunPower: 4.2, hemiSky: [0.6, 0.48, 0.78], hemiGround: [0.3, 0.22, 0.3], hemiPower: 1.25,
+    haze: [0.16, 0.108, 0.17], hazeSun: [0.42, 0.28, 0.26], hazeDensity: 0.0015,
+    lo: [0.12, 0.09, 0.12], hi: [0.33, 0.26, 0.29], stone: [0.08, 0.06, 0.08], rock: [0.085, 0.062, 0.085], rockHi: [0.27, 0.21, 0.24],
+    dust: [0.32, 0.25, 0.27], roadDust: 0.5, roofDust: 0.7, ripples: 0.7, craters: 0.4,
+    road: [0.06, 0.053, 0.068], roadRough: 0.62, relief: "peaks", reliefHeight: 1.05,
+    air: [0.85, 0.7, 0.9], airAmount: 0.36, wake: [0.5, 0.4, 0.45], wakeAmount: 0.42, rim: [0.07, 0.05, 0.1],
+  },
+
+  // Night-side cargo highway: wet black deck, city light, violet nebula.
+  hyperlane: {
+    ...VACUUM,
+    sky: {
+      top: [0.003, 0.003, 0.01], horizon: [0.02, 0.022, 0.06], floor: [0.006, 0.007, 0.018], air: 0.3, stars: 3000, galaxy: 0.3, sunSize: 0.00003,
+      nebula: { a: [0.3, 0.06, 0.55], b: [0.03, 0.26, 0.42], amount: 0.7 },
+    },
+    sun: [-0.6, 0.5, -0.55], sunColor: [0.72, 0.82, 1], sunPower: 2.4, hemiSky: [0.42, 0.42, 0.85], hemiGround: [0.12, 0.3, 0.2], hemiPower: 1.1,
+    haze: [0.014, 0.017, 0.045], hazeSun: [0.05, 0.05, 0.11], hazeDensity: 0.0013, exposure: 1.2, bloom: 0.62,
+    lo: [0.035, 0.04, 0.055], hi: [0.075, 0.082, 0.105], stone: [0.03, 0.034, 0.045], rock: [0.03, 0.034, 0.05], rockHi: [0.085, 0.09, 0.12],
+    dust: [0.07, 0.075, 0.09], roadDust: 0.08, roofDust: 0.1, craters: 0, plates: 9, glow: [0.03, 0.75, 0.28], groundRough: 0.3,
+    road: [0.028, 0.031, 0.044], roadRough: 0.34, roadPlates: 0.6, edgeGlow: 2.2, relief: "none", rocks: 0, airAmount: 0.1, wakeAmount: 0.1, rim: [0.05, 0.07, 0.16],
+  },
+
+  // Obsidian shelf at the edge of a black hole, lit by its disc.
+  horizon: {
+    ...VACUUM,
+    sky: {
+      top: [0.002, 0.0015, 0.004], horizon: [0.05, 0.018, 0.012], floor: [0.014, 0.007, 0.008], air: 0.3, stars: 2800, galaxy: 0.35, sunSize: 0,
+      nebula: { a: [0.3, 0.05, 0.22], b: [0.42, 0.12, 0.03], amount: 0.45 },
+      planet: { dir: [-0.55, 0.36, 0.75], size: 0.15, kind: "hole", a: [1, 0.86, 0.66], b: [1, 0.42, 0.1], c: [1, 0.9, 0.75], air: [0, 0, 0] },
+    },
+    sun: [-0.55, 0.36, 0.75], sunColor: [1, 0.66, 0.38], sunPower: 4.6, hemiSky: [0.5, 0.34, 0.62], hemiGround: [0.3, 0.15, 0.12], hemiPower: 0.95,
+    haze: [0.04, 0.017, 0.016], hazeSun: [0.12, 0.05, 0.025], hazeDensity: 0.0013, bloom: 0.55,
+    lo: [0.05, 0.043, 0.052], hi: [0.135, 0.112, 0.122], stone: [0.035, 0.03, 0.036], rock: [0.04, 0.033, 0.04], rockHi: [0.15, 0.115, 0.115],
+    dust: [0.12, 0.095, 0.1], roadDust: 0.3, roofDust: 0.4, craters: 0.5, cracks: 0.7, crackColor: [0.012, 0.01, 0.014], crackSize: 22, glow: [0.5, 0.12, 0.85], groundRough: 0.45,
+    road: [0.045, 0.04, 0.05], roadRough: 0.4, edgeGlow: 1.6, relief: "peaks", reliefHeight: 0.9,
+    air: [1, 0.6, 0.35], airAmount: 0.4, wake: [0.36, 0.27, 0.26], wakeAmount: 0.35, rim: [0.1, 0.05, 0.03],
+  },
+
+  // Ribbon through deep space over a dark crystal platform, wrapped in aurora.
+  starbridge: {
+    ...VACUUM,
+    sky: {
+      top: [0.003, 0.004, 0.012], horizon: [0.012, 0.03, 0.055], floor: [0.004, 0.008, 0.016], air: 0.25, stars: 3400, galaxy: 0.4, sunSize: 0.00003,
+      nebula: { a: [0.22, 0.05, 0.5], b: [0.02, 0.36, 0.42], amount: 0.85 },
+      aurora: { low: [0.05, 0.85, 0.8], high: [0.5, 0.12, 0.95], amount: 1 },
+    },
+    sun: [0.4, 0.48, -0.78], sunColor: [0.82, 0.88, 1], sunPower: 3, hemiSky: [0.35, 0.6, 0.85], hemiGround: [0.22, 0.12, 0.4], hemiPower: 1.15,
+    haze: [0.01, 0.024, 0.044], hazeSun: [0.05, 0.08, 0.11], hazeDensity: 0.0011, exposure: 1.15, bloom: 0.6,
+    lo: [0.03, 0.045, 0.075], hi: [0.075, 0.11, 0.155], stone: [0.03, 0.045, 0.07], rock: [0.03, 0.045, 0.08], rockHi: [0.1, 0.15, 0.21],
+    dust: [0.1, 0.13, 0.17], roadDust: 0.1, roofDust: 0.15, craters: 0, cracks: 0.9, crackColor: [0.01, 0.02, 0.035], crackSize: 17, glow: [0.08, 0.75, 0.95], groundRough: 0.24,
+    road: [0.032, 0.05, 0.082], roadRough: 0.38, edgeGlow: 2.2, relief: "none", rocks: 0.35, air: [0.5, 0.9, 1], airAmount: 0.45, wake: [0.2, 0.35, 0.42], wakeAmount: 0.18, rim: [0.04, 0.1, 0.16],
+  },
+
+  // Dark, cratered dwarf planet with bright salt.
+  ceres: {
+    ...VACUUM,
+    sky: { top: [0.0015, 0.0015, 0.002], horizon: [0.003, 0.0025, 0.002], floor: [0.03, 0.026, 0.021], air: 0, stars: 3400, galaxy: 0.7, sunSize: 0.00003 },
+    sun: [0.68, 0.3, 0.6], sunColor: [1, 0.93, 0.82], sunPower: 5, hemiPower: 1.15,
+    lo: [0.075, 0.066, 0.055], hi: [0.17, 0.15, 0.125], stone: [0.05, 0.045, 0.038], rock: [0.055, 0.048, 0.04], rockHi: [0.16, 0.14, 0.115],
+    dust: [0.15, 0.13, 0.108], roadDust: 0.55, roofDust: 0.7, craters: 1.3, road: [0.055, 0.05, 0.044], roadRough: 0.92, reliefHeight: 1.1, rocks: 1.4, wake: [0.4, 0.36, 0.3], wakeAmount: 0.45,
+  },
+
+  // Dirty snow venting under violet and teal curtains.
+  comet: {
+    ...VACUUM,
+    sky: {
+      top: [0.006, 0.004, 0.022], horizon: [0.02, 0.1, 0.12], floor: [0.012, 0.045, 0.055], air: 0.45, stars: 2800, galaxy: 0.45, sunSize: 0.00004,
+      aurora: { low: [0.08, 0.85, 0.75], high: [0.45, 0.16, 0.95], amount: 1.1 },
+    },
+    sun: [0.3, 0.34, 0.86], sunColor: [0.88, 0.95, 1], sunPower: 3.8, hemiSky: [0.36, 0.5, 0.8], hemiGround: [0.16, 0.3, 0.34], hemiPower: 1.15,
+    haze: [0.018, 0.08, 0.095], hazeSun: [0.12, 0.2, 0.22], hazeDensity: 0.0014, bloom: 0.5,
+    lo: [0.05, 0.075, 0.088], hi: [0.42, 0.52, 0.57], stone: [0.05, 0.06, 0.068], rock: [0.045, 0.06, 0.07], rockHi: [0.28, 0.38, 0.43],
+    dust: [0.42, 0.52, 0.56], roadDust: 0.4, roofDust: 0.85, ripples: 0.5, craters: 0.7, groundRough: 0.6,
+    road: [0.045, 0.062, 0.072], roadRough: 0.42, edgeGlow: 1.5, relief: "peaks", reliefHeight: 0.75, rocks: 1.2,
+    air: [0.8, 0.95, 1], airAmount: 0.6, wake: [0.5, 0.62, 0.68], wakeAmount: 0.45, rim: [0.04, 0.09, 0.13],
+  },
+
+  // Fractured basalt asteroid.
+  vesta: {
+    ...VACUUM,
+    sky: {
+      top: [0.002, 0.002, 0.004], horizon: [0.004, 0.004, 0.007], floor: [0.03, 0.028, 0.03], air: 0, stars: 3200, galaxy: 0.55, sunSize: 0.00003,
+      nebula: { a: [0.14, 0.06, 0.26], b: [0.03, 0.18, 0.2], amount: 0.35 },
+    },
+    sun: [-0.72, 0.34, 0.5], sunColor: [1, 0.92, 0.84], sunPower: 4.8,
+    lo: [0.075, 0.07, 0.074], hi: [0.17, 0.155, 0.155], rock: [0.06, 0.055, 0.06], rockHi: [0.18, 0.16, 0.158],
+    dust: [0.16, 0.145, 0.143], roadDust: 0.42, roofDust: 0.6, craters: 0.9, cracks: 0.75, crackColor: [0.018, 0.016, 0.019], crackSize: 24, glow: [0.16, 0.055, 0.012],
+    road: [0.058, 0.056, 0.062], roadRough: 0.6, relief: "peaks", reliefHeight: 0.8, rocks: 1.3,
+  },
+};
 
 /* ---------- tiling detail texture: rg = surface slope, b = height, a = grit ---------- */
 
@@ -110,6 +337,66 @@ const makeDetail = (size: number): THREE.DataTexture => {
   return tex;
 };
 
+/* ---------- second tile: r = distance to a fracture, g = plate id, ba = crater slope ---------- */
+
+const makeCells = (size: number): THREE.DataTexture => {
+  let seed = 4242;
+  const rnd = () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  const n = 6;
+  const pts = Array.from({ length: n * n }, () => [rnd(), rnd(), rnd()] as const);
+  const bowl = new Float32Array(size * size);
+  for (let i = 0; i < 46; i++) {
+    const r = (0.012 + 0.085 * rnd() ** 3) * size;
+    const px = Math.floor(rnd() * size);
+    const py = Math.floor(rnd() * size);
+    const R = Math.ceil(r * 1.6);
+    for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) {
+      const d = Math.hypot(dx, dy) / r;
+      if (d > 1.6) continue;
+      // Bowl, raised rim, then ejecta falling away.
+      const h = d < 1 ? -0.62 + 0.92 * d * d * d : 0.3 * (1 - (d - 1) / 0.6) ** 2;
+      bowl[((py + dy + size) % size) * size + ((px + dx + size) % size)]! += h * r;
+    }
+  }
+  const out = new Uint8Array(size * size * 4);
+  const wob = (x: number, y: number) => 0.09 * Math.sin((x * 3 + y * 2) * Math.PI * 2) + 0.05 * Math.sin((x * 7 - y * 5) * Math.PI * 2);
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const u = (x / size) * n + wob(x / size, y / size);
+    const v = (y / size) * n + wob(y / size, x / size);
+    let d1 = 9;
+    let d2 = 9;
+    let id = 0;
+    const cu = Math.floor(u);
+    const cv = Math.floor(v);
+    for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) {
+      const p = pts[((cv + j + n) % n) * n + ((cu + i + n) % n)]!;
+      const d = Math.hypot(cu + i + p[0] - u, cv + j + p[1] - v);
+      if (d < d1) {
+        d2 = d1;
+        d1 = d;
+        id = p[2];
+      } else if (d < d2) d2 = d;
+    }
+    const k = (y * size + x) * 4;
+    const at = (xx: number, yy: number) => bowl[((yy + size) % size) * size + ((xx + size) % size)]!;
+    out[k] = Math.min(255, (d2 - d1) * 255);
+    out[k + 1] = id * 255;
+    out[k + 2] = Math.max(0, Math.min(255, 127.5 - (at(x + 1, y) - at(x - 1, y)) * 48));
+    out[k + 3] = Math.max(0, Math.min(255, 127.5 - (at(x, y + 1) - at(x, y - 1)) * 48));
+  }
+  const tex = new THREE.DataTexture(out, size, size, THREE.RGBAFormat);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.magFilter = THREE.LinearFilter;
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.generateMipmaps = true;
+  tex.anisotropy = 8;
+  tex.needsUpdate = true;
+  return tex;
+};
+
 /* ---------- shared GLSL ---------- */
 
 const HAZE_GLSL = /* glsl */ `
@@ -131,7 +418,27 @@ uniform vec3 uSunDir;
 uniform vec3 uHaze;
 uniform vec3 uHazeSun;
 uniform float uHazeD;
+uniform sampler2D uCells;
+uniform vec3 uLo, uHi, uStone, uRock, uRockHi, uDust, uCrackCol, uGlow, uRoad, uRim;
+uniform float uRoadDust, uRoofDust, uRipple, uCrater, uCrack, uCrackM, uPlate, uGroundRough, uRoadRough, uRoadPlate, uEdgeGlow;
 ${HAZE_GLSL}
+// Fracture network at two sizes. x = line strength, y = heart of the line, z = plate id.
+vec3 marsCracks(vec2 p) {
+  vec4 a = texture2D(uCells, p / (uCrackM * 6.0));
+  vec4 b = texture2D(uCells, mat2(0.8, -0.6, 0.6, 0.8) * p / (uCrackM * 1.9) + 0.2);
+  float wide = 1.0 - smoothstep(0.0, 0.10, a.r);
+  float thin = (1.0 - smoothstep(0.0, 0.13, b.r)) * 0.55;
+  return vec3(max(wide, thin), 1.0 - smoothstep(0.0, 0.045, a.r), a.g);
+}
+vec3 marsPlates(vec2 p, float size) {
+  vec2 q = p / size;
+  vec2 cell = floor(q);
+  vec2 g = abs(fract(q) - 0.5);
+  float w = max(fwidth(q.x) + fwidth(q.y), 0.004);
+  float seam = smoothstep(0.5 - 0.012 - w, 0.5 - 0.004, max(g.x, g.y)) * (1.0 - smoothstep(0.1, 0.5, w));
+  float id = fract(sin(dot(cell, vec2(127.1, 311.7))) * 43758.5453);
+  return vec3(seam, id, 0.0);
+}
 vec3 marsBump = vec3(0.0);
 float marsRough = 0.95;
 vec4 marsTri(vec3 p, vec3 n, float s) {
@@ -154,87 +461,136 @@ const SURFACE: Record<Kind, string> = {
   sand: /* glsl */ `
     vec4 dt = marsPlan(vMarsW.xz, 0.16);
     vec4 fine = texture2D(uDetail, vMarsW.xz * 0.62);
-    float near = 1.0 - smoothstep(12.0, 70.0, distance(vMarsW, cameraPosition));
+    float far = distance(vMarsW, cameraPosition);
+    float near = 1.0 - smoothstep(12.0, 70.0, far);
     float macro = marsMacro(vMarsW.xz);
     float drift = smoothstep(0.42, 0.62, macro);
-    // Wind ripples, only where loose sand has collected.
+    // Wind ripples, only where loose material has collected.
     float warp = macro * 26.0 + dt.b * 2.2;
     float phase = (vMarsW.x * 0.72 + vMarsW.z * 0.69) * 4.4 + warp;
-    float rip = sin(phase) * drift * (1.0 - smoothstep(18.0, 55.0, distance(vMarsW, cameraPosition)));
-    vec3 col = mix(vec3(0.27, 0.112, 0.052), vec3(0.50, 0.235, 0.112), drift);
+    float rip = sin(phase) * drift * (1.0 - smoothstep(18.0, 55.0, far)) * uRipple;
+    vec3 col = mix(uLo, uHi, drift);
     col *= 0.72 + 0.56 * dt.b;
-    col = mix(col, vec3(0.155, 0.088, 0.062), dt.a * 0.6 * (1.0 - drift * 0.7));
+    col = mix(col, uStone, dt.a * 0.6 * (1.0 - drift * 0.7));
     col *= 1.0 + rip * 0.07;
     float steep = 1.0 - smoothstep(0.72, 0.93, gN.y);
-    col = mix(col, vec3(0.21, 0.095, 0.05), steep * 0.8);
-    diffuseColor.rgb = col;
+    col = mix(col, uRock * 1.4, steep * 0.8);
     vec2 sl = (dt.rg - 0.5) * 1.5 * (1.0 - drift * 0.45) + (fine.rg - 0.5) * 0.8 * near;
     sl += vec2(0.72, 0.69) * cos(phase) * 0.16 * abs(rip);
+    marsRough = mix(uGroundRough, 0.95, dt.a * 0.6 + drift * 0.25);
+    if (uCrater > 0.0) {
+      vec2 c1 = texture2D(uCells, vMarsW.xz / 150.0).ba - 0.498;
+      vec2 c2 = texture2D(uCells, mat2(0.6, 0.8, -0.8, 0.6) * vMarsW.xz / 46.0).ba - 0.498;
+      sl += (c1 * 2.2 + c2 * 1.7) * uCrater;
+      col *= 1.0 + (c1.x + c2.y) * 0.5 * uCrater;
+    }
+    if (uCrack > 0.0) {
+      vec3 ck = marsCracks(vMarsW.xz + (dt.rg - 0.5) * 3.0);
+      col = mix(col, uCrackCol, ck.x * uCrack * 0.85);
+      col *= 0.9 + 0.2 * ck.z;
+      float live = smoothstep(0.42, 0.58, texture2D(uDetail, vMarsW.xz * 0.0047 + 0.4).b);
+      totalEmissiveRadiance += uGlow * ck.y * ck.y * live * (0.45 + fine.b);
+    }
+    if (uPlate > 0.0) {
+      // Plates climb steep banks along the wall instead of smearing down it.
+      vec2 at = gN.y > 0.6 ? vMarsW.xz : vec2(abs(gN.x) > abs(gN.z) ? vMarsW.z : vMarsW.x, vMarsW.y);
+      vec3 pl = marsPlates(at, uPlate);
+      vec3 sub = marsPlates(at + pl.y * 7.0, uPlate * 0.25);
+      col = mix(uLo, uHi, pl.y * 0.7 + fine.b * 0.3) * (0.8 + 0.4 * dt.b);
+      col *= (1.0 - pl.x * 0.75) * (1.0 - sub.x * 0.35 * step(0.5, pl.y));
+      sl = (fine.rg - 0.5) * 0.12;
+      marsRough = clamp(uGroundRough + (pl.y - 0.5) * 0.3 + (dt.b - 0.5) * 0.35, 0.12, 1.0);
+      totalEmissiveRadiance += uGlow * pl.x * step(0.86, pl.y);
+    }
+    diffuseColor.rgb = col;
     marsBump = vec3(sl.x, 0.0, sl.y);`,
   verge: /* glsl */ `
     vec4 dt = marsPlan(vMarsW.xz, 0.22);
     vec4 fine = texture2D(uDetail, vMarsW.xz * 0.8);
     float macro = marsMacro(vMarsW.xz);
-    vec3 col = mix(vec3(0.36, 0.165, 0.08), vec3(0.47, 0.225, 0.11), smoothstep(0.4, 0.65, macro));
+    vec3 col = mix(mix(uLo, uHi, 0.4), mix(uLo, uHi, 0.88), smoothstep(0.4, 0.65, macro));
     col *= 0.7 + 0.6 * dt.b;
-    col = mix(col, vec3(0.13, 0.08, 0.06), dt.a * 0.7);
-    diffuseColor.rgb = col;
+    col = mix(col, uStone * 0.85, dt.a * 0.7);
     vec2 sl = (dt.rg - 0.5) * 1.6 + (fine.rg - 0.5) * 0.9;
+    marsRough = max(uGroundRough, 0.5);
+    if (uPlate > 0.0) {
+      vec3 pl = marsPlates(vMarsW.xz, uPlate * 0.5);
+      col = mix(uLo, uHi, 0.4 + pl.y * 0.6) * (0.8 + 0.4 * fine.b) * (1.0 - pl.x * 0.7);
+      sl = (fine.rg - 0.5) * 0.3;
+    }
+    diffuseColor.rgb = col;
     marsBump = vec3(sl.x, 0.0, sl.y);`,
   cliff: /* glsl */ `
     vec4 dt = marsTri(vMarsW, gN, 0.021);
     vec4 fine = marsTri(vMarsW, gN, 0.13);
-    // Sediment bands: warped world height through the noise tile gives uneven layer thickness.
+    // Layers: warped world height through the noise tile gives uneven thickness.
     float y = vMarsW.y + (dt.b - 0.5) * 9.0;
     float band = texture2D(uDetail, vec2(0.37, y * 0.0125)).b * 0.65 + texture2D(uDetail, vec2(0.71, y * 0.052)).b * 0.35;
-    vec3 rock = mix(vec3(0.15, 0.062, 0.036), vec3(0.42, 0.20, 0.105), smoothstep(0.32, 0.68, band));
+    vec3 rock = mix(uRock, uRockHi, smoothstep(0.32, 0.68, band));
     rock *= 0.6 + 0.8 * fine.b;
     float flat_ = smoothstep(0.7, 0.92, gN.y + (fine.b - 0.5) * 0.22);
-    vec3 dust = vec3(0.45, 0.21, 0.10) * (0.8 + 0.4 * dt.b);
-    diffuseColor.rgb = mix(rock, dust, flat_);
+    diffuseColor.rgb = mix(rock, mix(uLo, uHi, 0.8) * (0.8 + 0.4 * dt.b), flat_);
     vec2 sl = (dt.rg - 0.5) * 1.2 + (fine.rg - 0.5) * 1.1;
     marsBump = vec3(sl.x, sl.y * 0.7, -sl.x) * (1.0 - flat_ * 0.6);`,
   rock: /* glsl */ `
     vec4 dt = marsTri(vMarsW, gN, 0.33);
-    vec3 col = mix(vec3(0.10, 0.056, 0.042), vec3(0.24, 0.125, 0.08), dt.b);
+    vec3 col = mix(uRock * 0.75, mix(uRock, uRockHi, 0.45), dt.b);
     float dust = smoothstep(0.55, 0.95, gN.y + (dt.b - 0.5) * 0.5);
-    diffuseColor.rgb = mix(col, vec3(0.42, 0.195, 0.095), dust * 0.85);
+    diffuseColor.rgb = mix(col, mix(uLo, uHi, 0.65), dust * 0.85);
     marsBump = vec3(dt.r - 0.5, dt.g - 0.5, 0.5 - dt.r) * 1.3;`,
   road: /* glsl */ `
     vec4 dt = marsPlan(vMarsW.xz, 0.45);
     vec4 fine = texture2D(uDetail, vMarsW.xz * 1.9);
     float macro = marsMacro(vMarsW.xz * 2.3);
-    // Fused basalt with dust blown across it in streaks.
-    vec3 col = vec3(0.066, 0.053, 0.047) * (0.62 + 0.75 * fine.b);
-    col = mix(col, vec3(0.12, 0.10, 0.09), fine.a * 0.35);
+    // Fused surface with dust blown across it in streaks.
+    vec3 col = uRoad * (0.62 + 0.75 * fine.b);
+    col = mix(col, uRoad * 1.9, fine.a * 0.35);
     float streak = texture2D(uDetail, vec2(vMarsW.x * 0.012 + vMarsW.z * 0.09, vMarsW.z * 0.011 - vMarsW.x * 0.05)).b;
     float dust = smoothstep(0.46, 0.74, macro * 0.55 + streak * 0.45 + (dt.b - 0.5) * 0.35);
-    diffuseColor.rgb = mix(col, vec3(0.36, 0.17, 0.085), dust * 0.62);
-    marsRough = mix(0.8, 0.98, dust);
     vec2 sl = (dt.rg - 0.5) * 0.35 + (fine.rg - 0.5) * 0.55;
-    marsBump = vec3(sl.x, 0.0, sl.y);`,
+    float wear = uRoadRough + (dt.b - 0.5) * 0.3;
+    if (uRoadPlate > 0.0) {
+      vec3 pl = marsPlates(vMarsW.xz, 5.0);
+      col *= (1.0 - pl.x * 0.7 * uRoadPlate) * mix(1.0, 0.78 + 0.44 * pl.y, uRoadPlate);
+      wear += (pl.y - 0.5) * 0.18 * uRoadPlate;
+      sl *= 0.45;
+    }
+    diffuseColor.rgb = mix(col, uDust * 0.9, dust * uRoadDust);
+    marsRough = mix(clamp(wear, 0.1, 1.0), 0.98, dust * min(1.0, uRoadDust * 1.6));
+    marsBump = vec3(sl.x, 0.0, sl.y) * mix(0.35, 1.0, uRoadRough);`,
   built: /* glsl */ `
     vec4 dt = marsTri(vMarsW, gN, 0.09);
     vec4 fine = marsTri(vMarsW, gN, 0.7);
-    // Near-black paint reads as a hole in daylight. Lift it to weathered metal.
+    // Near-black paint reads as a hole. Lift it to weathered metal.
     float lum = dot(diffuseColor.rgb, vec3(0.3, 0.59, 0.11));
     diffuseColor.rgb += vec3(0.055, 0.045, 0.040) * (1.0 - smoothstep(0.0, 0.12, lum));
     diffuseColor.rgb *= 0.72 + 0.5 * dt.b + 0.12 * fine.b;
     float up = smoothstep(0.35, 0.95, gN.y);
     float stain = smoothstep(0.5, 0.78, dt.b) * 0.32;
-    float dust = clamp(up * (0.45 + 0.6 * dt.b) + stain, 0.0, 0.88);
-    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.40, 0.19, 0.095), dust);
-    marsRough = mix(0.55, 0.96, dust);
+    float dust = clamp(up * (0.45 + 0.6 * dt.b) + stain, 0.0, 0.88) * uRoofDust;
+    // Lit panes stay clean.
+    dust *= 1.0 - smoothstep(0.02, 0.2, dot(totalEmissiveRadiance, vec3(0.33)));
+    diffuseColor.rgb = mix(diffuseColor.rgb, uDust, dust);
+    marsRough = mix(0.5, 0.96, dust);
     marsBump = vec3(fine.r - 0.5, 0.0, fine.g - 0.5) * 0.3;`,
-  ship: "marsRough = -1.0;",
+  trim: /* glsl */ `
+    marsRough = 0.55;
+    totalEmissiveRadiance += diffuseColor.rgb * uEdgeGlow;`,
+  ship: /* glsl */ `
+    marsRough = -1.0;
+    float edgeOn = 1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition)));
+    totalEmissiveRadiance += uRim * edgeOn * edgeOn * edgeOn * 1.4;`,
 };
 
-const sharedUniforms = (detail: THREE.Texture) => ({
-  uDetail: { value: detail },
-  uSunDir: { value: SUN_DIR },
-  uHaze: { value: HAZE },
-  uHazeSun: { value: HAZE_SUN },
-  uHazeD: { value: HAZE_DENSITY },
+const col = (c: RGB) => ({ value: new THREE.Vector3(...c) });
+const sharedUniforms = (w: World, sun: THREE.Vector3, detail: THREE.Texture, cells: THREE.Texture) => ({
+  uDetail: { value: detail }, uCells: { value: cells },
+  uSunDir: { value: sun }, uHaze: col(w.haze), uHazeSun: col(w.hazeSun), uHazeD: { value: w.hazeDensity },
+  uLo: col(w.lo), uHi: col(w.hi), uStone: col(w.stone), uRock: col(w.rock), uRockHi: col(w.rockHi), uDust: col(w.dust),
+  uCrackCol: col(w.crackColor), uGlow: col(w.glow), uRoad: col(w.road), uRim: col(w.rim),
+  uRoadDust: { value: w.roadDust }, uRoofDust: { value: w.roofDust }, uRipple: { value: w.ripples }, uCrater: { value: w.craters },
+  uCrack: { value: w.cracks }, uCrackM: { value: w.crackSize }, uPlate: { value: w.plates }, uGroundRough: { value: w.groundRough },
+  uRoadRough: { value: w.roadRough }, uRoadPlate: { value: w.roadPlates }, uEdgeGlow: { value: w.edgeGlow },
 });
 
 const patch = (mat: LitMaterial, kind: Kind, uniforms: Record<string, THREE.IUniform>) => {
@@ -256,23 +612,25 @@ const patch = (mat: LitMaterial, kind: Kind, uniforms: Record<string, THREE.IUni
         { ${SURFACE[kind]} }`)
       .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\nif (marsRough >= 0.0) roughnessFactor = marsRough;")
       .replace("#include <normal_fragment_maps>", "#include <normal_fragment_maps>\nnormal = normalize(normal + (viewMatrix * vec4(marsBump, 0.0)).xyz);")
+      // A low sun mirrored in the road would hide the racers ahead, so keep the sheen and drop the glare.
+      .replace("#include <aomap_fragment>", ["road", "sand", "verge"].includes(kind) ? "#include <aomap_fragment>\nreflectedLight.directSpecular *= 0.22;" : "#include <aomap_fragment>")
       // Haze goes in before tone mapping, on phones and desktop alike.
       .replace("#include <opaque_fragment>", "#include <opaque_fragment>\ngl_FragColor.rgb = marsHaze(gl_FragColor.rgb, vMarsW);")
       .replace("#include <fog_fragment>", "");
   };
-  mat.customProgramCacheKey = () => `mars-${kind}`;
+  mat.customProgramCacheKey = () => `world-${kind}`;
   mat.needsUpdate = true;
   return mat;
 };
 
 /* ---------- sky ---------- */
 
-const makeSky = () => {
+const makeMarsSky = (sun: THREE.Vector3, w: World) => {
   const mat = new THREE.ShaderMaterial({
     side: THREE.BackSide,
     depthWrite: false,
     depthTest: false,
-    uniforms: { uSunDir: { value: SUN_DIR }, uHaze: { value: HAZE }, uHazeSun: { value: HAZE_SUN }, uTime: { value: 0 } },
+    uniforms: { uSunDir: { value: sun }, uHaze: col(w.haze), uHazeSun: col(w.hazeSun), uTime: { value: 0 } },
     vertexShader: /* glsl */ `
       varying vec3 vDir;
       void main() {
@@ -321,7 +679,7 @@ const makeSky = () => {
   return { mesh, mat };
 };
 
-/* ---------- canyon walls ---------- */
+/* ---------- hills and canyon walls ---------- */
 
 const hash = (x: number, y: number) => {
   const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
@@ -352,7 +710,7 @@ const fbm = (x: number, y: number, oct = 5) => {
 
 type Spot = { x: number; y: number; z: number };
 
-const makeCanyon = (cx: number, cz: number, inner: number, city: Spot[], phone: boolean) => {
+const makeRelief = (w: World, cx: number, cz: number, inner: number, city: Spot[], phone: boolean) => {
   const around = phone ? 200 : 420;
   const rings = phone ? 44 : 92;
   const outer = 1500;
@@ -372,7 +730,14 @@ const makeCanyon = (cx: number, cz: number, inner: number, city: Spot[], phone: 
       const reach = smooth(r, inner * 1.05, inner * 1.9);
       const wall = shape * 0.72 + reach * 0.42 + fluting * 0.1;
       // Two cliff bands with a talus slope between them.
-      let h = smooth(wall, 0.36, 0.5) * 24 + smooth(wall, 0.52, 0.58) * 62 + smooth(wall, 0.6, 0.72) * 22 + smooth(wall, 0.73, 0.79) * 85;
+      let h: number;
+      if (w.relief === "mesa") h = smooth(wall, 0.36, 0.5) * 24 + smooth(wall, 0.52, 0.58) * 62 + smooth(wall, 0.6, 0.72) * 22 + smooth(wall, 0.73, 0.79) * 85;
+      else if (w.relief === "peaks") {
+        const ridge = 1 - Math.abs(fbm(x * 0.0062 + 40, z * 0.0062 + 9) * 2 - 0.96);
+        const spur = 1 - Math.abs(fbm(x * 0.019 + 7, z * 0.019, 4) * 2 - 0.95);
+        h = ridge ** 5 * (0.35 + reach) * 210 + spur ** 3 * 34 * (0.3 + reach);
+      } else h = smooth(shape, 0.3, 0.72) * (20 + reach * 105);
+      h *= w.reliefHeight;
       h += (fbm(x * 0.03, z * 0.03, 4) - 0.45) * (5 + h * 0.1);
       h *= smooth(r, inner, inner * 1.22);
       let y = -3 + h;
@@ -446,7 +811,7 @@ const GradeShader = {
     }`,
 };
 
-export function createMarsLook(o: {
+export function createWorldLook(w: World, o: {
   scene: THREE.Scene;
   camera: THREE.PerspectiveCamera;
   renderer: THREE.WebGLRenderer;
@@ -462,7 +827,7 @@ export function createMarsLook(o: {
   center: { x: number; z: number };
   radius: number;
   cityUrl: string;
-}): MarsLook {
+}): WorldLook {
   const { scene, camera, renderer, phone } = o;
   let forced = "";
   try {
@@ -480,12 +845,21 @@ export function createMarsLook(o: {
     scene.add(obj);
   };
 
-  const uniforms = sharedUniforms(own(makeDetail(phone ? 256 : 512)));
-  const surface = (kind: Kind) => own(patch(new THREE.MeshLambertMaterial({ color: 0xffffff }), kind, uniforms)) as THREE.MeshLambertMaterial;
+  const sunDir = new THREE.Vector3(...w.sun).normalize();
+  const sunColor = new THREE.Color(...w.sunColor);
+  const uniforms = sharedUniforms(w, sunDir, own(makeDetail(phone ? 256 : 512)), own(makeCells(phone ? 256 : 512)));
+  // Powder needs no highlights, so it gets the cheap material. Ice and metal decks do.
+  const shiny = w.groundRough < 0.8;
+  const surface = (kind: Kind) => own(patch(
+    shiny && (kind === "sand" || kind === "verge") ? new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0 }) : new THREE.MeshLambertMaterial({ color: 0xffffff }),
+    kind, uniforms,
+  )) as THREE.MeshLambertMaterial | THREE.MeshStandardMaterial;
 
-  const sky = makeSky();
-  own(sky.mat);
-  own(sky.mesh.geometry);
+  const marsSky = w.sky ? null : makeMarsSky(sunDir, w);
+  if (marsSky) {
+    own(marsSky.mat);
+    own(marsSky.mesh.geometry);
+  }
 
   let composer: EffectComposer | null = null;
   let grade: ShaderPass | null = null;
@@ -502,44 +876,53 @@ export function createMarsLook(o: {
   const setLights = () => {
     for (const s of o.oldSkies) s.visible = false;
     scene.background = null;
-    add(sky.mesh);
-    scene.fog = new THREE.FogExp2(HAZE.getHex(), HAZE_DENSITY);
+    if (marsSky) add(marsSky.mesh);
+    scene.fog = new THREE.FogExp2(new THREE.Color(...w.haze).getHex(), w.hazeDensity);
     scene.traverse((obj) => {
       const amb = obj as THREE.AmbientLight;
       if (amb.isAmbientLight) amb.intensity = 0;
       const hemi = obj as THREE.HemisphereLight;
       if (hemi.isHemisphereLight) {
-        hemi.color.setRGB(0.95, 0.72, 0.56);
-        hemi.groundColor.setRGB(0.5, 0.25, 0.14);
-        hemi.intensity = 1.5;
+        hemi.color.setRGB(...w.hemiSky);
+        hemi.groundColor.setRGB(...w.hemiGround);
+        hemi.intensity = w.hemiPower;
       }
     });
-    o.sun.color.copy(SUN_COLOR);
-    o.sun.intensity = 5;
-    o.sun.position.copy(SUN_DIR).multiplyScalar(200);
+    o.sun.color.copy(sunColor);
+    o.sun.intensity = w.sunPower;
+    o.sun.position.copy(sunDir).multiplyScalar(200);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.toneMappingExposure = w.exposure;
 
     const pm = new THREE.PMREMGenerator(renderer);
-    const probe = new THREE.Scene();
-    const probeSky = makeSky();
-    const floor = new THREE.Mesh(new THREE.CircleGeometry(50, 24), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.3, 0.14, 0.07) }));
-    floor.rotation.x = -Math.PI / 2;
-    floor.position.y = -1;
-    probe.add(probeSky.mesh, floor);
-    const env = own(pm.fromScene(probe, 0.02));
+    let env: THREE.WebGLRenderTarget;
+    if (w.sky) {
+      const built = own(buildSky(renderer, w.sky, sunDir, sunColor, phone));
+      scene.background = built.target.texture;
+      if (built.stars) add(built.stars);
+      env = pm.fromCubemap(built.target.texture);
+    } else {
+      const probe = new THREE.Scene();
+      const probeSky = makeMarsSky(sunDir, w);
+      const floor = new THREE.Mesh(new THREE.CircleGeometry(50, 24), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.3, 0.14, 0.07) }));
+      floor.rotation.x = -Math.PI / 2;
+      floor.position.y = -1;
+      probe.add(probeSky.mesh, floor);
+      env = pm.fromScene(probe, 0.02);
+      probeSky.mat.dispose();
+      probeSky.mesh.geometry.dispose();
+      floor.geometry.dispose();
+      (floor.material as THREE.Material).dispose();
+    }
+    own(env);
     scene.environment = env.texture;
-    scene.environmentIntensity = 0.55;
+    scene.environmentIntensity = w.reflections;
     pm.dispose();
-    probeSky.mat.dispose();
-    probeSky.mesh.geometry.dispose();
-    floor.geometry.dispose();
-    (floor.material as THREE.Material).dispose();
   };
 
   /* --- swap the flat game materials for Mars ones --- */
   const swapped = new Map<THREE.Material, THREE.Material>();
-  const rebuilt = (src: THREE.Material, kind: "built" | "ship") => {
+  const rebuilt = (src: THREE.Material, kind: "built" | "trim" | "ship", glossy: boolean) => {
     const lit = src as LitMaterial;
     const isStd = !!(lit as THREE.MeshStandardMaterial).isMeshStandardMaterial;
     const isPhong = !!(lit as THREE.MeshPhongMaterial).isMeshPhongMaterial;
@@ -566,18 +949,28 @@ export function createMarsLook(o: {
         roughness: (src.userData.rough as number | undefined) ?? (kind === "ship" ? 0.42 : 0.7),
         metalness: Math.min(0.75, (src.userData.metal as number | undefined) ?? (kind === "ship" ? 0.3 : 0.15)),
       }));
+    } else if (high && glossy && lit.map) {
+      // Painted hulls get a lacquer coat over the paint.
+      const coat = new THREE.MeshPhysicalMaterial();
+      THREE.MeshStandardMaterial.prototype.copy.call(coat, lit as THREE.MeshStandardMaterial);
+      coat.defines = { STANDARD: "", PHYSICAL: "" };
+      coat.clearcoat = 0.7;
+      coat.clearcoatRoughness = 0.16;
+      out = own(coat);
     }
     patch(out, kind, uniforms);
     swapped.set(src, out);
     swapped.set(out, out);
     return out;
   };
-  const swapTree = (root: THREE.Object3D | undefined, kind: "built" | "ship") => {
+  const swapTree = (root: THREE.Object3D | undefined, kind: "built" | "trim" | "ship") => {
+    const pilots = new Set<THREE.Object3D>();
     root?.traverse((obj) => {
+      if (obj.name.startsWith("rider_") || (obj.parent && pilots.has(obj.parent))) pilots.add(obj);
       const mesh = obj as THREE.Mesh;
       if (!mesh.isMesh || !mesh.material) return;
       const list = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-      const next = list.map((m) => rebuilt(m, kind));
+      const next = list.map((m) => rebuilt(m, kind, kind === "ship" && !pilots.has(obj)));
       mesh.material = Array.isArray(mesh.material) ? next : next[0]!;
       const solid = next.every((m) => !!m.userData.mars && !m.transparent);
       if (high && solid) {
@@ -652,7 +1045,8 @@ export function createMarsLook(o: {
   const scatterRocks = () => {
     const field = groundFieldFor(o.curve);
     const rockMat = surface("rock");
-    const total = phone ? 420 : 2000;
+    const total = Math.round((phone ? 420 : 2000) * w.rocks);
+    if (total < 8) return;
     const kinds = 4;
     const dummy = new THREE.Object3D();
     const hit = { t: 0, lateral: 0, hw: 0, edgeDist: 0, side: 1 as 1 | -1 };
@@ -673,7 +1067,7 @@ export function createMarsLook(o: {
         field.project(x, z, hit);
         const size = 0.2 + 2.3 * rnd() ** 4;
         if (hit.edgeDist < 9 + size * 2) continue;
-        dummy.position.set(x, (phone ? field.heightAtQuick : field.heightAt)(x, z) - size * 0.12, z);
+        dummy.position.set(x, field.heightAtQuick(x, z) - size * 0.12, z);
         dummy.rotation.set(rnd() * 0.5, rnd() * 6.28, rnd() * 0.5);
         dummy.scale.set(size * (0.8 + rnd() * 0.6), size * (0.7 + rnd() * 0.5), size);
         dummy.updateMatrix();
@@ -696,7 +1090,7 @@ export function createMarsLook(o: {
   const airMat = own(new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    uniforms: { uTime: { value: 0 }, uPx: { value: 1 } },
+    uniforms: { uTime: { value: 0 }, uPx: { value: 1 }, uTint: col(w.air), uAmount: { value: w.airAmount } },
     vertexShader: /* glsl */ `
       uniform float uTime;
       uniform float uPx;
@@ -709,13 +1103,15 @@ export function createMarsLook(o: {
         gl_Position = projectionMatrix * mv;
         float d = -mv.z;
         gl_PointSize = clamp(uPx * 0.028 / max(d, 0.4), 1.0, 5.0);
-        vA = smoothstep(1.5, 5.0, d) * (1.0 - smoothstep(12.0, 21.0, d)) * 0.42;
+        vA = smoothstep(1.5, 5.0, d) * (1.0 - smoothstep(12.0, 21.0, d));
       }`,
     fragmentShader: /* glsl */ `
       varying float vA;
+      uniform vec3 uTint;
+      uniform float uAmount;
       void main() {
         float a = smoothstep(0.5, 0.1, length(gl_PointCoord - 0.5));
-        gl_FragColor = vec4(0.95, 0.66, 0.44, a * vA);
+        gl_FragColor = vec4(uTint, a * vA * uAmount);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,
@@ -734,7 +1130,7 @@ export function createMarsLook(o: {
   const puffMat = own(new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    uniforms: { uDetail: uniforms.uDetail, uPx: { value: 1 } },
+    uniforms: { uDetail: uniforms.uDetail, uPx: { value: 1 }, uTint: col(w.wake), uAmount: { value: w.wakeAmount } },
     vertexShader: /* glsl */ `
       attribute float aAge;
       uniform float uPx;
@@ -745,18 +1141,20 @@ export function createMarsLook(o: {
         gl_Position = projectionMatrix * mv;
         float d = max(-mv.z, 0.5);
         gl_PointSize = aAge < 1.0 ? min(uPx * (0.5 + aAge * 2.6) / d, 420.0) : 0.0;
-        vA = smoothstep(0.0, 0.12, aAge) * pow(max(1.0 - aAge, 0.0), 1.6) * smoothstep(1.2, 4.0, d) * 0.5;
+        vA = smoothstep(0.0, 0.12, aAge) * pow(max(1.0 - aAge, 0.0), 1.6) * smoothstep(1.2, 4.0, d);
         vOff = fract(position.xz * 0.37);
       }`,
     fragmentShader: /* glsl */ `
       uniform sampler2D uDetail;
+      uniform vec3 uTint;
+      uniform float uAmount;
       varying float vA;
       varying vec2 vOff;
       void main() {
         float r = length(gl_PointCoord - 0.5) * 2.0;
         float n = texture2D(uDetail, gl_PointCoord * 0.22 + vOff).b;
         float a = smoothstep(1.0, 0.15, r + (n - 0.5) * 0.9) * vA;
-        gl_FragColor = vec4(mix(vec3(0.40, 0.20, 0.11), vec3(0.72, 0.42, 0.25), n), a);
+        gl_FragColor = vec4(mix(uTint * 0.52, uTint, n), a * uAmount);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,
@@ -826,7 +1224,7 @@ export function createMarsLook(o: {
     const step = (SHADOW_SPAN * 2) / 2048 * 8;
     shadowAt.set(Math.round(shadowAt.x / step) * step, Math.round(shadowAt.y / step) * step, Math.round(shadowAt.z / step) * step);
     o.sun.target.position.copy(shadowAt);
-    o.sun.position.copy(shadowAt).addScaledVector(SUN_DIR, 200);
+    o.sun.position.copy(shadowAt).addScaledVector(sunDir, 200);
   };
   const size = new THREE.Vector2();
   const drawn = new THREE.Vector2();
@@ -836,7 +1234,7 @@ export function createMarsLook(o: {
     const target = new THREE.WebGLRenderTarget(size.x, size.y, { type: THREE.HalfFloatType, samples: 4 });
     composer = new EffectComposer(renderer, target);
     composer.addPass(new RenderPass(scene, camera));
-    composer.addPass(new UnrealBloomPass(new THREE.Vector2(size.x / 2, size.y / 2), 0.32, 0.65, 1.0));
+    composer.addPass(new UnrealBloomPass(new THREE.Vector2(size.x / 2, size.y / 2), w.bloom, 0.65, 1.0));
     composer.addPass(new OutputPass());
     grade = new ShaderPass(GradeShader);
     composer.addPass(grade);
@@ -876,13 +1274,20 @@ export function createMarsLook(o: {
       setLights();
       dressGround();
       swapTree(scene.getObjectByName("packDecor"), "built");
-      for (const name of ["roadCurbs", "roadCenter"]) swapTree(scene.getObjectByName(name), "ship");
+      for (const name of ["roadCurbs", "roadCenter"]) swapTree(scene.getObjectByName(name), "trim");
       swapTree(o.ship, "ship");
       for (const r of o.rivals) swapTree(r, "ship");
-      const cliffs = new THREE.Mesh(own(makeCanyon(o.center.x, o.center.z, o.radius * 0.97, spots, phone)), surface("cliff"));
-      cliffs.name = "marsCanyon";
+      // Coins and item boxes light themselves. With real light on them too, they need less of it.
+      scene.getObjectByName("spikePickups")?.traverse((obj) => {
+        const m = (obj as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
+        if (m?.isMeshStandardMaterial) m.emissiveIntensity *= 0.4;
+      });
+      if (w.relief !== "none") {
+      const cliffs = new THREE.Mesh(own(makeRelief(w, o.center.x, o.center.z, o.radius * 0.97, spots, phone)), surface("cliff"));
+      cliffs.name = "worldRelief";
       cliffs.frustumCulled = false;
       add(cliffs);
+      }
       scatterRocks();
       add(air);
       add(puffs);
@@ -899,7 +1304,7 @@ export function createMarsLook(o: {
       lastTick = now;
       time += dt;
       watchSpeed();
-      sky.mat.uniforms.uTime!.value = time;
+      if (marsSky) marsSky.mat.uniforms.uTime!.value = time;
       airMat.uniforms.uTime!.value = time;
       renderer.getDrawingBufferSize(size);
       airMat.uniforms.uPx!.value = puffMat.uniforms.uPx!.value = size.y;

@@ -12,6 +12,13 @@ type Mat = {
   side: number;
   wrapS: number;
   wrapT: number;
+  emissive: number;
+  emissiveIntensity: number;
+  emMap: number;
+  /** Racers only: surface detail and metal / gloss maps. */
+  nMap: number;
+  nScale: [number, number];
+  mrMap: number;
 };
 
 export type GlbPayload = {
@@ -19,6 +26,9 @@ export type GlbPayload = {
   error?: string;
   bitmaps: ImageBitmap[];
   hashes?: string[];
+  /** True where the bitmap holds data (normals, gloss) and not colour. */
+  linear?: boolean[];
+  pbr?: boolean;
   meshes: {
     pos: Float32Array;
     norm: Float32Array | null;
@@ -32,7 +42,7 @@ export type GlbPayload = {
 };
 
 const ctx = self as unknown as {
-  onmessage: ((e: MessageEvent<{ id: number; buf: ArrayBuffer; maxTex?: number; base?: string }>) => void) | null;
+  onmessage: ((e: MessageEvent<{ id: number; buf: ArrayBuffer; maxTex?: number; base?: string; pbr?: boolean }>) => void) | null;
   postMessage: (msg: GlbPayload, transfers?: Transferable[]) => void;
 };
 
@@ -76,8 +86,8 @@ const imageHashes = (buf: ArrayBuffer, base: string) => {
 };
 
 ctx.onmessage = (e) => {
-  const { id, buf, maxTex, base = "" } = e.data;
-  const edge = Math.max(16, Math.min(512, maxTex || 128));
+  const { id, buf, maxTex, base = "", pbr = false } = e.data;
+  const edge = Math.max(16, Math.min(1024, maxTex || 128));
   const hashes = imageHashes(buf, base);
   const loader = new GLTFLoader();
   loader.parse(
@@ -93,6 +103,7 @@ ctx.onmessage = (e) => {
         }).parser;
         const bitmaps: ImageBitmap[] = [];
         const bitmapHashes: string[] = [];
+        const linear: boolean[] = [];
         const seen = new Map<ImageBitmap, number>();
         const meshes: GlbPayload["meshes"] = [];
         const empties: { name: string; matrix: number[] }[] = [];
@@ -111,30 +122,37 @@ ctx.onmessage = (e) => {
           const raw = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
           const mats: Mat[] = raw.map((src) => {
             const m = src as THREE.MeshStandardMaterial;
-            const img = m.map?.image;
-            let map = -1;
-            if (typeof ImageBitmap !== "undefined" && img instanceof ImageBitmap) {
+            const take = (tex: THREE.Texture | null | undefined, data = false) => {
+              const img = tex?.image as unknown;
+              if (!tex || typeof ImageBitmap === "undefined" || !(img instanceof ImageBitmap)) return -1;
               const hit = seen.get(img);
-              if (hit == null) {
-                map = bitmaps.length;
-                bitmaps.push(img);
-                seen.set(img, map);
-                const texIndex = m.map ? parser?.associations.get(m.map)?.textures : undefined;
-                const source = texIndex == null ? undefined : parser?.json.textures?.[texIndex]?.source;
-                bitmapHashes.push(source != null && hashes[source] ? hashes[source] : `file:${id}:${map}`);
-              } else map = hit;
-            }
+              if (hit != null) return hit;
+              const at = bitmaps.length;
+              bitmaps.push(img);
+              linear.push(data);
+              seen.set(img, at);
+              const texIndex = parser?.associations.get(tex)?.textures;
+              const source = texIndex == null ? undefined : parser?.json.textures?.[texIndex]?.source;
+              bitmapHashes.push(source != null && hashes[source] ? `${hashes[source]}${data ? ":data" : ""}` : `file:${id}:${at}`);
+              return at;
+            };
             return {
               color: m.color?.getHex?.() ?? 0xffffff,
               rough: m.roughness ?? 1,
               metal: m.metalness ?? 0,
-              map,
+              map: take(m.map),
               transparent: !!m.transparent,
               opacity: m.opacity ?? 1,
               depthWrite: m.depthWrite !== false,
               side: m.side ?? 0,
               wrapS: m.map?.wrapS ?? THREE.ClampToEdgeWrapping,
               wrapT: m.map?.wrapT ?? THREE.ClampToEdgeWrapping,
+              emissive: m.emissive?.getHex?.() ?? 0,
+              emissiveIntensity: m.emissiveIntensity ?? 1,
+              emMap: take(m.emissiveMap),
+              nMap: pbr ? take(m.normalMap, true) : -1,
+              nScale: [m.normalScale?.x ?? 1, m.normalScale?.y ?? 1] as [number, number],
+              mrMap: pbr ? take(m.roughnessMap, true) : -1,
             };
           });
           const count = g.index ? g.index.count : pos.count;
@@ -160,7 +178,7 @@ ctx.onmessage = (e) => {
           if (m.uv) transfers.push(m.uv.buffer);
           if (m.idx) transfers.push(m.idx.buffer);
         }
-        ctx.postMessage({ id, bitmaps, hashes: bitmapHashes, meshes, empties }, transfers);
+        ctx.postMessage({ id, bitmaps, hashes: bitmapHashes, linear, pbr, meshes, empties }, transfers);
       })().catch((err) => ctx.postMessage({ id, error: String(err), bitmaps: [], hashes: [], meshes: [] }));
     },
     (err) => ctx.postMessage({ id, error: String(err), bitmaps: [], hashes: [], meshes: [] }),
