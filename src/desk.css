@@ -1,41 +1,42 @@
-/* Mission Control's desk. Grey-green enamel panels, black bezels, lamps behind coloured lenses. */
-@import "@fontsource/b612/latin-400.css";
-@import "@fontsource/b612/latin-700.css";
-@import "@fontsource/b612-mono/latin-400.css";
-@import "@fontsource/b612-mono/latin-700.css";
-:root{--enamel:#8f9c90;--enamel-hi:#a9b5a8;--enamel-lo:#66726a;--bezel:#15181a;--ink:#101314;--paper:#f0eee2;--amber:#ffb52e;--green:#7be28b;--red:#ff5b3c;--blue:#7cc4ff;--white:#fff4d6;
- --desk-font:"B612",system-ui,sans-serif;--desk-mono:"B612 Mono",ui-monospace,monospace}
+/* Mission Control's furniture, 1977: moulded plastic, sunset stripes, chunky switches. */
+@import "@fontsource/righteous/latin-400.css";
+@import "@fontsource/barlow-condensed/latin-500.css";
+@import "@fontsource/barlow-condensed/latin-700.css";
+@import "@fontsource/barlow/latin-500.css";
+@import "@fontsource/barlow/latin-700.css";
+:root{--cream:#fff4df;--shell:#f1e2c4;--shade:#cdb387;--brown:#6b3416;--ink:#4a2412;--red:#d8431a;--orange:#ee5f1f;--sun:#ffb728;--teal:#1d7f7c;--amber:#ffc64b;--green:#1f7a3a;--blue:#275ea8;--white:#fff;--paper:var(--ink);
+ --desk-font:"Barlow",system-ui,sans-serif;--desk-mono:"Barlow Condensed","Arial Narrow",sans-serif;--sign:"Righteous",system-ui,sans-serif;
+ --stripes:linear-gradient(#fffaf0 0 3px,#7a3a16 3px 11px,#d8431a 11px 19px,#f58a26 19px 27px,#ffc64b 27px 35px,#0000 35px);
+ --plastic:radial-gradient(110% 130% at 38% 0,#fffdf6,#f1e2c4 55%,#cdb387)}
 .desk-app,.desk-app *{box-sizing:border-box;margin:0;padding:0}
-.desk-app{font-family:var(--desk-font);color:var(--paper);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.desk-app{font-family:var(--desk-font);font-weight:500;color:var(--cream);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .desk-app button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .desk-app [hidden]{display:none!important}
-.desk-app :focus-visible{outline:3px solid var(--white);outline-offset:2px}
+.desk-app :focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px #4a2412}
 
-/* The hardware is rendered in 3D (tools/desk/render.py). Each part is cut in nine so it fits any size. */
-.desk,.deck{border-style:solid;border-width:22px 0 26px;border-image:url(./desk-parts/desk.webp) 70 0 120 fill/22px 0 26px stretch}
-.desk{position:relative;z-index:5;display:flex;gap:4px;align-items:stretch;padding:0 max(8px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px,env(safe-area-inset-left))}
-.desk::before{content:'';position:absolute;inset:-34px 0 auto;height:14px;background:linear-gradient(#0000,#000a);pointer-events:none}
-.mod,.plate9{position:relative;display:flex;gap:2px;align-items:center;border:0 solid #0000;border-image:url(./desk-parts/plate.webp) 78 fill/22px stretch;padding:12px 13px}
-/* A backlit push-button: dark glass when idle, lit from inside when on. */
-.key,.desk-app .key{position:relative;flex:1 1 0;min-width:58px;min-height:52px;border:0 solid #0000;padding:0 9px;border-image:url(./desk-parts/key-white-off.webp) 56 fill/15px stretch;font-weight:700;font-size:14px;line-height:1.1;color:#fff3dc}
-.key>span{display:grid;place-items:center;height:100%;min-height:22px;text-align:center;text-shadow:0 1px 2px #000,0 0 5px #000;white-space:nowrap}
-.key.amber{border-image-source:url(./desk-parts/key-amber-off.webp)!important;color:#ffd48a}.key.green{border-image-source:url(./desk-parts/key-green-off.webp)!important;color:#b8ffc3}.key.red{border-image-source:url(./desk-parts/key-red-off.webp)!important;color:#ffb5a3}.key.blue{border-image-source:url(./desk-parts/key-blue-off.webp)!important;color:#b5deff}
-.key.lit,.key.active{border-image-source:url(./desk-parts/key-white-on.webp)!important;color:#1b1408!important}.key.lit>span,.key.active>span{text-shadow:0 0 5px #fff8}
-.key.amber.lit{border-image-source:url(./desk-parts/key-amber-on.webp)!important}.key.green.lit,.key.green.active{border-image-source:url(./desk-parts/key-green-on.webp)!important}.key.red.lit{border-image-source:url(./desk-parts/key-red-on.webp)!important;color:#fff!important}.key.red.lit>span{text-shadow:0 1px 3px #6a0f00,0 0 6px #6a0f00}.key.blue.lit{border-image-source:url(./desk-parts/key-blue-on.webp)!important}
-.key:hover{filter:brightness(1.22)}.key:active{transform:translateY(2px) scale(.985);filter:brightness(.92)}
-.key:disabled{opacity:.45;cursor:default;filter:none}
-.key.small,.desk-app .key.small{min-height:44px;min-width:0;border-image-width:13px;font-size:13px}
-/* a screen set in its housing */
-.screen{position:relative;border:34px solid #0000;border-image:url(./desk-parts/screen.webp) 130 fill/34px stretch;filter:drop-shadow(0 8px 8px #000a)}
-.glass{position:absolute;inset:-11px;overflow:hidden;border-radius:13px;font-family:var(--desk-mono);color:#a9f5b7;background:radial-gradient(120% 120% at 50% 40%,#0b2718,#04120b 78%)}
-.glass::after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;background:linear-gradient(168deg,#ffffff1c,#ffffff05 24%,#0000 25%),repeating-linear-gradient(0deg,#0000 0 2px,#0000002b 2px 3px);box-shadow:inset 0 0 26px #000c}
-/* readouts */
-.read{min-width:0;flex:1 1 0;padding:5px 9px 6px;border-radius:3px;background:#0d1110;box-shadow:inset 0 2px 5px #000,0 1px 0 #fff3}
-.read span{display:block;font-size:12px;line-height:1.15;color:#a8b3aa}
-.read output{display:block;font:700 16px/1.25 var(--desk-mono);color:var(--amber);white-space:nowrap;text-shadow:0 0 9px #ffb52e66}
-/* a slide lever */
+/* the counter everything stands on */
+.desk,.deck{background:var(--stripes),linear-gradient(#0000 calc(100% - 18px),#7a3a16 calc(100% - 18px),#40190a),radial-gradient(80% 120% at 50% 0,#fff7e6,#efdfc2 55%,#cdb48c);box-shadow:0 -12px 34px #000b}
+.desk{position:relative;z-index:5;display:flex;gap:10px;align-items:stretch;padding:46px max(14px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.mod,.box{border-radius:24px;background:var(--plastic);box-shadow:inset 0 3px 3px #fff,inset 0 -6px 10px #7a4a1a40,0 7px 12px #5a2c1266;color:var(--ink)}
+.mod{position:relative;display:flex;gap:8px;align-items:center;padding:10px 13px}
+/* a chunky switch: cream when off, lit sun-yellow when on */
+.key,.desk-app .key{position:relative;flex:1 1 0;min-width:58px;min-height:52px;padding:0 9px;border-radius:14px;background:linear-gradient(#fffdf6,#dcc8a1);box-shadow:inset 0 2px 0 #fff,inset 0 -3px 5px #9a6c3440,0 0 0 4px var(--brown),0 8px 9px #5a2c1280;font:700 17px/1.05 var(--desk-mono);color:var(--ink);transition:transform .07s,box-shadow .12s,background .12s}
+.key>span{display:grid;place-items:center;height:100%;text-align:center;white-space:nowrap}
+.key:hover{background:linear-gradient(#fff,#ecdab6)}
+.key:active{transform:translateY(3px);box-shadow:inset 0 3px 6px #7a4a1a80,0 0 0 4px var(--brown),0 3px 4px #5a2c1280}
+.key.lit,.key.active{background:radial-gradient(90% 100% at 50% 40%,#fff3b8,#ffb728 75%);box-shadow:inset 0 3px 5px #b86a0099,0 0 0 4px var(--brown),0 0 20px #ffb728a6}
+.key.red,.key.green,.key.blue{color:#fff8ea;text-shadow:0 1px 2px #0006}
+.key.red,.key.red:hover{background:radial-gradient(90% 110% at 40% 5%,#ff8a5a,#e0401a 60%,#a82a08);box-shadow:inset 0 3px 4px #ffc9a9,0 0 0 4px var(--brown),0 8px 9px #5a2c1280}
+.key.green{background:radial-gradient(90% 110% at 40% 5%,#6cc7c0,#1d7f7c 65%,#125553);box-shadow:inset 0 3px 4px #c5fff9,0 0 0 4px var(--brown),0 8px 9px #5a2c1280}
+.key.blue{background:radial-gradient(90% 110% at 40% 5%,#7fb0ee,#275ea8 65%,#173c72);box-shadow:inset 0 3px 4px #d5e8ff,0 0 0 4px var(--brown),0 8px 9px #5a2c1280}
+.key:disabled{opacity:.45;cursor:default}
+.key.small,.desk-app .key.small{min-height:44px;min-width:0;font-size:16px;box-shadow:inset 0 2px 0 #fff,0 0 0 3px var(--brown),0 5px 6px #5a2c1266}.key.small.lit{box-shadow:inset 0 3px 5px #b86a0099,0 0 0 3px var(--brown),0 0 14px #ffb728a6}
+/* flip-number readouts */
+.read{min-width:0;flex:1 1 0;padding:4px 9px 5px;border-radius:7px;background:linear-gradient(#2c2523 0 49%,#0d0a09 49% 52%,#241d1b 52%);box-shadow:inset 0 1px 0 #fff3,0 2px 3px #0006}
+.read span{display:block;font-size:13px;line-height:1.15;color:#e2c79a}.read output{display:block;font:700 18px/1.2 var(--desk-mono);color:#ffe9c4;white-space:nowrap}
+/* slide lever */
 .lever{appearance:none;-webkit-appearance:none;width:100%;height:32px;background:none;cursor:grab;touch-action:pan-y}
-.lever::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#0b0e0d;box-shadow:inset 0 1px 3px #000,0 1px 0 #fff3}
-.lever::-moz-range-track{height:8px;border-radius:4px;background:#0b0e0d;box-shadow:inset 0 1px 3px #000,0 1px 0 #fff3}
-.lever::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:32px;margin-top:-12px;border:0;border-radius:4px;background:linear-gradient(90deg,#0000 45%,#e8401c 45% 55%,#0000 55%),linear-gradient(180deg,#f4f2e8,#b9bab0);box-shadow:0 3px 5px #000a}
-.lever::-moz-range-thumb{width:24px;height:32px;border:0;border-radius:4px;background:linear-gradient(90deg,#0000 45%,#e8401c 45% 55%,#0000 55%),linear-gradient(180deg,#f4f2e8,#b9bab0);box-shadow:0 3px 5px #000a}
+.lever::-webkit-slider-runnable-track{height:9px;border-radius:5px;background:linear-gradient(90deg,#d8431a,#f58a26,#ffc64b);box-shadow:inset 0 2px 3px #0007,0 0 0 3px var(--brown)}
+.lever::-moz-range-track{height:9px;border-radius:5px;background:linear-gradient(90deg,#d8431a,#f58a26,#ffc64b);box-shadow:inset 0 2px 3px #0007,0 0 0 3px var(--brown)}
+.lever::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border:0;border-radius:50%;background:radial-gradient(circle at 40% 30%,#fff,#d8d2c6 45%,#8d8578);box-shadow:0 0 0 3px var(--brown),0 4px 5px #0007}
+.lever::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:radial-gradient(circle at 40% 30%,#fff,#d8d2c6 45%,#8d8578);box-shadow:0 0 0 3px var(--brown),0 4px 5px #0007}

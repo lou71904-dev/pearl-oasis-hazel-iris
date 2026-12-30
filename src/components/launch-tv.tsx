@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type HlsType from "hls.js";
 import { launchFeed } from "@/lib/browser-feed.js";
 
@@ -217,7 +218,7 @@ export function AlertPrefs() {
       >
         <span>{armed ? "Alerts on" : "Alerts"}</span>
       </button>
-      {open ? (
+      {open ? createPortal(
         <div id="alertPrefs" role="dialog" aria-label="Notification preferences">
           {(
             [
@@ -236,7 +237,7 @@ export function AlertPrefs() {
           ))}
           {blocked ? <small className="ap-block">Notifications are blocked in this browser.</small> : null}
         </div>
-      ) : null}
+      , document.querySelector(".mission-shell") ?? document.body) : null}
     </>
   );
 }
@@ -268,18 +269,40 @@ function HlsVideo({ src, sound }: { src: string; sound: boolean }) {
   return <video ref={ref} autoPlay muted playsInline />;
 }
 
-/** The television on the desk: a countdown to the next launch, or whatever is on air. */
-export function LaunchDock({ onLive }: { onLive: () => void }) {
+export type Page = "off" | "guide" | "show" | "trades" | "biggest" | "venues" | "burns" | "about";
+/** Every channel on the set, in dial order. `part` is when that show usually goes out, Eastern time. */
+const CHANNELS = [
+  { n: 2, id: "nasa", name: "NASA", all: "Live views from space" },
+  { n: 3, id: "morning", name: "Altcoin", part: 0 },
+  { n: 4, id: "afternoon", name: "Simply", part: 1 },
+  { n: 5, id: "night", name: "Wolf", part: 2 },
+  { n: 6, id: "meow", name: "Meow", all: "Live streams" },
+  { n: 7, id: "elon", name: "Dogelon", all: "Dogelon news" },
+  { n: 8, id: "short", name: "Shorts", all: "Dogelon shorts" },
+  { n: 9, id: "sfn", name: "SF Now", all: "Spaceflight Now" },
+  { n: 10, id: "launch", name: "Launch", all: "" },
+] as const;
+const PARTS = ["Morning", "Afternoon", "Tonight"];
+const eastern = (d: Date) => {
+  const p = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit", hour: "numeric", hourCycle: "h23" }).formatToParts(d), g = (t: string) => p.find((x) => x.type === t)?.value ?? "", h = Number(g("hour"));
+  return { day: g("year") + g("month") + g("day"), part: h >= 5 && h < 12 ? 0 : h >= 12 && h < 18 ? 1 : 2 };
+};
+const thumb = (url: string) => { const id = url.match(/embed\/([\w-]{11})(?:\?|$)/)?.[1]; return id && id !== "live_stream" && id !== "videoseries" ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : ""; };
+
+/** The television. The guide, the shows and the data pages all live on this one screen. */
+export function Television({ page, setPage, children }: { page: Page; setPage: (p: Page) => void; children: React.ReactNode }) {
+  const list = useRef<HTMLDivElement>(null);
+  const onLive = () => setPage("show");
   const [feed, setFeed] = useState<LaunchFeed | null>(null);
   const [hidden, setHidden] = useState(true);
-  const [big, setBig] = useState(false);
+  const [big, setBig] = useState(false), [told, setTold] = useState(""), [banner, setBanner] = useState(0);
   const [chosen, setChosen] = useState<string | null>(null);
-  const [sound, setSound] = useState(false);
+  const [sound, setSound] = useState(false), [level, setLevel] = useState(0);
   const [endedId, setEndedId] = useState<string | null>(null);
   const [, setTick] = useState(0);
   const activeIdRef = useRef<string | null>(null);
   const frameRef = useRef<HTMLIFrameElement | null>(null);
-  const soundRef = useRef(false);
+  const soundRef = useRef(false), levelRef = useRef(0);
   const watchRef = useRef<string | null>(null);
   const ignoreEndedUntil = useRef(0);
   const seenEmbed = useRef<Map<string, string> | null>(null);
@@ -366,6 +389,9 @@ export function LaunchDock({ onLive }: { onLive: () => void }) {
           return;
         }
       }
+      // YouTube tells us what is on, which is how a channel with no listing gets its title.
+      const name = data?.info?.videoData?.title;
+      if (typeof name === "string" && name) setTold(name);
       if (data?.event !== "onStateChange" || Number(data.info) !== 0) return;
       if (Date.now() < ignoreEndedUntil.current) return;
       if (watchRef.current !== "launch") return;
@@ -386,23 +412,24 @@ export function LaunchDock({ onLive }: { onLive: () => void }) {
     frame.contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "*");
   }
 
-  function armStream(frame: HTMLIFrameElement | null) {
+  /** Say hello to a player that has just loaded, and set it to the volume on the knob. */
+  function armStream(frame: HTMLIFrameElement) {
     frameRef.current = frame;
-    if (!frame?.contentWindow) return;
     ignoreEndedUntil.current = Date.now() + 12_000;
-    frame.contentWindow.postMessage(
-      JSON.stringify({ event: "listening", id: "mc-launch", channel: "widget" }),
-      "*",
-    );
-    tellPlayer(soundRef.current ? "unMute" : "mute");
+    const hello = () => {
+      if (frameRef.current !== frame || !frame.contentWindow) return;
+      frame.contentWindow.postMessage(JSON.stringify({ event: "listening", id: "mc-launch", channel: "widget" }), "*");
+      tellPlayer(soundRef.current ? "unMute" : "mute");
+      if (soundRef.current) tellPlayer("setVolume", [levelRef.current === 1 ? 35 : 100]);
+    };
+    hello(); window.setTimeout(hello, 1500);
   }
-
-  function toggleSound() {
-    const next = !soundRef.current;
-    soundRef.current = next;
-    setSound(next);
-    tellPlayer(next ? "unMute" : "mute");
-    if (next) tellPlayer("setVolume", [100]);
+  /** The volume knob has three stops: off, low and full. */
+  function turnVolume() {
+    const n = (level + 1) % 3;
+    setLevel(n); levelRef.current = n; soundRef.current = n > 0; setSound(n > 0);
+    tellPlayer(n ? "unMute" : "mute");
+    if (n) tellPlayer("setVolume", [n === 1 ? 35 : 100]);
   }
 
   const live = feed?.active && feed.active.id !== endedId ? feed.active : null;
@@ -427,6 +454,8 @@ export function LaunchDock({ onLive }: { onLive: () => void }) {
   watchRef.current = current?.id ?? null;
 
   useEffect(() => {
+    // Nothing has arrived yet, so nothing can be new yet.
+    if (!feed) return;
     const next = new Map<string, string>();
     for (const pick of picks) next.set(pick.id, pick.embedUrl);
     const seen = seenEmbed.current;
@@ -449,37 +478,83 @@ export function LaunchDock({ onLive }: { onLive: () => void }) {
     }
   }, [feed, current?.id]);
 
-  const playing = !hidden && !!current;
-  const latest = !!current && !current.live && VIDEO_SLOTS.has(current.slot || "");
+  const playing = !hidden && !!current, now = new Date(), here = eastern(now);
+  const clock = now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  const showTitle = playing && told && !current?.live && /videoseries|live_stream/.test(current?.embedUrl ?? "") ? told : current?.title ?? "";
+  const channel = CHANNELS.find((c) => c.id === current?.id);
+  const osd = () => { setBanner((n) => n + 1); };
+  const watch = (id: string) => { setChosen(id); setTold(""); setHidden(false); setFreshIds((ids) => ids.filter((x) => x !== id)); setPage("show"); osd(); };
+  /** One click of the channel knob: the next channel with something on it. */
+  const turn = (step: number) => {
+    const on = CHANNELS.filter((c) => picks.some((p) => p.id === c.id)); if (!on.length) return;
+    const i = on.findIndex((c) => c.id === current?.id), n = on[(i + step + on.length) % on.length]!;
+    if (page === "show" || playing) watch(n.id); else { setChosen(n.id); setPage("guide"); }
+  };
+  const poster = current ? thumb(current.embedUrl) : "";
+
+  // The listings creep upward by themselves, the way the guide channel did, and stop when you touch them.
+  useEffect(() => {
+    const el = list.current; if (page !== "guide" || !el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let rest = Date.now() + 5000, dir = 1; const hold = () => { rest = Date.now() + 9000; };
+    const t = window.setInterval(() => { if (Date.now() < rest || document.hidden) return; const top = el.scrollHeight - el.clientHeight; if (top <= 1) return; if ((dir > 0 && el.scrollTop >= top - 1) || (dir < 0 && el.scrollTop <= 0)) { dir = -dir; rest = Date.now() + 4000; return; } el.scrollTop += dir; }, 45);
+    const ev = ["pointerdown", "pointermove", "wheel", "touchstart", "focusin"] as const; ev.forEach((e) => el.addEventListener(e, hold, { passive: true }));
+    return () => { clearInterval(t); ev.forEach((e) => el.removeEventListener(e, hold)); };
+  }, [page]);
+
+  const cells = (c: (typeof CHANNELS)[number]) => {
+    const pick = picks.find((p) => p.id === c.id), on = pick && playing && current?.id === c.id;
+    const cls = (extra = "") => `cell${pick?.live ? " live" : ""}${on ? " on" : ""}${pick && freshIds.includes(pick.id) ? " fresh" : ""}${extra}`;
+    const btn = (from: number, span: number, text: string, key = "a") => <button key={key} type="button" className={cls()} style={{ gridColumn: `${from + 2} / span ${span}` }} onClick={() => watch(c.id)}><span>{pick?.live ? <em>Live</em> : pick && freshIds.includes(pick.id) ? <em className="new">New</em> : null}{text}</span></button>;
+    const dead = (from: number, span: number, text: string, key = "d") => <div key={key} className="cell dim" style={{ gridColumn: `${from + 2} / span ${span}` }}><span>{text}</span></div>;
+    if (c.id === "launch" && !pick) {
+      if (!next) return dead(0, 3, "No launch listed yet");
+      const at = new Date(next.net), e = eastern(at), time = at.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+      if (e.day === here.day && Number.isFinite(at.getTime())) return [...(e.part ? [dead(0, e.part, "", "x")] : []), dead(e.part, 3 - e.part, `${time} ${launchName(next)}`)];
+      return dead(0, 3, `${at.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}, ${time}: ${launchName(next)}`);
+    }
+    if (!pick) return dead(0, 3, "Off the air");
+    if (pick.live || !("part" in c) || c.part === 0) return btn(0, 3, pick.title);
+    return [dead(0, c.part, here.part < c.part ? "Last show below" : "", "x"), btn(c.part, 3 - c.part, pick.title)].map((x, i) => (i === 0 && here.part < c.part ? btn(0, c.part, "Latest show", "l") : x));
+  };
+
   return (
-    <div className={`tv${playing ? " on" : ""}${playing && big ? " big" : ""}`} aria-label="Television">
-      <div className="screen">
-        <div className="glass">
-          {playing ? (
-            isHls(current.embedUrl) ? <HlsVideo src={current.embedUrl} sound={sound} /> : (
-              <iframe key={current.embedUrl} ref={armStream} src={current.embedUrl} title={current.title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
-            )
-          ) : next ? (
-            <div className="count"><span>{next.provider} from {next.pad}</span><b>{launchWhen(next)}</b><strong>{launchName(next)}</strong></div>
-          ) : current ? (
-            <div className="count"><span>{current.live ? "Live now" : latest ? "Latest show" : "On air"}</span><strong>{current.title}</strong></div>
-          ) : (
-            <div className="count idle"><span>No launch on the board yet</span></div>
-          )}
-          {playing && current.live ? <em>Live</em> : null}
+    <section className={`tvset${big ? " big" : ""}`} data-page={page} aria-label="Television">
+      <div className="tube">
+        <div className="crt">
+          <div className="vid">
+            {playing ? (isHls(current.embedUrl) ? <HlsVideo src={current.embedUrl} sound={sound} /> : (
+              <iframe key={current.embedUrl} src={current.embedUrl} onLoad={(e) => armStream(e.currentTarget)} title={current.title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
+            )) : (
+              <button type="button" className="poster" disabled={!current} onClick={() => current && watch(current.id)} aria-label={current ? `Watch ${current.title}` : "Nothing on yet"} style={poster ? { backgroundImage: `url(${poster})` } : undefined}>
+                {current ? <span>Watch</span> : null}
+              </button>
+            )}
+          </div>
+          <div className="guide">
+            <div className="now">
+              <b>{current ? `${current.live ? "Live" : playing ? "Now" : "Next up"} on ${channel?.name ?? current.label}` : "TV guide"}</b>
+              <strong>{showTitle || "Tuning in"}</strong>
+              {next ? <span>Launch {/^T/.test(launchWhen(next)) ? "in " + launchWhen(next).replace(/^T-/, "").replace("d ", " days ") : launchWhen(next).toLowerCase()}<br />{launchName(next)}</span> : null}
+            </div>
+            <div className="list" ref={list} tabIndex={0} aria-label="TV listings">
+              <div className="row head"><div className="cell time">{clock}</div>{PARTS.map((p, i) => <div key={p} className={`cell${i === here.part ? " nowpart" : ""}`}>{p}</div>)}</div>
+              {CHANNELS.filter((c) => c.id !== "sfn" || picks.some((p) => p.id === "sfn")).map((c) => <div className="row" key={c.id}><div className="cell ch">{c.n} {c.name}</div>{cells(c)}</div>)}
+            </div>
+          </div>
+          {children}
+          {banner ? <div className="osd" key={banner}>{channel?.n} {channel?.name}</div> : null}
+          <i className="sheen" />
         </div>
       </div>
-      <div className="tvkeys">
-        {picks.map((pick) => (
-          <button key={pick.id} type="button" className={`key small ${pick.live ? "red" : "white"}${playing && pick.id === current?.id ? " lit" : ""}${freshIds.includes(pick.id) ? " fresh" : ""}`}
-            onClick={() => { if (playing && pick.id === current?.id) { setHidden(true); setBig(false); return; } setChosen(pick.id); setHidden(false); setFreshIds((ids) => ids.filter((id) => id !== pick.id)); }}>
-            <span>{pick.label}</span>
-          </button>
-        ))}
-        {playing ? <button type="button" className={`key small blue${sound ? " lit" : ""}`} onClick={toggleSound} aria-pressed={sound}><span>{sound ? "Mute" : "Unmute"}</span></button> : null}
-        {playing ? <button type="button" className={`key small amber${big ? " lit" : ""}`} onClick={() => setBig(!big)} aria-pressed={big}><span>{big ? "Small" : "Big"}</span></button> : null}
-        {feed?.air?.spacexUrl ? <a className="tvlink" href={feed.air.spacexUrl} target="_blank" rel="noopener noreferrer">SpaceX</a> : null}
+      <div className="panel">
+        <button type="button" className="knob ch" onClick={() => turn(1)} onContextMenu={(e) => { e.preventDefault(); turn(-1); }} aria-label="Next channel"><i style={{ transform: `rotate(${((channel?.n ?? 2) - 2) * 36}deg)` }} /></button>
+        <span>Channel</span>
+        <button type="button" className="knob vol" onClick={turnVolume} aria-label={`TV volume: ${["off", "low", "full"][level]}`}><i style={{ transform: `rotate(${[-125, 0, 125][level]}deg)` }} /></button>
+        <span>{["Volume off", "Volume low", "Volume full"][level]}</span>
+        <div className="grille" aria-hidden="true" />
+        <button type="button" className="size" onClick={() => setBig(!big)} aria-pressed={big}>{big ? "Smaller" : "Bigger"}</button>
       </div>
-    </div>
+      <i className="feet" aria-hidden="true" />
+    </section>
   );
 }

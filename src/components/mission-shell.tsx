@@ -1,6 +1,5 @@
 import { memo, useCallback, useEffect, useRef, useState } from "react";
-import { AlertPrefs, LaunchDock } from "./launch-tv";
-import mic from "../desk-parts/mic.webp";
+import { AlertPrefs, type Page, Television } from "./launch-tv";
 import pup from "../desk-parts/dogelon.webp";
 import "../desk.css";
 import "../lib/explore/explore.css";
@@ -14,41 +13,43 @@ type Mission = { startMission: () => void; setMissionPaused: (p: boolean) => voi
 const mission = () => import("@/lib/mission-app.js") as Promise<Mission>;
 const started = () => !!(globalThis as unknown as { __dogelonMissionCanvas?: object }).__dogelonMissionCanvas;
 const busy = (on: boolean) => (globalThis as unknown as { __dogelonBusy?: (b: boolean) => void }).__dogelonBusy?.(on);
-const CHANNELS = [["trades", "Trades"], ["biggest", "Biggest"], ["venues", "Venues"], ["burns", "Burns"], ["about", "About"], ["tv", "TV"]] as const;
-type Channel = (typeof CHANNELS)[number][0];
-
 /** Everything the feeds write into. It never re-renders, so React does not wipe what they wrote. */
-const PriceScreen = memo(function PriceScreen() {
+const PriceBox = memo(function PriceBox() {
   return (
-    <div className="screen s-price"><div className="glass">
-      <p id="price">Waiting</p>
+    <section className="box price" aria-label="ELON price">
+      <h2>ELON price <b id="change" /></h2>
+      <div id="price" role="img" aria-label="Waiting for a price">{[..."$0.0"].map((c, i) => <i key={i}>{c}</i>)}</div>
       <div id="spark" title="Live price" />
-      <dl className="tally">
-        <div className="mars"><dt>To Mars</dt><dd id="launches">0</dd></div>
-        <div className="earth"><dt>To Earth</dt><dd id="returns">0</dd></div>
-        <div><dt>24 h</dt><dd id="vol">Waiting</dd></div>
-        <div className="last"><dt>Last trade</dt><dd id="lastPrint">None yet</dd></div>
-      </dl>
-      <p id="mode" />
-    </div></div>
+      <dl><div className="mars"><dt>To Mars</dt><dd id="launches">0</dd></div><div className="earth"><dt>To Earth</dt><dd id="returns">0</dd></div><div><dt>Traded today</dt><dd id="vol">Waiting</dd></div></dl>
+    </section>
   );
 });
-const DataScreen = memo(function DataScreen() {
+const TapeBox = memo(function TapeBox() {
   return (
-    <div className="screen s-data"><div className="glass" tabIndex={0} aria-label="Data screen">
-      <div className="ch trades"><div id="trades"><p>The tape is running. Nothing printed yet.</p></div></div>
-      <div className="ch biggest"><section><h2>Biggest buys, 24 hours</h2><ol id="topBuysList"><li className="tb-empty">Watching buys</li></ol></section><section><h2>Biggest sells, 24 hours</h2><ol id="topSellsList"><li className="tb-empty">Watching sells</li></ol></section></div>
-      <div className="ch venues"><table id="venueTable"><thead><tr><th>Where</th><th className="num">24 hours</th><th className="num">Buys</th><th className="num">Sells</th></tr></thead><tbody id="venues" /></table><p id="flow24" title="Exchanges publish volume, not a split of buys and sells." /></div>
-      <div className="ch burns"><h2 id="burnsScope">This week</h2><ol id="topBurnsList"><li className="tb-empty">No burns this week</li></ol><h2 id="burnsEarlier" hidden>Earlier</h2><ol id="olderBurnsList" hidden /></div>
-      <div className="ch about">
+    <section className="box tape" aria-label="Latest trades">
+      <h2>Trades <b id="mode" /></h2>
+      <ul id="tapeStrip"><li>Waiting for the first trade</li></ul>
+      <div id="lamps" aria-label="Exchange connections" />
+      <p>Last trade: <b id="lastPrint">none yet</b></p>
+    </section>
+  );
+});
+const DataPages = memo(function DataPages() {
+  return (
+    <div className="pages" tabIndex={0} aria-label="Data">
+      <div className="pg trades"><h2>Latest trades</h2><div id="trades"><p>Waiting for the first trade. They show up the moment an exchange prints one.</p></div></div>
+      <div className="pg biggest"><section><h2>Biggest buys, 24 hours</h2><ol id="topBuysList"><li className="tb-empty">Watching buys</li></ol></section><section><h2>Biggest sells, 24 hours</h2><ol id="topSellsList"><li className="tb-empty">Watching sells</li></ol></section></div>
+      <div className="pg venues"><h2>Exchanges, 24 hours</h2><table id="venueTable"><thead><tr><th>Where</th><th className="num">Traded</th><th className="num">Buys</th><th className="num">Sells</th></tr></thead><tbody id="venues" /></table><p id="flow24" title="Exchanges publish volume, not a split of buys and sells." /></div>
+      <div className="pg burns"><h2 id="burnsScope">This week</h2><ol id="topBurnsList"><li className="tb-empty">No burns this week</li></ol><h2 id="burnsEarlier" hidden>Earlier</h2><ol id="olderBurnsList" hidden /></div>
+      <div className="pg about">
+        <h2>About</h2>
         <p>Mars colony: <b id="holders">Waiting</b> holders. Traded since you opened this: <b id="volLive">$0</b>.</p>
         <p className="links"><a href="https://dogelonmars.com" target="_blank" rel="noopener noreferrer">Website</a><a href="https://x.com/DogelonMars" target="_blank" rel="noopener noreferrer">X @DogelonMars</a><a href="https://github.com/lou71904-dev/pearl-oasis-hazel-iris/blob/mission-control/CREDITS.md" target="_blank" rel="noopener noreferrer">Picture and data credits</a></p>
         <p id="disclaimer">Not financial advice. The price is the last ELON/WETH trade on Uniswap. The 24 hour total is what exchanges report. The biggest lists hold the largest single trades this feed caught in 24 hours, not every one. The trade tape covers this visit only. Planets are where they really are right now, but drawn larger. $ELON is a memecoin: high risk, and you can lose everything. Check on chain before you act.</p>
       </div>
-    </div></div>
+    </div>
   );
 });
-const Lamps = memo(function Lamps() { return <div id="lamps" aria-label="Exchange connections" />; });
 
 function Key({ label, lens = "white", className = "", ...p }: { label: string; lens?: string } & React.ButtonHTMLAttributes<HTMLButtonElement>) {
   return <button type="button" {...p} className={`key ${lens} ${className}`}><span>{label}</span></button>;
@@ -56,12 +57,12 @@ function Key({ label, lens = "white", className = "", ...p }: { label: string; l
 
 /** Mission Control: the solar system on the big board, the flight controller's desk under it. */
 export function MissionShell() {
-  const [tip, setTip] = useState(false), [scale, setScale] = useState(0), [away, setAway] = useState(false), [ch, setCh] = useState<Channel | null>(null);
+  const [tip, setTip] = useState(false), [scale, setScale] = useState(0), [away, setAway] = useState(false), [page, setPage] = useState<Page>("off");
   const host = useRef<HTMLDivElement>(null), open = useRef<Open>(null), turn = useRef(0);
 
   useEffect(() => {
-    // Wide desks have room for the tape all the time. On a phone the screen opens when you press a channel.
-    if (matchMedia("(min-width: 1181px)").matches) setCh("trades");
+    // Wide desks have room for the TV all the time. On a phone it rises when you press a TV button.
+    if (matchMedia("(min-width: 1181px)").matches) setPage("guide");
     try { if (!localStorage.getItem(TIP)) setTip(true); } catch { /* private mode */ }
     let gone = false;
     if (!location.hash) mission().then((m) => { if (gone) return; m.startMission(); if (!open.current) m.setMissionPaused(false); m.setUniverseScale(0); }).catch((e) => console.error("Mission Control failed to load", e));
@@ -91,6 +92,7 @@ export function MissionShell() {
 
   const closeTip = () => { setTip(false); try { localStorage.setItem(TIP, "1"); } catch { /* private mode */ } };
   const wide = () => matchMedia("(min-width: 1181px)").matches;
+  const tab = (p: Page) => ({ className: page === p || (p === "guide" && page === "show") ? "lit" : "", "aria-pressed": page === p, onClick: () => setPage(page === p ? (wide() ? "guide" : "off") : p) });
 
   return (
     <>
@@ -99,6 +101,11 @@ export function MissionShell() {
           <canvas id="canvas" />
           <header className="plate"><h1>Dogelon Mission Control</h1><p id="skyClock">Setting the clock</p></header>
           {tip ? <div id="mcTip"><p>Every buy launches a rocket to Mars. Every sell flies one home. Tap any world to explore it.</p><Key label="Got it" lens="amber" className="lit" onClick={closeTip} /></div> : null}
+          <div className="corner">
+            <label className="dist"><span>Planet distances</span><input id="scaleSlider" className="lever" type="range" min={0} max={100} value={scale} aria-valuetext={scale < 10 ? "Squeezed together" : scale > 90 ? "Real" : `${scale}% of the way to real`} onChange={(e) => { const v = +e.target.value; setScale(v); void mission().then((m) => m.setUniverseScale(v / 100)); }} /></label>
+            <button type="button" data-reset>Reset view</button>
+            <button type="button" aria-pressed={page === "about"} onClick={() => setPage(page === "about" ? (wide() ? "guide" : "off") : "about")}>About</button>
+          </div>
           <div id="banner" role="status" />
           <div id="info" />
           <div id="hoverName" />
@@ -111,27 +118,25 @@ export function MissionShell() {
           <div id="tourCompass" hidden><i id="tourCompassNeedle" /><span id="tourCompassLabel" /></div>
         </div>
 
-        <div id="ui" className="console" data-ch={ch ?? "off"}>
+        <div id="ui" className="console" data-page={page}>
           <div className="bank">
-            <PriceScreen />
-            <img className="prop mic" src={mic} alt="" />
-            <DataScreen />
-            <img className="prop pup" src={pup} alt="" />
-            <LaunchDock onLive={() => setCh((c) => (wide() ? c : "tv"))} />
+            <PriceBox />
+            <Television page={page} setPage={setPage}><DataPages /></Television>
+            <img className="pup" src={pup} alt="" />
+            <TapeBox />
           </div>
           <div className="deck">
-            <div className="plate9 p-ch">{CHANNELS.map(([id, label]) => <Key key={id} label={label} lens="green" className={`small c-${id} ${ch === id ? "lit" : ""}`} aria-pressed={ch === id} onClick={() => setCh(ch === id && !wide() ? null : id)} />)}</div>
-            <div className="plate9 p-main">
-              <Key label="Explore Mars" lens="red" className="lit big" onClick={() => void go("mars")} />
-              <Key label="Worlds" lens="amber" onClick={() => void go("worlds")} />
-              <Key label="Stars" lens="blue" onClick={() => void go("stars")} />
-              <Key label="Tour" lens="green" id="tourBtn" className="btn-tour" title="Fly the ship yourself and look around" />
-              <Key label="Reset view" id="viewReset" />
-              <AlertPrefs />
-              <Key label="Sound" id="muteBtn" className="btn-mute" />
-            </div>
-            <div className="plate9 p-lamps"><Lamps /></div>
-            <div className="plate9 p-lever"><label htmlFor="scaleSlider">Distances</label><input id="scaleSlider" className="lever" type="range" min={0} max={100} value={scale} onChange={(e) => { const v = +e.target.value; setScale(v); void mission().then((m) => m.setUniverseScale(v / 100)); }} /><p><span>Squeezed</span><span>Real</span></p></div>
+            <Key label="Explore Mars" lens="red" className="lit big" onClick={() => void go("mars")} />
+            <Key label="Worlds" onClick={() => void go("worlds")} />
+            <Key label="Stars" onClick={() => void go("stars")} />
+            <Key label="Tour" id="tourBtn" className="btn-tour" title="Fly the ship yourself and look around" />
+            <Key label="TV guide" {...tab("guide")} />
+            <Key label="Trades" {...tab("trades")} />
+            <Key label="Biggest" {...tab("biggest")} />
+            <Key label="Burns" {...tab("burns")} />
+            <Key label="Exchanges" {...tab("venues")} />
+            <AlertPrefs />
+            <Key label="Sound" id="muteBtn" className="btn-mute" />
           </div>
         </div>
       </div>

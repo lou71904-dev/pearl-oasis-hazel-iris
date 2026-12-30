@@ -1,6 +1,6 @@
 # Dogelon Mission Control
 
-Live $ELON trades fly as rockets between Earth and Mars on the big board. Below it is a flight controller's desk with a price screen, a data screen (trades, biggest, venues, burns), a television for launches and shows, and a lamp for every exchange. Press **Explore** or tap any world to go there.
+Live $ELON trades fly as rockets between Earth and Mars on the big board. Below it is a flight controller's desk from 1977: a flip-number price, a lamp for every exchange, and an orange television with a TV guide for the shows, rocket launches, trades and burns. Press **Explore** or tap any world to go there.
 
 - **35 worlds.** Look down from orbit, land, drive Dogelon's rover or fly his rocket. The Sun and the giant planets have no ground, so you fly through their clouds.
 - **Find a place.** Search official place names on 27 worlds.
@@ -24,4 +24,4 @@ Add a world to the end of the address: `#mars`, `#moon`, `#titan`, `#stars`, `#w
 
 Mars, Moon and Earth heights are measured from orbit. Mercury, Venus, Ceres, Pluto, Charon, Dione and Tethys heights are worked out from relief maps, so they are close but not exact. The other moons have real pictures and modelled hills. Ground finer than the measurements is modelled everywhere. See [CREDITS.md](CREDITS.md).
 
-The desk's hardware is rendered with Blender: `tools/desk/render.py`. The small first-look files for each world come from `tools/worlds/small.py`.
+The small first-look files for each world come from `tools/worlds/small.py`.

@@ -10,4 +10,4 @@ Pictures were resized and colour balanced for this app. Files marked CC BY-SA st
 - Place names: IAU Gazetteer of Planetary Nomenclature, USGS.
 - Stars: HYG database, https://github.com/astronexus/HYG-Database, CC BY-SA 4.0 (`stars.bin` and `stars.json` are cut-down copies under the same licence).
 - Constellation shapes: d3-celestial, BSD 3-Clause.
-- Fonts: B612 and B612 Mono, SIL Open Font License.
+- Fonts: Righteous, Barlow and Barlow Condensed, SIL Open Font License.

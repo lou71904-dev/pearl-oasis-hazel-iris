@@ -7007,19 +7007,17 @@ export function startMission() {
       const rows = recentTrades.map(tr => {
         const tag = tr.live ? (tr.source ? tr.source : 'DEX') : 'manual';
         const b = brandFor(tag);
-        const hex = '#' + b.color.toString(16).padStart(6, '0');
         const side = tr.kind === 'burn' ? 'Burn' : tr.kind === 'sell' ? 'Sell' : 'Buy';
-        const sideCol = tr.kind === 'burn' ? '#fb923c' : tr.kind === 'sell' ? '#f87171' : '#4ade80';
         const safeTag = String(tag).replace(/[&<>"']/g, (c) => ({ '&': '&', '<': '<', '>': '>', '"': '"', "'": '&#39;' }[c]));
         const venue = tr.link
           ? `<a class="tx-link" href="${String(tr.link).replace(/"/g, '')}" target="_blank" rel="noopener noreferrer">${safeTag}</a>`
           : safeTag;
         const usd = usdLabel(tr.usd, tr.amount);
         return `<tr>
-          <td style="color:${sideCol}">${side}</td>
+          <td class="${tr.kind}">${side}</td>
           <td>${formatAmt(tr.amount)}</td>
           <td class="usd">${usd}</td>
-          <td style="color:${hex}">${venue}</td>
+          <td>${venue}</td>
           <td style="opacity:0.6">${tr.t}</td>
         </tr>`;
       }).join('');
@@ -7031,6 +7029,8 @@ export function startMission() {
           <tbody>${rows}</tbody>
         </table>`;
       }
+      const strip = document.getElementById('tapeStrip');
+      if (strip) strip.innerHTML = recentTrades.slice(0, 4).map((tr) => `<li class="${tr.kind}">${tr.kind === 'burn' ? 'Burn' : tr.kind === 'sell' ? 'Sell' : 'Buy'} ${formatAmt(tr.amount)}, ${escapeInfoHtml(String(tr.source || 'chain').replace(/^DEX-/, ''))}</li>`).join('');
       const tease = document.getElementById('tapeTease');
       if (tease && recentTrades[0]) {
         const tr = recentTrades[0];
@@ -7159,7 +7159,7 @@ export function startMission() {
       const hi = max + pad;
       const rng = hi - lo || 1;
       const up = pts[pts.length - 1] >= pts[0];
-      const col = up ? '#4ade80' : '#f87171';
+      const col = up ? '#1f7a3a' : '#d8431a';
       const d = pts.map((v, i) => {
         const x = (i / (pts.length - 1)) * (w - 4) + 2;
         const y = h - 3 - ((v - lo) / rng) * (h - 6);
@@ -7186,13 +7186,31 @@ export function startMission() {
       if (change != null && Number.isFinite(Number(change))) lastChangePct = Number(change);
       const el = document.getElementById('price');
       if (!el) return;
-      let ch = '';
-      if (Math.abs(lastChangePct) > 0.05) {
+      const chEl = document.getElementById('change');
+      if (chEl) {
         const pct = lastChangePct;
-        const cls = pct >= 0 ? 'up' : 'down';
-        ch = ` <span class="${cls}">${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%</span>`;
+        chEl.className = pct >= 0 ? 'up' : 'down';
+        chEl.textContent = Math.abs(pct) > 0.05 ? `${pct >= 0 ? 'up' : 'down'} ${Math.abs(pct).toFixed(1)}%` : '';
       }
-      el.innerHTML = `${formatElonPx(p)}${ch}`;
+      // Flip-number price: only the numbers that changed turn over.
+      const text = formatElonPx(p);
+      if (el.dataset.px === text) return;
+      el.dataset.px = text;
+      el.setAttribute('aria-label', '$' + p.toFixed(12).replace(/0+$/, ''));
+      const chars = [...text];
+      while (el.children.length > chars.length) el.lastElementChild.remove();
+      chars.forEach((c, k) => {
+        const sub = '₀₁₂₃₄₅₆₇₈₉'.indexOf(c);
+        const show = sub >= 0 ? String(sub) : c;
+        let f = el.children[k];
+        if (f && f.dataset.c === c) return;
+        if (!f) { f = document.createElement('i'); el.append(f); }
+        const next = document.createElement('i');
+        next.dataset.c = c; next.textContent = show;
+        next.className = 'flip' + (sub >= 0 ? ' sub' : '');
+        if (sub >= 0) next.title = `${sub} zeros here`;
+        f.replaceWith(next);
+      });
     }
     function applyTapePrice(px) {
       const p = Number(px);
@@ -7556,7 +7574,7 @@ export function startMission() {
       const t = e.target;
       if (t && t.closest) {
         if (t.closest('#ui') || t.closest('#skyDock') || t.closest('#mcBar') || t.closest('#launchDock')
-          || t.closest('#salvageTouch') || t.closest('.orbs')
+          || t.closest('#salvageTouch') || t.closest('.orbs') || t.closest('.corner')
           || t.closest('#tourExit')
           || t.closest('.btn-tour') || t.closest('.btn-earth') || t.closest('.btn-mute') || t.closest('.btn-alert')
           || t.closest('#banner') || t.closest('iframe')) return;
@@ -8104,10 +8122,10 @@ export function startMission() {
       bodyFocus.lastPos.copy(_focusDest);
     }
     function onViewPresetClick(e) {
-      const node = e.target && e.target.closest && e.target.closest('#viewReset');
+      const node = e.target && e.target.closest && e.target.closest('[data-reset]');
       if (!node) return;
       e.preventDefault();
-      if (node.id === 'viewReset') {
+      if (node.hasAttribute('data-reset')) {
         startViewFly({
           pos: new THREE.Vector3(0, 100, 290),
           target: new THREE.Vector3(),
@@ -9142,7 +9160,7 @@ export function startMission() {
       camera.aspect = viewW() / viewH();
       // The screens cover the bottom of the board, so lift the middle of the view above them.
       const bank = document.querySelector('.bank');
-      camera.setViewOffset(viewW(), viewH(), 0, Math.min((bank?.offsetHeight || 0) * 0.42, viewH() * 0.16), viewW(), viewH());
+      camera.setViewOffset(viewW(), viewH(), 0, Math.min((bank?.offsetHeight || 0) * 0.5, viewH() * 0.24), viewW(), viewH());
       camera.updateProjectionMatrix();
       renderer.setPixelRatio(viewPixelRatio());
       renderer.setSize(viewW(), viewH(), false);
@@ -9339,7 +9357,7 @@ export function startMission() {
         const quiet = !on && !hasBook;
         lamps.push(`<span class="lamp${on ? ' on' : ''}" title="${esc(v.title)}">${esc(v.name)}</span>`);
         return `<tr class="${on ? 'on' : 'off'}${quiet ? ' quiet' : ''}" title="${esc(v.title)}">
-          <td class="name" style="color:${v.color}"><i class="dot" style="background:${on ? v.color : '#3a4154'}"></i>${esc(v.name)}</td>
+          <td class="name"><i class="dot"></i>${esc(v.name)}</td>
           <td class="num">${vol >= 0.01 ? formatUsd(vol) : '—'}</td>
           <td class="num buy">${sideKnown ? buys.toLocaleString() : '—'}</td>
           <td class="num sell">${sideKnown ? sells.toLocaleString() : '—'}</td>

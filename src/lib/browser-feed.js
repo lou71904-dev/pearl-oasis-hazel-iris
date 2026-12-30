@@ -31,14 +31,23 @@ async function ask(path, direct) {
 export const liveBundle = () => ask('/api/live', async () => { const [m, t] = await Promise.allSettled([spot(), tape()]); if (m.status === 'rejected' && t.status === 'rejected') throw m.reason; return { market: m.value || null, trades: t.value || [], holders: null }; });
 export const spotTick = () => ask('/api/spot', spot);
 
+/** The TV's channels with no server: YouTube plays each channel's newest videos from its own playlist. */
+const tv = (id, label, title, path, live = false) => ({ id, label, title, live, slot: id, embedUrl: `https://www.youtube-nocookie.com/embed/${path}${path.includes('?') ? '&' : '?'}autoplay=1&mute=1&rel=0&modestbranding=1&enablejsapi=1&playsinline=1`, url: 'https://www.youtube.com/' });
+const SHOWS = [
+  tv('nasa', 'NASA', 'NASA, newest videos', 'videoseries?list=UULA_DiR1FfKNvjuUpBHmylQ'),
+  tv('morning', 'Altcoin', 'Altcoin, newest show', 'videoseries?list=UUbLhGKVY-bJPcawebgtNfbw'),
+  tv('afternoon', 'Simply', 'Simply, newest show', 'videoseries?list=UUB6Q0S1gUHXMe5-Jjx0_laQ'),
+  tv('night', 'Wolf', 'Wolf, newest show', 'videoseries?list=UUxIU1RFIdDpvA8VOITswQ1A'),
+  tv('meow', 'Meow', 'Meow, newest videos', 'videoseries?list=UU2bqzbXd1xJBG9XbQI4vX2Q'),
+];
 /** The next rocket launch, for the television on the desk. */
 let next = null, nextAt = 0;
 export const launchFeed = () => ask('/api/launch', async () => {
   if (Date.now() - nextAt > 1800000) {
     nextAt = Date.now();
-    const d = await get('https://ll.thespacedevs.com/2.3.0/launches/upcoming/?limit=1&hide_recent_previous=true');
-    const l = d.results?.[0];
+    const d = await get('https://ll.thespacedevs.com/2.3.0/launches/upcoming/?limit=1&hide_recent_previous=true').catch(() => null);
+    const l = d?.results?.[0];
     if (l) next = { id: String(l.id), provider: l.launch_service_provider?.name || '', rocket: l.rocket?.configuration?.name || '', mission: l.mission?.name || l.name || '', pad: l.pad?.name || '', net: l.net, status: l.status?.abbrev || '', live: false, watchUrl: null, embedUrl: null, pageUrl: '' };
   }
-  return { active: null, next, air: { featured: '', picks: [] } };
+  return { active: null, next, air: { featured: 'nasa', picks: SHOWS } };
 });
