@@ -198,7 +198,7 @@ export function createSpikeTouchControls(opts: {
   const canBuzz = typeof navigator !== "undefined" && typeof navigator.vibrate === "function";
   const buzz = (ms: number | number[]) => { if (!canBuzz || !visible) return; try { navigator.vibrate(ms); } catch { /* silent */ } };
 
-  const steerPts = new Map<number, { origin: number; x: number; across0: number; across: number; dir: -1 | 0 | 1; back: number }>();
+  const steerPts = new Map<number, { origin: number; x: number; across0: number; across: number }>();
   const tapDown = new Map<number, { x: number; y: number; t: number }>();
   let axis = 0;
   let visible = false;
@@ -365,7 +365,7 @@ export function createSpikeTouchControls(opts: {
     tapDown.set(e.pointerId, { x: e.clientX, y: e.clientY, t: performance.now() });
     const p = along(e.clientX, e.clientY);
     const ay = across(e.clientX, e.clientY);
-    steerPts.set(e.pointerId, { origin: p, x: p, across0: ay, across: ay, dir: 0, back: 0 });
+    steerPts.set(e.pointerId, { origin: p, x: p, across0: ay, across: ay });
     try { document.body.setPointerCapture(e.pointerId); } catch { /* already gone */ }
     e.preventDefault();
     opts.onFirstInput?.();
@@ -378,20 +378,14 @@ export function createSpikeTouchControls(opts: {
     pt.across = across(e.clientX, e.clientY);
     const step = nx - pt.x;
     pt.x = nx;
-    // A reverse used to drag all the way back through the first touch. After a short
-    // move the other way, the slide starts over so the turn flips.
-    if (pt.dir !== 0 && step !== 0 && Math.sign(step) === -pt.dir) {
-      pt.back += Math.abs(step);
-      if (pt.back >= 28) {
-        const nd = (-pt.dir) as -1 | 1;
-        pt.origin = pt.x - nd * (SLIDE_DEAD + 12);
-        pt.dir = nd;
-        pt.back = 0;
-      }
-    } else if (step !== 0) {
-      pt.back = 0;
-      const d = pt.x - pt.origin;
-      if (Math.abs(d) > SLIDE_DEAD) pt.dir = Math.sign(d) as -1 | 1;
+    // The centre trails a thumb that goes past full lock, so easing off always answers at once.
+    // Coming back, the centre meets the thumb part way: straight takes a shorter move than the turn did.
+    // It never changes side until the thumb itself crosses the centre.
+    const full = SLIDE_PX[sens];
+    const d = pt.x - pt.origin;
+    if (Math.abs(d) > full) pt.origin = pt.x - Math.sign(d) * full;
+    else if (step !== 0 && Math.sign(step) === -Math.sign(d) && Math.abs(d) > SLIDE_DEAD) {
+      pt.origin += Math.sign(d) * Math.min(Math.abs(step) * 0.5, Math.abs(d) - SLIDE_DEAD);
     }
     e.preventDefault();
     stepAxis(0);

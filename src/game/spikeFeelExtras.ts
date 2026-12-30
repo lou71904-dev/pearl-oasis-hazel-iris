@@ -306,16 +306,19 @@ export const FREE_DRIVE_KNOBS = {
   YAW_ZERO_V: 3,
   YAW_PEAK: 1.7,
   YAW_PEAK_V: 16,
-  /** At top speed the grip line is about a 56 m radius. Anything tighter wants a drift or the brakes. */
-  YAW_TOP: 0.93,
+  /** At top speed the grip line is about a 50 m radius. Anything tighter wants a drift or the brakes. */
+  YAW_TOP: 1.04,
   YAW_TOP_V: 52,
   /** Above YAW_TOP_V (boost): yaw × (YAW_TOP_V / v)^YAW_FAST_EXP. */
   YAW_FAST_EXP: 0.35,
-  /** How fast the ship's travel follows its nose. Low enough to feel its weight: about 5° of slip in a fast bend. */
-  GRIP_RATE: 11.5,
+  /** How fast the ship's travel follows its nose. Lower than about 20 reads as sliding, above all on a phone. */
+  GRIP_RATE: 24,
   /** The nose has inertia: seconds to reach the asked turn rate, and to come back from it. */
-  YAW_EASE_IN_S: 0.085,
-  YAW_EASE_OUT_S: 0.05,
+  YAW_EASE_IN_S: 0.04,
+  YAW_EASE_OUT_S: 0.028,
+  /** Hands-off, the nose settles along the road at this rate (1/s). Gone by half lock, so it never fights a turn. */
+  STRAIGHTEN_TOUCH: 2.4,
+  STRAIGHTEN_KEYS: 1.1,
   /** While drifting (vel lags the nose → real slip angle). */
   DRIFT_GRIP_RATE: 3.2,
   /** Drift yaw (rad/s): driftDir·BASE + steer·TRIM (steer-in tighter, steer-out wider). */
@@ -407,7 +410,7 @@ export const FREE_DRIVE_KNOBS = {
   /** Projection guard: hinted trackEdgeInfo window (lap fraction). */
   PROJECT_MAX_DT: 0.02,
   /** The camera trails the nose a little, so you see the ship turn into the corner. */
-  CAM_YAW_FOLLOW: 8.5,
+  CAM_YAW_FOLLOW: 12,
   CAM_DRIFT_VEL_BLEND: 0.55,
   /** Camera tilt per rad/s of turn. */
   CAM_ROLL: 0.05,

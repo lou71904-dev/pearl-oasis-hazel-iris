@@ -4289,6 +4289,13 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
         yawNow += (fd.yawRate - yawNow) * (1 - Math.exp(-dt / (settling ? K.YAW_EASE_OUT_S : K.YAW_EASE_IN_S)));
         fd.yawRate = yawNow;
         fd.heading = wrapPi(fd.heading - fd.yawRate * dt);
+        if (!fd.airborne && speed > 12 && fd.knockT <= 0) {
+          const free = Math.max(0, 1 - Math.abs(fd.steerSm) * 2);
+          const road = tangentHeading((tParam + (speed * 0.12) / trackLength) % 1);
+          const off = wrapPi(road - fd.heading);
+          // Only small errors. Turning round, or cutting across the road, is the driver's business.
+          if (free > 0 && Math.abs(off) < 0.5) fd.heading = wrapPi(fd.heading + off * free * (1 - Math.exp(-(analogSteer ? K.STRAIGHTEN_TOUCH : K.STRAIGHTEN_KEYS) * dt)));
+        }
         nX = Math.sin(fd.heading);
         nZ = Math.cos(fd.heading);
         // Grip: a small correction stays planted. A bigger phone turn lets the tail
@@ -4298,7 +4305,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
         if (boosting && fd.knockT <= 0 && fd.lowGripT <= 0) gripTarget = K.GRIP_RATE * 1.15;
         if (turnCharging && !fd.airborne && fd.hopT < 0 && fd.knockT <= 0 && fd.lowGripT <= 0) {
           if (boosting) gripTarget = K.GRIP_RATE * 1.15;
-          else if (analogSteer) gripTarget = 9;
+          else if (analogSteer) gripTarget = 20; // a held hard turn steps out a touch, no more
         }
         // Europa ice and the other pack grip zones. Lateral only. Tiers stay put.
         const gMul = packMech.gripNow(tParam, lateral);
@@ -4317,7 +4324,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
         fd.slip = Math.atan2(-(nX * fd.vz - nZ * fd.vx) * sgn, (nX * fd.vx + nZ * fd.vz) * sgn);
         // Phone slide: hold the tail at one angle. An uncapped slide ran past 40° and kicked sideways.
         if (analogSteer && !drifting) {
-          const maxSlip = THREE.MathUtils.degToRad(turnCharging ? (boosting ? 7 : 10) : 7);
+          const maxSlip = THREE.MathUtils.degToRad(turnCharging ? 4.5 : 3.5);
           if (Math.abs(fd.slip) > maxSlip && vMag > 0.5) {
             const velA = Math.atan2(fd.vx, fd.vz);
             const aim = wrapPi(fd.heading + Math.sign(fd.slip) * maxSlip);
