@@ -109,6 +109,13 @@ def bark():
 def warp():
     k = K_('warp'); k.add('metal', tor((0, 0, 0), .40, .062, (0, 0, 1)), '#6a4ae0', res=.012); k.add('metal', uni(*[ell((np.cos(a)*.40, np.sin(a)*.40, 0), (.085, .085, .085)) for a in np.arange(6)/6*6.283]), GOLD, res=.011)
     k.add('glow', lambda p: np.maximum(np.hypot(p[..., 0], p[..., 1])-.36, np.abs(p[..., 2]-.02+.18*np.exp(-np.hypot(p[..., 0], p[..., 1])*7))-.022), '#6a3aff', [(lambda p: np.sin(np.arctan2(p[..., 1], p[..., 0])*3+np.hypot(p[..., 0], p[..., 1])*22)*.03, '#3fe0ff'), (lambda p: np.hypot(p[..., 0], p[..., 1])-.075, '#ffffff')], res=.009); return k
-ALL = dict(rocket=rocket, hound=hound, bone=bone, mine=mine, magnet=magnet, meteor=flare, boost=boost, shield=shield, emp=emp, star=star, slick=slick, laser=laser, mine3=mine3, bark=bark, warp=warp)
+def trophy():
+    k = K_('trophy'); up = lambda f: (lambda p: f(np.stack([p[..., 0], p[..., 2], p[..., 1]], -1)))
+    k.add('metal', up(lathe([(0, .02), (.07, .02), (.10, .10), (.24, .22), (.30, .40), (.315, .62), (.285, .62), (.265, .42), (.20, .26), (0, .20)], t=.012)), GOLD, res=.012)
+    k.add('metal', up(tor((0, 0, .62), .30, .026, (0, 0, 1))), '#ffe08a', res=.011); k.add('metal', up(lathe([(0, -.26), (.05, -.26), (.045, .02), (0, .02)], t=.01)), GOLD, res=.011); k.add('metal', up(tor((0, 0, -.10), .055, .028, (0, 0, 1))), '#ffe08a', res=.010)
+    for s_ in (1, -1): k.add('metal', uni(cap((s_*.27, .52, 0), (s_*.44, .60, 0), .030), cap((s_*.44, .60, 0), (s_*.43, .36, 0), .030), cap((s_*.43, .36, 0), (s_*.22, .24, 0), .028)), GOLD, res=.011); k.add('metal', su(cap((s_*.20, .60, 0), (s_*.25, .82, 0), .075, .018), k=.01), GOLD, res=.011)
+    k.add('paint', lambda p: np.maximum(np.maximum(np.abs(p[..., 0]), np.abs(p[..., 2]))-.17, np.abs(p[..., 1]+.33)-.075)-.018, '#3a1f16', res=.012); k.add('metal', lambda p: np.maximum(np.maximum(np.abs(p[..., 0])-.11, np.abs(p[..., 1]+.33)-.045), np.abs(p[..., 2])-.198)-.004, GOLD, res=.010)
+    k.add('paint', lambda p: np.maximum(paw((0, 0, 0), .125)(np.stack([p[..., 0]*0, p[..., 1]-.40, p[..., 0]], -1)), np.maximum(np.hypot(p[..., 0], p[..., 2])-.335, -(np.hypot(p[..., 0], p[..., 2])-.26)*0-1)), '#c8301e', res=.009); return k
+ALL = dict(trophy=trophy, rocket=rocket, hound=hound, bone=bone, mine=mine, magnet=magnet, meteor=flare, boost=boost, shield=shield, emp=emp, star=star, slick=slick, laser=laser, mine3=mine3, bark=bark, warp=warp)
 if __name__ == '__main__':
     for i in sys.argv[2:] or list(ALL): RK.write(ALL[i](), sys.argv[1])

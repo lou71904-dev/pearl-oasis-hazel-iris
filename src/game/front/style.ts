@@ -66,7 +66,7 @@ export const FRONT_CSS = `
 .fm .fm-daily:hover{background:#15808b}
 .fm-info{margin:auto 0;max-width:60cqw}
 .fm-best{margin-top:4px!important;font-size:clamp(13px,3.7cqh,17px);color:#ffd68a;text-shadow:0 1px 5px #1b0d12}
-.fm-map{position:absolute;right:var(--px);top:50%;height:min(42cqh,30cqw);aspect-ratio:1;transform:translateY(-58%);overflow:visible;fill:none;stroke-linejoin:round;pointer-events:none}
+.fm-map{position:absolute;right:var(--px);top:50%;height:min(42cqh,30cqw);aspect-ratio:1;transform:translateY(-78%);overflow:visible;fill:none;stroke-linejoin:round;pointer-events:none}
 .fm-map .u{stroke:#1b0d12b8;stroke-width:9}
 .fm-map .l{stroke:#fff6e9;stroke-width:3.6;stroke-dasharray:1;animation:fm-draw .9s ease-out}
 .fm-map circle{fill:var(--amber);stroke:var(--ink);stroke-width:1.6}
@@ -83,6 +83,9 @@ export const FRONT_CSS = `
 .fm .fm-pic.on,.fm .fm-cup.on{box-shadow:0 0 0 4px var(--amber)}
 .fm .fm-pic.on .fm-cap,.fm .fm-cup.on .fm-cap{color:var(--amber)}
 .fm-side{flex:none;display:grid;gap:8px}
+.fm-opt{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px}
+.fm-opt[hidden]{display:none}
+.fm-opt>span{font:600 clamp(12px,3.2cqh,15px)/1 Kanit,system-ui,sans-serif;color:#fff6e9;text-shadow:0 1px 4px #000a}
 .fm-ai{display:flex;background:#1b0d12b8}
 .fm-ai button{flex:1;min-height:40px;padding:0 10px;font-size:clamp(13px,3.6cqh,16px)}
 .fm-ai button.on{background:#fff6e9;color:var(--ink);font-weight:600}

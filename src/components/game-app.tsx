@@ -8,6 +8,10 @@ import { createRally } from "@/game/rally";
 import { startSpike3d } from "@/game/spike3d";
 import * as Sfx from "@/game/audio";
 import { mountFrontMenu } from "@/game/front/menu";
+import { pickedRacer } from "@/game/front/roster";
+import { speedClass } from "@/game/spikeClass";
+/** Each speed class has its own Grand Prix board. */
+const boardMode = (mode) => mode === "gp" && speedClass() !== "rally" ? `gp-${speedClass()}` : mode;
 import { ITEM_LABEL, TRACKS } from "@/game/types";
 import { useP2PRoom } from "@/lib/multiplayer/use-p2p-room";
 import { listScores, submitScore } from "@/game/scores";
@@ -693,7 +697,7 @@ export function GameApp() {
 	const onSpikeFinish = (run, r) => {
 		const name = spikePlayer();
 		const trackKey = spikeTrackKey(r.theme);
-		const prev = listLocalScores(trackKey, r.mode);
+		const prev = listLocalScores(trackKey, boardMode(r.mode));
 		const prevBest = prev.length ? r.mode === "coins" ? prev[0].coins : prev[0].timeSec : null;
 		// [arcade-hud r2] a 0-coin Coin Hunt is never a "new record" (it used to badge any first run).
 		const newRecord = r.mode === "coins" ? r.coins > 0 && (prevBest === null || r.coins > prevBest) : prevBest === null || r.time < prevBest;
@@ -720,7 +724,7 @@ export function GameApp() {
 		addLocalScore({
 			name,
 			trackId: trackKey,
-			playMode: r.mode,
+			playMode: boardMode(r.mode),
 			timeSec: scoreTime,
 			coins: r.coins
 		});
@@ -731,7 +735,7 @@ export function GameApp() {
 		});
 		submitScore({ data: {
 			trackId: trackKey,
-			playMode: r.mode,
+			playMode: boardMode(r.mode),
 			name,
 			time: scoreTime,
 			coins: r.coins
@@ -801,12 +805,12 @@ export function GameApp() {
 	useEffect(() => {
 		if (!spikeBoardOpen && !spikeFinish) return;
 		const key = spikeTrackKey(spikeBoardSel.theme);
-		setSpikeBoardRows(mergeBoard(key, spikeBoardSel.mode, []));
+		setSpikeBoardRows(mergeBoard(key, boardMode(spikeBoardSel.mode), []));
 		let live = true;
 		listScores({ data: {
 			trackId: key,
-			playMode: spikeBoardSel.mode
-		} }).then((remote) => live && setSpikeBoardRows(mergeBoard(key, spikeBoardSel.mode, remote))).catch(() => null);
+			playMode: boardMode(spikeBoardSel.mode)
+		} }).then((remote) => live && setSpikeBoardRows(mergeBoard(key, boardMode(spikeBoardSel.mode), remote))).catch(() => null);
 		return () => {
 			live = false;
 		};
@@ -3297,7 +3301,25 @@ function courseHue(theme) {
 	if (theme === "starbridge") return "magenta";
 	return "gold";
 }
+/** The prize-giving, shown over the results once a cup is finished. */
+function CupPodium({ rows, cup, onDone }) {
+	const host = useRef(null);
+	useEffect(() => {
+		let pod = null;
+		let live = true;
+		import("@/game/front/podium").then((m) => {
+			if (live && host.current) pod = m.mountPodium(host.current, { rows, cup, onDone });
+		}).catch(() => live && onDone());
+		return () => {
+			live = false;
+			pod?.dispose();
+		};
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+	return <div ref={host} className="absolute inset-0 z-[70]" data-spike-screen="podium" />;
+}
 function SpikeResults({ r, onNext, onMenu }) {
+	const [podium, setPodium] = useState(true);
 	const cup = SPIKE_CUPS.find((c) => c.id === r.cupId) ?? SPIKE_CUPS[0];
 	const cupDone = r.mode === "gp" && r.round >= cup.tracks.length;
 	const cupWin = cupDone && r.cup[0]?.isPlayer;
@@ -3308,6 +3330,10 @@ function SpikeResults({ r, onNext, onMenu }) {
 	const headline = r.mode === "trial" ? fmt(r.time) : r.mode === "gp" && cupDone ? cupWin ? "Champion" : ordinal(Math.max(1, r.cup.findIndex((c) => c.isPlayer) + 1)) : ordinal(r.place);
 	const stat = r.mode === "coins" ? `${r.coins} coins` : r.mode === "gp" ? cupDone ? `${cupPts} cup pts` : `+${playerPts} pts · ${fmt(r.time)}` : `${r.coins} coins`;
 	const nextLabel = r.mode === "gp" ? r.round < cup.tracks.length ? `Next · ${SPIKE_THEME_NAME[cup.tracks[r.round] ?? "station"]}` : "New cup" : "Race again";
+	if (cupDone && podium) {
+		const rows = r.cup.map((c) => ({ id: c.isPlayer ? pickedRacer().id : c.id, name: c.isPlayer ? pickedRacer().name : c.name, points: c.pts, me: !!c.isPlayer }));
+		return <CupPodium rows={rows} cup={`${cup.name} Cup`} onDone={() => setPodium(false)} />;
+	}
 	return (
 		<div className={`res-screen res-hue-${courseHue(r.theme)} absolute inset-0 z-[60] grid place-items-center p-2`} data-spike-screen="results">
 			<div className="res-card">

@@ -9,7 +9,7 @@ const TRACKS = new Set([
   "spike-saturn", "spike-hyperlane", "spike-horizon", "spike-starbridge",
   "spike-ceres", "spike-comet", "spike-vesta",
 ]);
-const MODES = new Set(["gp", "trial", "coins"]);
+const MODES = new Set(["gp", "trial", "coins", "gp-cruise", "gp-rocket"]);
 
 export type ScoreRow = {
   id: number;

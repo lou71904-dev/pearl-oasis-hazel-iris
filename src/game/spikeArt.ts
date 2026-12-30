@@ -227,6 +227,8 @@ export const ART_SURFACE = {
     marsBump = vec3(fine.r - 0.5, 0.0, fine.g - 0.5) * 0.25;`,
   leaf: /* glsl */ `
     marsRough = 0.75;
+    diffuseColor.rgb = pow(diffuseColor.rgb, vec3(0.86)) * 1.25;
+    totalEmissiveRadiance += diffuseColor.rgb * 0.10;
     // Light passing through from behind.
     float back = pow(max(dot(normalize(vMarsW - cameraPosition), uSunDir), 0.0), 3.0);
     totalEmissiveRadiance += diffuseColor.rgb * vec3(1.0, 1.05, 0.5) * back * 0.5;`,

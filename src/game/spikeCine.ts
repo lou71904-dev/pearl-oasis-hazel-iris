@@ -2,6 +2,7 @@
  * Race camera moments: the fly-in before the countdown, the push-in on 3-2-1, and the finish orbit.
  * It only ever writes the camera. The race underneath is untouched.
  */
+import { clearRail } from "./spikeScenery";
 import * as THREE from "three";
 import { ROCKET_START_KNOBS } from "./spikeFeelExtras";
 
@@ -128,6 +129,7 @@ export function createCine(o: {
       const f = o.frame((((150 - 95 * ease(k)) / o.length) % 1 + 1) % 1);
       const side = 26 - 16 * k;
       at.set(f.x + f.nx * side, f.y + 58 - 40 * ease(k), f.z + f.nz * side);
+      clearRail(at);
       const g = o.frame(((-14 / o.length) % 1 + 1) % 1);
       to.set(g.x, g.y + 5, g.z);
     } else if (u < cut2) {

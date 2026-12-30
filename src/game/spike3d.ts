@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import * as Sfx from "./audio";
+import { topSpeedFor } from "./spikeClass";
 import { buildKenneyTrack, applyKenneyRoadTexture } from "./buildKenneyTrack";
 import { surfaceAtOf, frameAtOf, newSurfaceSample, newTrackFrame, courseFor } from "./spikeCourses"; // R3 T1 surface API (Track Mesh)
 import { createCine } from "./spikeCine";
@@ -216,7 +217,8 @@ const SHIP_URL = "/sprites/ship-dogelon.png";
 const PLAYER_SHIP_DEFAULT = { rocket: "/glb/ship-dogelon-rocket.glb?v=rocket1", v3: "/glb/ship-dogelon-rocket-v3.glb?v=1", old: "/glb/ship-dogelon-rocket-old.glb?v=1", bikeA: "/glb/ship-dogelon.glb?v=r2", png: SHIP_URL } as const; // [drive-feel meshy] r3 = Meshy hero; v3/old hangar picks
 
 /** Drive Feel v1 on Pass A tick (world units along curve). Pace: 38 → 42 m/s. */
-const MAX_SPEED = 42;
+/** Top speed in m/s. Set from the speed class as each race starts. */
+let MAX_SPEED = 42;
 const ACCEL = 24;
 const BRAKE = 38;
 const REVERSE_MAX = 8;
@@ -277,6 +279,7 @@ const TRACK_RADIUS = 1.35;
  * WEIGHT_BANK while drifting; Space short-hop boost. Engine-rev only (no whoosh).
  */
 export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): Spike3dHandle {
+  MAX_SPEED = topSpeedFor(opts.mode);
   const raceToken = {};
   (container as HTMLElement & { __spikeRace?: object }).__spikeRace = raceToken;
   let endRace: () => void = () => {};

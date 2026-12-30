@@ -230,16 +230,17 @@ const palmTree = (b: Build, R: () => number, o: THREE.Vector3, H: number, A: RGB
   }
 };
 const fungus = (b: Build, R: () => number, o: THREE.Vector3, H: number, A: RGB, B: RGB, lite: boolean) => {
-  const col = R() < 0.6 ? A : B, seg = lite ? 14 : 24;
+  const col = R() < 0.6 ? A : B, seg = lite ? 10 : 24;
   const stem = [[0.12, -0.05], [0.09, 0.12], [0.07, 0.4], [0.085, 0.72], [0.12, 0.8]].map(([x, y]) => new THREE.Vector2(x! * H, y! * H));
   const m = new THREE.Matrix4().makeTranslation(o.x, o.y, o.z).multiply(new THREE.Matrix4().makeRotationZ((R() - 0.5) * 0.2));
   b.add("solid", new THREE.LatheGeometry(stem, seg), mixc(lin(0xf0e4d8), col, 0.15), m, (_x, y) => 0.45 + 0.6 * Math.min(1, (y - o.y) / (H * 0.5)));
   const cap: THREE.Vector2[] = [];
-  for (let i = 0; i <= 9; i++) { const t = i / 9; cap.push(new THREE.Vector2(H * 0.42 * Math.sin((1 - t) * Math.PI * 0.5) ** 0.8, H * (0.76 + 0.28 * Math.sin(t * Math.PI * 0.5)))); }
+  const cn = lite ? 5 : 9;
+  for (let i = 0; i <= cn; i++) { const t = i / cn; cap.push(new THREE.Vector2(H * 0.42 * Math.sin((1 - t) * Math.PI * 0.5) ** 0.8, H * (0.76 + 0.28 * Math.sin(t * Math.PI * 0.5)))); }
   b.add("solid", new THREE.LatheGeometry([new THREE.Vector2(H * 0.09, H * 0.8), new THREE.Vector2(H * 0.36, H * 0.74), ...cap], seg), col, m, (_x, y) => 0.55 + 0.6 * ((y - o.y) / H - 0.6));
-  for (let i = 0; i < 9; i++) {
+  for (let i = 0; i < (lite ? 5 : 9); i++) {
     const a = R() * TAU, t = 0.2 + R() * 0.6, r = H * 0.42 * Math.sin((1 - t) * Math.PI * 0.5) ** 0.8;
-    const s = new THREE.SphereGeometry(H * (0.03 + R() * 0.03), 8, 6);
+    const s = new THREE.SphereGeometry(H * (0.03 + R() * 0.03), lite ? 5 : 8, lite ? 4 : 6);
     b.add("glow", s, mixc(B, lin(0xffffff), 0.4, 1.1), m.clone().multiply(new THREE.Matrix4().makeTranslation(Math.cos(a) * r, H * (0.76 + 0.28 * Math.sin(t * Math.PI * 0.5)), Math.sin(a) * r)));
   }
 };
@@ -266,6 +267,14 @@ const bush = (b: Build, R: () => number, o: THREE.Vector3, r: number, art: ArtLo
     const at = o.clone().addScaledVector(d, r * 0.5 * R());
     card(b, at.add(v(0, -0.1, 0)), v(-d.z, 0, d.x).multiplyScalar(r * 0.75), v(d.x * r * 0.35, r * (0.9 + R() * 0.5), d.z * r * 0.35), "tuft", mixc(art.leaf, art.leafB, R() * 0.8, 0.75 + R() * 0.3), () => v(d.x * 0.35, 1, d.z * 0.35).normalize());
   }
+};
+let rail: THREE.Vector3[] = [];
+/** Lifts a camera over the raised train line when it would fly through it. */
+export const clearRail = (at: THREE.Vector3) => {
+  let d2 = 1e9, y = 0;
+  for (const p of rail) { const d = (p.x - at.x) ** 2 + (p.z - at.z) ** 2; if (d < d2) { d2 = d; y = p.y; } }
+  const near = Math.max(0, 1 - Math.sqrt(d2) / 26), k = near * near * (3 - 2 * near);
+  if (at.y > y - 14) at.y = Math.max(at.y, at.y + (y + 9 - at.y) * Math.min(1, k * 1.6));
 };
 /** Homes and parks belong under glass even on worlds where only crystals grow outside. */
 const PARK: ArtLook["flora"][] = ["leafy", "palm", "leafy", "pine"];
@@ -767,6 +776,7 @@ export function buildScenery(o: {
       for (let k = -8; k <= 8; k++) y += flat[(i + k + M) % M]!.y;
       return v(p.x, y / 17 + 13.5, p.z);
     });
+    rail = line;
     const b = new Build();
     const right = (i: number) => {
       const a = line[(i - 1 + M) % M]!, c = line[(i + 1) % M]!;

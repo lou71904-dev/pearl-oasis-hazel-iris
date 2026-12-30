@@ -2,6 +2,7 @@
 import * as Sfx from "../audio";
 import { dailyChallenge, dailyState, loadGhost } from "../spikeGhost";
 import { formatRaceTime } from "../spikeTrack";
+import { setSpeedClass, speedClass, SPEED_CLASSES } from "../spikeClass";
 import { MAPS } from "./maps";
 import { CUPS, pickedRacer, pickRacer, RACERS, racerOf, TRACK_LIST, type Racer } from "./roster";
 import { mountFrontScene } from "./scene";
@@ -198,6 +199,22 @@ export function mountFrontMenu(host: HTMLElement, o: FrontOptions): { dispose: (
   const aiRow = el("div", "fm-ai");
   aiRow.setAttribute("role", "radiogroup");
   aiRow.setAttribute("aria-label", "Rivals");
+  const paceRow = el("div", "fm-ai");
+  paceRow.setAttribute("role", "radiogroup");
+  paceRow.setAttribute("aria-label", "Speed");
+  const paceB = SPEED_CLASSES.map((c) => {
+    const b = button("", c.name, () => {
+      setSpeedClass(c.id);
+      Sfx.sfxCoin();
+      paintTrack();
+    });
+    b.setAttribute("role", "radio");
+    paceRow.append(b);
+    return [c.id, b] as const;
+  });
+  const paceBox = el("div", "fm-opt"), aiBox = el("div", "fm-opt");
+  paceBox.append(el("span", "", "Speed"), paceRow);
+  aiBox.append(el("span", "", "Rivals"), aiRow);
   const aiB = AI.map(([id, label]) => {
     const b = button("", label, () => {
       pick.ai = id;
@@ -209,7 +226,7 @@ export function mountFrontMenu(host: HTMLElement, o: FrontOptions): { dispose: (
     return [id, b] as const;
   });
   const raceB = button("fm-go", "", () => o.onRace({ ...pick }));
-  side.append(aiRow, raceB);
+  side.append(paceBox, aiBox, raceB);
   tFoot.append(strip, side);
   trackS.append(tHead, info, map, tFoot);
 
@@ -253,7 +270,12 @@ export function mountFrontMenu(host: HTMLElement, o: FrontOptions): { dispose: (
       b.classList.toggle("on", id === pick.ai);
       b.setAttribute("aria-checked", String(id === pick.ai));
     }
-    aiRow.hidden = pick.mode === "trial" || !o.onAi;
+    for (const [id, b] of paceB) {
+      b.classList.toggle("on", id === speedClass());
+      b.setAttribute("aria-checked", String(id === speedClass()));
+    }
+    paceBox.hidden = pick.mode === "trial";
+    aiBox.hidden = pick.mode === "trial" || !o.onAi;
     raceB.textContent = gp ? "Start cup" : pick.mode === "trial" ? "Start trial" : pick.mode === "coins" ? "Start hunt" : "Start race";
     window.clearInterval(cycle);
     if (rebuild || !strip.childElementCount) {
