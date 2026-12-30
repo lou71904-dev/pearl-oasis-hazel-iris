@@ -1,0 +1,116 @@
+{
+ "board": "dogelon",
+ "track": "valles",
+ "units": "m",
+ "up": "+Y",
+ "coords": "same as track.json points [x,y,z]; y = track centreline height at that t",
+ "propForward": "+Z (rotate yaw so +Z faces the road)",
+ "props": [
+  {
+   "file": "props/01-dogelon-rocket.glb",
+   "t": 0.9388,
+   "side": "right",
+   "position": [
+    -64.81,
+    0.388,
+    30.93
+   ],
+   "rotationYDeg": -180,
+   "scale": 1,
+   "footprintRadiusM": 8.93,
+   "zone": "approach (outside start clear zone)"
+  },
+  {
+   "file": "props/02-dogelon-statue.glb",
+   "t": 0.15,
+   "side": "right",
+   "position": [
+    60.02,
+    -1.326,
+    50.04
+   ],
+   "rotationYDeg": 80.5,
+   "scale": 1,
+   "footprintRadiusM": 1.79,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/03-colony-domes.glb",
+   "t": 0.29,
+   "side": "left",
+   "position": [
+    -1.56,
+    0.701800757528384,
+    128.28
+   ],
+   "rotationYDeg": -176,
+   "scale": 1,
+   "footprintRadiusM": 7.32,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/04-red-rover.glb",
+   "t": 0.43,
+   "side": "right",
+   "position": [
+    -98.16,
+    -0.07,
+    158.94
+   ],
+   "rotationYDeg": -36.7,
+   "scale": 1,
+   "footprintRadiusM": 2.82,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/05-paw-crater.glb",
+   "t": 0.57,
+   "side": "right",
+   "position": [
+    -85.82,
+    -0.06,
+    95.23
+   ],
+   "rotationYDeg": 0,
+   "scale": 1,
+   "footprintRadiusM": 3.2,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/06-beacon-pylon.glb",
+   "t": 0.71,
+   "side": "left",
+   "position": [
+    -73.62,
+    0.067,
+    46.49
+   ],
+   "rotationYDeg": 53.6,
+   "scale": 1,
+   "footprintRadiusM": 1.54,
+   "zone": "trackside"
+  },
+  {
+   "file": "props/08-cargo-drone.glb",
+   "t": 0.85,
+   "side": "right",
+   "position": [
+    -79.59,
+    -0.06,
+    65.03
+   ],
+   "rotationYDeg": -178.7,
+   "scale": 1,
+   "footprintRadiusM": 2.91,
+   "zone": "trackside"
+  }
+ ],
+ "rules": {
+  "roadClearance": "footprint edge >= road half-width + 5 m off-road band + 4 m margin from every road sample (main loop, branches, overpasses)",
+  "startFinishClearZoneM": 40,
+  "jumpWindows": "no props beside jump/gap/kicker take-off or landing",
+  "archClearanceMinM": 8,
+  "ground": "y = road/band height at the nearest road point (props sit on the ground beside the road)",
+  "validated": "tools/validate_placements.py -> 0 violations"
+ }
+}
