@@ -34,7 +34,7 @@ export function openExplorer(o: ExplorerOptions) {
   const R = new THREE.WebGLRenderer({ canvas, antialias: !phone, powerPreference: "high-performance" });
   R.autoClear = false;
   R.outputColorSpace = THREE.SRGBColorSpace;
-  const camera = new THREE.PerspectiveCamera(46, 1, 0.1, 100), skyCam = new THREE.PerspectiveCamera(46, 1, 0.01, 20);
+  const camera = new THREE.PerspectiveCamera(46, 1, 0.1, 100), nextCam = new THREE.PerspectiveCamera(46, 1, 1, 1e6), skyCam = new THREE.PerspectiveCamera(46, 1, 0.01, 20);
   const pm = new THREE.PMREMGenerator(R), env = pm.fromScene(new RoomEnvironment(), 0.04).texture;
 
   let w: World = worldOf(o.world ?? "mars") ?? worldOf("mars")!, globe!: Globe, sky!: Sky, places: Place[] = [], gen = 0, dead = false;
@@ -42,7 +42,7 @@ export function openExplorer(o: ExplorerOptions) {
   /** Looking: a point on the ground, and the camera hung off it. */
   const view = { lon: 0, lat: 0, range: 1e7, head: 0, tilt: 0 };
   /** Driving and flying: a craft with a place, a heading and a speed. */
-  const craft = { dir: [0, 0, 1] as D3, alt: 0, head: 0, pitch: 0, roll: 0, v: 0, vy: 0, ground: 0, up: true, camHead: 0, camPitch: 0.24, lag: 0, spin: 0, throttle: 0.5, boost: false };
+  const craft = { dir: [0, 0, 1] as D3, alt: 0, head: 0, pitch: 0, roll: 0, v: 0, vy: 0, ground: 0, up: true, camHead: 0, camPitch: 0.24, lag: 0, spin: 0, throttle: 0.5, boost: false, sit: null as number | null };
   let rover: Craft | null = null, rocket: Craft | null = null, lastCam: D3 = [0, 0, 1];
   const sun = new THREE.Vector3(0, 0, 1), sunTo = new THREE.Vector3();
   let hour = 8.6, realTime = false;
@@ -54,7 +54,7 @@ export function openExplorer(o: ExplorerOptions) {
   let line: Line2 | null = null, lineC: D3 = [0, 0, 0], lineLift = 0, ride = -1;
   let cloudM: THREE.Mesh | null = null, rings: THREE.Mesh | null = null;
   let rocks: THREE.InstancedMesh | null = null, rockCell = "";
-  let fly: { t: number; dur: number; a: typeof view; b: typeof view; hump: number; done?: () => void } | null = null;
+  let fly: { t: number; dur: number; a: typeof view; b: typeof view; hump: number; done?: () => void; to: Mode } | null = null;
 
   const enu = (d: D3) => { const c = Math.hypot(d[0], d[2]) || 1e-9, e: D3 = [d[2] / c, 0, -d[0] / c], n: D3 = [0, 0, 0]; n[0] = d[1] * e[2] - d[2] * e[1]; n[1] = d[2] * e[0] - d[0] * e[2]; n[2] = d[0] * e[1] - d[1] * e[0]; return { e, n, u: d }; };
   const fwd = (d: D3, head: number): D3 => { const { e, n } = enu(d), s = Math.sin(head * RAD), c = Math.cos(head * RAD); return [n[0] * c + e[0] * s, n[1] * c + e[1] * s, n[2] * c + e[2] * s]; };
@@ -106,11 +106,11 @@ export function openExplorer(o: ExplorerOptions) {
   const localHour = () => { const s = sunDir(w, julian(Date.now())), [lo] = toLL(s); return (((12 + (wrap(here()[0] - lo) / 15)) % 24) + 24) % 24; };
 
   /* ------------------------------------------------------------------ places */
-  const flyTo = (lon: number, lat: number, range: number, tilt = 48, head = 0, done?: () => void) => {
+  const flyTo = (lon: number, lat: number, range: number, tilt = 48, head = 0, done?: () => void, to: Mode = "look") => {
     if (mode !== "look") setMode("look", true);
     void globe.near(o.base, lon, lat);
     const b = { lon, lat, range, tilt, head: view.head + wrap(head - view.head) }, gap = angle([view.lon, view.lat], [lon, lat]);
-    fly = { t: 0, dur: clamp(1 + gap * 0.9 + Math.abs(Math.log(range / view.range)) * 0.22, 1.1, 3.8), a: { ...view }, b, hump: Math.max(0, Math.log(Math.max(1, (gap * w.R * 1.6) / Math.max(view.range, range)))), done };
+    fly = { t: 0, dur: clamp(1 + gap * 0.9 + Math.abs(Math.log(range / view.range)) * 0.22, 1.1, 3.8), a: { ...view }, b, hump: Math.max(0, Math.log(Math.max(1, (gap * w.R * 1.6) / Math.max(view.range, range)))), done, to };
   };
   const showSpot = (s: { name: string; lon: number; lat: number; range: number; line: string; kind?: string; size?: number }) => {
     flyTo(s.lon, s.lat, s.range, w.kind === "rock" ? 52 : 40);
@@ -238,8 +238,10 @@ export function openExplorer(o: ExplorerOptions) {
   const land = (lon: number, lat: number, head = 0, as?: Mode) => {
     const to: Mode = as ?? (w.kind === "rock" ? "drive" : "fly");
     const near = w.kind === "rock" ? 420 : w.R * 0.02;
-    flyTo(lon, lat, near, 72, head, () => setMode(to));
+    if (to === "drive") void getRover(); flyTo(lon, lat, near, 72, head, () => setMode(to), to);
   };
+  /** High up the horizon drops away, so the camera tips down to keep the world in view. */
+  const restPitch = () => (mode === "fly" ? clamp(0.2 + Math.acos(w.R / (w.R + Math.max(0, craft.alt))) * 0.8, 0.2, 1.1) : 0.22);
   const setMode = (m: Mode, quiet = false) => {
     if (m === "drive" && w.kind !== "rock") { say(`${w.name} has no ground to drive on. Fly instead.`); m = "fly"; }
     if (m === mode && !quiet) return;
@@ -248,14 +250,14 @@ export function openExplorer(o: ExplorerOptions) {
     if (m === "look") { const [lo, la] = toLL(craft.dir); if (was !== "look") { view.lon = lo; view.lat = la; view.head = craft.head; view.tilt = 62; view.range = Math.max(craft.alt * 1.5, w.kind === "rock" ? 900 : w.R * 0.05); } }
     else {
       if (was === "look") { craft.dir = dirOf(view.lon, view.lat); craft.head = view.head; craft.v = 0; void globe.near(o.base, view.lon, view.lat); }
-      const g = globe.height(...toLL(craft.dir));
-      craft.vy = 0; craft.pitch = 0; craft.camHead = craft.head; craft.camPitch = 0.22;
+      const g = globe.surface(...toLL(craft.dir));
+      craft.vy = 0; craft.sit = null; craft.pitch = 0; craft.camHead = craft.head;
       if (m === "drive") { craft.alt = g; craft.up = false; void getRover(); }
-      else { craft.alt = Math.max(g + (w.kind === "rock" ? 60 : w.R * 0.004), was === "look" ? g + clamp(view.range * 0.55, 60, w.R * 0.8) : craft.alt + 40); craft.v = 30; void (rocket ? 0 : makeRocket(o.base).then((c) => { rocket = c; if (dead) return; actors.add(c.root); })); }
+      else { craft.alt = Math.max(g + (w.kind === "rock" ? 60 : w.R * 0.004), was === "look" ? g + clamp(view.range * 0.55, 60, w.R * 0.1) : craft.alt + 40); craft.v = 30; void (rocket ? 0 : makeRocket(o.base).then((c) => { rocket = c; if (dead) return; actors.add(c.root); })); }
       if (!quiet) say(m === "drive" ? (phone ? "Left stick drives. Drag the view to look around." : "W A S D to drive, Space to jump, Shift to boost. Drag to look around.") : phone ? "Left stick steers. Up and Down change height." : "W A S D to steer, E and Q to climb and drop, Shift to boost.");
     }
     if (m === "look") ride = -1;
-    mode = m; card.hidden = true; paint();
+    mode = m; craft.camPitch = restPitch(); card.hidden = true; paint();
   };
 
   /* ------------------------------------------------------------------ travel between worlds */
@@ -347,7 +349,7 @@ export function openExplorer(o: ExplorerOptions) {
 
   /* ------------------------------------------------------------------ moving */
   const stepCraft = (dt: number) => {
-    const a = axis(), G = (d: D3) => globe.height(...toLL(d));
+    const a = axis(), G = (d: D3) => globe.surface(...toLL(d));
     if (ride >= 0 && route) {
       if (Math.abs(a.x) > 0.3 || Math.abs(a.y) > 0.3) { ride = -1; craft.v = Math.min(craft.v, 14); say("You have the stick."); }
       else {
@@ -364,10 +366,11 @@ export function openExplorer(o: ExplorerOptions) {
       const top = a.boost ? 60 : 24, grip = craft.up ? 0.15 : 1;
       craft.v += (a.y * top - craft.v) * Math.min(1, dt * (a.y ? 0.9 : 0.6) * grip); if (Math.abs(craft.v) < 0.05 && !a.y) craft.v = 0;
       craft.head += a.x * dt * 78 * clamp(craft.v / 7, -1, 1) * (1 / (1 + Math.abs(craft.v) / 40)) * grip;
-      const s = slide(craft.dir, craft.head, craft.v * dt); craft.dir = s.d; craft.head = s.head;
+      // Compare where we were and where we are on the same ground, so ground that sharpens under the wheels never throws the rover.
+      const was = G(craft.dir), s = slide(craft.dir, craft.head, craft.v * dt); craft.dir = s.d; craft.head = s.head;
       const g = G(craft.dir); craft.ground = g;
-      if (craft.up) { craft.vy -= w.g * dt; craft.alt += craft.vy * dt; if (craft.alt <= g) { craft.alt = g; craft.up = false; craft.vy = 0; } }
-      else { const rise = (g - craft.alt) / Math.max(dt, 1e-3); if (a.jump) { craft.vy = Math.min(5, 2 + Math.sqrt(w.g * 5)); craft.up = true; craft.alt = g + 0.05; } else if (rise < craft.vy - w.g * dt * 3 - 0.6 && craft.v > 6) { craft.up = true; } else { craft.vy = clamp(rise, -30, 30); craft.alt = g; } }
+      if (craft.up) { craft.vy -= Math.max(w.g, 2.4) * (keysDown.has("Space") ? 1 : 1.7) * dt; craft.alt += craft.vy * dt; if (craft.alt <= g) { craft.alt = g; craft.up = false; craft.vy = 0; } }
+      else { const rise = (g - was) / Math.max(dt, 1e-3); if (a.jump) { craft.vy = Math.min(5, 2 + Math.sqrt(w.g * 5)); craft.up = true; craft.alt = g + 0.05; } else if (rise < craft.vy - w.g * dt * 3 - 2.4 && craft.v > 9) { craft.up = true; } else { craft.vy = clamp(rise, -14, 14); craft.alt = g; } }
       craft.spin += (craft.v * dt) / 0.34; craft.roll += (-a.x * clamp(craft.v / 24, -1, 1) * 0.1 - craft.roll) * Math.min(1, dt * 6);
     } else {
       const g = G(craft.dir), h = Math.max(4, craft.alt - g), base = clamp(h * 0.55, 45, w.R * 0.16) * (a.boost ? 3.4 : 1);
@@ -377,26 +380,49 @@ export function openExplorer(o: ExplorerOptions) {
       craft.alt = clamp(craft.alt + a.up * base * 0.7 * dt, G(craft.dir) + 3.2, w.R * 3); craft.ground = g;
     }
     craft.lag = Math.max(0, craft.lag - dt);
-    if (!craft.lag) { craft.camHead += wrap(craft.head - craft.camHead) * Math.min(1, dt * 2.6); craft.camPitch += (0.22 - craft.camPitch) * Math.min(1, dt * 1.2); }
+    if (!craft.lag) { craft.camHead += wrap(craft.head - craft.camHead) * Math.min(1, dt * 2.6); craft.camPitch += (restPitch() - craft.camPitch) * Math.min(1, dt * 1.2); }
   };
   const at = (d: D3, alt: number): D3 => { const r = w.R + alt; return [d[0] * r, d[1] * r, d[2] * r]; };
   const X = new THREE.Vector3(), Y = new THREE.Vector3(), Z = new THREE.Vector3(), M = new THREE.Matrix4();
-  const place = (obj: THREE.Object3D, d: D3, alt: number, head: number, pitch: number, roll: number, cam: D3, lean: boolean) => {
+  const place = (obj: THREE.Object3D, d: D3, alt: number, head: number, pitch: number, roll: number, cam: D3, lean?: [ahead: number, side: number]) => {
     const p = at(d, alt), f = fwd(d, head); let up = new THREE.Vector3(...d); const F = new THREE.Vector3(...f);
-    if (lean) { // sit on the slope under the wheels
-      const L = 1.1, ah = slide(d, head, L), be = slide(d, head, -L), ri = slide(d, head + 90, 0.9), le = slide(d, head + 90, -0.9), H = (q: { d: D3 }) => globe.height(...toLL(q.d)), side = new THREE.Vector3().crossVectors(F, up);
-      F.addScaledVector(up, clamp((H(ah) - H(be)) / (2 * L), -1.2, 1.2)).normalize(); side.addScaledVector(up, clamp((H(ri) - H(le)) / 1.8, -1, 1)).normalize(); up = new THREE.Vector3().crossVectors(side, F).normalize();
-    }
+    if (lean) { const side = new THREE.Vector3().crossVectors(F, up); F.addScaledVector(up, lean[0]).normalize(); side.addScaledVector(up, lean[1]).normalize(); up = new THREE.Vector3().crossVectors(side, F).normalize(); }
     if (pitch) { const s = Math.sin(pitch), c = Math.cos(pitch), u2 = up.clone().multiplyScalar(c).addScaledVector(F, -s); F.multiplyScalar(c).addScaledVector(up, s); up = u2; }
     Z.copy(F).negate(); X.crossVectors(up, Z).normalize(); Y.crossVectors(Z, X);
     if (roll) { const c = Math.cos(roll), s = Math.sin(roll), x2 = X.clone().multiplyScalar(c).addScaledVector(Y, s); Y.multiplyScalar(c).addScaledVector(X, -s); X.copy(x2); }
     obj.quaternion.setFromRotationMatrix(M.makeBasis(X, Y, Z)); obj.position.set(p[0] - cam[0], p[1] - cam[1], p[2] - cam[2]);
   };
+  /** Six wheels, metres right of and ahead of the middle, in the order the rover carries them. */
+  const WHEELS = [-0.884, 0.884].flatMap((x) => [0.884, -0.034, -0.952].map((z) => [x, z] as const)), GIVE = 0.2, tilt = { a: 0, s: 0 };
+  /** Rest the rover on the ground you see: fit a slope through all six wheels, then lift it until none of them is under. */
+  const settle = (cam: D3, dt: number) => {
+    const H = WHEELS.map(([x, z]) => globe.surface(...toLL(slide(slide(craft.dir, craft.head, z).d, craft.head + 90, x).d))), mean = H.reduce((a, b) => a + b, 0) / 6;
+    let zz = 0, xz = 0, xx = 0; const zm = -0.034; WHEELS.forEach(([x, z], i) => { zz += (z - zm) ** 2; xz += (z - zm) * (H[i]! - mean); xx += x * (H[i]! - mean); });
+    const up = craft.up, k = Math.min(1, dt * (up ? 1.2 : 13)); tilt.a += ((up ? 0 : clamp(xz / zz, -1.2, 1.2)) - tilt.a) * k; tilt.s += ((up ? 0 : clamp(xx / (6 * 0.884 ** 2), -1, 1)) - tilt.s) * k;
+    // Wheels move up and down on their arms. The body rides at the average, or higher if a wheel would run out of travel.
+    const plane = WHEELS.map(([x, z]) => z * tilt.a + x * tilt.s), belly = globe.surface(...toLL(craft.dir)) - 0.3;
+    let low = mean - plane.reduce((a, b) => a + b, 0) / 6; H.forEach((h, i) => { low = Math.max(low, h - plane[i]! - GIVE); }); low = Math.max(low, belly);
+    const want = up ? Math.max(craft.alt, low) : low, last = craft.sit ?? want;
+    craft.sit = want > last ? last + (want - last) * Math.min(1, dt * 40) : last + (want - last) * Math.min(1, dt * (up ? 60 : 16));
+    craft.sit = Math.max(craft.sit, low - 0.04);
+    place(rover!.root, craft.dir, craft.sit, craft.head, up ? clamp(craft.vy * 0.03, -0.3, 0.3) : 0, 0, cam, [tilt.a, tilt.s]);
+    const body = rover!.root.children[0]!, lean = craft.roll * 0.6; body.rotation.z = lean;
+    rover!.wheels.forEach((q, i) => { const [x] = WHEELS[i]!; q.position.y = -0.17 + clamp(H[i]! - plane[i]! - craft.sit!, -GIVE, GIVE + 0.05) / 1.7 - (x / 1.7) * Math.sin(lean); q.rotation.x = -craft.spin; });
+  };
+  /** A soft shadow that hugs the ground, so you can see where the rover is and when it leaves it. */
+  const SH = 7, shade = new THREE.Mesh(new THREE.PlaneGeometry(1, 1, SH - 1, SH - 1), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8, uniforms: { o: { value: 0.6 } }, vertexShader: "varying vec2 u; void main(){ u = uv * 2. - 1.; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }", fragmentShader: "varying vec2 u; uniform float o; void main(){ float d = length(u * vec2(1., .92)); gl_FragColor = vec4(.03, .015, .01, o * smoothstep(1., .35, d)); }" }));
+  shade.frustumCulled = false; shade.visible = false; shade.renderOrder = 5;
+  const cast = (cam: D3, high: number, day: number) => {
+    const q = shade.geometry.attributes.position!, big = 1.75 + Math.min(high, 12) * 0.12, g0 = at(craft.dir, craft.ground); (shade.material as THREE.ShaderMaterial).uniforms.o!.value = (0.25 + 0.4 * day) / (1 + high * 0.12);
+    for (let j = 0, k = 0; j < SH; j++) for (let i = 0; i < SH; i++, k++) { const a = slide(slide(craft.dir, craft.head, (1 - (2 * j) / (SH - 1)) * big).d, craft.head + 90, ((2 * i) / (SH - 1) - 1) * big * 0.92).d, p = at(a, globe.surface(...toLL(a)) + 0.03); q.setXYZ(k, p[0] - g0[0], p[1] - g0[1], p[2] - g0[2]); }
+    q.needsUpdate = true; shade.position.set(g0[0] - cam[0], g0[1] - cam[1], g0[2] - cam[2]);
+    if (shade.parent !== globe.scene) globe.scene.add(shade);
+  };
   const scatter = (cam: D3) => {
     const near = w.kind === "rock" && globe.ex === 1 && lastAlt < 160;
     if (rocks) rocks.visible = near;
     if (!near) return;
-    const d: D3 = mode === "look" ? dirOf(view.lon, view.lat) : craft.dir, ll = toLL(d), q = (22 / w.R) / RAD, cx = Math.round(ll[0] / (q / Math.max(0.05, Math.cos(ll[1] * RAD)))), cy = Math.round(ll[1] / q), key = `${cx},${cy}`;
+    const d: D3 = mode === "look" ? dirOf(view.lon, view.lat) : craft.dir, ll = toLL(d), q = (22 / w.R) / RAD, cx = Math.round(ll[0] / (q / Math.max(0.05, Math.cos(ll[1] * RAD)))), cy = Math.round(ll[1] / q), key = `${cx},${cy},${globe.fine(...ll)}`;
     if (!rocks) { const g = new THREE.IcosahedronGeometry(1, 1), p = g.attributes.position!; const v = new THREE.Vector3(); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const k = 0.76 + 0.34 * Math.abs(Math.sin(v.x * 5.1 + v.y * 3.7) * Math.cos(v.z * 4.3 + v.x * 2.2)); p.setXYZ(i, v.x * k, v.y * k * 0.72, v.z * k); } g.computeVertexNormals();
       const c = new THREE.Color(w.tone[0] / 255, w.tone[1] / 255, w.tone[2] / 255).convertSRGBToLinear().multiplyScalar(0.62); rocks = new THREE.InstancedMesh(g, new THREE.MeshStandardMaterial({ color: c, roughness: 0.95, flatShading: true, envMapIntensity: 0.15 }), 520); rocks.frustumCulled = false; globe.scene.add(rocks); }
     if (key !== rockCell) {
@@ -404,7 +430,7 @@ export function openExplorer(o: ExplorerOptions) {
       let n = 0; const m = new THREE.Matrix4(), qn = new THREE.Quaternion(), e = new THREE.Euler();
       for (let i = -8; i <= 8 && n < 520; i++) for (let j = -8; j <= 8 && n < 520; j++) for (let k = 0; k < 2 && n < 520; k++) {
         const a = cx + i, b = cy + j, u = rnd(a, b, k); if (u > (Math.hypot(i, j) < 4 ? 0.95 : 0.7)) continue;
-        const la = (b + rnd(a, b, k + 5) - 0.5) * q, lo = (a + rnd(a, b, k + 9) - 0.5) * (q / Math.max(0.05, Math.cos(la * RAD))), s = 0.09 + 1.5 * rnd(a, b, k + 13) ** 7 + 0.3 * rnd(a, b, k + 17) ** 2, dr = dirOf(lo, la), p = at(dr, globe.height(lo, la) - s * 0.18);
+        const la = (b + rnd(a, b, k + 5) - 0.5) * q, lo = (a + rnd(a, b, k + 9) - 0.5) * (q / Math.max(0.05, Math.cos(la * RAD))), s = 0.09 + 1.5 * rnd(a, b, k + 13) ** 7 + 0.3 * rnd(a, b, k + 17) ** 2, dr = dirOf(lo, la), p = at(dr, globe.surface(lo, la) - s * 0.18);
         m.compose(new THREE.Vector3(p[0] - c0[0], p[1] - c0[1], p[2] - c0[2]), qn.setFromEuler(e.set(u * 6, rnd(a, b, k + 3) * 6, rnd(a, b, k + 4) * 6)), new THREE.Vector3(s, s, s)); rocks.setMatrixAt(n++, m);
       }
       rocks.count = n; rocks.instanceMatrix.needsUpdate = true; rocks.userData.c = null; rocks.userData.at = c0;
@@ -435,7 +461,7 @@ export function openExplorer(o: ExplorerOptions) {
   };
 
   /* ------------------------------------------------------------------ every frame */
-  let last = performance.now(), lastAlt = 1e7, raf = 0, uiT = 0, slow = 0, ratio = Math.min(devicePixelRatio || 1, phone ? 1.6 : 1.75);
+  let camLift = 0, last = performance.now(), lastAlt = 1e7, raf = 0, uiT = 0, slow = 0, ratio = Math.min(devicePixelRatio || 1, phone ? 1.6 : 1.75);
   const size = () => { const W0 = board.clientWidth, H0 = board.clientHeight; R.setPixelRatio(ratio); R.setSize(W0, H0, false); camera.aspect = skyCam.aspect = W0 / Math.max(1, H0); camera.fov = skyCam.fov = W0 < H0 ? 58 : 46; };
   const ro = new ResizeObserver(size); ro.observe(board); size();
   const smooth = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
@@ -447,6 +473,21 @@ export function openExplorer(o: ExplorerOptions) {
     slow += ((dt > 0.03 ? 1 : dt < 0.02 ? -0.6 : 0)); if (slow > 70 && ratio > 0.8) { ratio *= 0.85; slow = 0; size(); } slow = Math.max(-60, slow);
     frame(dt);
   };
+  /** The camera for a view hung off a point on the ground. */
+  const pose = (q: typeof view): { cam: D3; look: D3; up: D3 } => {
+    const lim = clamp(90 - (q.range / w.R) * 22, 12, 86), tilt = Math.min(q.tilt, lim), d = dirOf(q.lon, q.lat), g = globe.height(q.lon, q.lat, Math.max(0.5, q.range * 0.002)), T = at(d, g), F = fwd(d, q.head), s = Math.sin(tilt * RAD), c = Math.cos(tilt * RAD), r = q.range;
+    let cam: D3 = [T[0] + d[0] * r * c - F[0] * r * s, T[1] + d[1] * r * c - F[1] * r * s, T[2] + d[2] * r * c - F[2] * r * s]; const look = T, up: D3 = [F[0] * c + d[0] * s, F[1] * c + d[1] * s, F[2] * c + d[2] * s];
+    const l = Math.hypot(...cam), cd: D3 = [cam[0] / l, cam[1] / l, cam[2] / l], cg = globe.height(...toLL(cd), Math.max(0.5, q.range * 0.002)) + Math.max(2.2, q.range * 0.03); if (l - w.R < cg) { const k = (w.R + cg) / l; cam = [cam[0] * k, cam[1] * k, cam[2] * k]; }
+    return { cam, look, up };
+  };
+  /** What you will see when this flight ends. */
+  const ahead = () => {
+    if (!fly) return null;
+    const { cam, look, up } = pose(fly.to === "drive" ? { ...fly.b, range: 14, tilt: 78 } : fly.b), h = Math.max(20, Math.hypot(...cam) - w.R);
+    nextCam.fov = Math.min(90, camera.fov * 1.25); nextCam.aspect = camera.aspect; nextCam.near = 0.5; nextCam.far = Math.sqrt(2 * w.R * h + h * h) + w.R * 0.3;
+    nextCam.up.set(...up); nextCam.lookAt(look[0] - cam[0], look[1] - cam[1], look[2] - cam[2]); nextCam.updateProjectionMatrix(); nextCam.updateMatrixWorld();
+    return { cam, camera: nextCam };
+  };
   const frame = (dt: number) => {
     let cam: D3, look: D3, up: D3;
     if (mode === "look") {
@@ -457,15 +498,16 @@ export function openExplorer(o: ExplorerOptions) {
         const ll = toLL(d); view.lon = ll[0]; view.lat = ll[1]; view.range = clamp(Math.exp(Math.log(f.a.range) * (1 - k) + Math.log(f.b.range) * k + Math.sin(f.t * Math.PI) * f.hump), 60, w.R * 9); view.head = f.a.head + (f.b.head - f.a.head) * k; view.tilt = f.a.tilt + (f.b.tilt - f.a.tilt) * smooth(clamp(f.t * 1.4 - 0.4, 0, 1));
         if (f.t >= 1) { fly = null; f.done?.(); }
       }
-      const lim = clamp(90 - (view.range / w.R) * 22, 12, 86), tilt = Math.min(view.tilt, lim), d = dirOf(view.lon, view.lat), g = globe.height(view.lon, view.lat, Math.max(0.5, view.range * 0.002)), T = at(d, g), F = fwd(d, view.head), s = Math.sin(tilt * RAD), c = Math.cos(tilt * RAD), r = view.range;
-      cam = [T[0] + d[0] * r * c - F[0] * r * s, T[1] + d[1] * r * c - F[1] * r * s, T[2] + d[2] * r * c - F[2] * r * s]; look = T; up = [F[0] * c + d[0] * s, F[1] * c + d[1] * s, F[2] * c + d[2] * s];
-      const l = Math.hypot(...cam), cd: D3 = [cam[0] / l, cam[1] / l, cam[2] / l], cg = globe.height(...toLL(cd), Math.max(0.5, view.range * 0.002)) + Math.max(2.2, view.range * 0.03); if (l - w.R < cg) { const k = (w.R + cg) / l; cam = [cam[0] * k, cam[1] * k, cam[2] * k]; }
+      ({ cam, look, up } = pose(view));
     } else {
       stepCraft(dt);
-      const ch = craft.camHead, cp = craft.camPitch, back = (mode === "drive" ? 9.2 : 11.5) * (innerWidth < innerHeight ? 1.25 : 1), d = craft.dir, F = fwd(d, ch), P = at(d, craft.alt + (mode === "drive" ? 1.7 : 1.4)), c = Math.cos(cp), s = Math.sin(cp);
+      const ch = craft.camHead, cp = craft.camPitch, back = (mode === "drive" ? 9.2 : 11.5) * (innerWidth < innerHeight ? 1.25 : 1), d = craft.dir, F = fwd(d, ch), P = at(d, (mode === "drive" ? craft.sit ?? craft.alt : craft.alt) + (mode === "drive" ? 1.7 : 1.4)), c = Math.cos(cp), s = Math.sin(cp);
       cam = [P[0] - F[0] * back * c + d[0] * back * s, P[1] - F[1] * back * c + d[1] * back * s, P[2] - F[2] * back * c + d[2] * back * s];
-      const l = Math.hypot(...cam), cd: D3 = [cam[0] / l, cam[1] / l, cam[2] / l], cg = globe.height(...toLL(cd)) + 1.1; if (l - w.R < cg) { const k = (w.R + cg) / l; cam = [cam[0] * k, cam[1] * k, cam[2] * k]; }
-      look = [P[0] + d[0] * 0.8 + F[0] * 4, P[1] + d[1] * 0.8 + F[1] * 4, P[2] + d[2] * 0.8 + F[2] * 4]; up = d;
+      const l = Math.hypot(...cam), cd: D3 = [cam[0] / l, cam[1] / l, cam[2] / l], cg = globe.surface(...toLL(cd)) + 1.1;
+      // Rise over any ridge between you and the craft, so the ground never hides it.
+      let lift = Math.max(0, cg - (l - w.R)); for (const t of [0.35, 0.6, 0.82]) { const q: D3 = [P[0] + (cam[0] - P[0]) * t, P[1] + (cam[1] - P[1]) * t, P[2] + (cam[2] - P[2]) * t], m = Math.hypot(...q); lift = Math.max(lift, (globe.surface(...toLL(q)) + 0.45 - (m - w.R)) / t); }
+      camLift = lift > camLift ? camLift + (lift - camLift) * Math.min(1, dt * 12) : camLift + (lift - camLift) * Math.min(1, dt * 3); const k = 1 + Math.max(camLift, cg - (l - w.R)) / l; cam = [cam[0] * k, cam[1] * k, cam[2] * k];
+      const on = 4 / (1 + Math.max(0, back * s + camLift - 2.4) * 0.6); look = [P[0] + d[0] * 0.8 + F[0] * on, P[1] + d[1] * 0.8 + F[1] * on, P[2] + d[2] * 0.8 + F[2] * on]; up = d;
     }
     lastCam = cam;
     const cl = Math.hypot(...cam), cu: D3 = [cam[0] / cl, cam[1] / cl, cam[2] / cl], cll = toLL(cu), ground = w.kind === "rock" || cl - w.R < w.R * 0.3 ? globe.height(cll[0], cll[1], Math.max(0.5, (cl - w.R) * 0.003)) : 0, agl = Math.max(0.5, cl - w.R - ground); lastAlt = agl;
@@ -483,13 +525,14 @@ export function openExplorer(o: ExplorerOptions) {
     sky.update(camera, sun, jd, w.kind === "star" ? 0 : 1, day);
     lights.key.position.copy(sun).multiplyScalar(100); lights.key.intensity = 3.1 * clamp(el0 * 6 + 0.5, 0, 1); lights.hemi.position.set(...cu); lights.hemi.intensity = 0.25 + 1.1 * day; if (w.air) lights.hemi.color.setRGB(...w.air.col); else lights.hemi.color.set(0xb8c4dd);
     globe.scene.environmentIntensity = 0.12 + 0.3 * clamp(el0 + 0.3, 0, 1);
-    globe.update(cam, camera, dt);
+    globe.update(cam, camera, dt, ahead());
     if (cloudM && w.clouds) { const k = clamp((agl - w.clouds.see * 0.35) / (w.clouds.see * 0.65), 0, 1); cloudM.visible = clouds && k > 0; (cloudM.material as THREE.ShaderMaterial).uniforms.o!.value = k; cloudM.position.set(-cam[0], -cam[1], -cam[2]); }
     if (rings) rings.position.set(-cam[0], -cam[1], -cam[2]);
     if (route) { const need = Math.max(3, agl * (agl > 5e4 ? 0.012 : 0.004)); if (!line || need > lineLift * 2 || need < lineLift / 2.2) { lineLift = need; buildLine(); } if (line) { line.position.set(lineC[0] - cam[0], lineC[1] - cam[1], lineC[2] - cam[2]); const lm = line.material as LineMaterial; lm.resolution.set(canvas.width / ratio, canvas.height / ratio); lm.depthTest = agl > 5e4 || (mode !== "look" && agl < 80); } }
     scatter(cam);
-    if (rover) { rover.root.visible = mode === "drive"; if (mode === "drive") { place(rover.root, craft.dir, craft.alt, craft.head, craft.up ? clamp(craft.vy * 0.03, -0.3, 0.3) : 0, craft.roll, cam, !craft.up); rover.wheels.forEach((k) => { k.rotation.x = -craft.spin; }); const n = el0 < 0.06 ? 60 : 0; rover.lamps.forEach((l) => { l.intensity = n; }); } }
-    if (rocket) { rocket.root.visible = mode === "fly"; if (mode === "fly") { place(rocket.root, craft.dir, craft.alt, craft.head, craft.pitch, craft.roll, cam, false); const p = 0.5 + 0.5 * axis().y + (axis().boost ? 0.9 : 0); rocket.flames.forEach((f) => f.scale.set(1, 1, 0.45 + p * 0.8 + Math.random() * 0.25)); } }
+    shade.visible = mode === "drive" && !!rover;
+    if (rover) { rover.root.visible = mode === "drive"; if (mode === "drive") { settle(cam, dt); cast(cam, Math.max(0, craft.sit! - craft.ground - 0.3), clamp(el0 * 4, 0, 1)); const n = el0 < 0.06 ? 60 : 0; rover.lamps.forEach((l) => { l.intensity = n; }); } }
+    if (rocket) { rocket.root.visible = mode === "fly"; if (mode === "fly") { place(rocket.root, craft.dir, craft.alt, craft.head, craft.pitch, craft.roll, cam); const p = 0.5 + 0.5 * axis().y + (axis().boost ? 0.9 : 0); rocket.flames.forEach((f) => f.scale.set(1, 1, 0.45 + p * 0.8 + Math.random() * 0.25)); } }
     const own = rover?.root.visible ? rover.root : rocket?.root.visible ? rocket.root : null;
     R.clear(); R.render(sky.back, skyCam); R.clearDepth();
     globe.scene.add(lights.key, lights.hemi); globe.scene.environment = env;
@@ -499,13 +542,13 @@ export function openExplorer(o: ExplorerOptions) {
     drawNames(cam);
     if ((uiT += dt) > 0.12) {
       uiT = 0; const gh = w.kind === "rock" ? globe.height(ll[0], ll[1], 20) / globe.ex : 0;
-      rd.lat.v.textContent = deg(ll[1], "N", "S"); rd.lon.v.textContent = deg(ll[0], "E", "W"); rd.el.v.textContent = w.kind === "rock" ? `${Math.round(gh).toLocaleString("en")} m` : "none"; rd.alt.v.textContent = dist(mode === "drive" ? Math.max(0, craft.alt - craft.ground) : agl); const v = mode === "look" ? 0 : Math.abs(craft.v) * 3.6; rd.spd.v.textContent = v > 36000 ? `${Math.round(v / 3600).toLocaleString("en")} km/s` : `${Math.round(v).toLocaleString("en")} km/h`; rd.hdg.v.textContent = `${String(Math.round((((mode === "look" ? view.head : craft.head) % 360) + 360) % 360) % 360).padStart(3, "0")}°`;
+      rd.lat.v.textContent = deg(ll[1], "N", "S"); rd.lon.v.textContent = deg(ll[0], "E", "W"); rd.el.v.textContent = w.kind === "rock" ? `${Math.round(gh).toLocaleString("en")} m` : "none"; rd.alt.v.textContent = dist(mode === "drive" ? (craft.up ? Math.max(0, craft.alt - craft.ground) : 0) : agl); const v = mode === "look" ? 0 : Math.abs(craft.v) * 3.6; rd.spd.v.textContent = v > 36000 ? `${Math.round(v / 3600).toLocaleString("en")} km/s` : `${Math.round(v).toLocaleString("en")} km/h`; rd.hdg.v.textContent = `${String(Math.round((((mode === "look" ? view.head : craft.head) % 360) + 360) % 360) % 360).padStart(3, "0")}°`;
       if (realTime) paint();
       root.classList.toggle("busy", globe.busy > 6);
       credit.hidden = !globe.tiles.got || !globe.live;
     }
   };
-  if (import.meta.env.DEV) (window as unknown as { __xp?: object }).__xp = { view, craft, get globe() { return globe; }, flyTo, land, go, setMode, showSpot, frame, plan, solve, startRide, hand, get route() { return route; }, get w() { return w; }, setHour: (h: number) => { hour = h; realTime = false; paint(); } };
+  if (import.meta.env.DEV) (window as unknown as { __xp?: object }).__xp = { view, craft, get rover() { return rover; }, get cam() { return lastCam; }, get globe() { return globe; }, flyTo, land, go, setMode, showSpot, frame, plan, solve, startRide, hand, get route() { return route; }, get w() { return w; }, setHour: (h: number) => { hour = h; realTime = false; paint(); } };
   paint();
   void go(w.id, o.spot);
   if (o.pick) sheet("worlds");

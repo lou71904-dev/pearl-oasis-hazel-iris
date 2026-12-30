@@ -1,5 +1,5 @@
 /// <reference lib="webworker" />
-import { type Ground, heightAt, lay, measured, tint, unpack } from "./height";
+import { type Ground, lay, measured, square, unpack } from "./height";
 import { findRoute } from "./route";
 
 let G: Ground | null = null;
@@ -11,10 +11,8 @@ function chunk(key: string, gen: number, z: number, x: number, y: number): Chunk
   const g = G!, d = 180 / 2 ** z, lon0 = -180 + x * d, lat1 = 90 - y * d, R = g.R, step = (d / T) * RAD * R;
   const M = T + 3, H = new Float32Array(M * M), V = new Float32Array(M * M);
   let lo = 1e9, hi = -1e9;
-  for (let j = 0; j < M; j++) {
-    const lat = Math.max(-90, Math.min(90, lat1 - ((j - 1) / T) * d));
-    for (let i = 0; i < M; i++) { const h = heightAt(g, lon0 + ((i - 1) / T) * d, lat, step), k = j * M + i; H[k] = h; V[k] = tint.v; if (h < lo) lo = h; if (h > hi) hi = h; }
-  }
+  square(g, lon0, lat1, d, T, H, V);
+  for (const h of H) { if (h < lo) lo = h; if (h > hi) hi = h; }
   const clon = (lon0 + d / 2) * RAD, clat = (lat1 - d / 2) * RAD, mid = (lo + hi) / 2, cr = R + mid;
   const cx = cr * Math.cos(clat) * Math.sin(clon), cy = cr * Math.sin(clat), cz = cr * Math.cos(clat) * Math.cos(clon);
   const S = N + 1, count = S * S + 4 * S, pos = new Float32Array(count * 4), up = new Float32Array(count * 4), q = T / N, skirt = Math.max((hi - lo) * 0.1, (d * RAD * R) / 60);

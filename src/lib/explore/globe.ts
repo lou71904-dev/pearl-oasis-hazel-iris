@@ -39,7 +39,7 @@ const TONE = /* glsl */ `vec3 tone(vec3 c){ c *= 0.92; c = (c * (2.51 * c + 0.03
 export const airUniforms = () => ({ uSun: { value: new THREE.Vector3(0, 0, 1) }, uCamUp: { value: new THREE.Vector3(0, 1, 0) }, uBeta: { value: new THREE.Vector3() }, uAirCol: { value: new THREE.Vector3() }, uRk: { value: 1 }, uAltk: { value: 1 }, uHk: { value: 0 }, uMie: { value: 0 } });
 
 type Node = { key: string; z: number; x: number; y: number; c: D3; r: number; size: number; mesh: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial> | null; asked: boolean; seen: number; kids: Node[] | null; lo: number; hi: number };
-type Pic = { tex: THREE.Texture | null; state: 0 | 1 | 2; seen: number };
+type Pic = { tex: THREE.Texture | null; /** waiting, loading, here, or not there */ state: 0 | 1 | 2 | 3; seen: number; p: number };
 
 const VERT = /* glsl */ `
   attribute vec4 pos4, up4; uniform float uEx; uniform vec4 uRect; varying vec3 vP, vUp, vQ; varying vec2 vUv, vG; varying float vH; uniform vec3 uOff;
@@ -186,10 +186,10 @@ export class Globe {
     this.air.uRk.value = w.R / 1000;
     this.shared = { uMap: { value: this.map }, uNight: { value: this.white }, uEx: { value: 1 }, uLook: { value: 0 }, uLo: { value: w.span[0] }, uHi: { value: w.span[1] }, uTime: { value: 0 }, uKind: { value: w.kind === "star" ? 2 : w.kind === "gas" ? 1 : 0 }, uGrid: { value: 0 }, uGain: { value: w.gain ?? 1 }, uBright: { value: (w.live?.bright ?? 1) * (w.gain ?? 1) }, uDust: { value: new THREE.Vector3(...(w.dust ?? [1.12, 1.1, 1.06])) }, uRock: { value: new THREE.Vector3(...(w.rock ?? [0.7, 0.68, 0.7])) }, ...this.air };
     this.roots = [this.node(0, 0, 0), this.node(0, 1, 0)];
-    const n = Math.min(phone ? 2 : 3, Math.max(2, (navigator.hardwareConcurrency || 4) - 1));
+    const n = Math.min(phone ? 4 : 6, Math.max(2, (navigator.hardwareConcurrency || 4) - 2));
     for (let i = 0; i < n; i++) {
       const k = new Worker(new URL("./terrain.worker.ts", import.meta.url), { type: "module" });
-      k.onmessage = (e) => { if (this.dead) return; if (e.data.t === "loaded") { this.fileCb.get(e.data.id)?.(e.data.data); this.fileCb.delete(e.data.id); } else if (e.data.t === "route") { this.routeCb.get(e.data.id)?.(e.data.route); this.routeCb.delete(e.data.id); } else { this.load[i]!--; this.take(e.data); } };
+      k.onmessage = (e) => { if (this.dead) return; if (e.data.t === "loaded") { this.fileCb.get(e.data.id)?.(e.data.data); this.fileCb.delete(e.data.id); } else if (e.data.t === "route") { this.routeCb.get(e.data.id)?.(e.data.route); this.routeCb.delete(e.data.id); } else { this.load[i]!--; this.take(e.data); this.pump(); } };
       k.postMessage({ t: "world", ground: this.ground });
       this.workers.push(k);
       this.load.push(0);
@@ -206,9 +206,8 @@ export class Globe {
     await Promise.all([tex(`${w.id}-s.webp`).then(wear), w.s ? whole(w.s, `${w.id}-hs.webp`) : null]);
     void (async () => {
       const wait = () => new Promise((r) => setTimeout(r, 250));
-      if (w.h) await whole(w.h, `${w.id}-h.webp`);
+      await Promise.all([tex(`${w.map ?? w.id}.webp`).then(wear), w.h ? whole(w.h, `${w.id}-h.webp`) : null]);
       if (this.dead) return;
-      wear(await tex(`${w.map ?? w.id}.webp`));
       if (w.id === "earth" && !this.dead) this.shared.uNight!.value = this.night = await tex("earth-night.webp");
       if (!big) return;
       // The biggest picture only when you are close enough to see it, and NASA's own are not coming in.
@@ -226,13 +225,13 @@ export class Globe {
   private sites = new Set<string>();
   /** Bring in the close-up ground for a place, if there is one. */
   async near(base: string, lon: number, lat: number) {
-    for (const s of this.w.sites ?? []) {
+    await Promise.all((this.w.sites ?? []).map(async (s) => {
       const dw = s.w / s.ppd, dh = s.h / s.ppd;
-      if (this.sites.has(s.id) || lon < s.lon - 0.5 || lon > s.lon + dw + 0.5 || lat > s.lat + 0.5 || lat < s.lat - dh - 0.5) continue;
+      if (this.sites.has(s.id) || lon < s.lon - 0.5 || lon > s.lon + dw + 0.5 || lat > s.lat + 0.5 || lat < s.lat - dh - 0.5) return;
       this.sites.add(s.id);
       await this.addGrid(`${base}sites/${this.w.id}-${s.id}.webp`, { ...s, d: 1 / s.ppd, wrap: false }).catch(() => this.sites.delete(s.id));
       this.redo(s.lon, s.lat, dw, dh);
-    }
+    }));
   }
   private async addGrid(url: string, g: Omit<Grid, "data">) {
     const grid: Grid = { min: g.min, q: g.q, w: g.w, h: g.h, lon: g.lon, lat: g.lat, d: g.d, wrap: g.wrap, ppd: g.ppd, data: await this.file(url, g.w, g.h) };
@@ -246,10 +245,28 @@ export class Globe {
     this.gen++;
     for (const n of this.nodes.values()) {
       const d = 180 / 2 ** n.z, a = -180 + n.x * d, b = 90 - n.y * d;
-      if (a < lon + dw && a + d > lon && b > lat - dh && b - d < lat) { n.asked = false; n.lo = 0; if (n.mesh) n.mesh.userData.old = true; }
+      if (a < lon + dw && a + d > lon && b > lat - dh && b - d < lat) { n.asked = false; if (n.mesh) n.mesh.userData.old = true; else this.guess(n); }
     }
   }
   height(lon: number, lat: number, step = 0.5) { return heightAt(this.ground, lon, lat, step) * this.ex; }
+  /** How finely the ground here is drawn right now. */
+  fine(lon: number, lat: number) { let n: Node | undefined = this.roots[lon < 0 ? 0 : 1], z = 0; while (n) { if (n.mesh?.visible) z = n.z; if (!n.kids) break; const d: number = 180 / 2 ** (n.z + 1), i: number = Math.floor((lon + 180) / d) - n.x * 2, j: number = Math.floor((90 - lat) / d) - n.y * 2; n = n.kids[(i > 0 ? 1 : 0) + (j > 0 ? 2 : 0)]; } return z; }
+  /** The height of the ground exactly as it is drawn right now, so wheels and rocks sit on what you see. */
+  surface(lon: number, lat: number): number {
+    let n: Node | undefined = this.roots[lon < 0 ? 0 : 1], best: Node | null = null;
+    while (n) {
+      if (n.mesh?.visible) best = n;
+      if (!n.kids) break;
+      const d: number = 180 / 2 ** (n.z + 1), i: number = Math.floor((lon + 180) / d) - n.x * 2, j: number = Math.floor((90 - lat) / d) - n.y * 2;
+      n = n.kids[(i > 0 ? 1 : 0) + (j > 0 ? 2 : 0)];
+    }
+    if (!best) return this.height(lon, lat);
+    const d = 180 / 2 ** best.z, S = 33, p = (best.mesh!.geometry.attributes.pos4 as THREE.BufferAttribute).array, c = best.mesh!.userData.c as D3;
+    const x = Math.min(31.9999, Math.max(0, ((lon + 180) / d - best.x) * 32)), y = Math.min(31.9999, Math.max(0, ((90 - lat) / d - best.y) * 32)), i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, A = (j * S + i) * 4, B = A + S * 4, w = u + v <= 1;
+    // The same two triangles the screen draws.
+    const at = (k: number) => (w ? p[A + k]! * (1 - u - v) + p[A + 4 + k]! * u + p[B + k]! * v : p[B + 4 + k]! * (u + v - 1) + p[A + 4 + k]! * (1 - v) + p[B + k]! * (1 - u));
+    return Math.hypot(at(0) + c[0], at(1) + c[1], at(2) + c[2]) - this.w.R + at(3) * (this.ex - 1);
+  }
   route(a: LonLat, b: LonLat, how: How) { const id = Math.random(); return new Promise<Route>((res) => { this.routeCb.set(id, res); this.workers[0]!.postMessage({ t: "route", id, a, b, how }); }); }
 
   private node(z: number, x: number, y: number): Node {
@@ -257,8 +274,14 @@ export class Globe {
     if (old) return old;
     const d = 180 / 2 ** z, u = dirOf(-180 + (x + 0.5) * d, 90 - (y + 0.5) * d), R = this.w.R, size = d * RAD * R;
     const n: Node = { key, z, x, y, c: [u[0] * R, u[1] * R, u[2] * R], r: size * 0.72, size, mesh: null, asked: false, seen: 0, kids: null, lo: 0, hi: 0 };
+    this.guess(n);
     this.nodes.set(key, n);
     return n;
+  }
+  /** Roughly where a square will be before it is built, so we can tell whether you will see it. */
+  private guess(n: Node) {
+    const d = 180 / 2 ** n.z, lon = -180 + (n.x + 0.5) * d, lat = 90 - (n.y + 0.5) * d, u = dirOf(lon, lat), h = n.z > 3 ? heightAt(this.ground, lon, lat, n.size / 4) : 0, r = this.w.R + h;
+    n.c = [u[0] * r, u[1] * r, u[2] * r]; n.r = n.size * 0.86; n.lo = n.hi = h;
   }
   private take(m: ChunkMsg) {
     const n = this.nodes.get(m.key);
@@ -286,80 +309,115 @@ export class Globe {
   private drop(n: Node) { const m = n.mesh; if (!m) return; m.removeFromParent(); m.geometry.deleteAttribute("uv"); m.geometry.setIndex(null); m.geometry.dispose(); (m.material.uniforms.uSlope!.value as THREE.Texture).dispose(); m.material.dispose(); n.mesh = null; }
 
   /** Real pictures from NASA's public map service, square for square with the ground. */
-  private picture(n: Node) {
-    const L = this.w.live, u = n.mesh!.material.uniforms;
-    if (!L || !this.live || this.look) { u.uHasTile!.value = 0; return; }
-    let z = Math.min(n.z, L.z), use: Pic | null = null;
-    const top = z;
-    for (; z >= Math.max(2, top - 4); z--) {
-      const s = 2 ** (n.z - z), x = Math.floor(n.x / s), y = Math.floor(n.y / s), key = `${z}/${y}/${x}`;
-      let p = this.pics.get(key);
-      if (!p && z === top && this.picQ < 6 && this.tiles.bad < 8) { p = { tex: null, state: 0, seen: 0 }; this.pics.set(key, p); this.fetchPic(key, p); }
-      if (p) p.seen = this.frame;
-      if (p?.tex) { use = p; const f = 1 / s; u.uTile!.value = p.tex; u.uTileR!.value.set((n.x / s - x), 1 - (n.y / s - y) - f, f, f); break; }
+  private picture(n: Node, p: number, show: boolean) {
+    const L = this.w.live, u = show ? n.mesh!.material.uniforms : null;
+    if (!L || !this.live || this.look || this.tiles.bad >= 8) { if (u) u.uHasTile!.value = 0; return; }
+    const get = (z: number) => { const s = 2 ** (n.z - z), key = `${z}/${Math.floor(n.y / s)}/${Math.floor(n.x / s)}`; let q = this.pics.get(key); if (!q) this.pics.set(key, (q = { tex: null, state: 0, seen: 0, p: 0 })); return q; };
+    const want = (q: Pic, k: number) => { q.seen = this.frame; if (!q.state) q.p = Math.max(q.p, k); };
+    let z = Math.min(n.z, L.z), use: Pic | null = null, top = -1;
+    for (; z >= 2; z--) {
+      const q = get(z);
+      if (q.state === 3) continue;
+      if (top < 0) { top = z; want(q, p); }
+      if (q.tex) { use = q; q.seen = this.frame; if (u) { const f = 1 / 2 ** (n.z - z); u.uTile!.value = q.tex; u.uTileR!.value.set((n.x * f) % 1, 1 - ((n.y * f) % 1) - f, f, f); } break; }
     }
-    // Below the map's own sharpness our 8K picture is as good.
-    u.uHasTile!.value = use ? 1 : 0;
+    // Nothing here yet: one wide picture covers this square and dozens round it, so that comes first.
+    if (!use && top > 4) want(get(Math.max(2, top - 3)), p * 30);
+    if (u) u.uHasTile!.value = use ? 1 : 0;
+  }
+  /** Hand waiting squares to whichever builder is free. Runs every frame and again each time one is finished, so a slow screen never starves them. */
+  private pump() {
+    while (this.want.length) {
+      let k = 0;
+      for (let i = 1; i < this.load.length; i++) if (this.load[i]! < this.load[k]!) k = i;
+      if (this.load[k]! >= 3) return;
+      const { n } = this.want.shift()!;
+      if (n.asked) continue;
+      n.asked = true; this.load[k]!++;
+      this.workers[k]!.postMessage({ t: "chunk", key: n.key, gen: this.gen, z: n.z, x: n.x, y: n.y });
+    }
+  }
+  private queue: [string, Pic][] = [];
+  private more() { const max = this.phone ? 10 : 16; while (this.picQ < max && this.queue.length) { const [k, q] = this.queue.shift()!; if (!q.state) this.fetchPic(k, q); } }
+  /** Send for the pictures that matter most right now. */
+  private order() {
+    this.queue = this.tiles.bad < 8 ? [...this.pics].filter(([, q]) => !q.state && q.p > 0).sort((a, b) => b[1].p - a[1].p) : [];
+    this.more();
+    for (const [k, q] of this.pics) if (!q.state) { if (q.seen < this.frame) this.pics.delete(k); else q.p = 0; }
   }
   private fetchPic(key: string, p: Pic) {
-    this.picQ++;
+    this.picQ++; p.state = 1;
     const im = new Image();
     im.crossOrigin = "anonymous";
-    const end = () => { this.picQ--; };
-    im.onload = () => { end(); if (this.dead) return; const t = new THREE.Texture(im); t.anisotropy = 4; t.needsUpdate = true; p.tex = t; p.state = 1; this.tiles.got++; };
-    im.onerror = () => { end(); p.state = 2; if (!this.tiles.got) this.tiles.bad++; };
     im.src = this.w.live!.url.replace("{k}", key);
+    // Open it off to the side, so its arrival never stalls the picture.
+    im.decode().then(() => { this.picQ--; if (this.dead) return; this.more(); const t = new THREE.Texture(im); t.anisotropy = 4; t.needsUpdate = true; p.tex = t; p.state = 2; this.tiles.got++; this.tiles.bad = 0; }, () => { this.picQ--; p.state = 3; if (!this.tiles.got) this.tiles.bad++; if (!this.dead) this.more(); });
   }
 
-  update(cam: D3, camera: THREE.PerspectiveCamera, dt: number) {
+  /**
+   * Draw what this camera sees. `next` is where the camera is heading: its ground is built on the way, so it is there when you arrive.
+   */
+  update(cam: D3, camera: THREE.PerspectiveCamera, dt: number, next?: { cam: D3; camera: THREE.PerspectiveCamera } | null) {
     this.frame++; this.alt = Math.hypot(...cam) - this.w.R;
     const R = this.w.R, d = Math.hypot(...cam), low = R + Math.min(0, this.w.span[0]) * this.ex, sees = Math.sqrt(Math.max(0, d * d - low * low)) + Math.sqrt(Math.max(0, (R + this.w.span[1] * this.ex) ** 2 - low * low));
     this.shared.uEx!.value = this.ex; this.shared.uLook!.value = this.look; this.shared.uGrid!.value = this.gridOn ? 1 : 0; (this.shared.uTime!.value as number) += dt;
     this.shared.uTime!.value = (this.shared.uTime!.value as number);
-    const m4 = new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
-    this.frustum.setFromProjectionMatrix(m4);
     for (const c of this.scene.children) if (c.userData.c) c.visible = false;
     this.want.length = 0;
-    const K = this.phone ? 0.52 : 0.42;
-    const rel = (n: Node): D3 => [n.c[0] - cam[0], n.c[1] - cam[1], n.c[2] - cam[2]];
+    // On the way somewhere the ground rushes by, so its fine detail can wait for where you will stop.
+    this.scan(cam, camera, (this.phone ? 0.52 : 0.42) * (next ? 1.7 : 1), sees, 1, true);
+    if (next) { const l = Math.hypot(...next.cam); this.scan(next.cam, next.camera, this.phone ? 0.52 : 0.42, Math.sqrt(Math.max(0, l * l - low * low)) + Math.sqrt(Math.max(0, (R + this.w.span[1] * this.ex) ** 2 - low * low)), 2, false); }
+    this.want.sort((a, b) => b.p - a.p);
+    this.pump();
+    this.busy = this.want.length + this.load.reduce((a, b) => a + b, 0);
+    this.order();
+    if (this.frame % 90 === 0) this.tidy();
+  }
+  private over(c: D3) { const l = Math.hypot(...c); return l - this.w.R - heightAt(this.ground, Math.atan2(c[0], c[2]) / RAD, Math.asin(c[1] / l) / RAD, 200); }
+  private scan(cam: D3, camera: THREE.PerspectiveCamera, K: number, sees: number, rush: number, show: boolean) {
+    this.frustum.setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+    const rel = (n: Node): D3 => [n.c[0] - cam[0], n.c[1] - cam[1], n.c[2] - cam[2]], list: [Node, number][] = [];
     const seen = (n: Node) => {
       const c = rel(n), r = n.r + Math.max(Math.abs(n.lo), Math.abs(n.hi)) * (this.ex - 1), l = Math.hypot(...c);
       if (l - r > sees) return false;
       this.sphere.center.set(...c); this.sphere.radius = r * 1.02;
       return this.frustum.intersectsSphere(this.sphere);
     };
-    const ask = (n: Node, p: number) => { if (!n.asked) this.want.push({ n, p }); };
-    const draw = (n: Node) => {
+    // Wide squares first: they fill the view while the fine ones are made.
+    const ask = (n: Node, p: number) => { if (!n.asked) this.want.push({ n, p: Math.min(p, 40) * rush * 1.5 ** -n.z }); };
+    const missing = (n: Node) => !n.mesh || !!n.mesh.userData.old;
+    // Standing on the ground you see distant land nearly edge-on, where extra detail would be lost.
+    const low = Math.hypot(...cam) - this.w.R < this.w.span[1] + 3000 && this.w.kind === "rock" && this.over(cam) < 3000;
+    /** True when this square can be shown, by itself or by the finer ones inside it. */
+    const visit = (n: Node): boolean => {
+      n.seen = this.frame;
+      const c = rel(n), near = Math.max(Math.hypot(...c) - n.size * 0.52, n.size * 0.02), p = n.size / near, deeper = p > (low ? K * Math.min(1.6, Math.max(1, 0.55 + near / 700)) : K) && n.z < this.maxZ;
+      // Only every other level is built on the way down. That halves the wait for the finest one.
+      if ((!deeper || n.z < 3 || n.z % 2 === 0) && missing(n)) ask(n, p * (n.mesh ? 1 : 4));
+      if (deeper) {
+        n.kids ??= [0, 1, 2, 3].map((i) => this.node(n.z + 1, n.x * 2 + (i & 1), n.y * 2 + (i >> 1)));
+        const from = list.length; let ok = true;
+        for (const k of n.kids) {
+          k.seen = this.frame;
+          if (seen(k)) { if (!visit(k)) ok = false; } else if (missing(k) && (k.z % 2 === 0 || k.size / near < K * 2)) ask(k, Math.min(p, 8) * 0.012);
+        }
+        if (ok) return true;
+        list.length = from;
+      }
+      // Send for the photos of where you are heading now, not when you get there.
+      if (!show && !deeper) this.picture(n, p * 3, false);
+      if (n.mesh) { list.push([n, p]); return true; }
+      if (!deeper && n.kids?.every((k) => k.mesh)) { for (const k of n.kids) if (seen(k)) { k.seen = this.frame; list.push([k, p]); } return true; }
+      return false;
+    };
+    for (const r of this.roots) visit(r);
+    if (show) for (const [n, p] of list) {
       const m = n.mesh!, c = m.userData.c as D3;
       m.visible = true; n.seen = this.frame;
       m.matrix.makeTranslation(c[0] - cam[0], c[1] - cam[1], c[2] - cam[2]);
       m.matrixWorldNeedsUpdate = true;
-      this.picture(n);
-    };
-    const visit = (n: Node) => {
-      n.seen = this.frame;
-      const c = rel(n), near = Math.max(Math.hypot(...c) - n.r * 0.72, n.size * 0.02), p = n.size / near;
-      if (!n.mesh || n.mesh.userData.old) ask(n, p * (n.mesh ? 1 : 4));
-      if (p > K && n.z < this.maxZ) {
-        n.kids ??= [0, 1, 2, 3].map((i) => this.node(n.z + 1, n.x * 2 + (i & 1), n.y * 2 + (i >> 1)));
-        for (const k of n.kids) k.seen = this.frame;
-        const vis = n.kids.filter(seen);
-        if (n.kids.every((k) => k.mesh)) { vis.forEach(visit); return; }
-        for (const k of n.kids) if (!k.mesh) ask(k, p * (vis.includes(k) ? 1 : 0.4));
-      }
-      if (n.mesh) draw(n);
-    };
-    for (const r of this.roots) visit(r);
-    this.want.sort((a, b) => b.p - a.p);
-    for (const { n } of this.want) {
-      let k = 0;
-      for (let i = 1; i < this.load.length; i++) if (this.load[i]! < this.load[k]!) k = i;
-      if (this.load[k]! >= 3) break;
-      n.asked = true; this.load[k]!++;
-      this.workers[k]!.postMessage({ t: "chunk", key: n.key, gen: this.gen, z: n.z, x: n.x, y: n.y });
+      this.picture(n, p, true);
     }
-    this.busy = this.want.length + this.load.reduce((a, b) => a + b, 0);
-    if (this.frame % 90 === 0) this.tidy();
   }
   private tidy() {
     const keep = this.phone ? 260 : 480, l = [...this.nodes.values()].filter((n) => n.mesh && n.z > 2);
