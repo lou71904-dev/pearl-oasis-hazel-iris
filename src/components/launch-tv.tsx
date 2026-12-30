@@ -537,7 +537,7 @@ export function Television({ page, setPage, children }: { page: Page; setPage: (
               {next ? <span>Launch {/^T/.test(launchWhen(next)) ? "in " + launchWhen(next).replace(/^T-/, "").replace("d ", " days ") : launchWhen(next).toLowerCase()}<br />{launchName(next)}</span> : null}
             </div>
             <div className="list" ref={list} tabIndex={0} aria-label="TV listings">
-              <div className="row head"><div className="cell time">{clock}</div>{PARTS.map((p, i) => <div key={p} className={`cell${i === here.part ? " nowpart" : ""}`}>{p}</div>)}</div>
+              <div className="row head"><div className="cell time" suppressHydrationWarning>{clock}</div>{PARTS.map((p, i) => <div key={p} className={`cell${i === here.part ? " nowpart" : ""}`}>{p}</div>)}</div>
               {CHANNELS.filter((c) => c.id !== "sfn" || picks.some((p) => p.id === "sfn")).map((c) => <div className="row" key={c.id}><div className="cell ch">{c.n} {c.name}</div>{cells(c)}</div>)}
             </div>
           </div>

@@ -6,7 +6,7 @@ import { worldNamed } from "./worlds";
 const T = new THREE.TextureLoader(), cache = new Map<string, Promise<THREE.Texture>>();
 const pic = (u: string) => { let p = cache.get(u); if (!p) cache.set(u, (p = T.loadAsync(u).then((t) => { t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.anisotropy = 4; return t; }))); return p; };
 type Info = { name?: string };
-export function dressSystem(scene: THREE.Scene, base: string, o: { sun: THREE.Group; sunMesh: THREE.Mesh; sunR: number; bodies: THREE.Object3D[]; named: THREE.Object3D[]; board: HTMLElement }) {
+export function dressSystem(scene: THREE.Scene, base: string, o: { sun: THREE.Group; sunMesh: THREE.Mesh; sunR: number; bodies: THREE.Object3D[]; }) {
   const boil = new THREE.ShaderMaterial({ uniforms: { t: { value: 0 } }, vertexShader: "varying vec3 p, n, v; void main(){ p = position; n = normalize(normalMatrix * normal); vec4 m = modelViewMatrix * vec4(position, 1.); v = -m.xyz; gl_Position = projectionMatrix * m; }", fragmentShader: `uniform float t; varying vec3 p, n, v;
     float h(vec3 q){ return fract(sin(dot(q, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
     float ns(vec3 q){ vec3 i = floor(q), f = fract(q); f = f*f*(3.-2.*f); return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z); }
@@ -40,21 +40,12 @@ export function dressSystem(scene: THREE.Scene, base: string, o: { sun: THREE.Gr
     const p = new Float32Array(d.n * 3), c = new Float32Array(d.n * 4);
     for (let i = 0; i < d.n; i++) { const v = turn(eqDir(d.f[i * 6]!, d.f[i * 6 + 1]!)).multiplyScalar(700000); p.set([v.x, v.y, v.z], i * 3); c.set([...starColour(d.f[i * 6 + 4]!), d.f[i * 6 + 3]!], i * 4); }
     const q = new THREE.BufferGeometry(); q.setAttribute("position", new THREE.BufferAttribute(p, 3)); q.setAttribute("c", new THREE.BufferAttribute(c, 4));
-    const pts = new THREE.Points(q, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { px: { value: Math.min(devicePixelRatio, 2) } }, vertexShader: "attribute vec4 c; uniform float px; varying vec4 v; void main(){ float b = pow(10., -.4 * (c.w - 2.2)); v = vec4(c.rgb, min(1., .28 + b * .8)); gl_PointSize = px * clamp(1.7 + b * 1.5, 1.7, 6.); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }", fragmentShader: "varying vec4 v; void main(){ float d = length(gl_PointCoord - .5) * 2.; gl_FragColor = vec4(v.rgb * v.a * exp(-d * d * 3.2), 1.); }" }));
+    // Faint stars are pinpricks. Bright ones get their true colour, a soft halo and a glint.
+    const pts = new THREE.Points(q, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { px: { value: Math.min(devicePixelRatio, 2) } }, vertexShader: "attribute vec4 c; uniform float px; varying vec4 v; varying float g; void main(){ float b = pow(10., -.4 * (c.w - 2.4)); g = smoothstep(.55, 3., b); vec3 k = c.rgb / max(c.r, max(c.g, c.b)); v = vec4(mix(vec3(dot(k, vec3(.33))), k, 1.5), min(1.5, .34 + b * 1.3)); gl_PointSize = px * clamp(1.7 + pow(b, .55) * 3.8, 1.7, 26.); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }", fragmentShader: "varying vec4 v; varying float g; void main(){ vec2 p = (gl_PointCoord - .5) * 2.; float d = length(p), core = exp(-d * d * mix(3.4, 34., g)), halo = exp(-d * d * 5.) * .3 * g, ray = (exp(-abs(p.x) * 26.) + exp(-abs(p.y) * 26.)) * exp(-d * 4.2) * .55 * g; vec3 k = v.rgb * (core * .7 + halo + ray) + vec3(core * .5); gl_FragColor = vec4(k * v.a * smoothstep(1., .8, d), 1.); }" }));
     pts.frustumCulled = false; pts.renderOrder = -9; pts.raycast = () => {}; dome.add(pts);
   }).catch(() => {});
-  // Names you can tap, on the worlds that matter most.
-  const layer = document.createElement("div"); layer.className = "orbs"; o.board.append(layer);
-  const tags = o.named.map((b) => { const n = (b.userData.info as Info).name!, w = worldNamed(n)!, e = document.createElement("button"); e.type = "button"; e.textContent = w.name; e.dataset.explore = w.id; e.title = `Explore ${w.name}`; layer.append(e); return { b, e, r: w.id === "sun" ? o.sunR : (b.userData.radius as number) || 1 }; }), up = new THREE.Vector3();
-  return { /** Stop fetching while you are away on another world. */ hold(on: boolean) { held = on; }, tick(t: number, cam: THREE.PerspectiveCamera, flying: boolean) {
-    look(cam, t); layer.hidden = flying;
-    boil.uniforms.t!.value = t; dome.position.copy(cam.position); up.setFromMatrixColumn(cam.matrixWorld, 1);
-    const W = o.board.clientWidth, H = o.board.clientHeight, put: number[][] = [];
-    for (const { b, e, r } of tags) {
-      v.copy(b.position); const d = v.distanceTo(cam.position); v.addScaledVector(up, -r * 1.1).project(cam);
-      const x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H, hide = v.z > 1 || Math.abs(v.x) > 1.05 || y > H - 20 || y < 0 || d > 1500 || put.some((q) => Math.abs(q[0]! - x) < 58 && Math.abs(q[1]! - y) < 24);
-      e.hidden = hide; if (hide) continue; put.push([x, y]); e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translateX(-50%)`;
-    }
+  return { /** Stop fetching while you are away on another world. */ hold(on: boolean) { held = on; }, tick(t: number, cam: THREE.Camera) {
+    look(cam, t); boil.uniforms.t!.value = t; dome.position.copy(cam.position);
   } };
 }
 /** The world with this name, if you can go there. */

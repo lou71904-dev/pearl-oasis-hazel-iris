@@ -1,4 +1,5 @@
 import { memo, useCallback, useEffect, useRef, useState } from "react";
+import { WORLDS as WORLD_PLACES } from "@/lib/explore/worlds";
 import { AlertPrefs, type Page, Television } from "./launch-tv";
 import pup from "../desk-parts/dogelon.webp";
 import "../desk.css";
@@ -56,6 +57,9 @@ function Key({ label, lens = "white", className = "", ...p }: { label: string; l
 }
 
 /** Mission Control: the solar system on the big board, the flight controller's desk under it. */
+/** The place a link points at, or null when it is not one we know. */
+const deepLink = () => { const [w, s] = location.hash.slice(1).split("/"); return w && (w === "stars" || w === "worlds" || WORLD_PLACES.some((x) => x.id === w)) ? [w, s] : null; };
+
 export function MissionShell() {
   const [tip, setTip] = useState(false), [scale, setScale] = useState(0), [away, setAway] = useState(false), [page, setPage] = useState<Page>("off");
   const host = useRef<HTMLDivElement>(null), open = useRef<Open>(null), turn = useRef(0);
@@ -65,7 +69,7 @@ export function MissionShell() {
     if (matchMedia("(min-width: 1181px)").matches) setPage("guide");
     try { if (!localStorage.getItem(TIP)) setTip(true); } catch { /* private mode */ }
     let gone = false;
-    if (!location.hash) mission().then((m) => { if (gone) return; m.startMission(); if (!open.current) m.setMissionPaused(false); m.setUniverseScale(0); }).catch((e) => console.error("Mission Control failed to load", e));
+    if (!deepLink()) mission().then((m) => { if (gone) return; m.startMission(); if (!open.current) m.setMissionPaused(false); m.setUniverseScale(0); }).catch((e) => console.error("Mission Control failed to load", e));
     // Get Mars ready quietly, so pressing Explore feels instant.
     const early = setTimeout(() => { void import("@/lib/explore/explorer"); for (const f of ["mars-s.webp", "mars-hs.webp"]) void fetch(WORLDS + f).catch(() => {}); }, 3500);
     return () => { gone = true; clearTimeout(early); };
@@ -83,8 +87,8 @@ export function MissionShell() {
   }, [home]);
 
   useEffect(() => {
-    const [w, s] = location.hash.slice(1).split("/");
-    if (w && /^[a-z]+$/.test(w)) void go(w, s ? decodeURIComponent(s) : undefined);
+    const [w, s] = deepLink() ?? [];
+    if (w) void go(w, s ? decodeURIComponent(s) : undefined);
     const click = (e: MouseEvent) => { const b = (e.target as HTMLElement).closest?.<HTMLElement>("[data-explore]"); if (b) { const i = document.getElementById("info"); if (i) i.style.display = "none"; void go(b.dataset.explore!); } };
     addEventListener("click", click);
     return () => { removeEventListener("click", click); open.current?.close(); open.current = null; };
@@ -100,7 +104,7 @@ export function MissionShell() {
         <div id="board">
           <canvas id="canvas" />
           <header className="plate"><h1>Dogelon Mission Control</h1><p id="skyClock">Setting the clock</p></header>
-          {tip ? <div id="mcTip"><p>Every buy launches a rocket to Mars. Every sell flies one home. Tap any world to explore it.</p><Key label="Got it" lens="amber" className="lit" onClick={closeTip} /></div> : null}
+          {tip ? <div id="mcTip"><p>Every buy launches a rocket to Mars. Every sell flies one home. Tap any world to read about it or explore it.</p><Key label="Got it" lens="amber" className="lit" onClick={closeTip} /></div> : null}
           <div className="corner">
             <label className="dist"><span>Planet distances</span><input id="scaleSlider" className="lever" type="range" min={0} max={100} value={scale} aria-valuetext={scale < 10 ? "Squeezed together" : scale > 90 ? "Real" : `${scale}% of the way to real`} onChange={(e) => { const v = +e.target.value; setScale(v); void mission().then((m) => m.setUniverseScale(v / 100)); }} /></label>
             <button type="button" data-reset>Reset view</button>
