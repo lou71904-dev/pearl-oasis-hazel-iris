@@ -19,6 +19,8 @@ export type FrontOptions = {
   onAi?: (ai: string) => void;
   onRacer?: (id: string) => void;
   onRace: (p: FrontPick) => void;
+  /** Adds the online tile. */
+  onOnline?: () => void;
   /** Small links on the title screen. */
   links: { label: string; onClick: () => void }[];
 };
@@ -92,7 +94,7 @@ export function mountFrontMenu(host: HTMLElement, o: FrontOptions): { dispose: (
   id.setAttribute("aria-label", "Change racer");
   hubTop.append(small, id);
   const tiles = el("div", "fm-tiles");
-  tiles.dataset.n = String(o.modes.length);
+  tiles.dataset.n = String(o.modes.length + (o.onOnline ? 1 : 0));
   const tileB = o.modes.map((m, i) => {
     const d = MODE[m];
     const b = button(`fm-tile${i ? "" : " main"}`, "", () => {
@@ -109,6 +111,18 @@ export function mountFrontMenu(host: HTMLElement, o: FrontOptions): { dispose: (
     tiles.append(b);
     return b;
   });
+  if (o.onOnline) {
+    const b = button("fm-tile net", "", () => { Sfx.sfxItemGet(); wipe(root, () => o.onOnline!()); });
+    b.style.setProperty("--a", "#ff5fa8");
+    b.style.setProperty("--b", "#a3186e");
+    b.style.setProperty("--d", "0.12s");
+    const words = el("span", "fm-tile-words"), trio = el("span", "fm-crew");
+    words.append(el("b", "gx-big", "Race online"), el("span", "", "Up to eight players"));
+    for (const id of ["cz", "dogelon", "kraken"]) trio.append(pic(faceArt(id)));
+    b.append(el("i", "fm-tile-bg"), trio, words);
+    tileB[0]!.after(b);
+    tileB.splice(1, 0, b);
+  }
   const links = el("nav", "fm-links");
   for (const l of o.links) links.append(button("gx-flat", l.label, l.onClick));
   const sound = button("gx-flat", "", () => {

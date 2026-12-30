@@ -103,6 +103,8 @@ export function createSpikeRace(cfg: {
   /** Coin Hunt target (derive with coinTargetFor so it follows the track length). */
   coinTarget?: number;
   playerName: string;
+  /** Online: a shared clock (seconds since GO), finish times other machines report, and ours for them. */
+  online?: { clock: () => number; isNet: (id: string) => boolean; finish: (id: string) => number | undefined; onCross: (id: string, time: number) => void; name: (id: string) => string | undefined };
   onEvent: (e: RaceEvent) => void;
 }) {
   const K = RACE_KNOBS;
@@ -134,7 +136,7 @@ export function createSpikeRace(cfg: {
   let finishFrameT = 0; // race clock of the step the player crossed in
   let postT = 0; // race-clock seconds since that step (clock keeps running after Track Mesh's stops)
   let skipDtOnce = false;
-  const raceNow = () => (phase === "finished" || phase === "done" ? finishFrameT + postT : lap.totalTime);
+  const raceNow = () => cfg.online && phase !== "countdown" ? cfg.online.clock() : (phase === "finished" || phase === "done" ? finishFrameT + postT : lap.totalTime);
   /** Sub-step crossing time of the `laps` line, from progress before (pp) and after (p) the step. */
   const crossAt = (pp: number, p: number, t0: number, t1: number) => {
     const f = p > pp && pp < laps ? Math.min(1, Math.max(0, (laps - pp) / (p - pp))) : 1;
@@ -143,8 +145,15 @@ export function createSpikeRace(cfg: {
   const recordCrossings = (tNow: number) => {
     if (mode === "coins") return;
     for (const r of cfg.rivals()) {
-      if (rivalFinish.has(r.id) || r.progress < laps) continue;
+      if (rivalFinish.has(r.id)) continue;
+      if (cfg.online) {
+        const told = cfg.online.finish(r.id);
+        if (told != null) { rivalFinish.set(r.id, told); continue; }
+        if (cfg.online.isNet(r.id)) continue;
+      }
+      if (r.progress < laps) continue;
       rivalFinish.set(r.id, crossAt(prevRivalProg.get(r.id) ?? r.progress, r.progress, prevT, tNow));
+      cfg.online?.onCross(r.id, rivalFinish.get(r.id)!);
     }
   };
   const notePositions = (tNow: number) => {
@@ -194,7 +203,7 @@ export function createSpikeRace(cfg: {
         const idx = r.index ?? i;
         return {
           id: r.id,
-          name: rivalName(r.id),
+          name: cfg.online?.name(r.id) ?? rivalName(r.id),
           time: ft ?? raceNow(),
           coins: mode === "coins" ? (rc[idx] ?? 0) : 0,
           isPlayer: false,
@@ -231,7 +240,7 @@ export function createSpikeRace(cfg: {
     if (phase === "finished" || phase === "done") return;
     // [arcade-hud r2c] Called from Track Mesh's finish event, i.e. inside this step and before
     // race.update(): rivals have already moved this step, so record their crossings first.
-    const tNow = lap.totalTime;
+    const tNow = cfg.online ? cfg.online.clock() : lap.totalTime;
     // [arcade-hud r3] H3 coin freeze fix: GP / Time Trial coins stay LIVE through the line and the
     // FINISH hold. This event fires from spikeTrack.update, i.e. BEFORE pickups.update in the same
     // step, so freezing here dropped the coin taken on the crossing step and then left the counter
@@ -244,6 +253,7 @@ export function createSpikeRace(cfg: {
     }
     if (mode !== "coins") recordCrossings(tNow);
     playerTime = mode === "coins" ? K.COIN_HUNT_S : crossAt(prevPlayerProg, lap.progress, prevT, tNow);
+    cfg.online?.onCross("player", playerTime);
     finishFrameT = tNow;
     postT = 0;
     skipDtOnce = mode !== "coins"; // this step's dt is already inside lap.totalTime

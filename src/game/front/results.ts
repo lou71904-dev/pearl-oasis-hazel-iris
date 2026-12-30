@@ -54,6 +54,7 @@ export type ResultsOptions = {
   record?: boolean;
   /** Shows the cup table straight away, for the last page of a cup. */
   final?: boolean;
+  tableTitle?: string;
   acts: { label: string; onClick: () => void }[];
 };
 /** Race rows use ship ids, except the player, whose racer is the one they picked. */
@@ -122,7 +123,7 @@ export function mountResults(host: HTMLElement, o: ResultsOptions): { update: (r
       c.plus.textContent = o.mode === "gp" && !cup && r.won ? `+${r.won}` : "";
       c.val.textContent = cup ? `${r.total ?? 0} pts` : o.mode === "coins" ? `${r.coins ?? 0}` : i === 0 || !lead ? formatRaceTime(r.time) : `+${Math.max(0, r.time - lead.time).toFixed(2)}`;
     });
-    title.replaceChildren(cup ? "Cup standings" : o.mode === "coins" ? "Coins" : "Race result", el("small", "", cup ? "" : t.name));
+    title.replaceChildren(cup ? (o.tableTitle ?? "Cup standings") : o.mode === "coins" ? "Coins" : "Race result", el("small", "", cup ? "" : t.name));
     return sorted.findIndex((r) => r.me) + 1;
   };
   const timers: number[] = [];

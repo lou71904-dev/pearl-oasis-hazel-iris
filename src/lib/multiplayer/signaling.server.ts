@@ -94,7 +94,24 @@ function json(body: unknown, status = 200): Response {
   });
 }
 
+/** Rooms whose host put a "*" before the name: open to anyone. */
+async function handleList(prefix: string): Promise<Response> {
+  if (!/^[a-z0-9-]{2,16}$/.test(prefix)) return json({ error: "invalid query" }, 400);
+  const sql = await getSql();
+  await ensureSchema(sql);
+  const rows = await sql.query<{ room: string; name: string }>(
+    `SELECT room, name FROM webrtc_peers
+     WHERE left(room, length($1::text)) = $1 AND left(name, 1) = '*'
+       AND last_seen > now() - make_interval(secs => 12)
+     ORDER BY last_seen DESC LIMIT 20`,
+    [prefix],
+  );
+  return json({ rooms: rows.map((r) => ({ room: r.room, name: r.name })) });
+}
+
 async function handleGet(url: URL): Promise<Response> {
+  const list = url.searchParams.get("list");
+  if (list !== null) return handleList(list);
   const parsed = z
     .object({
       room: ID,

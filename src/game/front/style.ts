@@ -41,13 +41,18 @@ export const FRONT_CSS = `
 .fm-tiles[data-n="3"]{grid-template-columns:1.12fr 1fr}
 .fm .fm-tile{position:relative;isolation:isolate;min-width:0;min-height:0;text-align:left;transition:transform .14s}
 .fm-tile.main{grid-row:span 2}
-.fm-tiles[data-n="4"] .fm-tile:last-child{grid-column:span 2}
+.fm-tiles[data-n="4"]{grid-template-columns:1.12fr 1fr 1fr}
+.fm-tiles[data-n="4"] .fm-tile.net{grid-column:span 2}
+.fm-tiles[data-n="4"]:not(:has(.net)) .fm-tile:last-child{grid-column:span 2}
 .fm-tile-bg{position:absolute;inset:0;z-index:-1;border:4px solid var(--ink);border-radius:18px;transform:skewX(-7deg);overflow:hidden;background:linear-gradient(155deg,var(--a),var(--b));box-shadow:0 6px 0 var(--ink),inset 0 3px 0 #ffffff70,inset 0 -6px 0 #0000002a}
 .fm-tile-bg::before{content:'';position:absolute;inset:-40%;background:radial-gradient(circle,#fff 0 22%,#0000 24%) 0 0/20px 20px;opacity:.13;transform:rotate(-14deg)}
 .fm-tile-bg::after{content:'';position:absolute;inset:0 auto 0 -60%;width:34%;background:linear-gradient(90deg,#fff0,#ffffff80,#fff0);transform:skewX(-18deg);animation:fm-shine 5s var(--d) ease-in-out infinite}
 @keyframes fm-shine{0%,62%{left:-60%}88%,100%{left:140%}}
 .fm-tile>img{position:absolute;right:2%;bottom:6%;height:104%;max-width:62%;object-fit:contain;object-position:100% 100%;filter:drop-shadow(0 6px 0 #160a3055);transition:transform .22s cubic-bezier(.2,1.6,.4,1)}
 .fm-tile.main>img{right:0;left:0;bottom:20%;margin:auto;height:82%;max-width:94%;object-position:50% 100%}
+.fm-crew{position:absolute;inset:6% 3% 5% 34%;display:flex;justify-content:flex-end;align-items:flex-end}
+.fm-crew img{height:86%;min-width:0;margin-left:-9%;object-fit:contain;filter:drop-shadow(0 4px 0 #160a3055)}
+.fm-crew img:nth-child(2){height:104%;z-index:1}
 .fm-tile-words{position:absolute;left:clamp(14px,1.8cqw,30px);right:10px;bottom:clamp(9px,3cqh,24px);display:grid;gap:2px}
 .fm-tile-words b{font-size:clamp(20px,min(7.4cqh,3.4cqw),48px)}
 .fm-tile.main .fm-tile-words b{font-size:clamp(26px,min(10.5cqh,4.8cqw),68px)}
@@ -138,7 +143,7 @@ export const FRONT_CSS = `
  .fm-logo{width:94cqw;margin-bottom:18cqh!important}.fm .fm-press{bottom:12cqh;font-size:9cqw}
  .fm-hub{background:linear-gradient(0deg,#160a30f5 0 52%,#160a3000 74%)}
  .fm-tiles{flex:none;margin-top:auto;width:100%;height:46cqh;grid-template:1.25fr 1fr 1fr/1fr 1fr}
- .fm-tiles[data-n="3"]{grid-template:1.2fr 1fr/1fr 1fr}
+ .fm-tiles[data-n="3"]{grid-template:1.2fr 1fr/1fr 1fr}.fm-tiles[data-n="4"]{grid-template:1.2fr 1fr 1fr/1fr 1fr}
  .fm-tile.main{grid-row:auto;grid-column:span 2}
  .fm-tile.main>img{left:auto;right:4%;bottom:6%;margin:0;height:104%;max-width:48%}
  .fm-tile-words b{font-size:6cqw}.fm-tile.main .fm-tile-words b{font-size:10cqw}.fm-tile-words span{font-size:3.5cqw}

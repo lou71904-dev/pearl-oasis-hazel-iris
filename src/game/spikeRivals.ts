@@ -274,6 +274,8 @@ export type RivalDriveConsts = {
   difficulty?: RivalDifficulty;
   /** Same off-road cap/drag as the player: (speed, metres past edge, dt, boosting) → speed. */
   offroad?: (speed: number, offroadDist: number, dt: number, boosting: boolean) => number;
+  /** Online: where another player's machine says this racer is. Null = drive it here. */
+  net?: (id: string) => NetDrive | null;
   /** Coin Hunt (legacy): lateral of the next live coin near this lap fraction, or null. */
   seekCoin?: (t: number) => number | null;
   /** Pack tracks: rewrite the racing-line target (ice, open edges, traffic, craters). */
@@ -285,6 +287,9 @@ export type RivalDriveConsts = {
   /** Coin Hunt: lateral of the first live coin at least `aheadM` metres past lap fraction t (within ~38 m), or null. */
   seekCoinAhead?: (t: number, aheadM: number) => number | null;
 };
+
+/** One racer as its own machine drives it. `age` = seconds since it was there. */
+export type NetDrive = { p: number; lat: number; v: number; lv: number; drift: number; boost: boolean; air: number; age: number };
 
 export type RivalPlayerState = {
   /** Player tParam in [0,1); the field unwraps it internally. */
@@ -405,6 +410,9 @@ type Rival = {
   jitterOut: number;
   noisePh: [number, number];
   noiseW: [number, number];
+  /** Online: driven by another machine right now, and its height above the road. */
+  net: boolean;
+  air: number;
   lastPlayerHit: number;
   lastRivalHit: number;
   lineTarget: number;
@@ -730,6 +738,10 @@ export type RivalField = {
   /** Passes within 40 m this race (player or rival). */
   overtakes: () => number;
   total: () => number;
+  /** Online: what to tell the others about rival i, and the player's own unwrapped laps. */
+  netState: (i: number) => Omit<NetDrive, "age" | "air">;
+  myProgress: () => number;
+  isNet: (i: number) => boolean;
   dispose: () => void;
 };
 
@@ -844,6 +856,8 @@ export function createRivalField(
       jitterOut: 0,
       noisePh: [rng() * Math.PI * 2, rng() * Math.PI * 2],
       noiseW: [0.7 + rng() * 0.6, 1.6 + rng() * 0.9],
+      net: false,
+      air: 0,
       lastPlayerHit: -99,
       lastRivalHit: -99,
       lineTarget: 0,
@@ -884,6 +898,7 @@ export function createRivalField(
   };
   /** Rocket Ships R2: apply a world push (m) / Δv (m/s) to a rival in road terms. */
   const applyToRival = (r: Rival, w: WorldShip, p: { x: number; z: number }, dv: { x: number; z: number }) => {
+    if (r.net) return; // its own machine moves it
     r.lateral += p.x * w.rx + p.z * w.rz;
     r.progress += (p.x * w.tx + p.z * w.tz) / L;
     r.kickVel += dv.x * w.rx + dv.z * w.rz;
@@ -1004,6 +1019,7 @@ export function createRivalField(
     r.group.rotation.set(0, roadHeading, 0);
     r.group.up.copy(up);
     c.packPlace?.(r, rivals.indexOf(r));
+    if (r.air > 0) r.group.position.y += r.air;
     // end Rocket Ships R3 group pose
     const boostVis = Math.max(r.boostTimer > 0 ? Math.min(1, r.boostTimer / 0.25) : 0, r.itemMul > 1 ? r.itemEnv : 0);
     (r.glow.material as THREE.SpriteMaterial).opacity = 0.85 * boostVis;
@@ -1060,6 +1076,33 @@ export function createRivalField(
     return c.seekCoin?.(t) ?? null;
   };
 
+  /** Online: carry the last report forward to now, and ease out the difference. */
+  const followNet = (r: Rival, d: NetDrive, dt: number) => {
+    // No word yet: stay on the grid.
+    if (!Number.isFinite(d.p)) { r.speed = r.latVel = r.kickVel = 0; return; }
+    const age = Math.min(0.7, Math.max(0, d.age));
+    // Silent for a while (phone locked, tunnel): roll to a stop instead of racing on.
+    const v = d.age > 1.5 ? r.speed * Math.exp(-dt * 1.2) : d.v;
+    const want = d.p + (d.v * age) / L;
+    const err = (want - r.progress) * L;
+    if (d.age > 1.5) r.progress += (v * dt) / L;
+    else if (Math.abs(err) > 45) r.progress = want;
+    else r.progress += (v * dt + err * Math.min(1, dt * 7)) / L;
+    const wantLat = d.lat + d.lv * Math.min(0.22, age);
+    r.lateral += Math.abs(wantLat - r.lateral) > 12 ? wantLat - r.lateral : (wantLat - r.lateral) * Math.min(1, dt * 10);
+    r.speed = v;
+    r.latVel = d.lv;
+    r.kickVel = 0;
+    r.lineTarget = r.lateral;
+    r.air += (d.air - r.air) * Math.min(1, dt * 14);
+    r.drifting = d.drift !== 0;
+    r.driftDir = d.drift;
+    r.boostTimer = d.boost ? 0.25 : 0;
+    r.boostMul = d.boost ? c.boostMult : 1;
+    r.itemT = r.itemEnv = r.hitT = 0;
+    r.itemMul = 1;
+  };
+
   const update: RivalField["update"] = (dt, nowS, player, raceStarted) => {
     // Unwrap player progress.
     if (lastPlayerT === null) playerProgress = player.t > 0.5 ? player.t - 1 : player.t;
@@ -1075,6 +1118,10 @@ export function createRivalField(
     contactEvents.length = 0; // Rocket Ships
 
     for (const r of rivals) {
+      const drive = c.net?.(r.id) ?? null;
+      if (r.net && !drive) { r.air = 0; r.boostTimer = 0; r.drifting = false; } // that player left: the computer takes the wheel
+      r.net = !!drive;
+      if (drive) { followNet(r, drive, dt); continue; }
       const sM = frac(r.progress) * L;
       const halfHere = sampleAt(line.halfAt, sM);
       // Narrowest usable width over the next ~1 s, so tapers (start straight 4.5 → 3.5) are met early.
@@ -1370,13 +1417,13 @@ export function createRivalField(
         const lb = THREE.MathUtils.clamp(b.lateral + s * step, -lim(b), lim(b));
         // If one side is pinned at the edge, the other takes the whole correction.
         const shortA = Math.abs(a.lateral - s * step - la), shortB = Math.abs(b.lateral + s * step - lb);
-        a.lateral = THREE.MathUtils.clamp(la - s * shortB, -lim(a), lim(a));
-        b.lateral = THREE.MathUtils.clamp(lb + s * shortA, -lim(b), lim(b));
+        if (!a.net) a.lateral = THREE.MathUtils.clamp(la - s * shortB, -lim(a), lim(a));
+        if (!b.net) b.lateral = THREE.MathUtils.clamp(lb + s * shortA, -lim(b), lim(b));
         // Still nose-in-tail inside a ship width laterally → the rear ship cannot be faster than the front.
         if (Math.abs(b.lateral - a.lateral) < pairW) { // [drive-feel wide-contact]
           const behind = dLong > 0 ? a : b;
           const front = dLong > 0 ? b : a;
-          if (behind.speed > front.speed) behind.speed = front.speed;
+          if (!behind.net && behind.speed > front.speed) behind.speed = front.speed;
         }
       }
     }
@@ -1478,7 +1525,7 @@ export function createRivalField(
       for (const r of rivals) {
         const u = frac(r.progress);
         const h = holes.find((g) => u >= g.tRamp0 && u <= g.tLandEnd);
-        if (h) r.speed = Math.max(r.speed, h.minSafe + 2);
+        if (h && !r.net) r.speed = Math.max(r.speed, h.minSafe + 2);
       }
     }
     for (const r of rivals) place(r);
@@ -1570,9 +1617,12 @@ export function createRivalField(
       pickupListeners.add(fn);
       return () => pickupListeners.delete(fn);
     },
+    netState: (i) => { const r = rivals[i]!; return { p: r.progress, lat: r.lateral, v: r.speed, lv: r.latVel + r.kickVel, drift: r.drifting ? r.driftDir : 0, boost: r.boostTimer > 0 || r.itemEnv > 0.3 && r.itemMul > 1 }; },
+    myProgress: () => playerProgress,
+    isNet: (i) => !!rivals[i]?.net,
     hitRival: (rivalIndex) => {
       const r = rivals[rivalIndex];
-      if (!r) return;
+      if (!r || r.net) return;
       r.speed *= K.ITEM_HIT_SPEED_MUL;
       r.hitT = K.ITEM_HIT_SLOW_S;
       r.itemT = 0;
@@ -1587,14 +1637,14 @@ export function createRivalField(
     },
     boostRival: (i, sec, mult) => {
       const r = rivals[i];
-      if (!r || !(sec > 0) || !(mult > 0) || r.hitT > 0) return;
+      if (!r || r.net || !(sec > 0) || !(mult > 0) || r.hitT > 0) return;
       const active = r.itemT > 0 || r.itemEnv > 0;
       r.itemT = Math.max(r.itemT, sec);
       r.itemMul = active ? Math.max(r.itemMul, mult) : mult;
     },
     dragRival: (i, sec, mult) => {
       const r = rivals[i];
-      if (!r || r.hitT > 0) return;
+      if (!r || r.net || r.hitT > 0) return;
       r.itemT = sec;
       r.itemMul = mult;
     },

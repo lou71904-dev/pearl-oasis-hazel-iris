@@ -1,7 +1,9 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import * as Sfx from "./audio";
-import { topSpeedFor } from "./spikeClass";
+import { SPEED_CLASSES, topSpeedFor } from "./spikeClass";
+import type { RaceNet } from "./online/session";
+import type { ItemId } from "./types";
 import { buildKenneyTrack, applyKenneyRoadTexture } from "./buildKenneyTrack";
 import { surfaceAtOf, frameAtOf, newSurfaceSample, newTrackFrame, courseFor } from "./spikeCourses"; // R3 T1 surface API (Track Mesh)
 import { createCine } from "./spikeCine";
@@ -109,6 +111,8 @@ export type SpikeOptions = {
   onExit?: () => void;
   /** Loading screen. Fired as the road, ship, and nearby city come in. */
   onProgress?: (p: { ratio: number; label: string; error?: string }) => void;
+  /** Online race: other people drive some of the rivals. */
+  net?: RaceNet;
   /** Fired once the countdown is allowed to start. */
   onReady?: () => void;
 };
@@ -279,7 +283,8 @@ const TRACK_RADIUS = 1.35;
  * WEIGHT_BANK while drifting; Space short-hop boost. Engine-rev only (no whoosh).
  */
 export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): Spike3dHandle {
-  MAX_SPEED = topSpeedFor(opts.mode);
+  const net = opts.net ?? null;
+  MAX_SPEED = net ? SPEED_CLASSES.find((c) => c.id === net.cls)?.mps ?? 36 : topSpeedFor(opts.mode);
   const raceToken = {};
   (container as HTMLElement & { __spikeRace?: object }).__spikeRace = raceToken;
   let endRace: () => void = () => {};
@@ -2380,7 +2385,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       t.visible = a > 0.01;
     }
   };
-  const addNameTag = (g: THREE.Group, name: string) => {
+  const addNameTag = (g: THREE.Group, name: string, person = false) => {
     const cv = document.createElement("canvas");
     cv.width = 256;
     cv.height = 64;
@@ -2398,7 +2403,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     cx.lineWidth = 6;
     cx.strokeStyle = "#0b1530";
     cx.strokeText(name, 128, 33);
-    cx.fillStyle = "#ffd23a";
+    cx.fillStyle = person ? "#7dffb0" : "#ffd23a";
     cx.fillText(name, 128, 33);
     const tex = new THREE.CanvasTexture(cv);
     tex.colorSpace = THREE.SRGBColorSpace;
@@ -2434,12 +2439,13 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
   let gridDeal = spikeMode === "trial" || FIELD_IDS.length === 0
     ? { seed: 0, playerSlot: 0, rivalSlots: [] as number[] }
     : dealGridSlots(fieldCount, gridSeedParam, forcedGridSlot);
+  if (net) gridDeal = { seed: 0, playerSlot: net.slots[myId()] ?? 0, rivalSlots: FIELD_IDS.map((id, i) => net.slots[id] ?? i + 1) };
   FIELD_IDS.forEach((id, i) => {
     const g = new THREE.Group();
     scene.add(g);
     aiRacerGroups.push({ group: g, tOff: (0.11 + i * 0.12) % 1, side: i % 2 === 0 ? 1 : -1 });
     const markRival = () => { racersDone += 1; pushBoot(); };
-    addNameTag(g, GLB_SHIP_NAMES[id] ?? id.toUpperCase());
+    addNameTag(g, net?.nameOf(id) ?? GLB_SHIP_NAMES[id] ?? id.toUpperCase(), !!net?.nameOf(id));
     mountRivalGlb(g, id, gltfLoader, () => {
       failBoot(`Racer ${id} failed to load`);
     }, markRival);
@@ -2465,6 +2471,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       packSteer: (info) => packMech.rivalSteer(info),
       packSpeed: (info) => packMech.rivalSpeed(info),
       packPlace: (r, index) => packMech.rivalPlace(r, index),
+      net: net ? (id) => net.drive(id) : undefined,
       // DEV-only ?spikeAi=easy|normal|hard|legacy wins over the HUD pick (A/B checks); prod = Arcade HUD's aiDifficulty.
       difficulty:
         ((import.meta.env.DEV && typeof location !== "undefined"
@@ -2535,12 +2542,15 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     center: { x: courseCenter.x, z: courseCenter.z },
   });
   const itemRivalGroups = aiRacerGroups.map((a) => a.group); // Item Juice: rival visuals (allocated once)
+  const racerAt = (i: number) => (i < 0 ? myId() : FIELD_IDS[i] ?? "");
   const throwAim = { side: 0, back: false };
   let allowItem = () => true;
   let liveCoinsNow = () => 0;
   let racerGone = (_i: number) => false;
-  const spikeItems = createSpikeItems({ scene, container, curve: trackCurve, trackLength, shipGroup, getPlayer: () => ({ t: tParam, lateral, speed }), requestBoost: (d, b) => startBoost(d, BOOST_MULT, b), nudgePlayerLateral: (d: number) => { if (legacyLateral) lateral += d; else fdPushRight(d); }, getRivals: () => itemRivalGroups, rivalNames: FIELD_IDS.map((id) => GLB_SHIP_NAMES[id] ?? id), getPlace: () => ({ position: rivalField.playerPosition(), total: rivalField.total() }), aiItems: true, onRivalHit: (i: number) => { rivalField.hitRival(i); if (spikeMode === "coins") pickups.dropRivalCoins(i, 3); },
+  const spikeItems = createSpikeItems({ scene, container, curve: trackCurve, trackLength, shipGroup, getPlayer: () => ({ t: tParam, lateral, speed }), requestBoost: (d, b) => startBoost(d, BOOST_MULT, b), nudgePlayerLateral: (d: number) => { if (legacyLateral) lateral += d; else fdPushRight(d); }, getRivals: () => itemRivalGroups, rivalNames: FIELD_IDS.map((id) => net?.nameOf(id) ?? GLB_SHIP_NAMES[id] ?? id), getPlace: () => ({ position: rivalField.playerPosition(), total: rivalField.total() }), aiItems: true, onRivalHit: (i: number) => { rivalField.hitRival(i); if (spikeMode === "coins") pickups.dropRivalCoins(i, 3); },
     canUseItem: () => allowItem(),
+    isNet: net ? (i: number) => i >= 0 && rivalField.isNet(i) : undefined,
+    onItemUsed: net ? (o: number, id: string, v: number) => net.use(racerAt(o), id, v < -1 ? "" : racerAt(v)) : undefined,
     liveCoins: () => liveCoinsNow(),
     isAirborne: (i: number) => i < 0 && fd.airborne,
     racerGone: (i: number) => racerGone(i),
@@ -2558,6 +2568,23 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     getRivalSpeed: (i: number) => rivalField.rivalSpeed(i),
     getRivalPersona: (i: number) => rivalField.personaOf(i),
   }); // Item Juice (+ Drive Feel rival slowdown; r2: magnet nudgePlayerLateral)
+  net?.onEvent((e) => {
+    if (disposed) return;
+    if (e.k === "horn") return void Sfx.sfxHorn(e.o, 0.55);
+    const o = FIELD_IDS.indexOf(e.o as GlbShipId), v = e.v === myId() ? -1 : e.v ? FIELD_IDS.indexOf(e.v as GlbShipId) : -2;
+    if (o >= 0 && rivalField.isNet(o)) spikeItems.netUse(o, e.i as Parameters<typeof spikeItems.netUse>[1], v < -1 || (e.v && v === -1 && e.v !== myId()) ? -2 : v);
+  });
+  /** Online: hear how the others look, and tell them about the racers driven here. */
+  const stepNet = () => {
+    if (!net) return;
+    FIELD_IDS.forEach((id, i) => { const f = net.flags(id); if (f) spikeItems.netFlags(i, f.spin, f.shield, f.star); });
+    if (!net.due()) return;
+    const lv = fd.vx * fdFrame(tParam).right.x + fd.vz * fdFrame(tParam).right.z;
+    net.send([
+      { id: myId(), d: { p: rivalField.myProgress(), lat: lateral, v: speed, lv, drift: fd.driftActive ? Math.sign(fd.yawRate) || 1 : 0, boost: boosting, air: fd.airborne ? Math.max(0, fd.py - fdSurf.y) : 0 }, f: spikeItems.myFlags() },
+      ...FIELD_IDS.map((id, i) => ({ id, d: { ...rivalField.netState(i), air: 0 }, f: spikeItems.aiFlags(i) })).filter((_, i) => !rivalField.isNet(i)),
+    ]);
+  };
   const itemJuiceUnsubs = [pickups.onCoin((e) => spikeItems.onCoinCollected(e.pos)), pickups.onBox((e) => spikeItems.onBoxCollected(e.pos)), pickups.onRivalBox((e) => spikeItems.notifyRivalItem(e.rivalIndex))];
 
   // --- Pass A drive state + Drive Feel v1 + MK-bar v2 drift/rubber ---
@@ -3356,8 +3383,22 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
         }
         opts.onReady?.();
       }
+      net?.loaded();
       await cine.intro();
       if (disposed || gpuDead) return;
+      if (net) {
+        const wait = document.createElement("div");
+        wait.setAttribute("role", "status");
+        wait.style.cssText = "position:absolute;left:50%;top:22%;transform:translateX(-50%);z-index:30;padding:8px 22px;border:3px solid #160a30;border-radius:11px;background:#3a2290;color:#fff6e0;font:700 clamp(15px,4.4vh,22px)/1.3 Kanit,system-ui,sans-serif;text-align:center;opacity:0;transition:opacity .3s";
+        container.append(wait);
+        const say = () => { const w = net.waitingFor(); wait.textContent = w.length ? `Waiting for ${w.length > 2 ? `${w.length} racers` : w.join(" and ")}` : "Get ready"; wait.style.opacity = "1"; };
+        const t = window.setTimeout(say, 400), t2 = window.setInterval(say, 700);
+        await net.go();
+        window.clearTimeout(t);
+        window.clearInterval(t2);
+        wait.remove();
+        if (disposed || gpuDead) return;
+      }
       spikeTrack.lap.holdCountdown(false);
     })();
   };
@@ -3423,7 +3464,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     try { localStorage.setItem("drr-smart-steer", "0"); } catch { /* ignore */ }
   } catch { /* defaults */ }
   const touchControls = createSpikeTouchControls({
-    onHorn: () => Sfx.sfxHorn(myId()),
+    onHorn: () => { Sfx.sfxHorn(myId()); net?.horn(); },
     container,
     keys,
     setSteerAxis: (v: number | null) => {
@@ -3665,7 +3706,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     if (race) {
       if (e.code === "Escape" || e.code === "KeyP") {
         e.preventDefault();
-        if (race.phase !== "done") setRacePaused(!racePaused);
+        if (race.phase !== "done") setRacePaused(!menuOpen);
         return;
       }
       if (racePaused || race.phase === "done") return;
@@ -3685,7 +3726,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       e.preventDefault();
       return;
     }
-    if (e.code === "KeyH" && !e.repeat) Sfx.sfxHorn(myId());
+    if (e.code === "KeyH" && !e.repeat) { Sfx.sfxHorn(myId()); net?.horn(); }
     if (e.code === "KeyF") {
       e.preventDefault();
       spikeItems.useItem();
@@ -3728,7 +3769,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     if (disposed || document.visibilityState !== "hidden") return;
     clearDriveKeys();
     Sfx.setEngine(0, false, "asphalt");
-    if (race && !racePaused && race.phase !== "done" && race.phase !== "finished") setRacePaused(true);
+    if (race && !net && !racePaused && race.phase !== "done" && race.phase !== "finished") setRacePaused(true);
   };
   document.addEventListener("visibilitychange", onVis);
 
@@ -3752,6 +3793,8 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     counting: spikeTrack.lap.raceState === "countdown",
   });
   let racePaused = false;
+  /** The pause plate is up. Online it covers a race that keeps going. */
+  let menuOpen = false;
   let raceReported = false;
   let raceHud: SpikeRaceHud | null = null;
   let trackMap: ReturnType<typeof mountTrackMap> | null = null;
@@ -3783,7 +3826,15 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
         // [arcade-hud r2] coins per lap = the real layout spikePickups built for this course (760 m -> 12 lines x 5), not the 104 m loop's 40.
         coinTarget: coinTargetFor({ trackLength, refSpeed: MAX_SPEED * 0.8, coinsPerLap: Number((pickups.group.userData.pickupLayout as { coins?: number } | undefined)?.coins) || 40, coinRespawnS: 8 }),
         playerName: opts.playerName || "Dogelon",
+        online: net ? {
+          clock: () => net.clock(),
+          isNet: (id) => rivalField.isNet(FIELD_IDS.indexOf(id as GlbShipId)),
+          finish: (id) => net.finish(id),
+          onCross: (id, t) => net.crossed(id === "player" ? myId() : id, t),
+          name: (id) => net.nameOf(id),
+        } : undefined,
         onEvent: (e) => {
+          if (e.kind === "go") net?.started();
           if (race) raceHud?.event(e, race.snap());
           if (e.kind === "timeup") pickups.freezeCoins?.(); // Drive Feel D6: coins freeze, stay visible, untouchable
           // The race bed is already running from the menu unlock. The final-lap
@@ -3800,12 +3851,13 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       })
     : null;
   const setRacePaused = (on: boolean) => {
-    racePaused = on;
+    menuOpen = on;
+    racePaused = on && !net;
     raceHud?.setPaused(on);
-    Sfx.setBedPaused(on);
+    if (!net) Sfx.setBedPaused(on);
     if (on) clearDriveKeys();
   };
-  allowItem = () => !racePaused && race?.phase !== "done" && race?.phase !== "finished";
+  allowItem = () => !menuOpen && race?.phase !== "done" && race?.phase !== "finished";
   racerGone = (i) => {
     if (!race) return false;
     if (i < 0) return race.phase === "finished" || race.phase === "done";
@@ -3819,7 +3871,8 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       themeLabel: THEMES[opts.theme ?? "highway"].label,
       cupLabel: opts.cupLabel,
       coarse: coarsePointer,
-      onPauseToggle: () => setRacePaused(!racePaused),
+      online: !!net,
+      onPauseToggle: () => setRacePaused(!menuOpen),
       onRestart: () => opts.onRestart?.(),
       onQuit: () => exitEvent(),
       onItem: () => {
@@ -5032,7 +5085,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
         opts.onFinish?.({ ...core, mode: raceMode, theme, themeLabel: THEMES[theme].label, laps: race.laps });
         window.setTimeout(() => {
           const live = (container as HTMLElement & { __spikeRace?: object }).__spikeRace;
-          if (live !== raceToken) return;
+          if (live !== raceToken || net) return; // online the others still need this machine
           try {
             endRace();
           } catch (err) {
@@ -5041,6 +5094,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
         }, 0);
       }
     }
+    stepNet();
     spikeItems.update(dt); // Item Juice: after ship/cam placement (visual-only spin on top)
     Object.assign(keys, heldKeys); // Track Mesh: restore physically-held keys after the input lock
     if (render) drawFrame();

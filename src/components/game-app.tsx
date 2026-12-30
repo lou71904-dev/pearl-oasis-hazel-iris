@@ -8,6 +8,8 @@ import { createRally } from "@/game/rally";
 import { startSpike3d } from "@/game/spike3d";
 import * as Sfx from "@/game/audio";
 import { mountFrontMenu } from "@/game/front/menu";
+import { mountOnline } from "@/game/front/online";
+import { siteConnector } from "@/game/online/link";
 import { pickedRacer, racerOf } from "@/game/front/roster";
 import { mountLoading } from "@/game/front/loading";
 import { mountResults, resultId } from "@/game/front/results";
@@ -229,10 +231,28 @@ const SPIKE_THEME_NAME = {
 };
 /** Four cups, three courses each. */
 /** Title, racer and track screens. They keep their own state, so React only mounts them. */
-function FrontScreens({ blocked, screen, pick, ai, links, onAi, onRacer, onRace }) {
+/** Online play. It runs its own lobby, race and results; React only gives it a box. */
+function OnlinePlay({ name, code, onExit }) {
+	const host = useRef(null);
+	const race = useRef(null);
+	const live = useRef(onExit);
+	live.current = onExit;
+	useEffect(() => {
+		const m = mountOnline(host.current, {
+			connect: siteConnector(), raceHost: race.current, name, code,
+			onExit: () => live.current()
+		});
+		return m.dispose;
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+	return <div ref={host} className="absolute inset-0 z-[52]" data-spike-screen="online">
+		<div ref={race} tabIndex={-1} className="absolute inset-0 outline-none" />
+	</div>;
+}
+function FrontScreens({ blocked, screen, pick, ai, links, onAi, onRacer, onRace, onOnline }) {
 	const host = useRef(null);
 	const live = useRef({});
-	live.current = { links, onAi, onRacer, onRace };
+	live.current = { links, onAi, onRacer, onRace, onOnline };
 	useEffect(() => {
 		const m = mountFrontMenu(host.current, {
 			screen, ai, pick,
@@ -240,6 +260,7 @@ function FrontScreens({ blocked, screen, pick, ai, links, onAi, onRacer, onRace 
 			onAi: (v) => live.current.onAi(v),
 			onRacer: (v) => live.current.onRacer(v),
 			onRace: (v) => live.current.onRace(v),
+			onOnline: () => live.current.onOnline(),
 			links: links.map((l, i) => ({ label: l.label, onClick: () => live.current.links[i].onClick() }))
 		});
 		return m.dispose;
@@ -463,6 +484,15 @@ export function GameApp() {
 	const [spikeCupId, setSpikeCupId] = useState("rocket");
 	const [spikeBoot, setSpikeBoot] = useState(null);
 	const spikeHostRef = useRef(null);
+	const [online, setOnline] = useState(null);
+	// An invite link (?race=CODE) goes straight to that lobby, once.
+	useEffect(() => {
+		const url = new URL(window.location.href), code = url.searchParams.get("race");
+		if (!code) return;
+		url.searchParams.delete("race");
+		window.history.replaceState(null, "", url);
+		if (/^[a-z]{4}$/i.test(code)) setOnline({ code });
+	}, []);
 	const [touch, setTouch] = useState(false);
 	const [waitRotate, setWaitRotate] = useState(false);
 	const [portrait, setPortrait] = useState(false);
@@ -1124,7 +1154,13 @@ export function GameApp() {
 				lineNumber: 873,
 				columnNumber: 9
 			}, this),
-			!spikeRun && ui.mode === "title" && !menuOpen && <FrontScreens
+			online && <OnlinePlay
+				name={guestName(racerName)}
+				code={online.code}
+				onExit={() => { setFrontScreen("hub"); setOnline(null); }}
+			/>,
+			!spikeRun && !online && ui.mode === "title" && !menuOpen && <FrontScreens
+				onOnline={() => setOnline({ code: null })}
 				blocked={spikeBoardOpen}
 				screen={frontScreen}
 				pick={frontPick.current}
@@ -1142,7 +1178,7 @@ export function GameApp() {
 				links={[
 					{ label: "How to play", onClick: () => gameRef.current?.showHowTo() },
 					{ label: "Leaderboard", onClick: () => { setSpikeBoardSel({ mode: "trial", theme: spikeTheme }); setSpikeBoardOpen(true); } },
-					{ label: "Multiplayer and options", onClick: openMenu }
+					{ label: "Classic game", onClick: openMenu }
 				]}
 			/>,
 			!spikeRun && (ui.mode === "title" || ui.mode === "howto") && /* @__PURE__ */ _jsxDEV("div", {

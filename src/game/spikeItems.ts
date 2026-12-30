@@ -439,6 +439,10 @@ export type SpikeItemsOpts = {
   liveCoins?: () => number;
   /** True while that racer is off the road in the air. Hazards do not hit them. */
   isAirborne?: (i: RacerIdx) => boolean;
+  /** Online: another machine decides what happens to that racer. */
+  isNet?: (i: RacerIdx) => boolean;
+  /** Online: an item was used here, by the player (-1) or a computer racer. */
+  onItemUsed?: (owner: RacerIdx, id: ItemId, victim: RacerIdx) => void;
   /** True once that racer has finished. A hunter bolt dies instead of chasing a finished leader. */
   racerGone?: (i: RacerIdx) => boolean;
 };
@@ -488,6 +492,13 @@ export type SpikeItemsHandle = {
   aheadPoint: (m: number, yOff?: number) => THREE.Vector3;
   /** DEV/test: force an AI item use (owner rival, item, optional victim; -1 = player). */
   aiUse: (owner: number, id: ItemId, victim?: RacerIdx) => boolean;
+  /** Online: replay an item used on another machine. */
+  netUse: (owner: number, id: ItemId, victim: RacerIdx) => void;
+  /** Online: that racer's own report: spinning, shield up, untouchable. */
+  netFlags: (i: number, spin: boolean, shield: boolean, star: boolean) => void;
+  /** Online: the player's own flags. */
+  myFlags: () => { spin: boolean; shield: boolean; star: boolean };
+  aiFlags: (i: number) => { spin: boolean; shield: boolean; star: boolean };
   /** DEV/test: pause / resume the field's natural AI item cadence (forced aiUse still works). */
   setAiItems: (on: boolean) => void;
   /** DEV/test: give rival `i` a shield for `sec`. */
@@ -2452,6 +2463,29 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
   const hitRival = (i: number, kind: ItemId | "star") => {
     const r = rivals()[i];
     if (!r) return;
+    if (opts.isNet?.(i)) {
+      // Show the blast now. The spin waits for that racer's own word (netFlags).
+      rivalIfr[i] = K.RIVAL_IFRAMES;
+      _v.copy(r.position).y += 0.35 * shipLen;
+      hitFx(_v, 0xff3a2a, 0xffe0a0, 1);
+      netKind[i] = kind;
+      boom(kind, r.position);
+      stats.rivalHits++;
+      return;
+    }
+    spinRival(i, r, kind);
+    rivalIfr[i] = K.RIVAL_IFRAMES;
+    _v.copy(r.position).y += 0.35 * shipLen;
+    playSheet("spin", _v, 1.4 * shipLen, r, 0.35 * shipLen); // small sheet accent only
+    hitFx(_v, 0xff3a2a, 0xffe0a0, 1);
+    boom(kind, r.position);
+    stats.rivalHits++;
+    opts.onRivalHit?.(i, kind);
+  };
+  const netSpun: boolean[] = [];
+  const netKind: (ItemId | "star" | undefined)[] = [];
+  const spinRival = (i: number, r: THREE.Object3D, kind: ItemId | "star") => {
+    void r;
     const fx = fxOf(i);
     if (fx.flipT < 0) {
       const tgt = flipTargetOf(i)!;
@@ -2461,14 +2495,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
       fx.target = tgt;
     }
     fx.flipT = 0;
-    rivalIfr[i] = K.RIVAL_IFRAMES;
-    _v.copy(r.position).y += 0.35 * shipLen;
-    playSheet("spin", _v, 1.4 * shipLen, r, 0.35 * shipLen); // small sheet accent only
-    hitFx(_v, 0xff3a2a, 0xffe0a0, 1);
     fx.how = howOf(kind);
-    boom(kind, r.position);
-    stats.rivalHits++;
-    opts.onRivalHit?.(i, kind);
   };
   const updateRivalFx = (dt: number) => {
     const rs = rivals();
@@ -3213,6 +3240,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
     const pl = opts.getPlayer();
     let consumed = true;
     let showName = true;
+    let aimed: RacerIdx = -2;
     switch (id) {
       case "boost": {
         queueBoost(K.BOOST_ITEM_SEC, "MARS FUEL");
@@ -3269,6 +3297,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
           say(`MAGNET BLOCKED · ${rivalName(tgt)}`, "#7ef0ff", 1.0);
           break;
         }
+        aimed = tgt;
         magnetTarget = tgt;
         magnetT = K.MAGNET_SEC;
         opts.dragRival?.(tgt, K.MAGNET_SEC, 0.86);
@@ -3283,6 +3312,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
       case "laser": {
         // Half a lap, and the bolt homes. A straight heading shot was leaving the road and missing.
         const tgt = aimAhead(-1, Math.max(160, L * 0.45));
+        aimed = tgt;
         fireLaser(-1, tgt, pl.speed, tgt >= -1);
         break;
       }
@@ -3299,6 +3329,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
           _aim.copy(_right).multiplyScalar(Math.sign(aim.side));
           tgt = nearestOnSide(-1, aim.side, 70);
         } else tgt = nearestAheadOf(-1, 80);
+        aimed = tgt;
         const ob = orbitBones[Math.max(0, charges - 1)];
         fireBone(-1, tgt, pl.speed, ob && ob.visible ? ob.position : undefined, _aim.lengthSq() > 0.25 ? _aim : undefined);
         break;
@@ -3307,6 +3338,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
         showName = false;
         let tgt = nearestAheadOf(-1, K.BARK_RANGE);
         if (tgt < -1) tgt = nearestBehindOf(-1, K.BARK_RANGE);
+        aimed = tgt;
         doBark(-1, tgt);
         break;
       }
@@ -3327,6 +3359,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
         let tgt = -2;
         for (let i = 0; i < nR; i++) if (placeOfRacer(i) === 1) tgt = i;
         if (tgt < 0) { consumed = false; break; }
+        aimed = tgt;
         fireLaser(-1, tgt, pl.speed + 20, true, true);
         hunterCd.set(-1, 6);
         say("Blue Hound", def.color, 1);
@@ -3345,6 +3378,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
       }
     }
     if (!consumed) return;
+    opts.onItemUsed?.(-1, id, aimed);
     if (id !== "emp" && id !== "star") Sfx.sfxItem(id);
     if (showName) say(def.name, def.color, 0.8);
     charges -= 1;
@@ -3383,6 +3417,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
 
   // ---------- AI items: any rival → any nearby racer (player or AI), same rules ----------
   /** `blind` = the rival held it AI_HOLD_MAX s without a target: fire anyway (never wasted). */
+  let fromNet = false;
   const aiUse = (owner: number, id: ItemId, forced?: RacerIdx, blind = false): boolean => {
     if (owner < 0 || owner >= nR) return false;
     const boostRival = hook("boostRival");
@@ -3395,11 +3430,13 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
     const ownerSpeed = rivalSpeed(owner); // r3: the OWNER rival's speed, not the player's
     const boosting = hook("isRivalBoosting")?.(owner) ?? false;
     const persona = opts.getRivalPersona?.(owner);
+    let aimed: RacerIdx = -2;
     switch (id) {
       case "laser": {
         const reach = persona === "blocker" ? 45 : persona === "aggressive" ? Math.max(90, L * 0.45) : Math.max(R + 20, L * 0.35);
         const v = has ? forced! : aimAhead(owner, reach);
         if (v < -1 && !blind) return false;
+        aimed = v;
         fireLaser(owner, v, ownerSpeed, v >= -1);
         if (v === -1) say(`Rocket from ${rivalName(owner)}`, "#ff5a4a", 0.7);
         break;
@@ -3412,6 +3449,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
           else v = nearestAheadOf(owner, persona === "aggressive" ? 80 : R);
         }
         if (v < -1 && !blind) return false;
+        aimed = v;
         fireBone(owner, v, ownerSpeed);
         if (v === -1) say(`Bone from ${rivalName(owner)}`, "#ffb040", 0.7);
         break;
@@ -3430,6 +3468,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
             ? nearestBehindOf(owner, K.BARK_RANGE)
             : nearestAheadOf(owner, K.BARK_RANGE);
         if (v < -1 && !blind) return false;
+        aimed = v;
         doBark(owner, v);
         break;
       }
@@ -3506,6 +3545,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
         // only when a racer is directly ahead within MAGNET_RANGE; otherwise the caller rerolls
         const v = has ? forced! : nearestAheadOf(owner, L * 0.49, ITEM_HIT_RADIUS);
         if (v < -1) return false;
+        aimed = v;
         if (isShieldedR(v)) {
           hitRacer(v, "magnet", owner); // consumes an AI shield / logs the block
         } else {
@@ -3520,6 +3560,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
         break;
       }
     }
+    if (!fromNet) opts.onItemUsed?.(owner, id, aimed);
     stats.aiUses++;
     stats.aiFired++;
     if (blind) stats.aiBlind++;
@@ -3887,6 +3928,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
     startRoulette,
     getItemSlot: () => slotSnap,
     notifyRivalItem: (i) => {
+      if (opts.isNet?.(i)) return; // it rolls on its own machine
       refreshRacers();
       aiRollAndUse(i);
     },
@@ -3929,6 +3971,27 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
       refreshRacers();
       return aiUse(owner, id, victim);
     },
+    netUse: (owner, id, victim) => {
+      refreshRacers();
+      fromNet = true;
+      try {
+        if (id === "hunter") hunterCd.set(owner, 0);
+        if (id === "flare") flareCd = 0;
+        if (!aiUse(owner, id, victim >= -1 ? victim : undefined, true) && id !== "hunter") aiSpeedFx(owner, 0xffffff);
+      } finally {
+        fromNet = false;
+      }
+    },
+    netFlags: (i, spin, shield, star) => {
+      const r = rivals()[i];
+      if (!r) return;
+      if (spin && !netSpun[i]) spinRival(i, r, netKind[i] ?? "bone");
+      netSpun[i] = spin;
+      aiShield[i] = shield ? Math.max(aiShield[i] ?? 0, 0.4) : 0;
+      aiStar[i] = star ? Math.max(aiStar[i] ?? 0, 0.4) : 0;
+    },
+    myFlags: () => ({ spin: spinT >= 0, shield: shieldT > 0, star: starT > 0 }),
+    aiFlags: (i) => ({ spin: (rivalFx[i]?.flipT ?? -1) >= 0, shield: (aiShield[i] ?? 0) > 0, star: (aiStar[i] ?? 0) > 0 }),
     setAiItems: (on) => {
       aiEnabled = on;
     },

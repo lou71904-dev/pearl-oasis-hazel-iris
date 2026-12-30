@@ -90,6 +90,8 @@ export function createSpikeRaceHud(
     themeLabel: string;
     cupLabel?: string;
     coarse: boolean;
+    /** Online the race goes on behind the menu, and nobody can restart it alone. */
+    online?: boolean;
     onPauseToggle: () => void;
     onRestart: () => void;
     onQuit: () => void;
@@ -784,8 +786,8 @@ export function createSpikeRaceHud(
     pauseTitle,
     pauseSub,
     mkBtn("Resume", true, opts.onPauseToggle),
-    mkBtn("Restart", false, opts.onRestart),
-    mkBtn("Quit to menu", false, opts.onQuit),
+    ...(opts.online ? [] : [mkBtn("Restart", false, opts.onRestart)]),
+    mkBtn(opts.online ? "Leave race" : "Quit to menu", false, opts.onQuit),
     label("Esc to resume", { marginTop: "0.85rem", color: MUTED }),
   );
   pause.append(pausePlate);
@@ -1370,7 +1372,7 @@ export function createSpikeRaceHud(
   pausePlate.style.width = "min(20rem, 86vw)";
   pauseTitle.className = "pz-title";
   pauseTitle.removeAttribute("style");
-  pauseTitle.textContent = "Paused";
+  pauseTitle.textContent = opts.online ? "Still racing" : "Paused";
   Object.assign(pauseSub.style, { color: "#fff6e9", fontFamily: FONT, fontSize: "1rem", fontWeight: "500", letterSpacing: "0", textTransform: "none" });
   pauseSub.style.margin = "0.35rem 0 0.9rem";
   pauseSub.style.textAlign = "left";

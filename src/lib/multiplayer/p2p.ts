@@ -92,6 +92,14 @@ export function defaultIceServers(): RTCIceServer[] {
     {
       urls: urls?.length ? urls : ["stun:stun.l.google.com:19302", "stun:stun.cloudflare.com:3478"],
     },
+    // Optional relay for networks that block direct links (some mobile carriers).
+    ...(import.meta.env.VITE_TURN_URL
+      ? [{
+          urls: (import.meta.env.VITE_TURN_URL as string).split(",").map((u) => u.trim()),
+          username: import.meta.env.VITE_TURN_USERNAME as string | undefined,
+          credential: import.meta.env.VITE_TURN_CREDENTIAL as string | undefined,
+        }]
+      : []),
   ];
 }
 
