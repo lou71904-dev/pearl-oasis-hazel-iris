@@ -84,12 +84,18 @@ const CSS = `
 .ol .gx-go:disabled{opacity:.6;cursor:default}
 @container gx (max-aspect-ratio:1/1){
  .ol::after{background:#160a30c0}
- .on-find{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.ol .on-make{flex:none;min-height:18cqh}.on-make b{font-size:9cqw}
- .on-lob{grid-template-columns:1fr;grid-template-rows:minmax(0,1.1fr) minmax(0,1fr)}
- .on-code{gap:6px}.on-code b{font-size:9cqw}.on-code>span{display:none}
- .on-head{flex-wrap:wrap}.on-seat span{font-size:3.4cqw}
- .on-pick{flex-wrap:wrap}.ol .on-pick button{flex:0 0 calc(20% - 8px)}
- .on-trk h3{font-size:12cqw}
+ .on-find{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.ol .on-make{flex:none;min-height:17cqh}.on-make b{font-size:9cqw}
+ .on-left{padding:0 6px}.on-join>span{line-height:1.1}.on-join input{flex:1;width:auto}
+ .on-lob{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+ .on-head{flex-wrap:wrap;gap:8px 12px}.on-code{gap:8px}.on-code b{font-size:9cqw}.on-code>span{display:none}
+ .on-seats{grid-template:repeat(4,minmax(0,1fr))/repeat(2,minmax(0,1fr))}
+ .on-seat{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 70%,#2a1a66),#2a1a66)}
+ .on-seat img{left:0;transform:skewX(6deg);height:124%;animation:none}.on-seat span{inset:0 6px 0 auto;width:62%;padding:0;display:grid;place-items:center start;background:none;font-size:4.2cqw}
+ .on-seat.pc span{inset:0;width:auto;place-items:center}
+ .on-seat em{left:auto;right:0;border-radius:0 0 0 9px}
+ .ol .on-pick button{height:13cqw}
+ .on-trk{flex:none;height:13cqh}.on-trk h3{font-size:10cqw}
+ .on-set .gx-go{min-height:56px}
 }
 `;
 const NAME = "drr-nick";
@@ -267,7 +273,7 @@ export function mountOnline(host: HTMLElement, o: OnlineOptions): { dispose: () 
     setup.append(trk);
     const segs = [
       seg("Speed", SPEED_CLASSES.map((c) => [c.id, c.name]), () => ses.settings().cls, (cls) => ses.change({ cls })),
-      seg("Computer", [["easy", "Easy"], ["normal", "Medium"], ["hard", "Hard"]], () => ses.settings().ai, (ai) => ses.change({ ai })),
+      seg("Rivals", [["easy", "Easy"], ["normal", "Medium"], ["hard", "Hard"]], () => ses.settings().ai, (ai) => ses.change({ ai })),
       seg("Who", [["0", "Code only"], ["1", "Open to anyone"]], () => (ses.settings().open ? "1" : "0"), (v) => ses.change({ open: v === "1" })),
     ];
     const start = button("gx-go", "Start race", () => { Sfx.sfxItemGet(); ses.start(); });
