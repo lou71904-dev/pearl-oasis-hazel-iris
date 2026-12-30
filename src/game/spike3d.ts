@@ -3,6 +3,8 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import * as Sfx from "./audio";
 import { buildKenneyTrack, applyKenneyRoadTexture } from "./buildKenneyTrack";
 import { surfaceAtOf, frameAtOf, newSurfaceSample, newTrackFrame, courseFor } from "./spikeCourses"; // R3 T1 surface API (Track Mesh)
+import { createCine } from "./spikeCine";
+import { createGhost } from "./spikeGhost";
 import { createRivalField, gridSlot, dealGridSlots, RIVAL_KNOBS, type RivalDifficulty, type RivalField } from "./spikeRivals";
 import {
   DRIFT_CHARGE_PINK,
@@ -2566,9 +2568,8 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
         const q = new URLSearchParams(window.location.search).get("autoDrift");
         if (q === "1") return true;
         if (q === "0") return false;
-        // Phones have no drift or brake button, so a hard slide has to be able to drift.
-        const saved = window.localStorage.getItem("drr-auto-drift");
-        return saved === null ? isPhoneDevice() : saved === "1";
+        // Off unless chosen: on a phone it slid the ship into the barrier in most bends. A hard hold still charges the turbo.
+        return window.localStorage.getItem("drr-auto-drift") === "1";
       } catch {
         return false;
       }
@@ -3191,6 +3192,14 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
         landmarksUrl: boardLandmarksUrl(currentTheme),
         halfWidthAt: (t: number) => roadW.at(t),
         seed: 11 + THEME_ORDER.indexOf(currentTheme),
+        theme: currentTheme,
+        life: {
+          player: () => ({ t: tParam, state: spikeTrack.lap.raceState, pos: shipGroup.position, lap: spikeTrack.lap.lap }),
+          onBoom: (power, kind) => {
+            Sfx.sfxBoom(power, kind);
+            if (kind !== "whoosh") shakeBy(power * 0.8);
+          },
+        },
       })
     : null;
   // The chase camera is as high as the START banner. Drop the overhead parts while it passes through.
@@ -3206,6 +3215,25 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     const show = !(Math.abs(along) < 5 && dx * dx + dz * dz < 40 * 40);
     for (const part of gateParts) part.visible = show;
   };
+  let turnOutT = 0;
+  let shakeBy: (power: number) => void = () => {};
+  const cineAt = new THREE.Vector3();
+  let cineOn = true;
+  try { const q = new URLSearchParams(location.search); if (q.has("spikeDebug") && q.get("cine") !== "1") cineOn = false; } catch { /* no URL to read */ }
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) cineOn = false;
+  const cine = createCine({
+    container, theme: currentTheme,
+    title: currentTheme === "io" ? "Io, Jupiter" : THEMES[currentTheme].label, // "Io" alone reads as 10 in this typeface
+    subtitle: raceMode === "trial" ? "Time trial, 3 laps" : raceMode === "coins" ? "Coin hunt, 45 seconds" : "Grand prix, 3 laps, 8 rivals",
+    length: trackCurve.getLength(),
+    enabled: cineOn && !!look,
+    frame: (t) => {
+      trackCurve.getPointAt(t, cineAt);
+      const tan = trackCurve.getTangentAt(t).setY(0).normalize();
+      return { x: cineAt.x, y: cineAt.y, z: cineAt.z, tx: tan.x, tz: tan.z, nx: -tan.z, nz: tan.x, hw: roadW.at(t) };
+    },
+  });
+  const ghost = raceMode === "trial" ? createGhost({ scene, ship: shipGroup, container, theme: currentTheme, lap: spikeTrack.lap }) : null;
   const drawFrame = () => {
     clearGate();
     if (look && countdownArmed) look.render();
@@ -3295,6 +3323,8 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
         }
         opts.onReady?.();
       }
+      await cine.intro();
+      if (disposed || gpuDead) return;
       spikeTrack.lap.holdCountdown(false);
     })();
   };
@@ -3498,9 +3528,34 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     const pad = navigator.getGamepads?.().find((g) => g);
     void pad?.vibrationActuator?.playEffect("dual-rumble", { duration: 160, strongMagnitude: power, weakMagnitude: power * 0.6 }).catch(() => {});
   };
+  shakeBy = (power) => { shake = Math.max(shake, power); };
+  // A whoosh as each rival goes by, and how built-up the surroundings sound.
+  const rivalAlong = new Map<THREE.Object3D, number>();
+  let whooshAt = 0;
+  const passBy = (dt: number) => {
+    whooshAt -= dt;
+    const h = fxHeading();
+    for (const a of aiRacerGroups) {
+      const dx = a.group.position.x - shipGroup.position.x;
+      const dz = a.group.position.z - shipGroup.position.z;
+      const along = dx * Math.sin(h) + dz * Math.cos(h);
+      const was = rivalAlong.get(a.group);
+      rivalAlong.set(a.group, along);
+      if (was === undefined || whooshAt > 0 || Math.sign(was) === Math.sign(along) || Math.abs(was - along) > 4) continue;
+      const side = Math.hypot(dx, dz);
+      const rate = Math.abs(along - was) / Math.max(dt, 0.001);
+      if (side > 9 || rate < 2.5) continue;
+      whooshAt = 0.35;
+      Sfx.sfxPass(Math.min(1, rate / 14) * (1 - side / 12));
+    }
+    const len = trackCurve.getLength();
+    const gate = Math.min(tParam, 1 - tParam) * len;
+    Sfx.setPlace(Math.max(0, 1 - gate / 190) ** 2, Math.min(1, Math.abs(speed) / 30));
+  };
   const applyFeel = (dt: number) => {
     if (bumpAmt > lastBump + 0.05) impact(Math.min(1, bumpAmt / BUMP_PUNCH) * 0.7);
     if (wasAir && !fd.airborne) impact(0.45);
+    passBy(dt);
     const spin = fd.spinPhase === "start";
     if (spin && !wasSpin) impact(1);
     lastBump = bumpAmt; wasAir = fd.airborne; wasSpin = spin;
@@ -4381,6 +4436,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
             else {
               keep = K.WALL_HEAD_KEEP; push = K.WALL_HEAD_BOUNCE; fd.wallClass = "head";
               fd.steerDampT = K.WALL_HEAD_STEER_DAMP_S;
+              turnOutT = 0.9;
               if (fd.driftActive) { fd.driftActive = false; fd.driftCancelled = true; driftCharge = 0; } // MK: head-on wall ends the drift
             }
             // A phone slide is already sideways. A graze should not crank the nose or dump the speed.
@@ -4417,6 +4473,22 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
             fd.lastWall = { angleDeg: angle * (180 / Math.PI), speedBefore, speedAfter: speed, side, atS: nowS };
             if (angle * (180 / Math.PI) >= 2) Sfx.sfxBump(); // pure scrape (≈0°) = sparks only, no bump spam
             emitWallHit({ angle, pos: new THREE.Vector3(fd.px, shipGroup.position.y, fd.pz), side, speedBefore, speedAfter: speed });
+          }
+        }
+      }
+      // After a head-on hit the nose swings back to the way the road goes, so you are never left facing a wall.
+      if (turnOutT > 0) {
+        turnOutT = Math.max(0, turnOutT - dt);
+        const tan = fdFrame(tParam).tangent;
+        const off = wrapPi(Math.atan2(tan.x, tan.z) - fd.heading);
+        if (keys.brake || Math.abs(off) < 0.35) turnOutT = 0;
+        else {
+          const step = Math.sign(off) * Math.min(Math.abs(off), 2.8 * dt);
+          fd.heading = wrapPi(fd.heading + step);
+          const v = Math.hypot(fd.vx, fd.vz);
+          if (v < 14) {
+            fd.vx += tan.x * 16 * dt;
+            fd.vz += tan.z * 16 * dt;
           }
         }
       }
@@ -4746,6 +4818,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       fdPlaceAt(playerGrid.t, playerGrid.lateral);
     }
     const trk = spikeTrack.update(dt, { t: tParam, lateral, speed, y: shipGroup.position.y, accelHeld: heldKeys.accel, pos: shipGroup.position, guided: packGuided });
+    ghost?.update(tParam, 0);
     if (trk.respawn) {
       tParam = trk.respawn.t; lateral = trk.respawn.lateral; speed = trk.respawn.speed;
       Sfx.sfxFall();
@@ -4826,6 +4899,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       camRoll += (-fd.yawRate * FREE_DRIVE_KNOBS.CAM_ROLL * Math.min(1, Math.abs(speed) / 30) - camRoll) * (1 - Math.exp(-5 * dt));
       camera.rotateZ(camRoll);
       applyFeel(dt);
+      cine.apply(camera, dt, { ship: shipGroup.position, heading: fxHeading(), state: spikeTrack.lap.raceState, countdownLeft: spikeTrack.lap.countdownLeft });
     }
     decorHandle?.tick?.(camera.position);
 
@@ -4901,7 +4975,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     if (debugStepping) return;
     const wall = Math.min(0.25, Math.max(0.001, rawMs / 1000));
     const step = 1 / 60;
-    let left = wall;
+    let left = wall * cine.timeScale();
     while (left > 1e-4) {
       const h = Math.min(step, left);
       left -= h;
@@ -4922,6 +4996,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     });
     const inputKeys = ["accel", "brake", "left", "right", "drift", "boost"] as const;
     let simNow = 0;
+    dbg.fireEvent = (i: number, run?: number) => look?.fire(i, run);
     Object.assign(dbg, {
       setSteerAxis: (v: number | null) => { steerAxis = v; }, // [drive-feel analog] QA harness only
       setInput: (partial: DbgInput | null) => {
@@ -5443,6 +5518,9 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       window.clearInterval(bootTimer);
       cancelAnimationFrame(raf);
       look?.dispose();
+      cine.dispose();
+      ghost?.dispose();
+      Sfx.setPlace(0, 0);
       window.removeEventListener("resize", onResize);
       document.removeEventListener("keydown", onKeyDown, true);
       document.removeEventListener("keyup", onKeyUp, true);

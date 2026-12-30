@@ -250,6 +250,100 @@ export function sfxMeteor() {
   tone(120, 0.18, "sawtooth", 0.07, -50);
 }
 
+/** Two seconds of flat noise, for sounds that need a tail. */
+let longNoise: AudioBuffer | null = null;
+function steadyNoise(b: Bus) {
+  if (longNoise && longNoise.sampleRate === b.ctx.sampleRate) return longNoise;
+  const n = b.ctx.createBuffer(1, b.ctx.sampleRate * 2, b.ctx.sampleRate);
+  const d = n.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  longNoise = n;
+  return n;
+}
+
+function sweep(from: number, to: number, secs: number, vol: number, attack: number, type: BiquadFilterType, q = 0.7) {
+  const b = ensure();
+  if (!b || muted || vol < 0.003) return;
+  const t = b.ctx.currentTime;
+  const s = b.ctx.createBufferSource();
+  s.buffer = steadyNoise(b);
+  s.loop = true;
+  const f = b.ctx.createBiquadFilter();
+  f.type = type;
+  f.Q.value = q;
+  f.frequency.setValueAtTime(from, t);
+  f.frequency.exponentialRampToValueAtTime(to, t + secs);
+  const g = b.ctx.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + attack);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + secs);
+  s.connect(f);
+  f.connect(g);
+  g.connect(b.sfx);
+  s.start(t, Math.random());
+  s.stop(t + secs + 0.05);
+}
+
+let boomAt = 0;
+/** Track events: explosions, long rumbles, and things rushing overhead. power 0..1. */
+export function sfxBoom(power: number, kind: "boom" | "rumble" | "whoosh") {
+  const b = ensure();
+  if (!b || muted || power < 0.04) return;
+  if (kind === "boom") {
+    if (b.ctx.currentTime - boomAt < 0.12) return;
+    boomAt = b.ctx.currentTime;
+    sweep(1400, 50, 0.7 + power * 1.5, 0.5 * power, 0.01, "lowpass");
+    if (power > 0.3) tone(74, 0.7, "sine", 0.4 * power, -34);
+  } else if (kind === "rumble") sweep(90, 260, 4.2, 0.45 * power, 0.7, "lowpass", 1.5);
+  else sweep(260, 1900, 1.7, 0.3 * power, 1.2, "bandpass", 1.2);
+}
+
+/** A rival going past. */
+export function sfxPass(power: number) {
+  sweep(1500, 330, 0.42, 0.22 * power, 0.09, "bandpass", 1.6);
+}
+
+let place: { crowd: GainNode; wind: GainNode; windTone: BiquadFilterNode } | null = null;
+/** crowd: how near the grandstands are. pace: how fast the air is going past. Both 0..1. */
+export function setPlace(crowd: number, pace: number) {
+  const b = bus;
+  if (!b) return;
+  if (!place) {
+    if (crowd <= 0 && pace <= 0) return;
+    const loop = (type: BiquadFilterType, hz: number, q: number) => {
+      const s = b.ctx.createBufferSource();
+      s.buffer = steadyNoise(b);
+      s.loop = true;
+      const f = b.ctx.createBiquadFilter();
+      f.type = type;
+      f.frequency.value = hz;
+      f.Q.value = q;
+      const g = b.ctx.createGain();
+      g.gain.value = 0.0001;
+      s.connect(f);
+      f.connect(g);
+      g.connect(b.sfx);
+      s.start();
+      return { f, g };
+    };
+    const c = loop("bandpass", 950, 0.8);
+    // The crowd swells and falls instead of hissing at one level.
+    const lfo = b.ctx.createOscillator();
+    const depth = b.ctx.createGain();
+    lfo.frequency.value = 0.55;
+    depth.gain.value = 260;
+    lfo.connect(depth);
+    depth.connect(c.f.frequency);
+    lfo.start();
+    const w = loop("lowpass", 300, 0.4);
+    place = { crowd: c.g, wind: w.g, windTone: w.f };
+  }
+  const t = b.ctx.currentTime;
+  place.crowd.gain.setTargetAtTime(Math.max(0.0001, crowd * 0.075), t, 0.25);
+  place.wind.gain.setTargetAtTime(Math.max(0.0001, pace * pace * 0.045), t, 0.2);
+  place.windTone.frequency.setTargetAtTime(240 + pace * 900, t, 0.2);
+}
+
 export function sfxSpinout() {
   noiseBurst(0.24, 0.13, 120);
   tone(150, 0.24, "sawtooth", 0.09, -80);
@@ -269,6 +363,22 @@ function startEngine() {
   osc.connect(filt);
   filt.connect(gain);
   gain.connect(b.music);
+  // The engine comes back off the buildings: two short, dull repeats.
+  const back = b.ctx.createDelay(0.3);
+  back.delayTime.value = 0.115;
+  const dull = b.ctx.createBiquadFilter();
+  dull.type = "lowpass";
+  dull.frequency.value = 900;
+  const again = b.ctx.createGain();
+  again.gain.value = 0.3;
+  const echo = b.ctx.createGain();
+  echo.gain.value = 0.4;
+  gain.connect(back);
+  back.connect(dull);
+  dull.connect(again);
+  again.connect(back);
+  dull.connect(echo);
+  echo.connect(b.music);
   osc.start();
   // [arcade-hud r3] H2: off-road rumble layer (gravel grit under the sawtooth), gain 0 until 'offroad'.
   let rumble: { src: AudioBufferSourceNode; filt: BiquadFilterNode; gain: GainNode } | undefined;

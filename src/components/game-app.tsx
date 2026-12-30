@@ -1,4 +1,5 @@
 // @ts-nocheck
+import { dailyChallenge, dailyState } from "@/game/spikeGhost";
 import { useEffect, useRef, useState } from "react";
 import { jsx as _jsx, Fragment as _Fragment } from "react/jsx-runtime";
 const _jsxDEV = (type, props, key) => _jsx(type, props, key);
@@ -626,9 +627,9 @@ export function GameApp() {
 	};
 	const curAi = () => ui.difficulty === "easy" || ui.difficulty === "hard" ? ui.difficulty : "normal";
 	const spikePlayer = () => showName(guestName(racerName) || SHIPS.find((s) => s.id === shipId)?.name, "Dogelon");
-	const startSpike = (mode, round = 1) => {
+	const startSpike = (mode, round = 1, only = null) => {
 		const cup = SPIKE_CUPS.find((c) => c.id === spikeCupId) ?? SPIKE_CUPS[0];
-		const theme = mode === "gp" ? cup.tracks[Math.max(0, Math.min(cup.tracks.length - 1, round - 1))] : spikeTheme;
+		const theme = mode === "gp" ? cup.tracks[Math.max(0, Math.min(cup.tracks.length - 1, round - 1))] : only ?? spikeTheme;
 		if (mode === "gp" && round === 1) spikeCup.current = {};
 		saveGuestName(racerName);
 		Sfx.stopBed();
@@ -1631,7 +1632,13 @@ export function GameApp() {
 													fileName: _jsxFileName,
 													lineNumber: 1127,
 													columnNumber: 19
-												}, this), /* @__PURE__ */ _jsxDEV("div", {
+												}, this), (() => {
+													const day = dailyChallenge();
+													const st = dailyState();
+													return <button type="button" data-daily className="menu-sec-btn min-h-11 rounded-md border border-line-strong bg-elevated/80 px-3 text-sm font-medium text-fg hover:border-accent/50 hover:bg-elevated" onClick={() => { setSpikeTheme(day.theme); startSpike("trial", 1, day.theme); }}>
+														{st.done ? `Daily challenge done. Streak ${st.streak}` : `Daily challenge: ${SPIKE_THEME_NAME[day.theme]}, lap under ${day.goal.toFixed(1)} s`}
+													</button>;
+												})(), /* @__PURE__ */ _jsxDEV("div", {
 													className: "menu-secondary grid grid-cols-2 gap-2 sm:grid-cols-4",
 													children: [
 														/* @__PURE__ */ _jsxDEV("button", {

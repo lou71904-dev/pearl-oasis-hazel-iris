@@ -11,6 +11,7 @@
  * steps down by itself if the frame time stays bad. Force either with ?gfx=high or ?gfx=low.
  */
 import * as THREE from "three";
+import { EVENTS, createLife, pickEventSites, type Life, type LifeHooks } from "./spikeLife";
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
@@ -24,6 +25,8 @@ type Kind = "sand" | "verge" | "cliff" | "rock" | "road" | "built" | "trim" | "s
 type LitMaterial = THREE.MeshLambertMaterial | THREE.MeshPhongMaterial | THREE.MeshStandardMaterial;
 
 export type WorldLook = {
+  /** Sets off this track's big event, for tests and previews. */
+  fire: (i: number, run?: number) => { x: number; y: number; z: number; t: number } | undefined;
   /** Call once every asset is in the scene, before the first visible frame. */
   apply: () => Promise<void>;
   render: () => void;
@@ -587,7 +590,20 @@ const SURFACE: Record<Kind, string> = {
     dust *= 1.0 - smoothstep(0.02, 0.2, dot(totalEmissiveRadiance, vec3(0.33)));
     diffuseColor.rgb = mix(diffuseColor.rgb, uDust, dust);
     marsRough = mix(0.5, 0.96, dust);
-    marsBump = vec3(fine.r - 0.5, 0.0, fine.g - 0.5) * 0.3;`,
+    marsBump = vec3(fine.r - 0.5, 0.0, fine.g - 0.5) * 0.3;
+    // Undersides of decks and bridges: ribbed panels with rows of lamps, not a black hole.
+    float below = smoothstep(0.7, 0.95, abs(gN.y)) * step(cameraPosition.y + 0.5, vMarsW.y);
+    if (below > 0.0) {
+      vec2 g = vMarsW.xz / vec2(7.0, 7.0);
+      vec2 f = abs(fract(g) - 0.5);
+      vec2 w = fwidth(g) + 0.002;
+      float rib = max(smoothstep(0.44 - w.x, 0.46, f.x), smoothstep(0.44 - w.y, 0.46, f.y));
+      float lamp = (1.0 - smoothstep(0.03, 0.03 + w.x * 1.5, f.x)) * (1.0 - smoothstep(0.24, 0.24 + w.y * 1.5, f.y));
+      float spill = exp(-f.x * 7.0) * (1.0 - smoothstep(0.1, 0.5, f.y) * 0.7);
+      vec3 plate = uCMetal * (0.55 + 0.4 * dt.b) * mix(1.0, 0.5, rib);
+      diffuseColor.rgb = mix(diffuseColor.rgb, plate, below);
+      totalEmissiveRadiance += below * (plate * (0.10 + 0.6 * spill) + mix(uCCool, uCStripA, 0.3) * lamp * 1.3);
+    }`,
   trim: /* glsl */ `
     marsRough = 0.55;
     totalEmissiveRadiance += diffuseColor.rgb * uEdgeGlow;`,
@@ -624,7 +640,7 @@ const patch = (mat: LitMaterial, kind: Kind, uniforms: Record<string, THREE.IUni
         #endif
         vMarsW = (modelMatrix * marsP).xyz;${kind === "city" ? CITY_VERT : ""}`);
     shader.fragmentShader = shader.fragmentShader
-      .replace("#include <common>", `#include <common>\n${FRAG_HEAD}${kind === "city" ? CITY_FRAG_HEAD : ""}`)
+      .replace("#include <common>", `#include <common>\n${FRAG_HEAD}${kind === "city" ? CITY_FRAG_HEAD : kind === "built" ? "uniform vec3 uCMetal, uCCool, uCStripA;" : ""}`)
       .replace("#include <color_fragment>", `#include <color_fragment>
         vec3 gN = normalize(cross(dFdx(vMarsW), dFdy(vMarsW)));
         { ${SURFACE[kind]} }`)
@@ -835,6 +851,8 @@ export function createWorldLook(w: World, o: {
   landmarksUrl: string;
   halfWidthAt: (t: number) => number;
   seed: number;
+  theme: string;
+  life: LifeHooks;
 }): WorldLook {
   const { scene, camera, renderer, phone } = o;
   let forced = "";
@@ -869,6 +887,7 @@ export function createWorldLook(w: World, o: {
     own(marsSky.mesh.geometry);
   }
 
+  let life: Life | null = null;
   let composer: EffectComposer | null = null;
   let grade: ShaderPass | null = null;
   let time = 0;
@@ -1279,6 +1298,7 @@ export function createWorldLook(w: World, o: {
   };
 
   return {
+    fire: (i, run) => life?.fire(i, run),
     apply: async () => {
       const keepouts = await landmarks;
       if (disposed) return;
@@ -1302,6 +1322,30 @@ export function createWorldLook(w: World, o: {
       const pack = (o.curve as unknown as { userData?: { pack?: { branches?: { points: number[][]; widths?: number[] }[] } } }).userData?.pack;
       const glassAndSteel = own(new THREE.MeshStandardMaterial({ color: 0xffffff }));
       if (high) glassAndSteel.defines = { ...glassAndSteel.defines, CITY_ROOMS: "" };
+      const roadLen = o.curve.getLength();
+      const at = new THREE.Vector3();
+      const sample = (t: number, out: { x: number; y: number; z: number; nx: number; nz: number; hw: number }) => {
+        o.curve.getPointAt(t, at);
+        out.x = at.x;
+        out.y = at.y;
+        out.z = at.z;
+        const tan = o.curve.getTangentAt(t);
+        const l = Math.hypot(tan.x, tan.z) || 1;
+        out.nx = -tan.z / l;
+        out.nz = tan.x / l;
+        out.hw = o.halfWidthAt(t);
+      };
+      const forks = (pack?.branches ?? []).flatMap((b) => b.points.map((p, i) => ({ x: p[0]!, z: p[2]!, r: (b.widths?.[i] ?? 24) / 2 + 3 })));
+      const event = EVENTS[o.theme] ?? "fireworks";
+      const sites = pickEventSites(sample, roadLen, event, [...forks, ...keepouts]);
+      if (event !== "flyby" && event !== "whale" && event !== "storm") keepouts.push(...sites);
+      // Room for the grandstands.
+      const spot = { x: 0, y: 0, z: 0, nx: 0, nz: 0, hw: 0 };
+      for (const m of [-62, -48, -34, -20, -6, 8, 22]) {
+        sample((((m / roadLen) % 1) + 1) % 1, spot);
+        for (const side of [-1, 1]) keepouts.push({ x: spot.x + spot.nx * side * (spot.hw + 16), z: spot.z + spot.nz * side * (spot.hw + 16), r: 11 });
+      }
+      const cityMaterial = patch(glassAndSteel, "city", uniforms);
       const built = own(buildCity(w.city, {
         curve: o.curve,
         halfWidthAt: o.halfWidthAt,
@@ -1312,9 +1356,23 @@ export function createWorldLook(w: World, o: {
         seed: o.seed,
         phone,
         shadows: high,
-        material: patch(glassAndSteel, "city", uniforms),
+        material: cityMaterial,
       }));
       add(built.group);
+      const ground = groundFieldFor(o.curve);
+      const strong = (c: readonly number[]): [number, number, number] => {
+        const top = Math.max(c[0]!, c[1]!, c[2]!, 0.01);
+        return [c[0]! / top, c[1]! / top, c[2]! / top];
+      };
+      life = own(createLife({
+        scene, camera, sample, length: roadLen, kind: event, sites, cityMaterial,
+        groundAt: (x, z) => ground.heightAtQuick(x, z),
+        detail: uniforms.uDetail.value as THREE.Texture,
+        accent: strong(w.city.stripA), accent2: strong(w.city.stripB),
+        dust: [...w.wake] as [number, number, number],
+        light: [Math.min(1.1, w.hemiPower * 0.35 + 0.35), Math.min(1.1, w.hemiPower * 0.35 + 0.35), Math.min(1.1, w.hemiPower * 0.35 + 0.35)],
+        spires: built.spires, phone, high, hooks: o.life,
+      }));
       scatterRocks();
       add(air);
       add(puffs);
@@ -1336,6 +1394,7 @@ export function createWorldLook(w: World, o: {
       renderer.getDrawingBufferSize(size);
       airMat.uniforms.uPx!.value = puffMat.uniforms.uPx!.value = size.y;
       stepPuffs(dt);
+      life?.update(dt, size.y);
       if (o.sun.castShadow) followShadow();
       if (!composer) {
         renderer.render(scene, camera);

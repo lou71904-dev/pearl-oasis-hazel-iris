@@ -173,7 +173,7 @@ type V3 = [number, number, number];
 type Shape = (a: number) => number;
 type Rnd = () => number;
 
-class Kit {
+export class Kit {
   pos: number[] = [];
   nrm: number[] = [];
   uv: number[] = [];
@@ -730,7 +730,7 @@ export function buildCity(style: CityStyle, o: {
   phone: boolean;
   shadows: boolean;
   material: THREE.Material;
-}): { group: THREE.Group; count: number; dispose: () => void } {
+}): { group: THREE.Group; count: number; spires: THREE.Vector3[]; dispose: () => void } {
   const R = random(o.seed);
   const field = groundFieldFor(o.curve);
   const len = o.curve.getLength();
@@ -852,6 +852,7 @@ export function buildCity(style: CityStyle, o: {
   const m = new THREE.Matrix4();
   const q = new THREE.Quaternion();
   const up = new THREE.Vector3(0, 1, 0);
+  const roofs: { at: THREE.Vector3; rank: number }[] = [];
   const meshes: THREE.InstancedMesh[] = [];
   for (const [name, list] of lots) {
     const [kind, variant, near] = name.split("|") as [BuildingKind, string, string];
@@ -863,6 +864,9 @@ export function buildCity(style: CityStyle, o: {
     geo.setAttribute("aSeed", new THREE.InstancedBufferAttribute(Float32Array.from(list.flatMap((s) => [s.seed, (s.seed * 7.31) % 1])), 2));
     const mesh = new THREE.InstancedMesh(geo, o.material, list.length);
     mesh.name = `city:${kind}`;
+    geo.computeBoundingBox();
+    const tall = geo.boundingBox!.max.y;
+    for (const s of list) roofs.push({ at: new THREE.Vector3(s.x, s.y + tall * s.s * 0.97, s.z), rank: tall * s.s + (s.near ? 25 : 0) });
     list.forEach((s, i) => {
       q.setFromAxisAngle(up, s.yaw);
       mesh.setMatrixAt(i, m.compose(new THREE.Vector3(s.x, s.y, s.z), q, new THREE.Vector3(s.s, s.s, s.s)));
@@ -884,6 +888,7 @@ export function buildCity(style: CityStyle, o: {
   return {
     group,
     count: spots.length,
+    spires: roofs.sort((a, b) => b.rank - a.rank).slice(0, 7).map((r) => r.at),
     dispose: () => {
       for (const x of meshes) {
         x.geometry.dispose();

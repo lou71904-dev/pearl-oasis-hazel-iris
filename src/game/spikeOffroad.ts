@@ -65,11 +65,10 @@ export function createOffroad(
   const tileWorld = opts.tileWorld ?? 14;
   const cx = opts.center?.x ?? 0;
   const cz = opts.center?.z ?? 0;
-  // A phone cannot spend minutes on a 300×300 disc. Each off-road sample was
-  // running a 5×5 blur, and that froze the loading screen on Track 0%.
+  // Phones get a slightly coarser grid. At 64 segments the hills cut through the road in saw teeth.
   const phone = isPhoneDevice();
   const segs = phone
-    ? 64
+    ? 230
     : Math.min(MAX_SEGS, Math.max(128, Math.ceil((radius * 2) / CELL_M)));
 
   const geo = new THREE.PlaneGeometry(radius * 2, radius * 2, segs, segs);
@@ -93,9 +92,11 @@ export function createOffroad(
   const row = segs + 1;
   const reach = Math.max(1, Math.round(4 / ((radius * 2) / segs)));
   const blurred = (i: number) => {
-    const y = raw[i]!;
+    let y = raw[i]!;
+    // The road and its verge are drawn on top here, so the ground can sit lower the wider the cells are.
+    if (field && !hard && roadDist[i]! < field.wallM - 1) y -= Math.max(0, (radius * 2) / segs - CELL_M) * 0.16;
     // Road, wall band and the station's stacked decks stay exact. A neighbour over 6 m off is another deck.
-    if (!field || phone || hard || roadDist[i]! <= field.wallM + 2) return y;
+    if (!field || hard || roadDist[i]! <= field.wallM + 2) return y;
     const cx0 = i % row;
     const cy0 = Math.floor(i / row);
     let acc = y;
@@ -125,6 +126,7 @@ export function createOffroad(
   geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
   geo.setAttribute("aRoadDist", new THREE.BufferAttribute(roadDist, 1));
   geo.computeVertexNormals();
+  if (import.meta.env?.DEV) console.debug(`[ground] ${segs} cells of ${((radius * 2) / segs).toFixed(1)} m`);
 
   const mat = new THREE.MeshStandardMaterial({
     color: OFFROAD_LOOK.highway.fallback,

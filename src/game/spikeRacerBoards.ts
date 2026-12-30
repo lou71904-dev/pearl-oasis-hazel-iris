@@ -913,6 +913,13 @@ const payloadGroup = (payload: GlbPayload) => {
             side: m.side as THREE.Side,
           });
           mat.userData.keep = true;
+          if (m.transparent && m.opacity < 0.6) {
+            // Smoke, spray and energy fields were stacked hard-edged balls. Fade each one out toward its rim.
+            mat.depthWrite = false;
+            mat.onBeforeCompile = (sh) => {
+              sh.fragmentShader = sh.fragmentShader.replace("#include <opaque_fragment>", "#include <opaque_fragment>\n  float facing = abs(dot(normalize(normal), normalize(vViewPosition)));\n  gl_FragColor.a *= facing * facing * facing * 0.7;");
+            };
+          }
         } else mat = sharp
           ? new THREE.MeshPhongMaterial({
               ...lamp,

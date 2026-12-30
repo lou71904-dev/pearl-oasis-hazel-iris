@@ -403,7 +403,7 @@ export function createSpikeRaceHud(
       transition: "opacity 0.6s ease",
       display: opts.coarse ? "none" : "block",
     },
-    "W accel · A/D steer · Shift drift · Space boost · E item · Esc pause",
+    "W accel · A/D steer · Shift drift · Space hop · E boost · F item · Esc pause",
   );
   whisper.dataset.hud = "whisper";
 
@@ -1209,7 +1209,7 @@ export function createSpikeRaceHud(
   const chipWrap = el("div");
   chipWrap.className = "l3c-chipwrap";
   chipWrap.dataset.hud = "l3c-boostchip";
-  chipWrap.innerHTML = '<div class="l3c-chip"><kbd>SPACE</kbd><span>BOOST READY</span></div>';
+  chipWrap.innerHTML = '<div class="l3c-chip"><kbd>E</kbd><span>BOOST READY</span></div>';
   const chipText = chipWrap.querySelector("span") as HTMLElement;
   l3c.append(ladder, sphMain, sphNext, tmr, ft, spd, blab, bbar, pauseL3c, chipWrap);
 

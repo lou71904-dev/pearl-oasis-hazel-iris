@@ -1,6 +1,7 @@
 // R5 pack mechanics: ice, open edges, branches, pads, craters, meteors, traffic, tubes, gravity well.
 // Drift tiers and the 1.8 s boost cooldown are not touched here.
 import * as THREE from "three";
+import { groundFieldFor } from "./spikeGround";
 
 type Vec3 = [number, number, number];
 type GripZone = { t0: number; t1: number; grip: number; blendM?: number; latMin?: number; latMax?: number; kind?: string };
@@ -70,6 +71,33 @@ function mulberry32(a: number) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
+
+/** Boost pad: chevrons running the way you drive, on a dark plate with lit edges. */
+const padMaterial = (hot: boolean, wide: number, long: number) => {
+  const mat = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    polygonOffset: true,
+    polygonOffsetFactor: -2,
+    polygonOffsetUnits: -2,
+    uniforms: { uTime: { value: 0 }, uSize: { value: new THREE.Vector2(wide, long) }, uTint: { value: new THREE.Color(hot ? 0xff7a1a : 0x2fd8ff) } },
+    vertexShader: "varying vec2 vP; uniform vec2 uSize; void main() { vP = (uv - 0.5) * uSize; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+    fragmentShader: `varying vec2 vP; uniform vec2 uSize; uniform vec3 uTint; uniform float uTime;
+      void main() {
+        vec2 e = uSize * 0.5 - abs(vP);
+        float k = fract((vP.y + abs(vP.x) * 0.55) / 2.6 - uTime * 2.2);
+        float w = fwidth(vP.y) / 2.6 + 0.01;
+        float arrow = smoothstep(0.0, w, k) * (1.0 - smoothstep(0.42, 0.42 + w, k)) * smoothstep(0.25, 0.45, e.x);
+        float edge = 1.0 - smoothstep(0.12, 0.2, min(e.x, e.y));
+        float run = 0.55 + 0.45 * vP.y / uSize.y + 0.25 * sin(uTime * 9.0);
+        vec3 c = vec3(0.02, 0.03, 0.05) + uTint * (arrow * (1.2 + run) + edge * 1.8);
+        gl_FragColor = vec4(c, max(0.72, max(arrow, edge)));
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`,
+  });
+  return mat;
+};
 
 export function mountPackMech(curve: THREE.Curve<THREE.Vector3>, scene: THREE.Scene, topSpeed: number) {
   const pack = ((curve as unknown as { userData?: { pack?: Record<string, unknown> } }).userData?.pack ?? {}) as Record<string, unknown>;
@@ -149,18 +177,26 @@ export function mountPackMech(curve: THREE.Curve<THREE.Vector3>, scene: THREE.Sc
     }
   }
 
+  const field = groundFieldFor(curve);
   for (const pad of pads) {
-    const p = curve.getPointAt(frac(pad.t));
-    const tan = curve.getTangentAt(frac(pad.t));
-    const right = new THREE.Vector3(-tan.z, 0, tan.x).normalize();
-    const m = new THREE.Mesh(
-      new THREE.PlaneGeometry(pad.widthM, Math.max(3, (pad.t1 - pad.t) * lapM)),
-      new THREE.MeshBasicMaterial({ color: pad.kind === "apexRisk" ? 0xff8a00 : 0x3ee0ff, transparent: true, opacity: 0.85, depthWrite: false }),
-    );
-    m.rotation.x = -Math.PI / 2;
-    m.position.copy(p).addScaledVector(right, pad.lat);
-    m.position.y += 0.15;
-    m.rotation.z = -Math.atan2(tan.x, tan.z);
+    // Laid on the road surface, so it follows the camber and any slope.
+    const long = Math.max(3, (pad.t1 - pad.t) * lapM);
+    const geo = new THREE.PlaneGeometry(pad.widthM, long, 4, 6);
+    const at = geo.getAttribute("position") as THREE.BufferAttribute;
+    for (let i = 0; i < at.count; i++) {
+      const u = frac(pad.t + (at.getY(i) / long) * (pad.t1 - pad.t));
+      const c = curve.getPointAt(u);
+      const d = curve.getTangentAt(u);
+      const l = Math.hypot(d.x, d.z) || 1;
+      const side = pad.lat + at.getX(i);
+      const x = c.x + (-d.z / l) * side;
+      const z = c.z + (d.x / l) * side;
+      const y = field.surfaceYAt(x, z);
+      at.setXYZ(i, x, (Math.abs(y - c.y) < 5 ? y : c.y) + 0.07, z);
+    }
+    const m = new THREE.Mesh(geo, padMaterial(pad.kind === "apexRisk", pad.widthM, long));
+    m.frustumCulled = false;
+    m.onBeforeRender = () => { (m.material as THREE.ShaderMaterial).uniforms.uTime!.value = (performance.now() / 1000) % 1000; };
     group.add(m);
   }
 
