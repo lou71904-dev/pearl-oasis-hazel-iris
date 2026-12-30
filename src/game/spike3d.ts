@@ -35,6 +35,8 @@ import {
 import { courseFromPack, isPackTheme, type PackHole } from "./spikePackCourses";
 import { mountPackMech } from "./spikePackMech";
 import { pickedRacer, statEffects } from "./front/roster";
+import { feat, FLAMES, newRace, onMission, raceBuild, raceDone, rewardName, tuningOf } from "./garage";
+import { speedClass } from "./spikeClass";
 import { mountTrackMap } from "./spikeMap";
 import { getShipBounds, PLAYER_SHIP_ID } from "./spikeShips"; // R3 R1 hull bounds (Rocket Ships)
 import { onWallHit } from "./spikeFeelExtras"; // Exhaust FX R3: D3 wall-hit sparks
@@ -293,6 +295,11 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
   // layout (Track Mesh lap plate + Item Juice TEMP slot overlapped there). "free" must be explicit.
   const spikeMode: SpikeMode = opts.mode ?? "gp";
   const raceMode = spikeMode === "free" ? null : spikeMode;
+  /** The rocket the player built, or null when they fly their racer's own. */
+  const own = raceBuild();
+  const tune = tuningOf(pickedRacer(), own);
+  const tally = { hits: 0, spins: 0, coins: 0, wasLast: false };
+  newRace();
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(HIGHWAY.bg);
 
@@ -1252,7 +1259,8 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     dfBike.url = urls[0]!;
     const clearHull = () => { for (const c of [...hullRoot.children]) { hullRoot.remove(c); c.traverse((o) => { const m = o as THREE.Mesh; m.geometry?.dispose(); }); } };
     const tryLoad = (i: number) => {
-      void loadSlimGlb(urls[i]!).then((root) => {
+      void (own && !dbgUrl ? import("./build3d").then((m) => m.assembleRocket(own)) : loadSlimGlb(urls[i]!)).then((root) => {
+        if (own) for (const rig of plumeRigs) { rig.mouthR = Math.min(0.17, root.userData.mouthR as number); rig.mouth.scale.setScalar(rig.mouthR * 0.95); }
         dfBike.loaded = urls[i]!;
         root.name = "playerVisual";
         root.updateMatrixWorld(true);
@@ -1274,7 +1282,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
         hullRoot.position.y = hullRest = HULL_Y + shipLift(box.min.y);
         // Model space: nose −Z, up +Y, origin = hull centre. [drive-feel meshy] Meshy hero belly −0.42 → HULL_Y 0.55 leaves 0.13 m.
         const em = takeGlbEmpties(root);
-        if (playerGlbId) {
+        if (playerGlbId && !own) {
           const extra = GLB_SHIP_SPECS[playerGlbId as GlbShipId]?.extra;
           if (!em.thrusterL2 && extra?.thrusterL2) em.thrusterL2 = [...extra.thrusterL2];
           if (!em.thrusterR2 && extra?.thrusterR2) em.thrusterR2 = [...extra.thrusterR2];
@@ -1403,6 +1411,10 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
   });
   // Idle: warm yellow-orange, Dogelon red-orange tip.
   const PAL_IDLE = mkPal([0xffe08a, 0xffa22a, 0xff4a12], [0xffffff, 0xfff0b0, 0xffb040], 0xffc070);
+  // A built rocket burns in its own colour.
+  const ownFlame = own && own.flame !== "fire" ? FLAMES.find((f) => f.id === own.flame) : undefined;
+  const hx = (h: string) => parseInt(h.slice(1), 16);
+  const PAL_OWN = ownFlame ? mkPal([hx(ownFlame.core), hx(ownFlame.hex), hx(ownFlame.deep)], [0xffffff, hx(ownFlame.core), hx(ownFlame.hex)], hx(ownFlame.hex)) : null;
   // Boost: hot white core, gold→orange sheath (HUD boost fill #c87820→#ffb040), red tip.
   const PAL_BOOST = mkPal([0xfff6d8, 0xffb040, 0xff4418], [0xffffff, 0xfffaf0, 0xffd27a], 0xffd890);
   // Drift tiers — HUD pip gradients exactly.
@@ -2256,7 +2268,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     const len = THREE.MathUtils.lerp(idleLen, boostLen, boostMix);
     const width = 1 + boostMix * 0.12 + fxChargeAmt * 0.06; // Grok r1: boost = length + heat, not girth
 
-    lerpPal(palOut, PAL_IDLE, PAL_BOOST, boostMix);
+    lerpPal(palOut, PAL_OWN ?? PAL_IDLE, PAL_OWN ?? PAL_BOOST, boostMix);
     lerpPal(palOut, palOut, palTint, fxTintAmt);
 
     // Grok r1: no longer mutates nozzleGlowMat / lip materials (ships share merged materials;
@@ -2453,7 +2465,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     addNameTag(g, net?.nameOf(id) ?? GLB_SHIP_NAMES[id] ?? id.toUpperCase(), !!net?.nameOf(id));
     mountRivalGlb(g, id, gltfLoader, () => {
       failBoot(`Racer ${id} failed to load`);
-    }, markRival);
+    }, markRival, net?.buildOf(id) ?? null);
   });
 
   // Drive Feel rivals v1 — competitive AI (src/game/spikeRivals.ts). Replaces the
@@ -2477,6 +2489,8 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       packSpeed: (info) => packMech.rivalSpeed(info),
       packPlace: (r, index) => packMech.rivalPlace(r, index),
       playerId: myId(),
+      playerMass: tune.fx.mass,
+      slipRate: tune.fx.slip,
       net: net ? (id) => net.drive(id) : undefined,
       // DEV-only ?spikeAi=easy|normal|hard|legacy wins over the HUD pick (A/B checks); prod = Arcade HUD's aiDifficulty.
       difficulty:
@@ -2535,7 +2549,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
   configureTrackEdge(trackCurve, TRACK_RADIUS * 3.0);
 
   // Spike Art FX: init (item boxes + coins, edge speed lines, offroad ground)
-  const pickups = createPickups({ ...(spikeMode === "trial" ? { boxRows: [], coinLines: [] } : {}), scene, curve: trackCurve, ...(roadW.variable ? { lateralMaxAt: (t: number) => COIN_LAT_FRAC * roadW.at(t) } : { lateralMax: LATERAL_MAX }), roadHalfWidth: roadW.variable ? roadW.min : (TRACK_RADIUS * 3) / 2, pickupHints: (trackCurve as unknown as { userData?: { pickupHints?: number[] } }).userData?.pickupHints });
+  const pickups = createPickups({ coinReach: tune.fx.reach, ...(spikeMode === "trial" ? { boxRows: [], coinLines: [] } : {}), scene, curve: trackCurve, ...(roadW.variable ? { lateralMaxAt: (t: number) => COIN_LAT_FRAC * roadW.at(t) } : { lateralMax: LATERAL_MAX }), roadHalfWidth: roadW.variable ? roadW.min : (TRACK_RADIUS * 3) / 2, pickupHints: (trackCurve as unknown as { userData?: { pickupHints?: number[] } }).userData?.pickupHints });
   const speedFx = createSpeedFx(camera, scene);
   const courseBox = new THREE.Box3().setFromPoints(trackCurve.getPoints(64));
   const courseSpan = Math.max(courseBox.max.x - courseBox.min.x, courseBox.max.z - courseBox.min.z);
@@ -2553,7 +2567,10 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
   let allowItem = () => true;
   let liveCoinsNow = () => 0;
   let racerGone = (_i: number) => false;
-  const spikeItems = createSpikeItems({ scene, container, curve: trackCurve, trackLength, shipGroup, getPlayer: () => ({ t: tParam, lateral, speed }), requestBoost: (d, b) => startBoost(d, BOOST_MULT, b), nudgePlayerLateral: (d: number) => { if (legacyLateral) lateral += d; else fdPushRight(d); }, getRivals: () => itemRivalGroups, rivalNames: FIELD_IDS.map((id) => net?.nameOf(id) ?? GLB_SHIP_NAMES[id] ?? id), getPlace: () => ({ position: rivalField.playerPosition(), total: rivalField.total() }), aiItems: true, onRivalHit: (i: number) => { rivalField.hitRival(i); if (spikeMode === "coins") pickups.dropRivalCoins(i, 3); },
+  const spikeItems = createSpikeItems({ scene, container, curve: trackCurve, trackLength, shipGroup, getPlayer: () => ({ t: tParam, lateral, speed }), requestBoost: (d, b) => startBoost(d, BOOST_MULT, b), nudgePlayerLateral: (d: number) => { if (legacyLateral) lateral += d; else fdPushRight(d); }, getRivals: () => itemRivalGroups, rivalNames: FIELD_IDS.map((id) => net?.nameOf(id) ?? GLB_SHIP_NAMES[id] ?? id), getPlace: () => ({ position: rivalField.playerPosition(), total: rivalField.total() }), aiItems: true, perks: { luck: tune.fx.luck, tough: tune.power === "paws", second: tune.power === "second" }, onEvent: (kind, owner, victim, result) => {
+    if (owner === -1 && result === "hit" && victim >= 0) { tally.hits += 1; feat("hit"); feat(`hit:${kind}`); }
+    if (victim === -1 && result === "blocked") feat("block");
+  }, onRivalHit: (i: number) => { rivalField.hitRival(i); if (spikeMode === "coins") pickups.dropRivalCoins(i, 3); },
     canUseItem: () => allowItem(),
     isNet: net ? (i: number) => i >= 0 && rivalField.isNet(i) : undefined,
     onItemUsed: net ? (o: number, id: string, v: number) => net.use(racerAt(o), id, v < -1 ? "" : racerAt(v)) : undefined,
@@ -2565,7 +2582,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     getPlayerHeading: () => fdHeadingVec.set(Math.sin(fd.heading), 0, Math.cos(fd.heading)),
     getThrowAim: () => ({ side: throwAim.back ? 0 : throwAim.side, back: throwAim.back }),
     slowPlayer: (mul: number, lockSec: number) => { if (isShielded()) return; speed *= mul; fd.vx *= mul; fd.vz *= mul; fd.steerLockT = Math.max(fd.steerLockT, lockSec); fd.steerSm = 0; if (fd.driftActive) { fd.driftActive = false; fd.driftCancelled = true; driftCharge = 0; } },
-    onPlayerSpin: (phase: string) => { fd.spinPhase = phase; },
+    onPlayerSpin: (phase: string) => { fd.spinPhase = phase; if (phase === "start") tally.spins += 1; },
     boostRival: (i: number, sec: number, m: number) => rivalField.boostRival(i, sec, m),
     dragRival: (i: number, sec: number, m: number) => rivalField.dragRival(i, sec, m),
     shake: (power: number) => shakeBy(power),
@@ -2591,7 +2608,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       ...FIELD_IDS.map((id, i) => ({ id, d: { ...rivalField.netState(i), air: 0 }, f: spikeItems.aiFlags(i) })).filter((_, i) => !rivalField.isNet(i)),
     ]);
   };
-  const itemJuiceUnsubs = [pickups.onCoin((e) => spikeItems.onCoinCollected(e.pos)), pickups.onBox((e) => spikeItems.onBoxCollected(e.pos)), pickups.onRivalBox((e) => spikeItems.notifyRivalItem(e.rivalIndex))];
+  const itemJuiceUnsubs = [pickups.onCoin((e) => { spikeItems.onCoinCollected(e.pos); feat("coin"); }), pickups.onBox((e) => { spikeItems.onBoxCollected(e.pos); feat("crate"); }), onMiniTurbo((tier) => { feat("turbo"); if (tier !== "blue") feat("orange"); if (tier === "pink") feat("pink"); }), pickups.onRivalBox((e) => spikeItems.notifyRivalItem(e.rivalIndex))];
 
   // --- Pass A drive state + Drive Feel v1 + MK-bar v2 drift/rubber ---
   const keys = {
@@ -3263,7 +3280,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
   };
   let turnOutT = 0;
   /** The chosen racer's strengths. Small on purpose: every racer can win. */
-  const stats = statEffects(pickedRacer());
+  const stats = statEffects(tune.bars);
   /** Drift turn rate now, the nose's swing back after a drift, and mid-air tricks. */
   let driftTurn = 0;
   let noseSwing = 0;
@@ -3634,6 +3651,42 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     const gate = Math.min(tParam, 1 - tParam) * len;
     Sfx.setPlace(Math.max(0, 1 - gate / 190) ** 2, Math.min(1, Math.abs(speed) / 30));
   };
+  /** Power-ups and parts that act on their own, and the notices for finished missions. */
+  let partsLap = -1, solarT = 0, raceT = 0;
+  const stepParts = (dt: number) => {
+    if (!raceMode || spikeTrack.lap.raceState !== "racing" || raceReported) return;
+    raceT += dt;
+    if (raceT > 10 && rivalField.total() > 1 && rivalField.playerPosition() >= rivalField.total()) tally.wasLast = true;
+    const lap = spikeTrack.lap.lapsCompleted, trial = spikeMode !== "gp";
+    if (lap !== partsLap) {
+      const first = partsLap < 0;
+      partsLap = lap;
+      if (tune.power === "guard" && !trial) { spikeItems.guard(7); if (!first) spikeItems.tell("Guard dog is up", "#7ef0ff"); }
+      if (first) {
+        if (tune.power === "launch") { speed = Math.max(speed, 6); startBoost(1.3, 1.28, "BOOST"); }
+        if (tune.power === "pocket" && !trial) coinsSpent -= 3;
+        if (tune.power === "lunch" && !trial) spikeItems.giveItem((["boost", "laser", "bone", "mine3", "shield"] as const)[Math.floor(Math.random() * 5)]!);
+      }
+    }
+    if (tune.fx.solar && !trial && liveCoins() < 10 && (solarT += dt) >= tune.fx.solar) { solarT = 0; coinsSpent -= 1; Sfx.sfxCoin(); }
+  };
+  const toastQ: string[][] = [];
+  const nextToast = () => {
+    const [head, prize] = toastQ[0] ?? [];
+    if (!head || disposed) return;
+    const t = document.createElement("div"), b = document.createElement("b"), s = document.createElement("span");
+    t.setAttribute("role", "status");
+    t.style.cssText = "position:absolute;left:50%;top:max(10px,env(safe-area-inset-top));z-index:30;pointer-events:none;padding:7px 26px 8px;text-align:center;color:#160a30;font:600 14px/1.2 Kanit,system-ui,sans-serif;background:linear-gradient(180deg,#fff3a8,#ffc21e 55%,#ff9a14);border:3px solid #160a30;border-radius:12px;box-shadow:0 4px 0 #160a30;white-space:nowrap";
+    b.textContent = head;
+    b.style.cssText = "display:block;font-weight:900;font-style:italic;font-size:18px";
+    s.textContent = prize!;
+    t.append(b, s);
+    container.append(t);
+    Sfx.sfxItemGet();
+    const a = t.animate([{ transform: "translate(-50%,-130%)" }, { transform: "translate(-50%,0)", offset: 0.09, easing: "linear" }, { transform: "translate(-50%,0)", offset: 0.92 }, { transform: "translate(-50%,-130%)" }], { duration: 3000, easing: "cubic-bezier(.2,1.3,.4,1)", fill: "forwards" });
+    a.onfinish = () => { t.remove(); toastQ.shift(); nextToast(); };
+  };
+  const unsubMission = onMission((m) => { toastQ.push([m.text, `Unlocked: ${m.gives.map(rewardName).join(" and ")}`]); if (toastQ.length === 1) nextToast(); });
   /** A bump throws the hull over and it rocks back. Roll, its speed, and a small hop. */
   const rock = { roll: 0, v: 0, hop: 0 };
   const _bumpAt = new THREE.Vector3(), _bumpGo = new THREE.Vector3();
@@ -3820,7 +3873,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
   liveCoinsNow = liveCoins;
   coinGate = () => ({
     have: liveCoins(),
-    need: spikeMode === "trial" ? Number.POSITIVE_INFINITY : 5,
+    need: spikeMode === "trial" ? Number.POSITIVE_INFINITY : tune.power === "cheap" ? 3 : 5,
     counting: spikeTrack.lap.raceState === "countdown",
   });
   let racePaused = false;
@@ -4013,14 +4066,15 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
   // [arcade-hud r3] end
 
   /** Drift mini-turbos and coin boosts share the speed boost, but a drift never spends coins. */
-  const startBoost = (duration: number, mult: number, badge: string, fromCoins = false) => {
+  const startBoost = (duration0: number, mult: number, badge: string, fromCoins = false) => {
+    const duration = duration0 * tune.fx.boost, most = 3.2 * tune.fx.boost;
     if (speed < 2 && !boosting) return false;
     const soft = !fromCoins && (badge === "MINI-TURBO" || badge === DRIFT_MT_PINK_BADGE || badge === "SLIPSTREAM" || badge === "SLINGSHOT");
     // Already surging: a stronger burst may replace it. Nothing adds time, so a pad, a draft, or a queued item cannot keep it going.
     if (boosting) {
       if (mult > boostMultActive + 0.02) {
         boostMultActive = mult;
-        boostTimer = Math.max(boostTimer, Math.min(duration, 3.2));
+        boostTimer = Math.max(boostTimer, Math.min(duration, most));
         boostDurationActive = Math.max(boostDurationActive, boostTimer);
         boostHard = true;
         boostBadge.dataset.boostKind = badge;
@@ -4031,7 +4085,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     boosting = true;
     if (badge === "MINI-TURBO" || badge === DRIFT_MT_PINK_BADGE) Sfx.sfxMiniTurbo();
     else if (badge !== "SLINGSHOT") Sfx.sfxBoost();
-    boostTimer = Math.min(duration, 3.2);
+    boostTimer = Math.min(duration, most);
     boostDurationActive = boostTimer;
     boostMultActive = mult;
     boostFromCoins = fromCoins;
@@ -4053,6 +4107,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     const extra = Math.max(0, g.have - g.need);
     const scale = 1 + Math.min(0.55, extra * 0.07);
     if (!startBoost(BOOST_DURATION * scale, Math.min(1.3, BOOST_MULT * (1 + Math.min(0.04, extra * 0.025))), "BOOST", true)) return;
+    feat("coinBoost");
     // GP and free drive spend the gate. Coin Hunt needs 5 and keeps them. Time Trial has no coin boost.
     if (spikeMode === "gp" || spikeMode === "free") coinsSpent += g.need;
   };
@@ -4124,7 +4179,8 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     const boostFactor = 1 + (boostMultActive - 1) * boostBlend;
     // Sitting in somebody's wake: the air is moving with you, so top speed and pull both climb.
     const tow = spikeTrack.lap.raceState === "racing" ? rivalField.slip.tow : 0;
-    const maxFwd = MAX_SPEED * boostFactor * stats.top * (1 + RIVAL_KNOBS.SLIP_TOW_SPEED * tow);
+    const chase = tune.power === "comeback" && rivalField.playerPosition() >= 5 ? 1.035 : 1;
+    const maxFwd = MAX_SPEED * boostFactor * stats.top * chase * (1 + RIVAL_KNOBS.SLIP_TOW_SPEED * tow);
     if (tow > 0 && keys.accel && !fd.airborne && speed > 0 && speed < maxFwd) speed = Math.min(maxFwd, speed + RIVAL_KNOBS.SLIP_TOW_ACCEL * tow * dt);
 
     if (!legacyLateral && fd.airborne) {
@@ -4324,7 +4380,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     // Keyboard drift still fills the same tiers and spends them on release.
     if (drifting) {
       const fill = legacyLateral ? 1 : fd.chargeMul;
-      driftCharge += dt * fill;
+      driftCharge += dt * fill * stats.charge;
       if (!legacyLateral && keys.brake) driftCharge = 0;
       speed = Math.max(0, speed - DRIFT_SPEED_DRAG * dt);
     } else if (wasDrifting) {
@@ -4664,6 +4720,8 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
         const lifted = packCapScales && boosting ? packCap * boostMultActive : packCap;
         capT = Math.min(capT, lifted);
       }
+      // Skis and drills: part of what the dirt takes comes back. A track's own limits still hold.
+      if (tune.fx.dirt && fd.zone !== "road" && packCap == null) capT = 1 - (1 - capT) * (1 - tune.fx.dirt);
       fd.capMul = capT >= fd.capMul ? capT : Math.max(capT, fd.capMul - dt / K.OFFROAD_CAP_RAMP_S);
       if (fd.zone !== "road" && boosting && !packKeepBoost && softExtra > 0) {
         boostTimer = Math.max(0, boostTimer - softExtra);
@@ -4684,7 +4742,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       }
       // Skip the cruise cap while boostBlend is easing the boost cap down, so rundown stays smooth.
       if (!boosting && !fd.airborne && boostBlend < 0.01) {
-        const cap = MAX_SPEED * stats.top * fd.capMul * (1 + RIVAL_KNOBS.SLIP_TOW_SPEED * rivalField.slip.tow);
+        const cap = MAX_SPEED * stats.top * chase * fd.capMul * (1 + RIVAL_KNOBS.SLIP_TOW_SPEED * rivalField.slip.tow);
         if (speed > cap) speed = Math.max(cap, speed - K.OFFROAD_CAP_DRAG * dt);
       }
       bumpAmt = Math.max(0, bumpAmt - BUMP_DECAY * dt);
@@ -4782,7 +4840,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
             fd.sinceLand = 0;
             if (trickReady) {
               trickReady = false;
-              if (fd.airT > 0.25) startBoost(0.8, 1.2, "TRICK");
+              if (fd.airT > 0.25) { startBoost(0.8 * tune.fx.trick, 1.2, "TRICK"); feat("trick"); }
             }
             // kicker landing with Shift held → drift can start like a hop touchdown (direction = current steer)
             if (keys.drift && !fd.driftActive) { fd.postHopT = 0; fd.hopDir = Math.sign(steerInput); }
@@ -4865,6 +4923,8 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
           bumpAmt = Math.max(bumpAmt, BUMP_PUNCH * rf.hit.punchFrac);
           Sfx.sfxBump(rf.hit.punchFrac / 1.5, true);
           bumped(rf.hit);
+          feat("bump");
+          if (tune.fx.boop && spikeMode === "gp") { coinsSpent -= tune.fx.boop; Sfx.sfxCoin(); spikeItems.tell(`Boop! +${tune.fx.boop} coins`); }
         }
       }
       // Slipstream pop rides the existing boost path (engine rev only).
@@ -4874,6 +4934,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       ) {
         rivalField.consumeSlipstream();
         Sfx.sfxSling();
+        feat("sling");
         spikeItems.sling(RIVAL_KNOBS.SLIP_POP_DURATION * (0.45 + 0.55 * rf.slipPower));
         shakeBy(0.35);
       }
@@ -5099,6 +5160,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     pickups.update(dt, shipGroup.position, now / 1000, rivalField.getRivalStates());
     speedFx.update(dt, speed01, boosting, false, rivalField.slip.tow * (0.35 + 0.65 * rivalField.slip.charge)); // Spike Art FX: MT flare now via onMiniTurbo(tier)
 
+    stepParts(dt);
     hudAcc += dt;
     if (hudAcc >= 0.12) {
       hudAcc = 0;
@@ -5117,6 +5179,8 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       const core = race.result();
       if (core && !raceReported && raceMode) {
         raceReported = true;
+        tally.coins = liveCoins();
+        raceDone({ mode: raceMode, theme: opts.theme ?? "highway", place: core.place, field: core.field, ai: opts.aiDifficulty ?? "normal", cls: net?.cls ?? speedClass(), racer: myId(), own: !!own, online: !!net, tally });
         raceHud.fadeOut();
         hud.style.transition = "opacity 0.45s ease";
         hud.style.opacity = "0";
@@ -5771,7 +5835,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       mtDbgUnsub?.(); // Drive Feel debug step
       race?.dispose(); raceHud?.dispose(); unsubCoinDrop(); mtUnsub?.(); container.querySelector("style[data-spike-free-layout]")?.remove(); // Arcade HUD final
       spikeTrack.dispose(); // Track Mesh
-      itemJuiceUnsubs.forEach((u) => u()); spikeItems.dispose(); // Item Juice: dispose
+      itemJuiceUnsubs.forEach((u) => u()); unsubMission(); spikeItems.dispose(); // Item Juice: dispose
       pickups.dispose(); speedFx.dispose(); offroad.dispose(); // Spike Art FX: dispose
       for (const ai of aiRacerGroups) {
         ai.group.traverse((obj) => {

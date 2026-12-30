@@ -40,11 +40,11 @@ export const pickRacer = (id: string) => {
 };
 
 /** What the stats do on the road. Three is the tuned middle, so the spread stays small and fair. */
-export const statEffects = (r: Racer) => ({
-  top: 1 + (r.speed - 3) * 0.009,
-  pull: 1 + (r.accel - 3) * 0.11,
-  turn: 1 + (r.handling - 3) * 0.045,
-  charge: 1 + (r.drift - 3) * 0.09,
+export const statEffects = ([speed, accel, handling, drift]: readonly number[]) => ({
+  top: 1 + (speed! - 3) * 0.013,
+  pull: 1 + (accel! - 3) * 0.11,
+  turn: 1 + (handling! - 3) * 0.045,
+  charge: 1 + (drift! - 3) * 0.1,
 });
 
 export type Track = { id: string; name: string; line: string };

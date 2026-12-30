@@ -17,6 +17,8 @@
  * optional glass), player = 4 (body, decal atlas, nozzleGlowMat throats, glass). < 6k tris / ship.
  * Materials/geometries are cached for the run; call disposeSpikeShips() on teardown.
  */
+import type { Build } from "./garage";
+import { ENGINE_AT } from "./garageMeta";
 import * as THREE from "three";
 import { addRider } from "./spikeRiders";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
@@ -916,8 +918,9 @@ export const shipLift = (minY: number) => Math.max(0, -0.42 - minY);
  * GLB rival: "rivalMount" (yaw π, y = RIVAL_MOUNT_Y) > "rivalVisual" with thrusterL/R hardpoint Groups added
  * synchronously (Exhaust FX's rival plume scan picks them up); the mesh arrives async. onFail → the race load error.
  */
-export function mountRivalGlb(group: THREE.Object3D, id: GlbShipId, loader: { load: (url: string, ok: (g: { scene: THREE.Group }) => void, p?: undefined, err?: (e: unknown) => void) => void }, onFail: () => void, onReady?: () => void): THREE.Group {
-  const spec = GLB_SHIP_SPECS[id];
+export function mountRivalGlb(group: THREE.Object3D, id: GlbShipId, loader: { load: (url: string, ok: (g: { scene: THREE.Group }) => void, p?: undefined, err?: (e: unknown) => void) => void }, onFail: () => void, onReady?: () => void, build: Build | null = null): THREE.Group {
+  const own = build ? ENGINE_AT[build.engine]! : null;
+  const spec = own ? { ...GLB_SHIP_SPECS[id], thrusterL: own.thrusterL as unknown as V3, thrusterR: own.thrusterR as unknown as V3, mouthR: Math.min(0.17, own.mouth), extra: Object.fromEntries((["thrusterL2", "thrusterR2"] as const).filter((k) => own[k]).map((k) => [k, own[k] as unknown as V3])) } : GLB_SHIP_SPECS[id];
   const mount = new THREE.Group();
   mount.name = "rivalMount";
   mount.rotation.y = Math.PI; // rival group lookAt points +Z along travel; ship art is −Z-forward
@@ -932,7 +935,7 @@ export function mountRivalGlb(group: THREE.Object3D, id: GlbShipId, loader: { lo
   group.add(mount);
   group.userData.rivalVisual = visual;
   const file = id === "dogelon" ? "dogelon-rocket" : id;
-  void import("./spikeRacerBoards").then((m) => m.loadSlimGlb(glbShipUrl(file, m.isPhoneDevice())))
+  void (build ? import("./build3d").then((m) => m.assembleRocket(build)) : import("./spikeRacerBoards").then((m) => m.loadSlimGlb(glbShipUrl(file, m.isPhoneDevice()))))
     .then((root) => {
       const e = takeGlbEmpties(root);
       const off = (a?: number[], b?: V3) => (a && b ? Math.max(...a.map((x, i) => Math.abs(x - b[i]!))) : 0);

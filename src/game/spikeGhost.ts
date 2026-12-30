@@ -2,6 +2,7 @@
  * Time trial extras that live on the player's own device: a ghost of their best lap,
  * and one challenge a day that is the same for everyone.
  */
+import { feat } from "./garage";
 import * as THREE from "three";
 import type { LapTracker } from "./spikeTrack";
 
@@ -55,6 +56,7 @@ const winDaily = () => {
   if (s.done) return;
   try {
     localStorage.setItem(DAILY, JSON.stringify({ day: dailyChallenge().day, streak: s.streak + 1 }));
+    feat("daily");
   } catch { /* private mode */ }
 };
 

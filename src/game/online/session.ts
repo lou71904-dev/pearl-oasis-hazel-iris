@@ -1,6 +1,7 @@
 /** One online room: who is here, who is the host, which racer everyone gets, and the race they are all in. */
 import { RACERS, TRACK_LIST, racerOf } from "../front/roster";
 import { SPEED_CLASSES } from "../spikeClass";
+import { type Build, packBuild, raceBuild, readBuild } from "../garage";
 import type { NetDrive } from "../spikeRivals";
 import { type Card, type Link, type NetEvent, type Peer, type Pose, type RacePlan, type RoomSet, type TableRow } from "./link";
 
@@ -25,6 +26,7 @@ export type RaceNet = {
   cls: string;
   slots: Record<string, number>;
   nameOf: (racer: string) => string | undefined;
+  buildOf: (racer: string) => Build | null;
   drive: (racer: string) => NetDrive | null;
   flags: (racer: string) => Flags | null;
   /** True about 15 times a second: time to tell the others. */
@@ -44,7 +46,7 @@ export type RaceNet = {
 export type Session = ReturnType<typeof createSession>;
 
 export function createSession(link: Link, o: { code: string; name: string; racer: string; create: boolean; set: RoomSet }) {
-  const card: Card = { n: o.name, r: o.racer, j: Date.now(), h: o.create ? 1 : 0, no: 0, ld: 0, fin: {}, ...(o.create ? { set: o.set, plan: null } : {}) };
+  const card: Card = { n: o.name, r: o.racer, j: Date.now(), h: o.create ? 1 : 0, no: 0, ld: 0, fin: {}, ...(raceBuild() ? { b: packBuild(raceBuild()!) } : {}), ...(o.create ? { set: o.set, plan: null } : {}) };
   let set = o.set, plan: RacePlan | null = null;
   let seenHost = o.create, noHostAt = 0, topTerm = card.h, closed = false;
   let loadAt = 0, firstFin = 0, goAt = 0, sentAt = 0, sig = "";
@@ -173,11 +175,17 @@ export function createSession(link: Link, o: { code: string; name: string; racer
     start: () => {
       if (!isHost() || (plan && plan.phase !== "done")) return;
       const seats: Record<string, string> = {}, names: Record<string, string> = {};
-      for (const p of players()) { seats[p.racer] = p.id; names[p.racer] = p.name; }
+      const builds: Record<string, string> = {};
+      for (const p of players()) {
+        seats[p.racer] = p.id;
+        names[p.racer] = p.name;
+        const b = readBuild(all().find((x) => x.id === p.id)?.card.b);
+        if (b) builds[p.racer] = packBuild(b);
+      }
       const order = RACERS.map((r) => r.id);
       for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j]!, order[i]!]; }
       loadAt = firstFin = 0;
-      plan = { no: (plan?.no ?? 0) + 1, phase: "load", theme: set.theme, ai: set.ai, cls: SPEED_CLASSES.some((c) => c.id === set.cls) ? set.cls : "cruise", seats, names, slots: Object.fromEntries(order.map((r, i) => [r, i])), totals: plan?.totals ?? {} };
+      plan = { no: (plan?.no ?? 0) + 1, phase: "load", theme: set.theme, ai: set.ai, cls: SPEED_CLASSES.some((c) => c.id === set.cls) ? set.cls : "cruise", seats, names, builds, slots: Object.fromEntries(order.map((r, i) => [r, i])), totals: plan?.totals ?? {} };
       push();
       tick();
     },
@@ -198,6 +206,7 @@ export function createSession(link: Link, o: { code: string; name: string; racer
       return {
         me, theme: p.theme, ai: p.ai, cls: p.cls, slots: p.slots,
         nameOf: (r) => p.names[r],
+        buildOf: (r) => readBuild(p.builds?.[r]),
         drive: (r) => {
           if (!mine() || owner(r) === link.id) return null;
           const x = poseOf(r);

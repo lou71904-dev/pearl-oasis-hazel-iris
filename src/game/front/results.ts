@@ -1,6 +1,8 @@
 /** The board after a race. Finishing order first, then the cup table with everyone sliding to their new place. */
 import * as Sfx from "../audio";
 import { formatRaceTime } from "../spikeTrack";
+import { flyOwn, movedMissions, partOf, progressOf, type Reward, rewardName, setBuild, setFlyOwn, seen, takeNews } from "../garage";
+import { GARAGE_CSS, progressBar, rewardArt } from "./garage";
 import { button, el, faceArt, KIT_CSS, nth, pic, shipArt, trackArt } from "./kit";
 import { pickedRacer, RACERS, racerOf, TRACK_LIST } from "./roster";
 
@@ -20,6 +22,17 @@ const CSS = `
 .rs-art{position:relative;flex:1;min-height:0;margin:4px 0 8px}
 .rs-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:0 50%;animation:rs-fly .7s .25s cubic-bezier(.2,1.2,.4,1) both;filter:drop-shadow(0 8px 0 #160a3060)}
 @keyframes rs-fly{from{transform:translate(-70%,30%) rotate(-14deg);opacity:0}}
+.rs-art.rs-miss{display:flex;flex-direction:column;justify-content:center;gap:clamp(3px,1.2cqh,10px);overflow:hidden}
+.rs-miss div{display:grid;grid-template-columns:minmax(0,1fr) clamp(70px,9cqw,130px);align-items:center;gap:10px;font-weight:600;font-size:clamp(12px,3.4cqh,17px);line-height:1.1}
+.rs-won{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,3.6cqh,30px);padding:var(--pt) var(--px) var(--pb);background:#160a30e8;animation:rs-in .25s both}
+@keyframes rs-in{from{opacity:0}}
+.rs-won h2{font-size:min(15cqh,9cqw);color:var(--gold);animation:rs-slam .45s cubic-bezier(.2,1.5,.4,1) both}
+.rs-cards{display:flex;justify-content:safe center;gap:clamp(8px,1.4cqw,20px);max-width:100%;overflow-x:auto;scrollbar-width:none;padding:6px}
+.rs-card{position:relative;isolation:isolate;flex:0 0 clamp(140px,18cqw,250px);display:flex;flex-direction:column;align-items:center;padding:8px 12px 12px;text-align:center;animation:rs-slam .45s calc(.15s + var(--i)*.09s) cubic-bezier(.2,1.5,.4,1) both}
+.rs-card::before{content:'';position:absolute;inset:0;z-index:-1;border:4px solid var(--ink);border-radius:15px;background:linear-gradient(160deg,#7a55ea,#38208e);box-shadow:0 0 0 3px var(--gold)}
+.rs-card img,.rs-card .ga-dab{height:clamp(66px,23cqh,150px);width:auto;margin:4px auto}
+.rs-card b{font-weight:900;font-style:italic;font-size:clamp(16px,5cqh,26px);line-height:1.05}
+.rs-card span{margin-top:3px;font-weight:600;font-size:clamp(12px,3.4cqh,16px);line-height:1.15}
 .rs-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
 .rs-side{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;gap:clamp(4px,1.4cqh,10px)}
 .rs-title{display:flex;align-items:baseline;justify-content:space-between;font-weight:900;font-style:italic;font-size:clamp(17px,5.4cqh,30px);line-height:1;text-shadow:0 2px 0 var(--ink)}
@@ -65,7 +78,7 @@ export function mountResults(host: HTMLElement, o: ResultsOptions): { update: (r
   const t = TRACK_LIST.find((x) => x.id === o.theme) ?? TRACK_LIST[0]!, my = pickedRacer();
   const root = el("div", "gx rs");
   const style = el("style");
-  style.textContent = KIT_CSS + CSS;
+  style.textContent = KIT_CSS + GARAGE_CSS + CSS;
   const photo = el("div", "rs-photo");
   photo.style.backgroundImage = `url(${trackArt(t.id)})`;
   const box = el("div", "rs-in"), left = el("div", "rs-me"), head = el("div", "rs-head"), side = el("div", "rs-side");
@@ -86,7 +99,11 @@ export function mountResults(host: HTMLElement, o: ResultsOptions): { update: (r
   if (o.record) times.append(el("span", "rs-rec", "New record"));
   head.append(el("p", "rs-kick", o.kicker), place, times);
   const art = el("div", "rs-art");
-  art.append(pic(shipArt(my.id)));
+  const near = movedMissions().sort((a, b) => progressOf(b) / b.goal - progressOf(a) / a.goal).slice(0, 3);
+  if (near.length) {
+    art.classList.add("rs-miss");
+    for (const m of near) { const r = el("div"); r.append(el("span", "", m.text), progressBar(m)); art.append(r); }
+  } else art.append(pic(flyOwn() ? faceArt(my.id) : shipArt(my.id)));
   const acts = el("div", "rs-acts");
   o.acts.forEach((a, i) => acts.append(button(i ? "gx-flat" : "gx-go", a.label, a.onClick)));
   left.append(head, art, acts);
@@ -141,6 +158,24 @@ export function mountResults(host: HTMLElement, o: ResultsOptions): { update: (r
     showPlace(at, !!o.final && at === 1);
     if (o.mode === "gp" && !o.final) timers.push(window.setTimeout(() => { cupView = true; paint(); Sfx.sfxItemGet(); }, 3600));
   }
+  /* ---- what this race unlocked ---- */
+  const news = takeNews();
+  if (news.length) timers.push(window.setTimeout(() => {
+    const won = news.flatMap((m) => m.gives), sheet = el("div", "rs-won"), cards = el("div", "rs-cards"), row = el("div", "rs-acts");
+    const fitIt = (r: Reward) => { setBuild(r.slot === "body" ? { body: r.id } : { [r.slot]: r.id }); setFlyOwn(true); seen(r.slot, r.id); };
+    won.slice(0, 8).forEach((r, i) => {
+      const c = el("div", "rs-card");
+      c.style.setProperty("--i", String(i));
+      c.append(rewardArt(r), el("b", "", rewardName(r)), el("span", "", r.slot === "body" ? "New colour in the paint shop" : r.slot === "flame" ? "New colour for your engines" : partOf(r.slot, r.id)!.line));
+      cards.append(c);
+    });
+    const close = () => { sheet.remove(); go?.focus({ preventScroll: true }); };
+    row.append(button("gx-go", won.length > 1 ? "Fit them all" : "Fit it", () => { won.forEach(fitIt); Sfx.sfxItemGet(); close(); }), button("gx-flat", "Later", close));
+    sheet.append(el("h2", "gx-big", news.length > 1 ? `${news.length} missions done!` : "Mission done!"), cards, row);
+    root.append(sheet);
+    Sfx.sfxItemGet();
+    row.querySelector("button")!.focus({ preventScroll: true });
+  }, 1500));
   const go = acts.querySelector("button");
   const onKey = (e: KeyboardEvent) => { if ((e.code === "Enter" || e.code === "Space") && document.activeElement === document.body) { e.preventDefault(); go?.click(); } };
   window.addEventListener("keydown", onKey);

@@ -293,6 +293,9 @@ export type RivalDriveConsts = {
   packSpeed?: (info: { index: number; id: string; t: number; lat: number; speed: number; dt: number; boosting: boolean }) => number;
   /** Pack tracks: after placement, may rewrite progress/lateral/speed and the mesh (branches, tubes). */
   /** The racer the player picked: how heavy and how wide they are in a bump. */
+  /** From the player's rocket parts. */
+  playerMass?: number;
+  slipRate?: number;
   playerId?: string;
   packPlace?: (r: { progress: number; lateral: number; speed: number; id: string; group: THREE.Group }, index: number) => void;
   /** Coin Hunt: lateral of the first live coin at least `aheadM` metres past lap fraction t (within ~38 m), or null. */
@@ -1494,7 +1497,7 @@ export function createRivalField(
       if (player.world) {
         if (hit || Math.abs(dLong) >= K.HIT_LONG_M) continue; // broad phase
         if (Math.abs(player.speed) < 1 && r.speed < 1) continue;
-        const ct = shipContact({ id: (c.playerId ?? "dogelon") as ShipId, ...player.world }, rivalWorld(r, wB));
+        const ct = shipContact({ id: (c.playerId ?? "dogelon") as ShipId, mass: c.playerMass, ...player.world }, rivalWorld(r, wB));
         if (!ct) continue;
         applyToRival(r, wB, ct.pushB, ct.dvB);
         const fresh = ct.event.impulse > 0 && nowS - r.lastPlayerHit >= K.HIT_COOLDOWN;
@@ -1531,7 +1534,7 @@ export function createRivalField(
     slipRest = Math.max(0, slipRest - dt);
     let sling = 0;
     if (drafting && raceStarted) {
-      if (slipRest <= 0) slipCharge = Math.min(K.SLIP_CHARGE_S, slipCharge + dt * drafting);
+      if (slipRest <= 0) slipCharge = Math.min(K.SLIP_CHARGE_S, slipCharge + dt * drafting * (c.slipRate ?? 1));
       slip.on = wakeOf;
       if (slipCharge >= K.SLIP_CHARGE_S) sling = 1;
     } else {

@@ -12,6 +12,8 @@ export type Card = {
   no: number;
   ld: number;
   fin: Record<string, number>;
+  /** The rocket they built, when they fly their own. */
+  b?: string;
   /** Host only. */
   set?: RoomSet;
   plan?: RacePlan | null;
@@ -27,6 +29,7 @@ export type RacePlan = {
   /** racer -> player id. Racers not listed are driven by the computer. */
   seats: Record<string, string>;
   names: Record<string, string>;
+  builds?: Record<string, string>;
   slots: Record<string, number>;
   table?: TableRow[];
   /** Points so far, by player id or "ai:racer". */

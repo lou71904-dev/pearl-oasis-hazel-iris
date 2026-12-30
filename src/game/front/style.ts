@@ -11,7 +11,7 @@ export const FRONT_CSS = `
 .fm-reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .fm-reel::after{content:'';position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 45%,#160a3000 45%,#160a30b0),linear-gradient(0deg,#160a30c0,#160a3000 34%)}
 .fm>section{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;visibility:hidden;padding:var(--pt) var(--px) var(--pb)}
-.fm[data-screen=title] .fm-title,.fm[data-screen=hub] .fm-hub,.fm[data-screen=racer] .fm-racer,.fm[data-screen=track] .fm-track{visibility:visible}
+.fm[data-screen=title] .fm-title,.fm[data-screen=hub] .fm-hub,.fm[data-screen=racer] .fm-racer,.fm[data-screen=track] .fm-track,.fm[data-screen=garage] .fm-garage,.fm[data-screen=missions] .fm-missions{visibility:visible}
 
 /* title */
 .fm-title{cursor:pointer;align-items:center;justify-content:center}
@@ -142,7 +142,7 @@ export const FRONT_CSS = `
 @container gx (max-aspect-ratio:1/1){
  .fm-logo{width:94cqw;margin-bottom:18cqh!important}.fm .fm-press{bottom:12cqh;font-size:9cqw}
  .fm-hub{background:linear-gradient(0deg,#160a30f5 0 52%,#160a3000 74%)}
- .fm-tiles{flex:none;margin-top:auto;width:100%;height:46cqh;grid-template:1.25fr 1fr 1fr/1fr 1fr}
+ .fm-tiles{flex:none;margin-top:auto;width:100%;height:37cqh;grid-template:1.25fr 1fr 1fr/1fr 1fr}
  .fm-tiles[data-n="3"]{grid-template:1.2fr 1fr/1fr 1fr}.fm-tiles[data-n="4"]{grid-template:1.2fr 1fr 1fr/1fr 1fr}
  .fm-tile.main{grid-row:auto;grid-column:span 2}
  .fm-tile.main>img{left:auto;right:4%;bottom:6%;margin:0;height:104%;max-width:48%}

@@ -443,6 +443,10 @@ export type SpikeItemsOpts = {
   isNet?: (i: RacerIdx) => boolean;
   /** Online: an item was used here, by the player (-1) or a computer racer. */
   onItemUsed?: (owner: RacerIdx, id: ItemId, victim: RacerIdx) => void;
+  /** What the player's rocket brings to items. */
+  perks?: { luck: number; tough: boolean; second: boolean };
+  /** Every landed or blocked hit. */
+  onEvent?: (kind: ItemEvent["kind"], owner: RacerIdx, victim: RacerIdx, result: ItemEvent["result"]) => void;
   /** True once that racer has finished. A hunter bolt dies instead of chasing a finished leader. */
   racerGone?: (i: RacerIdx) => boolean;
 };
@@ -462,6 +466,10 @@ export type SpikeItemsHandle = {
   onBoxCollected: (pos: THREE.Vector3) => void;
   useItem: () => void;
   giveItem: (id: ItemId) => void;
+  /** A shield without using an item. */
+  guard: (sec: number) => void;
+  /** A line in the item notices. */
+  tell: (text: string, colour?: string) => void;
   startRoulette: () => void;
   getItemSlot: () => ItemSlotState;
   notifyRivalItem: (rivalIndex: number) => void;
@@ -2316,6 +2324,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
   const events: ItemEvent[] = [];
   const logEvent = (kind: ItemEvent["kind"], owner: RacerIdx, victim: RacerIdx, result: ItemEvent["result"]) => {
     events.push({ kind, owner, victim, result, at: +time.toFixed(2) });
+    opts.onEvent?.(kind, owner, victim, result);
     if (events.length > 80) events.shift();
   };
 
@@ -2362,7 +2371,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
   const startRoulette = () => {
     if (rolling || item) return; // MK: holding an item = no new roll
     const p = place();
-    rollResult = rollItem(p.position, p.total);
+    rollResult = rollItem(Math.min(p.total, p.position + (opts.perks?.luck ?? 0)), p.total);
     rolling = true;
     rollT = 0;
     rollStep = 0;
@@ -2602,7 +2611,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
     iframes = K.SPIN_IFRAMES;
     // r3 I1: a landed hit costs the player speed + steering (spike3d applies it; no-op if unwired).
     stats.playerSlows++;
-    hook("slowPlayer")?.(K.HIT_SPEED_MUL, K.HIT_STEER_LOCK);
+    hook("slowPlayer")?.(K.HIT_SPEED_MUL, K.HIT_STEER_LOCK * (opts.perks?.tough ? 0.5 : 1));
     spinObj = playerVisual;
     spinBaseYaw = 0;
     const at = _v.copy(shipGroup.position);
@@ -2618,7 +2627,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
     );
     say(reason ? `${reason}!` : "Spin out!", "#ff5a4a", 0.9);
     const held = opts.liveCoins ? Math.max(0, opts.liveCoins()) : K.SPIN_COINS_DROPPED;
-    const dropN = Math.min(K.SPIN_COINS_DROPPED, Math.floor(held));
+    const dropN = opts.perks?.tough ? 0 : Math.min(K.SPIN_COINS_DROPPED, Math.floor(held));
     for (let k = 0; k < dropN; k++) {
       const c = takeCoin();
       c.mode = 2;
@@ -2647,7 +2656,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
   };
   const updateSpin = (dt: number) => {
     if (spinT < 0) return;
-    spinT += dt;
+    spinT += dt * (opts.perks?.tough ? 2 : 1);
     const f = Math.min(1, spinT / K.SPIN_DURATION);
     const yaw = easeOutCubic(f) * Math.PI * 2 * K.SPIN_TURNS;
     // Visual only. playerVisual (Rocket Ships) holds its own base yaw → absolute set +
@@ -3460,8 +3469,14 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
     if (showName) say(def.name, def.color, 0.8);
     charges -= 1;
     if (charges <= 0) {
-      item = null;
-      charges = 0;
+      if (opts.perks?.second && Math.random() < 1 / 3) {
+        charges = def.charges;
+        say("Second helping!", "#ffd23a", 1.1);
+        Sfx.sfxItemGet();
+      } else {
+        item = null;
+        charges = 0;
+      }
     }
     publishSlot();
   };
@@ -4059,6 +4074,8 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
       wrap(-1, "sling", sec);
       ring(shipAt(0.1), 0x9fe8ff, 0.6, 4, 0.45, shipGroup);
     },
+    guard: (sec) => { if (shieldT < sec) setShield(sec); },
+    tell: (text, colour = "#ffd23a") => say(text, colour, 1.1),
     bumpFx: (at, go, power) => {
       fx3.puff(at, go, 0.25, 0.9 + power * 1.1, 0.16, power > 0.8 ? "gold" : "electric", 2);
       if (power > 0.45) fx3.bits(at, Math.round(3 + power * 6), 3 + power * 2, 0xffe27a, go, 0.13);

@@ -77,6 +77,8 @@ export interface ShipState {
   /** World planar velocity (m/s). */
   vx: number;
   vz: number;
+  /** Heavier or lighter parts, times the racer's own weight. */
+  mass?: number;
   /** Optional hull-centre height (used only for the event position). */
   y?: number;
 }
@@ -234,7 +236,7 @@ export function shipContact(a: ShipState, b: ShipState, opt: ContactOptions = {}
   const target = Math.max(shove * s2, (opt.restitution ?? BUMP.REAR_BOUNCE) * closing * (1 - s2));
   const J = Math.max(0, target - vn); // total change along n, shared out below
   // Lighter moves more, and so does the one who was hit.
-  const mA = bumpMass(a.id), mB = bumpMass(b.id);
+  const mA = bumpMass(a.id) * (a.mass ?? 1), mB = bumpMass(b.id) * (b.mass ?? 1);
   const inA = a.vx * nx + a.vz * nz - Math.max(0, b.vx * nx + b.vz * nz), inB = -(b.vx * nx + b.vz * nz) - Math.max(0, -(a.vx * nx + a.vz * nz));
   let wA = mB / (mA + mB), wB = 1 - wA;
   if (s2 > 0.5) { if (inA > inB + 0.5) wA *= BUMP.ATTACKER; else if (inB > inA + 0.5) wB *= BUMP.ATTACKER; }

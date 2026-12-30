@@ -6,6 +6,8 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { glbShipUrl, riderGlbUrl } from "../spikeShips";
 import { addRider, clearRiders, stepRiders } from "../spikeRiders";
+import type { Build } from "../garage";
+import { assembleRocket, flameOf } from "../build3d";
 import { RACERS } from "./roster";
 
 const GAP = 4.6;
@@ -81,7 +83,12 @@ const grain = (size: number, scale: number, contrast: number) => canvasTex(size,
 
 export type FrontScene = {
   /** title: the whole line. racer: one ship. rest: hidden, nothing drawn. */
-  view: (v: "title" | "racer" | "rest", id: string) => void;
+  view: (v: "title" | "racer" | "garage" | "rest", id: string) => void;
+  /** Puts the player's own rocket on this racer's bay, or takes it off again. */
+  build: (b: Build | null, id: string) => void;
+  /** Garage: shows the side the part is on. */
+  face: (slot: string | null) => void;
+  turn: (dx: number) => void;
   cheer: (id: string) => void;
   /** Where free space is, in fractions of the screen, so the ship is not under the panels. */
   aim: (x: number, y: number) => void;
@@ -418,8 +425,9 @@ export function mountFrontScene(host: HTMLElement, o: { lite: boolean; first: st
       b.asked = false;
     }
   };
-  const drop = (root: THREE.Object3D) => root.traverse((x) => {
+  const drop = (root: THREE.Object3D, spare: THREE.Object3D | null = null) => root.traverse((x) => {
     const m = x as THREE.Mesh;
+    if (spare) for (let p: THREE.Object3D | null = x; p; p = p.parent) if (p === spare) return;
     m.geometry?.dispose();
     for (const mt of m.material ? (Array.isArray(m.material) ? m.material : [m.material]) : []) {
       for (const v of Object.values(mt)) (v as THREE.Texture | null)?.isTexture && (v as THREE.Texture).dispose();
@@ -436,7 +444,49 @@ export function mountFrontScene(host: HTMLElement, o: { lite: boolean; first: st
     }
   })();
 
-  let mode: "title" | "racer" | "rest" = "title";
+  /* ---- the player's own rocket ---- */
+  const mine = { want: "", key: "", id: "", holder: null as THREE.Group | null, rider: null as THREE.Object3D | null, riderId: "", flame: [] as THREE.Sprite[], mat: keep(flameMat.clone()), pop: 0 };
+  let busy = false;
+  const fit = async () => {
+    if (busy) return;
+    busy = true;
+    try {
+      while (!gone && mine.want !== mine.key) {
+        const key = mine.want;
+        if (!key) { mine.holder?.removeFromParent(); mine.key = ""; continue; }
+        const [id, code] = key.split("/") as [string, string], b = JSON.parse(code) as Build;
+        const ship = await assembleRocket(b);
+        if (mine.riderId !== id) {
+          const r = await loader.loadAsync(riderGlbUrl(id, o.lite));
+          if (gone) return;
+          mine.rider = r.scene;
+          mine.riderId = id;
+          addRider(r.scene, id);
+        }
+        if (gone) return;
+        // Several taps in a row: only the last one is worth showing.
+        if (mine.want !== key) { ship.traverse((x) => (x as THREE.Mesh).geometry?.dispose()); continue; }
+        ship.getObjectByName("riderSeat")!.add(mine.rider!);
+        ship.traverse((x) => { const m = x as THREE.Mesh; if (m.isMesh) { m.castShadow = m.name !== "glass"; m.receiveShadow = true; } });
+        const old = mine.holder, holder = new THREE.Group();
+        ship.position.set(0, 0.45, -0.06);
+        holder.add(ship);
+        holder.scale.setScalar(1.62);
+        holder.rotation.y = Math.PI;
+        mine.mat.color.set(flameOf(b).hex).multiplyScalar(2.2);
+        mine.flame = ["thrusterL", "thrusterR", "thrusterL2", "thrusterR2"].flatMap((n) => { const at = ship.getObjectByName(n); if (!at) return []; const f = new THREE.Sprite(mine.mat); at.add(f); return [f]; });
+        berths[Math.max(0, berths.findIndex((x) => x.id === id))]!.group.add(holder);
+        mine.holder = holder;
+        mine.pop = old ? 1 : 0;
+        mine.key = key;
+        mine.id = id;
+        if (old) { old.removeFromParent(); drop(old, mine.rider); }
+      }
+    } catch { mine.want = mine.key; } finally { busy = false; }
+  };
+  /** Garage turntable: where the part is, plus wherever the player has dragged it. */
+  let yaw = -0.62, drag = 0;
+  let mode: "title" | "racer" | "garage" | "rest" = "title";
   let focus = HERO;
   let cheerId = "";
   let cheerT = 0;
@@ -452,8 +502,8 @@ export function mountFrontScene(host: HTMLElement, o: { lite: boolean; first: st
       eyeW.set(1.5 * back + Math.sin(t * 0.1) * 0.35, 1.02 + Math.sin(t * 0.13) * 0.08, 8.2 * back);
       lookW.set(0, 1.45, 0);
     } else {
-      const a = 0.16 + Math.sin(t * 0.22) * 0.14;
-      const d = tall ? 14 : 8.6;
+      const a = mode === "garage" ? 0 : 0.16 + Math.sin(t * 0.22) * 0.14;
+      const d = mode === "garage" ? (tall ? 12 : 7.7) : tall ? 14 : 8.6;
       eyeW.set(p.x + Math.sin(a) * d, 1.7, p.z + Math.cos(a) * d);
       lookW.set(p.x, 1.42, p.z);
     }
@@ -495,12 +545,25 @@ export function mountFrontScene(host: HTMLElement, o: { lite: boolean; first: st
     flood.position.copy(flood.target.position).add(new THREE.Vector3(9, 15, 15));
     berths.forEach((b, i) => {
       if (!b.ship) return;
+      const swap = mine.holder && mine.key && mine.id === b.id ? mine.holder : null;
+      b.ship.visible = !swap;
       const on = i === lit ? 1 : 0;
+      b.group.visible = mode !== "garage" || on > 0;
       // The others roll back a row so the chosen ship has the pad to itself.
-      b.group.position.z += (slotAt(i).z - (mode === "racer" && !on ? 6.5 : 0) - b.group.position.z) * k;
+      b.group.position.z += (slotAt(i).z - ((mode === "racer" || mode === "garage") && !on ? 6.5 : 0) - b.group.position.z) * k;
       b.ship.position.y = 0.42 + on * 0.16 + (calm ? 0 : Math.sin(t * 1.5 + i * 1.3) * 0.05);
       b.ship.rotation.z = calm ? 0 : Math.sin(t * 1.1 + i) * 0.012;
-      if (mode === "racer" && on && !calm) b.group.rotation.y += dt * 0.32;
+      if (swap) {
+        mine.pop = Math.max(0, mine.pop - dt * 3.2);
+        swap.position.y = b.ship.position.y - 0.1;
+        swap.rotation.z = b.ship.rotation.z;
+        swap.scale.setScalar(1.62 * (1 + Math.sin(mine.pop * Math.PI) * 0.09));
+        for (const f of mine.flame) f.scale.setScalar(0.24 + on * 0.16 + Math.random() * 0.06);
+      }
+      if (mode === "garage" && on) {
+        const to = yaw + drag + (calm ? 0 : Math.sin(t * 0.5) * 0.16), gap = to - b.group.rotation.y;
+        b.group.rotation.y += (gap - Math.round(gap / (Math.PI * 2)) * Math.PI * 2) * k;
+      } else if (mode === "racer" && on && !calm) b.group.rotation.y += dt * 0.32;
       else b.group.rotation.y += (-0.42 - (Math.round((b.group.rotation.y + 0.42) / (Math.PI * 2)) * -Math.PI * 2) - b.group.rotation.y) * k;
       for (const f of b.flame) f.scale.setScalar(0.5 + on * 0.35 + Math.random() * 0.12);
     });
@@ -525,6 +588,9 @@ export function mountFrontScene(host: HTMLElement, o: { lite: boolean; first: st
       cv.style.visibility = v === "rest" ? "hidden" : "visible";
       void load(berths[focus]!);
     },
+    build: (b, id) => { mine.want = b ? `${id}/${JSON.stringify(b)}` : ""; void fit(); },
+    face: (slot) => { const to = ({ hull: -0.95, engine: -2.55, wings: -2.2, nose: -0.42, topper: -1.9, power: -0.62, paint: -1.2 } as Record<string, number>)[slot ?? "hull"] ?? -0.62; if (to !== yaw) { yaw = to; drag = 0; } },
+    turn: (dx) => { drag += dx; },
     cheer: (id) => {
       cheerId = id;
       cheerT = 1.3;
@@ -536,6 +602,7 @@ export function mountFrontScene(host: HTMLElement, o: { lite: boolean; first: st
       ro.disconnect();
       clearRiders();
       for (const b of berths) if (b.ship) drop(b.ship);
+      if (mine.holder) drop(mine.holder);
       for (const x of trash) x.dispose();
       renderer.dispose();
       renderer.forceContextLoss();

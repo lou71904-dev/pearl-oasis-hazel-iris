@@ -98,6 +98,8 @@ export type PickupsOptions = {
   pickupHints?: number[];
   boxRespawn?: number;
   coinRespawn?: number;
+  /** Extra pull on coins, metres. The player only. */
+  coinReach?: number;
 };
 
 // Spike Art v2: bigger, higher, brighter (reads from the chase cam).
@@ -857,12 +859,12 @@ export function createPickups(opts: PickupsOptions): PickupsHandle {
       const c = coins[i]!;
       if (c.state === 0 && coinsFrozenAt === null) { // Drive Feel D6: untouchable after TIME UP
         let who: number | "player" | null = null;
-        let best = COIN_RADIUS;
+        let best = COIN_RADIUS + (opts.coinReach ?? 0);
         const pd = c.base.distanceTo(playerPos);
         if (pd < best) {
           who = "player";
-          best = pd;
-        }
+          best = Math.min(pd, COIN_RADIUS);
+        } else best = COIN_RADIUS;
         if (rivals) {
           for (const r of rivals) {
             const d = c.base.distanceTo(r.position);
