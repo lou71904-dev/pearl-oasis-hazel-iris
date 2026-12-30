@@ -89,7 +89,7 @@ export function stepRiders(dt: number, s: { racing: boolean; cheering: (id: stri
     r.root.position.y = 0.05 * r.cheer * Math.abs(Math.sin(clock * 7 + r.phase));
     if (r.head) r.head.rotation.set(0.05 * pace + breath + hum - 0.16 * r.cheer, r.turn * 0.38 + r.look * (1 - 0.6 * r.cheer), -r.turn * 0.12, "YXZ");
     const pump = 1.75 + 0.28 * Math.sin(clock * 9 + r.phase);
-    if (r.armL) r.armL.rotation.set(-r.turn * 0.1 + pump * r.cheer, 0, 0.5 * r.cheer);
-    if (r.armR) r.armR.rotation.set(r.turn * 0.1 + (pump + 0.1) * r.cheer, 0, -0.5 * r.cheer);
+    if (r.armL) r.armL.rotation.set(-r.turn * 0.1 + pump * r.cheer, 0, 1.05 * r.cheer, "ZYX");
+    if (r.armR) r.armR.rotation.set(r.turn * 0.1 + (pump + 0.1) * r.cheer, 0, -1.05 * r.cheer, "ZYX");
   }
 }
