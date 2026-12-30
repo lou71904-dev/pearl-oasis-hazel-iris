@@ -4,6 +4,7 @@ import * as Sfx from "./audio";
 import type { ItemId } from "./types";
 // Item Juice r3 (I4): Rocket Ships R1 hull bounds, read defensively (fallback values if the export is absent).
 import * as SpikeShipsMod from "./spikeShips";
+import { createItemFx, type Beam, type Blast } from "./spikeItemFx";
 
 /**
  * Item Juice — 3D Spike item layer (round 2).
@@ -181,93 +182,93 @@ export type ItemDef = {
 export const SPIKE_ITEMS: Record<ItemId, ItemDef> = {
   boost: {
     id: "boost",
-    name: "Rocket Boost",
-    icon: "/sprites/items-spike/boost.png",
+    name: "Mars Fuel",
+    icon: "/sprites/items-spike/boost.png?v=2",
     charges: 1,
     color: "#ffb040",
   },
   shield: {
     id: "shield",
-    name: "Shiba Shield",
-    icon: "/sprites/items-spike/shield.png",
+    name: "Dome Shield",
+    icon: "/sprites/items-spike/shield.png?v=2",
     charges: 1,
     color: "#7ef0ff",
   },
-  emp: { id: "emp", name: "Ion EMP", icon: "/sprites/items-spike/emp.png", charges: 1, color: "#9be7ff" },
+  emp: { id: "emp", name: "Blackout", icon: "/sprites/items-spike/emp.png?v=2", charges: 1, color: "#9be7ff" },
   star: {
     id: "star",
-    name: "Doge Star",
-    icon: "/sprites/items-spike/star.png",
+    name: "Good Boy Star",
+    icon: "/sprites/items-spike/star.png?v=2",
     charges: 1,
     color: "#ffe27a",
   },
   slick: {
     id: "slick",
-    name: "Mars Slick",
-    icon: "/sprites/items-spike/slick.png",
+    name: "Mars Mud",
+    icon: "/sprites/items-spike/slick.png?v=2",
     charges: 1,
     color: "#c84a2a",
   },
   mine: {
     id: "mine",
-    name: "Moon Mine",
-    icon: "/sprites/items-spike/mine.png",
+    name: "Grumpy Bomb",
+    icon: "/sprites/items-spike/mine.png?v=2",
     charges: 1,
     color: "#ff4d5a",
   },
   magnet: {
     id: "magnet",
-    name: "Doge Magnet",
-    icon: "/sprites/items-spike/magnet.png",
+    name: "Red Magnet",
+    icon: "/sprites/items-spike/magnet.png?v=2",
     charges: 1,
     color: "#ff4d5a",
   },
   laser: {
     id: "laser",
-    name: "Rocket Laser",
-    icon: "/sprites/items-spike/laser.png",
+    name: "Paw Rockets",
+    icon: "/sprites/items-spike/laser.png?v=2",
     charges: 3,
     color: "#ff3a3a",
   },
   bone: {
     id: "bone",
     name: "Bone Toss",
-    icon: "/sprites/items-spike/bone.png",
+    icon: "/sprites/items-spike/bone.png?v=2",
     charges: 3,
     color: "#e8d2a0",
   },
   bark: {
     id: "bark",
     name: "Big Bark",
-    icon: "/sprites/items-spike/bark.png",
+    icon: "/sprites/items-spike/bark.png?v=2",
     charges: 1,
     color: "#f4d48a",
   },
   hunter: {
     id: "hunter",
-    name: "Leader Hunter",
-    icon: "/sprites/items-spike/hunter.png",
+    name: "Blue Hound",
+    icon: "/sprites/items-spike/hunter.png?v=2",
     charges: 1,
     color: "#5aa0ff",
   },
   mine3: {
     id: "mine3",
-    name: "Triple Mine",
-    icon: "/sprites/items-spike/mine3.png",
+    name: "Triple Bombs",
+    icon: "/sprites/items-spike/mine3.png?v=2",
     charges: 3,
     color: "#c8d0dc",
   },
   warp: {
     id: "warp",
-    name: "Hyper Warp",
-    icon: "/sprites/items-spike/warp.png",
+    name: "Warp Gate",
+    icon: "/sprites/items-spike/warp.png?v=2",
     charges: 1,
     color: "#9a7bff",
   },
   flare: {
     id: "flare",
-    name: "Solar Flare",
-    icon: "/sprites/items-spike/flare.png",
+    name: "Meteor Shower",
+    icon: "/sprites/items-spike/flare.png?v=2",
     charges: 1,
     color: "#ffd23a",
   },
@@ -401,6 +402,12 @@ export type SpikeItemsOpts = {
   getPlace?: () => { position: number; total: number };
   /** Called when an item hits a rival (Drive Feel slowdown: rivalField.hitRival). */
   onRivalHit?: (rivalIndex: number, kind: ItemId | "star") => void;
+  /** Racer id behind each index (-1 = player), for voices. */
+  racerId?: (i: RacerIdx) => string;
+  /** Camera shake, 0..1. */
+  shake?: (power: number) => void;
+  /** Holds a rival back for a moment (the far end of a magnet). */
+  dragRival?: (i: number, sec: number, mult: number) => void;
   aiItems?: boolean;
   /** Keyboard: F uses the item. J spins the player out in DEV builds only. */
   keyboard?: boolean;
@@ -644,6 +651,8 @@ type Projectile = {
   vel: THREE.Vector3;
   /** Hunter: homes on one racer and ignores everyone else. */
   lock: boolean;
+  /** The blue hound rather than a paw rocket. */
+  hound: boolean;
 };
 
 type Hazard = {
@@ -674,6 +683,10 @@ type RivalFx = {
   barkT: number;
   barkBaseRotZ: number;
   barkTarget: THREE.Object3D | null;
+  /** How the ship is thrown: tumbled by a blast, sent flat by mud, or hopped by a bump. */
+  how: "tumble" | "slide" | "hop";
+  lift: number;
+  pitch: number;
 };
 
 type Spark = {
@@ -698,14 +711,16 @@ type Shock = {
 
 const MAX_RACERS = 16;
 const REASON: Record<string, string> = {
-  laser: "LASER",
-  bone: "BONE",
-  "orbit-bone": "BONE",
-  mine: "MINE",
-  slick: "SLICK",
-  emp: "EMP",
-  bark: "BARK",
-  star: "STAR",
+  laser: "Rocket",
+  hunter: "Blue Hound",
+  flare: "Meteor",
+  bone: "Bone",
+  "orbit-bone": "Bone",
+  mine: "Bomb",
+  slick: "Mud",
+  emp: "Blackout",
+  bark: "Bark",
+  star: "Star",
 };
 
 export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
@@ -744,6 +759,12 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
     disposables.push(x);
     return x;
   };
+  const fx3 = createItemFx(root);
+  track(fx3);
+  /** Shake falls off with distance from the player. */
+  const quake = (at: THREE.Vector3, power: number) => { const k = power * (1 - at.distanceTo(shipGroup.position) / 45); if (k > 0.05) { opts.shake?.(Math.min(1, k)); Sfx.sfxBoom(Math.min(1, k), "boom"); } };
+  /** Which kind of blast an item leaves. */
+  const BLAST_OF: Record<string, Blast> = { laser: "fire", hunter: "blue", mine: "fire", mine3: "fire", flare: "fire", emp: "electric", slick: "mud", star: "gold" };
   const loader = new THREE.TextureLoader();
   const baseTex: Partial<Record<SheetKind | "coin", THREE.Texture>> = {};
 
@@ -1538,25 +1559,6 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
   /** Temporary: faint shield glow until Exhaust FX draws the real bubble (subscribe via onShield). */
   const DRAW_FALLBACK_SHIELD = false; // Exhaust FX bubble passed (Grok r1)
 
-  // ---------- magnet tether ----------
-  const tetherGeo = track(
-    new THREE.CylinderGeometry(0.05, 0.05, 1, 6, 1, true),
-  );
-  tetherGeo.translate(0, 0.5, 0);
-  tetherGeo.rotateX(Math.PI / 2); // along +Z
-  const tetherMat = track(
-    new THREE.MeshBasicMaterial({
-      color: 0xff4d5a,
-      transparent: true,
-      opacity: 0.85,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    }),
-  );
-  const tether = new THREE.Mesh(tetherGeo, tetherMat);
-  tether.visible = false;
-  root.add(tether);
-
   /** mergeGeometries needs matching index presence: normalise everything to non-indexed. */
   const mergeParts = (parts: THREE.BufferGeometry[]) => {
     const flat = parts.map((g) => (g.index ? g.toNonIndexed() : g));
@@ -1794,7 +1796,17 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
     const trail = new THREE.Mesh(laserTrailGeo, laserTrailMat);
     trail.name = "trail";
     trail.renderOrder = 10;
-    g.add(new THREE.Mesh(laserBoltGeo, laserBoltMat), glow, trail); // 3 draws per live bolt, 0 when pooled
+    const bolt = new THREE.Group();
+    bolt.add(new THREE.Mesh(laserBoltGeo, laserBoltMat), glow, trail);
+    // The real thing: a small paw rocket, or the hound that chases the leader. Both fly nose first.
+    const pawRocket = new THREE.Group(), hound = new THREE.Group();
+    pawRocket.rotation.y = hound.rotation.y = Math.PI;
+    fx3.model("rocket", pawRocket, 0.62);
+    fx3.model("hound", hound, 0.95);
+    g.userData.pawRocket = pawRocket;
+    g.userData.hound = hound;
+    g.userData.bolt = bolt;
+    g.add(bolt, pawRocket, hound);
     return g;
   };
 
@@ -1829,10 +1841,11 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
     }),
   );
   const makeBone = () => {
-    const m = new THREE.Mesh(boneGeo, boneMat);
-    m.name = "itemBone";
-    m.castShadow = false;
-    return m;
+    const g = new THREE.Group();
+    g.name = "itemBone";
+    g.add(new THREE.Mesh(boneGeo, boneMat));
+    fx3.model("bone", g, 0.72);
+    return g;
   };
 
   // ---------- Moon Mine: merged spiked sphere + blinking light ----------
@@ -1880,9 +1893,12 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
   const makeMine = () => {
     const g = new THREE.Group();
     g.name = "itemMine";
-    g.add(new THREE.Mesh(mineGeo, mineMat));
+    const bomb = new THREE.Group();
+    bomb.add(new THREE.Mesh(mineGeo, mineMat));
+    fx3.model("mine", bomb, 0.95);
+    g.add(bomb);
     const light = new THREE.Group();
-    light.position.y = 0.3;
+    light.position.set(0.13, 0.46, 0.02);
     light.add(new THREE.Mesh(mineGlowGeo, mineGlowMat)); // 2 draws per live mine (body + blinking light)
     g.add(light);
     return { g, light };
@@ -2017,6 +2033,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
       prev: new THREE.Vector3(),
       vel: new THREE.Vector3(),
       lock: false,
+      hound: false,
     });
   };
   for (let i = 0; i < 10; i++) mkProj("laser", makeLaser());
@@ -2111,46 +2128,25 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
   toast.dataset.itemJuice = "toast";
   Object.assign(toast.style, {
     position: "absolute",
-    right: "max(1.15rem, 4.5vw)",
-    top: "calc(max(1.15rem, 4.5vh) + 1.65rem)",
+    left: "50%",
+    top: "24%",
+    transform: "translateX(-50%) rotate(-2deg)",
     zIndex: "6",
     pointerEvents: "none",
-    fontFamily: 'L3cRU, "Segoe UI", system-ui, sans-serif',
-    fontSize: "0.72rem",
-    fontWeight: "400",
-    letterSpacing: "0.16em",
-    textTransform: "uppercase",
+    fontFamily: "L3cLG, L3cRU, system-ui, sans-serif",
+    fontSize: "clamp(1.1rem, 3.4vmin, 2rem)",
     color: "#ffd23a",
-    background: "rgba(12, 8, 20, 0.82)",
-    border: "1px solid rgba(200, 132, 0, 0.9)",
-    borderRadius: "3px",
-    padding: "0.16rem 0.5rem 0.12rem",
+    webkitTextStroke: "0.32em #1a1020",
+    paintOrder: "stroke fill",
     opacity: "0",
     whiteSpace: "nowrap",
   } as CSSStyleDeclaration);
   container.appendChild(toast);
   let toastT = 0;
-  const shortAction = (text: string) => {
-    const u = text.toUpperCase();
-    if (u.includes("BLOCK")) return "Block";
-    if (u.includes("CHARG") || u.includes("AHEAD")) return "Wait";
-    if (u.includes("HUNTER")) return "Hunter";
-    if (u.includes("LEAD")) return "Lead";
-    if (u.includes("MAGNET")) return "Magnet";
-    if (u.includes("STAR")) return "Star";
-    if (u.includes("WARP")) return "Warp";
-    if (u.includes("BARK") || u.includes("WOOF")) return "Bark";
-    if (u.includes("SPIN")) return "Spin";
-    if (u.includes("EMP")) return "Emp";
-    if (u.includes("FLARE")) return "Flare";
-    if (u.includes("LASER")) return "Laser";
-    if (u.includes("BONE")) return "Bone";
-    return "Hit";
-  };
-  const say = (text: string, _color: string, _dur = 0.5) => {
-    toast.textContent = shortAction(text);
-    toast.style.color = "#ffd23a";
-    toastT = 0.5;
+  const say = (text: string, color: string, dur = 0.8) => {
+    toast.textContent = text.replace(/ · /g, " ").replace(/⚠ /g, "").replace(/[A-Z]{3,}/g, (w) => w[0] + w.slice(1).toLowerCase());
+    toast.style.color = color;
+    toastT = Math.max(0.9, dur);
   };
 
   // TEMP item slot (Arcade HUD owns final chrome; replace by reading getItemSlot/onItemSlot).
@@ -2249,11 +2245,16 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
   let flareCd = 0;
   let magnetT = 0;
   let magnetTarget: RacerIdx = -2;
+  let playerBeam: Beam | null = null;
+  /** Magnets the rivals are using. */
+  const pulls: { by: RacerIdx; on: RacerIdx; t: number; beam: Beam }[] = [];
   let iframes = 0;
   let orbitAngle = 0;
   let playerBarkT = 0;
   let playerBarkObj: THREE.Object3D | null = null;
   let spinObj: THREE.Object3D | null = null;
+  let spinHow: RivalFx["how"] = "hop";
+  let spinPitch = 0;
   let spinBaseYaw = 0;
   let aiTimer = 1.5 + Math.random() * 2;
   let time = 0;
@@ -2410,10 +2411,41 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
   const fxOf = (i: number) => {
     let fx = rivalFx[i];
     if (!fx) {
-      fx = { flipT: -1, baseScaleX: 1, target: null, yaw: false, baseRotY: 0, spinLayer: mkLayer(), barkLayer: mkLayer(), barkT: 0, barkBaseRotZ: 0, barkTarget: null };
+      fx = { flipT: -1, baseScaleX: 1, target: null, yaw: false, baseRotY: 0, spinLayer: mkLayer(), barkLayer: mkLayer(), barkT: 0, barkBaseRotZ: 0, barkTarget: null, how: "hop", lift: 0, pitch: 0 };
       rivalFx[i] = fx;
     }
     return fx;
+  };
+
+  // ---------- how a hit throws a ship ----------
+  const howOf = (kind: string): RivalFx["how"] => (kind === "slick" || kind === "emp" ? "slide" : kind === "bone" || kind === "bark" || kind === "star" ? "hop" : "tumble");
+  /** Height of the throw and the forward roll, for f from 0 to 1. */
+  const throwOf = (how: RivalFx["how"], f: number) => {
+    if (how === "slide") return { y: 0, p: 0 };
+    if (how === "hop") return { y: Math.sin(Math.min(1, f * 1.3) * Math.PI) * 0.7, p: 0 };
+    const bounce = f < 0.72 ? Math.sin((f / 0.72) * Math.PI) * 2.3 : Math.sin(((f - 0.72) / 0.28) * Math.PI) * 0.4;
+    return { y: bounce, p: easeOutCubic(Math.min(1, f / 0.8)) * Math.PI * 2 };
+  };
+  const _at = new THREE.Vector3();
+  const _carry = new THREE.Vector3();
+  /** How loud something at `pos` is to the player. */
+  const near = (pos: THREE.Vector3) => Math.max(0, 1 - pos.distanceTo(shipGroup.position) / 55);
+  const speak = (who: RacerIdx, what: "yay" | "ouch", wait = 0) => {
+    const id = opts.racerId?.(who);
+    if (!id) return;
+    const go = () => { if (!disposedFlag) Sfx.sfxVoice(id, what, who < 0 ? 1 : near(racerPos(who)) * 0.85); };
+    if (wait) window.setTimeout(go, wait); else go();
+  };
+  const boom = (kind: string, pos: THREE.Vector3) => {
+    const b = BLAST_OF[kind];
+    _at.copy(pos).y += 0.6;
+    if (kind === "bone" || kind === "orbit-bone" || kind === "star") Sfx.playClip("bonk", near(pos)); else if (kind === "slick") Sfx.playClip("splat", near(pos));
+    if (b === "electric") { fx3.puff(_at, null, 1.2, 3.4, 0.25, "electric", 2); return; }
+    if (b === "gold") { fx3.puff(_at, null, 1.4, 4, 0.25, "gold", 2); fx3.pop("BONK!", { position: pos } as THREE.Object3D); }
+    else if (b === "mud") fx3.blast(_at, 1.2, "mud");
+    else if (b) { fx3.blast(_at, kind === "hunter" ? 4 : kind === "laser" ? 2 : 2.6, b, pos === shipGroup.position ? _carry.copy(forwardOf(-1, _fwd)).multiplyScalar(34) : undefined); shockwave(_at, b === "blue" ? 0x5ac8ff : 0xffa030, 0.4, kind === "hunter" ? 4.4 : 2.6, 0.45); }
+    else if (kind === "bone") { fx3.puff(_at, null, 1, 3, 0.2, "gold", 2); fx3.pop("BONK!", { position: pos } as THREE.Object3D); }
+    if (b !== "mud") quake(pos, kind === "hunter" || kind === "flare" ? 1 : b === "fire" ? 0.8 : 0.4);
   };
 
   // ---------- rival reactions ----------
@@ -2433,6 +2465,8 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
     _v.copy(r.position).y += 0.35 * shipLen;
     playSheet("spin", _v, 1.4 * shipLen, r, 0.35 * shipLen); // small sheet accent only
     hitFx(_v, 0xff3a2a, 0xffe0a0, 1);
+    fx.how = howOf(kind);
+    boom(kind, r.position);
     stats.rivalHits++;
     opts.onRivalHit?.(i, kind);
   };
@@ -2448,6 +2482,9 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
           // same 540° / SPIN_DURATION ease as the player spin-out, restored to base afterwards
           const fy = Math.min(1, fx.flipT / K.SPIN_DURATION);
           layerRot(fx.target, "y", fx.spinLayer, fy >= 1 ? 0 : easeOutCubic(fy) * Math.PI * 2 * K.SPIN_TURNS);
+          const th = fy >= 1 ? { y: 0, p: 0 } : throwOf(fx.how, fy);
+          fx.target.position.y += th.y - fx.lift; fx.lift = th.y;
+          fx.target.rotation.x += th.p - fx.pitch; fx.pitch = th.p;
           if (fy >= 1) fx.flipT = -1;
         } else if (f >= 1) {
           fx.target.scale.x = fx.baseScaleX;
@@ -2478,6 +2515,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
 
   // ---------- player hit / spin-out ----------
   const shieldPopFx = (at: THREE.Vector3, follow: THREE.Object3D | null) => {
+    Sfx.playClip("block", near(at));
     playSheet("shield", at, 1.4 * shipLen, follow, 0.4 * shipLen); // small sheet accent
     sparkBurst(at, 22, 0x7ef0ff, 0xffffff, 8);
     emit(at, 14, 0x7ef0ff, 0xffffff, 5, 0.4, 0.3);
@@ -2493,7 +2531,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
     if (shieldT > 0) {
       // Bubble stays up for the whole SHIELD_SEC. Only an asteroid cracks it (crackShield).
       shieldPopFx(at, shipGroup);
-      say("SHIELD BLOCK", "#7ef0ff", 0.8);
+      say("Blocked", "#7ef0ff", 0.8);
       return true;
     }
     if (item === "bone" && charges > 0) {
@@ -2501,12 +2539,12 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
       if (charges <= 0) item = null;
       publishSlot();
       sparkBurst(at, 12, 0xf4ead0, 0xffffff, 6);
-      say("BONE BLOCK", "#e8d2a0", 0.7);
+      say("Blocked", "#e8d2a0", 0.7);
       return true;
     }
     return false;
   };
-  const doSpinout = (reason?: string): boolean => {
+  const doSpinout = (reason?: string, kind = ""): boolean => {
     if (spinT >= 0 || iframes > 0) return false;
     if (blockHit()) {
       stats.blocked++;
@@ -2525,11 +2563,14 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
     at.y += 0.4 * shipLen;
     playSheet("spin", at, 1.8 * shipLen, shipGroup, 0.45 * shipLen);
     hitFx(at, 0xff2a2a, 0xffffff, 1.6);
+    spinHow = howOf(kind);
+    boom(kind, shipGroup.position);
+    opts.shake?.(1);
     screenFlash(
       "radial-gradient(circle at 50% 58%, rgba(255,120,40,0.7) 0%, rgba(255,60,50,0.5) 35%, rgba(120,16,8,0) 70%)",
       0.35,
     );
-    say(reason ? `SPIN OUT · ${reason}` : "SPIN OUT!", "#ff5a4a", 0.9);
+    say(reason ? `${reason}!` : "Spin out!", "#ff5a4a", 0.9);
     const held = opts.liveCoins ? Math.max(0, opts.liveCoins()) : K.SPIN_COINS_DROPPED;
     const dropN = Math.min(K.SPIN_COINS_DROPPED, Math.floor(held));
     for (let k = 0; k < dropN; k++) {
@@ -2554,7 +2595,8 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
   const playerSpinLayer = mkLayer();
   const playerBarkLayer = mkLayer();
   const endSpinVisual = () => {
-    if (spinObj) layerRot(spinObj, "y", playerSpinLayer, 0);
+    if (spinObj) { layerRot(spinObj, "y", playerSpinLayer, 0); spinObj.rotation.x -= spinPitch; }
+    spinPitch = 0;
     spinObj = null;
   };
   const updateSpin = (dt: number) => {
@@ -2566,7 +2608,9 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
     // restore. Fallback: spike3d re-derives shipGroup's orientation every frame, so add on top.
     if (spinObj) layerRot(spinObj, "y", playerSpinLayer, spinBaseYaw + yaw);
     else shipGroup.rotateY(yaw);
-    shipGroup.position.y += Math.sin(f * Math.PI) * K.SPIN_HOP;
+    const th = f >= 1 ? { y: 0, p: 0 } : throwOf(spinHow, f);
+    shipGroup.position.y += Math.max(th.y, Math.sin(f * Math.PI) * K.SPIN_HOP);
+    if (spinObj) { spinObj.rotation.x += th.p - spinPitch; spinPitch = th.p; }
     if (f >= 1) {
       spinT = -1;
       endSpinVisual();
@@ -2589,10 +2633,11 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
     let landed: boolean;
     if (victim < 0) {
       const blockedBefore = stats.blocked;
-      landed = doSpinout(REASON[kind] ?? "HIT");
+      landed = doSpinout(REASON[kind] ?? "Hit", kind);
       if (!landed && stats.blocked === blockedBefore) return false; // i-frames: ignore silently
       logEvent(kind, owner, victim, landed ? "hit" : "blocked");
-      if (landed && owner >= 0) stats.aiOnPlayer++;
+      if (landed) speak(-1, "ouch");
+      if (landed && owner >= 0) { stats.aiOnPlayer++; speak(owner, "yay", 420); }
       return landed;
     }
     if (victim >= nR) return false;
@@ -2620,12 +2665,14 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
     if (rivalIfr[victim]! > 0) return false; // shield is checked first; i-frames only stop re-hits
     hitRival(victim, kind === "orbit-bone" ? "bone" : kind);
     logEvent(kind, owner, victim, "hit");
+    speak(victim, "ouch");
+    if (owner < 0) speak(-1, "yay", 420);
     if (owner >= 0) {
       stats.aiVsAi++;
       if (toastT <= 0 && Math.abs(gapR(-1, victim)) < K.AI_TOAST_RANGE)
         say(`${rivalName(owner)} ➜ ${rivalName(victim)}`, "#ffb040", 0.8);
     } else {
-      const verb = kind === "laser" ? "ZAP" : kind === "bone" || kind === "orbit-bone" ? "BONK" : REASON[kind] ?? "HIT";
+      const verb = kind === "bone" || kind === "orbit-bone" ? "Bonk" : REASON[kind] ?? "Hit";
       say(`${verb} · ${rivalName(victim)}`, kind in SPIKE_ITEMS ? SPIKE_ITEMS[kind as ItemId].color : "#ffb040", 0.8);
     }
     return true;
@@ -2677,7 +2724,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
     }
     return p ?? oldest!;
   };
-  const fireLaser = (owner: RacerIdx, target: RacerIdx, ownerSpeed: number, lock = false) => {
+  const fireLaser = (owner: RacerIdx, target: RacerIdx, ownerSpeed: number, lock = false, hound = false) => {
     const p = takeProj("laser");
     const t0 = tOf(owner);
     const lat0 = latOf(owner);
@@ -2692,6 +2739,8 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
     p.life = lock ? 16 : K.LASER_LIFE;
     p.lock = lock;
     p.homing = lock;
+    p.hound = hound;
+    { const u = p.obj.userData; if (u.pawRocket) { u.pawRocket.visible = !hound; u.hound.visible = hound; } }
     p.hint = -1;
     // r3 I4: player laser launches along the drive heading (after D1) and blends onto the spine.
     const hd = owner < 0 ? hook("getPlayerHeading")?.() : undefined;
@@ -2734,6 +2783,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
     p.obj.visible = true;
     _v.copy(p.pos);
     sparkBurst(_v, 8, 0xff3a2a, 0xffffff, 5);
+    if (owner >= 0) Sfx.playClip(hound ? "hound" : "rocket", near(p.pos));
     return p;
   };
   const fireBone = (owner: RacerIdx, target: RacerIdx, ownerSpeed: number, from?: THREE.Vector3, dir?: THREE.Vector3) => {
@@ -2767,12 +2817,21 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
     p.vel.copy(_fwd).multiplyScalar(p.speed);
     p.obj.position.copy(p.pos);
     p.obj.visible = true;
+    if (owner >= 0) Sfx.playClip("throw", near(p.pos));
     return p;
   };
 
   const killProj = (p: Projectile) => {
     p.alive = false;
     p.obj.visible = false;
+  };
+  /** Flame and smoke behind a flying rocket. */
+  const smokeOut = (p: Projectile, dir: THREE.Vector3) => {
+    if ((p.obj.userData.puffAt ?? 0) > time) return;
+    p.obj.userData.puffAt = time + 0.028;
+    _at.copy(dir).normalize().multiplyScalar(p.hound ? -1.5 : -1).add(p.pos);
+    fx3.trail(_at, p.hound ? 0.62 : 0.42, p.hound ? "blue" : "fire");
+    p.obj.rotateZ(time * (p.hound ? 0 : 9));
   };
   const updateProjectiles = (dt: number) => {
     // r3 fairness: one shared radius for every racer (no ship width in any hit test)
@@ -2805,7 +2864,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
         p.pos.y = surfAt(p.t, p.lat).y + 0.55 + 0.2 * shipLen;
         p.obj.position.copy(p.pos);
         p.obj.lookAt(_v2.copy(p.pos).add(p.vel.lengthSq() > 1 ? p.vel : _v3));
-        if (Math.random() < 0.6) emit(p.pos, 1, 0x8ab4ff, 0xffffff, 0.5, 0.16, 0.18, 0, 0);
+        smokeOut(p, p.vel);
         // Swept test: a fast frame must not step over the hull. _v is still the aim point.
         _v2.copy(p.pos).sub(p.prev);
         const seg2 = _v2.lengthSq();
@@ -2817,7 +2876,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
         if (near < ITEM_HIT_RADIUS + 0.4 || d < ITEM_HIT_RADIUS + 0.4) {
           _v.copy(racerPos(tgt)).y += 0.35 * shipLen;
           sparkBurst(_v, 18, 0x8ab4ff, 0xffd0a0, 10);
-          hitRacer(tgt, "laser", p.owner);
+          if (!hitRacer(tgt, p.hound ? "hunter" : "laser", p.owner)) fx3.blast(_v, 1.6, p.hound ? "blue" : "fire");
           killProj(p);
           continue;
         }
@@ -2841,9 +2900,9 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
         p.pos.y = surfAt(p.t, p.lat).y + 0.55 + 0.2 * shipLen; // r3 Task A: rides the road surface
         p.obj.position.copy(p.pos);
         p.obj.lookAt(_v.copy(p.pos).add(p.dir));
-        const trail = p.obj.children[2];
+        const trail = (p.obj.userData.bolt as THREE.Object3D | undefined)?.children[2];
         if (trail) trail.scale.set(1, 1, 0.7 + 0.25 * Math.sin(time * 60 + p.age * 9));
-        if (Math.random() < 0.6) emit(p.pos, 1, 0xff3a2a, 0xffa080, 0.5, 0.16, 0.18, 0, 0);
+        smokeOut(p, p.dir);
         let victim: RacerIdx = -2;
         let bestD = Infinity;
         for (let r = -1; r < nR; r++) {
@@ -2879,10 +2938,11 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
         spineFrame(p.t);
         p.obj.position.copy(p.pos);
         p.obj.lookAt(_v.copy(p.pos).add(_tan)); // tangent includes grade → bolt pitches with the hill
+        p.dir.copy(_tan);
         // trail stretches with speed; glow flickers
-        const trail = p.obj.children[2];
+        const trail = (p.obj.userData.bolt as THREE.Object3D | undefined)?.children[2];
         if (trail) trail.scale.set(1, 1, 0.7 + 0.25 * Math.sin(time * 60 + p.age * 9));
-        if (Math.random() < 0.6) emit(p.pos, 1, 0xff3a2a, 0xffa080, 0.5, 0.16, 0.18, 0, 0);
+        smokeOut(p, p.dir);
         // swept spine collision: the first racer the bolt reaches (any racer but the shooter)
         let victim: RacerIdx = -2;
         let bestG = Infinity;
@@ -3006,11 +3066,11 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
         sparkBurst(_v, 30, 0xff5020, 0xffd060, 12);
         emit(_v, 24, 0xff4020, 0xffd060, 7, 0.55, 0.4, 0.6);
         shockwave(_v2.copy(h.pos).addScaledVector(h.normal, 0.1), 0xff6a30, 0.3, 2.2, 0.45);
+        if (!wasHit) { fx3.blast(_v, 2.2); quake(h.pos, 0.6); }
       } else {
         sparkBurst(_v, 10, 0x6a2a10, 0xc84a2a, 4);
         emit(_v, 10, 0x401008, 0xc84a2a, 3, 0.4, 0.3, 0.3);
       }
-      void wasHit;
       h.alive = false;
       h.obj.visible = false;
     }
@@ -3018,9 +3078,11 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
 
   // ---------- Big Bark (ONE named racer, ~2.5 s, existing hooks only) ----------
   const doBark = (owner: RacerIdx, victim: RacerIdx) => {
+    if (owner >= 0) Sfx.playClip("bark", near(racerPos(owner)));
     const op = racerPos(owner);
-    shockwave(_v.copy(op).setY(op.y + 0.15 * shipLen), 0xf4d48a, 0.4, 3.2, 0.5, racerObj(owner));
-    shockwave(_v.copy(op).setY(op.y + 0.35 * shipLen), 0xffffff, 0.3, 2.2, 0.4, racerObj(owner));
+    fx3.bark(_v.copy(op).setY(op.y + 0.9), victim >= -1 ? racerObj(victim) : null, forwardOf(owner, _fwd));
+    fx3.pop("WOOF!", racerObj(owner)!);
+    if (owner < 0) opts.shake?.(0.45);
     emit(_v.copy(op).setY(op.y + 0.5 * shipLen), 14, 0xf4d48a, 0xffffff, 6, 0.4, 0.3, 0.2, 0);
     if (victim < -1) {
       if (owner < 0) say("WOOF!", SPIKE_ITEMS.bark.color, 0.9);
@@ -3081,6 +3143,8 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
   const doEmp = (owner: RacerIdx) => {
     Sfx.sfxEmp();
     const op = racerPos(owner);
+    fx3.pulse(op, K.EMP_RADIUS);
+    quake(op, 0.6);
     shockwave(_v.copy(op).setY(op.y + 0.1), 0x4de8ff, 0.5, K.EMP_RADIUS / shipLen, 0.6);
     ring(_v.copy(op).setY(op.y + 0.2), 0x9be7ff, 0.3, K.EMP_RADIUS * 0.45, 0.4);
     emit(_v.copy(op).setY(op.y + 0.4 * shipLen), 30, 0x9be7ff, 0xffffff, 9, 0.5, 0.3, 0.1, 0);
@@ -3089,6 +3153,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
     for (let r = -1; r < nR; r++) {
       if (r === owner) continue;
       if (racerPos(r).distanceTo(op) < K.EMP_RADIUS) {
+        fx3.bolt(_v.copy(op).setY(op.y + 1), _v2.copy(racerPos(r)).setY(racerPos(r).y + 0.6), 0.55);
         if (hitRacer(r, "emp", owner)) {
           hits++;
           if (first < -1) first = r;
@@ -3126,6 +3191,19 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
     return _drop.copy(racerPos(idx)).addScaledVector(_fwd, -(tailDist(idx) + 0.6));
   };
   const _drop = new THREE.Vector3();
+  const warpFx = (who: RacerIdx) => {
+    const o = racerPos(who);
+    forwardOf(who, _fwd);
+    _at.copy(o).addScaledVector(_fwd, 9).setY(o.y + 1.2);
+    fx3.gate(_at, _fwd);
+    if (who < 0) { opts.shake?.(0.5); screenFlash("radial-gradient(circle at 50% 55%, rgba(120,70,255,0) 20%, rgba(110,60,255,0.55) 100%)", 0.9); }
+  };
+  const dropMeteor = (owner: RacerIdx, who: RacerIdx, wait: number) => {
+    const o = racerObj(who);
+    if (!o) return;
+    window.setTimeout(() => { if (!disposedFlag) Sfx.playClip("fall", near(o.position)); }, wait * 1000);
+    fx3.meteor(o, who % 2 ? 1 : -1, wait, () => { quake(o.position, 1); hitRacer(who, "flare", owner); });
+  };
   const doUse = () => {
     if (opts.canUseItem && !opts.canUseItem()) return;
     if (!item || rolling || spinT >= 0) return;
@@ -3137,7 +3215,9 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
     let showName = true;
     switch (id) {
       case "boost": {
-        queueBoost(K.BOOST_ITEM_SEC, "ROCKET BOOST");
+        queueBoost(K.BOOST_ITEM_SEC, "MARS FUEL");
+        fx3.blast(_at.copy(shipGroup.position).addScaledVector(forwardOf(-1, _fwd), -1.6).setY(shipGroup.position.y + 0.6), 1.1);
+        opts.shake?.(0.35);
         emit(shipAt(0.6), 24, 0xffb040, 0xff4418, 5, 0.45, 0.35, 0.2);
         ring(shipAt(0.1), 0xffb040, 0.6, 3.4, 0.4, shipGroup);
         break;
@@ -3156,13 +3236,14 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
           0.35,
         );
         const r = doEmp(-1);
-        say(r.hits ? `EMP · ${r.hits > 1 ? `${r.hits} HIT` : racerName(r.first)}` : "ION EMP", def.color, 1.0);
+        say(r.hits > 1 ? `Blackout: ${r.hits} hit` : r.hits ? `Blackout: ${racerName(r.first)}` : "Blackout", def.color, 1.0);
         showName = false;
         break;
       }
       case "star":
         starT = K.STAR_SEC;
-        queueBoost(K.STAR_BOOST_SEC, "DOGE STAR");
+        queueBoost(K.STAR_BOOST_SEC, "GOOD BOY STAR");
+        fx3.blast(_at.copy(shipGroup.position).setY(shipGroup.position.y + 0.8), 1.8, "gold");
         Sfx.sfxStar();
         screenFlash(
           "radial-gradient(circle at 50% 58%, rgba(255,220,90,0.6) 0%, rgba(255,210,80,0) 70%)",
@@ -3178,7 +3259,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
         showName = false;
         const tgt = nearestAheadOf(-1, L * 0.49, ITEM_HIT_RADIUS);
         if (tgt < -1) {
-          say("NO ONE AHEAD", "#ff8a8a", 1.0);
+          say("No one ahead", "#ff8a8a", 1.0);
           logEvent("magnet", -1, -2, "kept");
           consumed = false;
           break;
@@ -3190,6 +3271,9 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
         }
         magnetTarget = tgt;
         magnetT = K.MAGNET_SEC;
+        opts.dragRival?.(tgt, K.MAGNET_SEC, 0.86);
+        playerBeam?.end();
+        playerBeam = fx3.beam(shipGroup.position, racerPos(tgt));
         queueBoost(K.MAGNET_BOOST_SEC, "MAGNET");
         emit(shipAt(0.8), 16, 0xff4d5a, 0xffffff, 4, 0.45, 0.3);
         say(`MAGNET · ${rivalName(tgt)}`, def.color, 1.0);
@@ -3231,36 +3315,37 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
         break;
       case "warp":
         starT = Math.max(starT, 3);
-        queueBoost(3, "HYPER WARP");
-        say("HYPER WARP", def.color, 1);
+        queueBoost(3, "WARP GATE");
+        warpFx(-1);
+        say("Warp Gate", def.color, 1);
         showName = false;
         break;
       case "hunter": {
         showName = false;
-        if ((hunterCd.get(-1) ?? 0) > 0) { say("HUNTER CHARGING", "#8ab4ff", 0.8); consumed = false; break; }
-        if (place().position <= 1) { say("YOU LEAD", "#8ab4ff", 0.8); consumed = false; break; }
+        if ((hunterCd.get(-1) ?? 0) > 0) { say("Not ready yet", "#8ab4ff", 0.8); consumed = false; break; }
+        if (place().position <= 1) { say("You are in the lead", "#8ab4ff", 0.8); consumed = false; break; }
         let tgt = -2;
         for (let i = 0; i < nR; i++) if (placeOfRacer(i) === 1) tgt = i;
         if (tgt < 0) { consumed = false; break; }
-        fireLaser(-1, tgt, pl.speed + 20, true);
+        fireLaser(-1, tgt, pl.speed + 20, true, true);
         hunterCd.set(-1, 6);
-        say("LEADER HUNTER", def.color, 1);
+        say("Blue Hound", def.color, 1);
         break;
       }
       case "flare": {
         showName = false;
-        if (flareCd > 0) { say("FLARE CHARGING", "#ffd23a", 0.8); consumed = false; break; }
+        if (flareCd > 0) { say("Not ready yet", "#ffd23a", 0.8); consumed = false; break; }
         let n = 0;
         for (let i = 0; i < nR; i++) {
-          if (gapM(tOf(-1), tOf(i)) > 1) { doBark(-1, i); aiHeld[i] = null; n++; }
+          if (gapM(tOf(-1), tOf(i)) > 1) { dropMeteor(-1, i, n * 0.16); aiHeld[i] = null; n++; }
         }
         flareCd = 30;
-        say(n ? `SOLAR FLARE · ${n}` : "SOLAR FLARE", def.color, 1);
+        say("Meteor Shower", def.color, 1);
         break;
       }
     }
     if (!consumed) return;
-    if (id !== "emp" && id !== "star" && id !== "boost" && id !== "warp") Sfx.sfxItem(id);
+    if (id !== "emp" && id !== "star") Sfx.sfxItem(id);
     if (showName) say(def.name, def.color, 0.8);
     charges -= 1;
     if (charges <= 0) {
@@ -3316,7 +3401,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
         const v = has ? forced! : aimAhead(owner, reach);
         if (v < -1 && !blind) return false;
         fireLaser(owner, v, ownerSpeed, v >= -1);
-        if (v === -1) say(`⚠ ${rivalName(owner)} · LASER`, "#ff5a4a", 0.7);
+        if (v === -1) say(`Rocket from ${rivalName(owner)}`, "#ff5a4a", 0.7);
         break;
       }
       case "bone": {
@@ -3328,7 +3413,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
         }
         if (v < -1 && !blind) return false;
         fireBone(owner, v, ownerSpeed);
-        if (v === -1) say(`⚠ ${rivalName(owner)} · BONE`, "#ffb040", 0.7);
+        if (v === -1) say(`Bone from ${rivalName(owner)}`, "#ffb040", 0.7);
         break;
       }
       case "mine":
@@ -3376,13 +3461,14 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
         aiSpeedFx(owner, 0xffe27a);
         logEvent("star", owner, owner, "hit");
         stats.aiSpeed++;
-        if (Math.abs(gapR(-1, owner)) < K.AI_TOAST_RANGE) say(`${rivalName(owner)} · DOGE STAR`, "#ffe27a", 0.8);
+        if (Math.abs(gapR(-1, owner)) < K.AI_TOAST_RANGE) say(`${rivalName(owner)} · Good Boy Star`, "#ffe27a", 0.8);
         break;
       }
       case "warp": {
         if (boosting && !blind) return false;
         boostRival!(owner, 3, K.AI_BOOST_MULT);
         aiStar[owner] = 3;
+        warpFx(owner);
         aiSpeedFx(owner, 0x9a7bff);
         logEvent("boost", owner, owner, "hit");
         break;
@@ -3401,7 +3487,8 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
           for (let i = 0; i < nR; i++) if (placeOfRacer(i) === 1) leader = i;
         }
         if (leader === owner || leader < -1) return false;
-        fireLaser(owner, leader, rivalSpeed(owner) + 20, true);
+        fireLaser(owner, leader, rivalSpeed(owner) + 20, true, true);
+        if (leader === -1) say(`${rivalName(owner)} sent the Blue Hound`, "#5aa0ff", 1);
         hunterCd.set(owner, 6);
         break;
       }
@@ -3409,8 +3496,9 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
         if (flareCd > 0) return false;
         for (let j = -1; j < nR; j++) {
           if (j === owner) continue;
-          if (gapM(tOf(owner), tOf(j)) > 1) doBark(owner, j);
+          if (gapM(tOf(owner), tOf(j)) > 1) dropMeteor(owner, j, (j + 1) * 0.16);
         }
+        say(`${rivalName(owner)}: Meteor Shower`, "#ffd23a", 1);
         flareCd = 30;
         break;
       }
@@ -3422,11 +3510,13 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
           hitRacer(v, "magnet", owner); // consumes an AI shield / logs the block
         } else {
           boostRival!(owner, K.AI_MAGNET_SEC, K.AI_MAGNET_MULT);
+          if (pulls.length < 2 && racerPos(owner).distanceTo(racerPos(v)) < 70) pulls.push({ by: owner, on: v, t: K.MAGNET_SEC, beam: fx3.beam(racerPos(owner), racerPos(v)) });
+          if (v >= 0) opts.dragRival?.(v, K.AI_MAGNET_SEC, 0.88);
           logEvent("magnet", owner, v, "hit");
           stats.aiSpeed++;
         }
         aiSpeedFx(owner, 0xff4d5a);
-        if (v === -1) say(`⚠ ${rivalName(owner)} · MAGNET`, "#ff4d5a", 0.7);
+        if (v === -1) say(`${rivalName(owner)} is pulling you`, "#ff4d5a", 0.7);
         break;
       }
     }
@@ -3616,7 +3706,8 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
   // ---------- magnet tug: ONLY the racer directly ahead ----------
   const updateMagnet = (dt: number) => {
     if (magnetT <= 0) {
-      tether.visible = false;
+      playerBeam?.end();
+      playerBeam = null;
       return;
     }
     magnetT -= dt;
@@ -3624,7 +3715,8 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
     const g = tgt >= 0 ? gapR(-1, tgt) : -1;
     if (tgt < 0 || tgt >= nR || magnetT <= 0 || g < ITEM_HIT_RADIUS) {
       magnetT = 0;
-      tether.visible = false;
+      playerBeam?.end();
+      playerBeam = null;
       return;
     }
     if (aiShield[tgt]! > 0) {
@@ -3632,7 +3724,8 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
       hitRacer(tgt, "magnet", -1);
       say(`MAGNET BLOCKED · ${rivalName(tgt)}`, "#7ef0ff", 0.9);
       magnetT = 0;
-      tether.visible = false;
+      playerBeam?.end();
+      playerBeam = null;
       return;
     }
     // lateral close-in through the spike3d hook; forward pull = the queued MAGNET boost
@@ -3646,16 +3739,22 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
       spineFrame(tOf(-1));
       pull(_v3.copy(_right).multiplyScalar(dLat));
     } else opts.nudgePlayerLateral?.(dLat);
-    const tp = racerPos(tgt);
-    tether.visible = true;
-    tether.position.copy(shipGroup.position).y += 0.3 * shipLen;
-    _v.copy(tp).y += 0.3 * shipLen;
-    const d = tether.position.distanceTo(_v);
-    tether.lookAt(_v);
-    const wob = 1 + 0.5 * Math.sin(time * 40);
-    tether.scale.set(wob * shipLen * 0.6, wob * shipLen * 0.6, d);
-    if (Math.random() < 0.6)
-      emit(_v2.lerpVectors(tether.position, _v, Math.random()), 1, 0xff4d5a, 0xffffff, 0.8, 0.2, 0.22, 0, 0);
+    if (playerBeam) { hold(playerBeam, -1, tgt); fx3.trail(_v2.copy(playerBeam.to), 0.18); }
+    opts.shake?.(0.14);
+  };
+  /** Keeps a beam between two ships: from just over the nose of one to the back of the other. */
+  const hold = (b: Beam, by: RacerIdx, on: RacerIdx) => {
+    forwardOf(by, _fwd);
+    b.from.copy(racerPos(by)).addScaledVector(_fwd, 1.5); b.from.y += 1.15;
+    b.to.copy(racerPos(on)); b.to.y += 0.6;
+  };
+  const updatePulls = (dt: number) => {
+    for (let i = pulls.length - 1; i >= 0; i--) {
+      const p = pulls[i]!;
+      p.t -= dt;
+      if (p.t <= 0 || p.by >= nR || p.on >= nR || gapR(p.by, p.on) < 2 || (p.by >= 0 && (rivalFx[p.by]?.flipT ?? -1) >= 0)) { p.beam.end(); pulls.splice(i, 1); continue; }
+      hold(p.beam, p.by, p.on);
+    }
   };
 
   // ---------- per-frame ----------
@@ -3762,6 +3861,8 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
       }
     }
     updateMagnet(dt);
+    updatePulls(dt);
+    fx3.update(dt);
     updateSparks(dt);
     updateParticles(dt);
 
@@ -3778,7 +3879,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
 
   const handle: SpikeItemsHandle = {
     update,
-    triggerSpinout: doSpinout,
+    triggerSpinout: (reason) => doSpinout(reason, reason ? "mine" : ""),
     onCoinCollected: coinBurst,
     onBoxCollected: boxBurst,
     useItem: doUse,
@@ -3813,7 +3914,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
       if (shieldT <= 0) return false;
       setShield(0);
       shieldPopFx(at, shipGroup);
-      say("SHIELD CRACKED", "#7ef0ff", 0.9);
+      say("Shield cracked", "#7ef0ff", 0.9);
       return true;
     },
     shielding: () => shieldT > 0,

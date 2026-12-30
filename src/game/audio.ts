@@ -174,8 +174,55 @@ export function sfxUse() {
   tone(420, 0.1, "triangle", 0.05);
 }
 
+/** Item sounds, voices and horns: one file, and a table of [start, length]. Made by tools/sound/make.py. */
+let clips: AudioBuffer | null = null;
+let clipAt: Record<string, [number, number]> = {};
+let clipsAsked = false;
+export function loadClips(): Promise<void> {
+  const b = ensure();
+  if (!b || clipsAsked) return Promise.resolve();
+  clipsAsked = true;
+  return Promise.all([
+    fetch("/sfx/fx.json").then((r) => r.json() as Promise<Record<string, [number, number]>>),
+    fetch("/sfx/fx.m4a").then((r) => r.arrayBuffer()).then((a) => b.ctx.decodeAudioData(a)),
+  ]).then(([t, buf]) => { clipAt = t; clips = buf; }).catch(() => { clipsAsked = false; });
+}
+const clipLast = new Map<string, number>();
+/** Plays one clip. Returns false if it is not loaded, so a simple tone can stand in. */
+export function playClip(name: string, vol = 1, rate = 1, gap = 0.05): boolean {
+  const b = ensure();
+  const at = clipAt[name];
+  if (!b || !clips || !at) return false;
+  if (muted || vol < 0.03) return true;
+  const now = b.ctx.currentTime;
+  if (now - (clipLast.get(name) ?? -9) < gap) return true;
+  clipLast.set(name, now);
+  const src = b.ctx.createBufferSource();
+  src.buffer = clips;
+  src.playbackRate.value = rate;
+  const g = b.ctx.createGain();
+  g.gain.value = vol;
+  src.connect(g);
+  g.connect(b.sfx);
+  src.start(now, at[0], at[1]);
+  return true;
+}
+let voiceAt = 0;
+/** A racer yelps, cheers or wins. Only one speaks at a time, so a pile-up is not a wall of noise. */
+export function sfxVoice(id: string, what: "yay" | "ouch" | "win", vol = 1) {
+  const b = ensure();
+  if (!b || b.ctx.currentTime < voiceAt) return;
+  voiceAt = b.ctx.currentTime + 0.35;
+  playClip(`${id}_${what}`, vol, 0.97 + Math.random() * 0.06);
+}
+export function sfxHorn(id: string, vol = 1) {
+  if (!playClip(`${id}_horn`, vol, 1, 0.5)) tone(420, 0.3, "square", 0.08);
+}
+
 /** Per-item blip. Boost and warp stay silent — the engine rev is the boost sound. */
 export function sfxItem(id: string) {
+  const clip: Record<string, string> = { boost: "boost", warp: "warp", shield: "shield", mine: "drop", mine3: "drop", slick: "splat", laser: "rocket", bone: "throw", bark: "bark", magnet: "magnet", hunter: "hound", flare: "fall" };
+  if (clip[id] && playClip(clip[id]!)) return;
   if (id === "boost" || id === "warp") return;
   if (id === "emp") {
     sfxEmp();
@@ -207,11 +254,13 @@ export function sfxItem(id: string) {
 }
 
 export function sfxEmp() {
+  if (playClip("zap")) return;
   tone(200, 0.32, "sawtooth", 0.1, -120);
   noiseBurst(0.28, 0.13, 180);
 }
 
 export function sfxStar() {
+  if (playClip("star")) return;
   tone(660, 0.09, "triangle", 0.08, 240);
   setTimeout(() => tone(880, 0.1, "sine", 0.08, 240), 70);
   setTimeout(() => tone(1320, 0.16, "sine", 0.09), 150);
@@ -292,6 +341,7 @@ export function sfxBoom(power: number, kind: "boom" | "rumble" | "whoosh") {
   if (kind === "boom") {
     if (b.ctx.currentTime - boomAt < 0.12) return;
     boomAt = b.ctx.currentTime;
+    if (playClip(power > 0.85 ? "bigboom" : "boom", Math.min(1, power * 1.15), 0.92 + Math.random() * 0.16)) return;
     sweep(1400, 50, 0.7 + power * 1.5, 0.5 * power, 0.01, "lowpass");
     if (power > 0.3) tone(74, 0.7, "sine", 0.4 * power, -34);
   } else if (kind === "rumble") sweep(90, 260, 4.2, 0.45 * power, 0.7, "lowpass", 1.5);
@@ -628,6 +678,7 @@ export function preloadCountdownCues(): Promise<void> {
  */
 export function preloadRaceAudio(track: string, onProgress?: (done: number, total: number) => void): Promise<void> {
   unlockAudio();
+  void loadClips();
   const b = ensure();
   if (b) {
     sharedNoise(b);

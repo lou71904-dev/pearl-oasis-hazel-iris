@@ -715,6 +715,8 @@ export type RivalField = {
    * is in its hitRival slowdown/spin window. Rubber-band caps apply after the multiplier.
    */
   boostRival: (i: number, sec: number, mult: number) => void;
+  /** Holds rival i back: speed × mult for sec. Ends any item boost. */
+  dragRival: (i: number, sec: number, mult: number) => void;
   /** R3: true while rival i has an item boost (or a Space boost) running. */
   isRivalBoosting: (i: number) => boolean;
   /** R3: rival i's current speed (m/s, along the spine). */
@@ -1001,7 +1003,7 @@ export function createRivalField(
     r.group.up.copy(up);
     c.packPlace?.(r, rivals.indexOf(r));
     // end Rocket Ships R3 group pose
-    const boostVis = Math.max(r.boostTimer > 0 ? Math.min(1, r.boostTimer / 0.25) : 0, r.itemEnv);
+    const boostVis = Math.max(r.boostTimer > 0 ? Math.min(1, r.boostTimer / 0.25) : 0, r.itemMul > 1 ? r.itemEnv : 0);
     (r.glow.material as THREE.SpriteMaterial).opacity = 0.85 * boostVis;
     r.glow.scale.set(1.4 + boostVis * 0.6, 0.9 + boostVis * 0.3, 1);
     // Lean (r1): drift roll + nose-in yaw, steer roll/yaw from lateral rate, bump roll from contact kicks.
@@ -1580,6 +1582,12 @@ export function createRivalField(
       const active = r.itemT > 0 || r.itemEnv > 0;
       r.itemT = Math.max(r.itemT, sec);
       r.itemMul = active ? Math.max(r.itemMul, mult) : mult;
+    },
+    dragRival: (i, sec, mult) => {
+      const r = rivals[i];
+      if (!r || r.hitT > 0) return;
+      r.itemT = sec;
+      r.itemMul = mult;
     },
     isRivalBoosting: (i) => {
       const r = rivals[i];

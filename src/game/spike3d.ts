@@ -2410,6 +2410,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
   };
   let pickedShip = "dogelon";
   try { pickedShip = window.localStorage.getItem("drr-sprite") || "dogelon"; } catch { /* ignore */ }
+  const myId = () => ((GLB_RIVAL_IDS as readonly string[]).includes(pickedShip) ? pickedShip : "dogelon");
   const FIELD_IDS: readonly GlbShipId[] = spikeMode === "trial" ? [] : RACER_IDS.map((id) => (id === pickedShip ? "dogelon" : id));
   racersTotal = FIELD_IDS.length;
   const fieldCount = FIELD_IDS.length + 1;
@@ -2547,6 +2548,9 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     slowPlayer: (mul: number, lockSec: number) => { if (isShielded()) return; speed *= mul; fd.vx *= mul; fd.vz *= mul; fd.steerLockT = Math.max(fd.steerLockT, lockSec); fd.steerSm = 0; if (fd.driftActive) { fd.driftActive = false; fd.driftCancelled = true; driftCharge = 0; } },
     onPlayerSpin: (phase: string) => { fd.spinPhase = phase; },
     boostRival: (i: number, sec: number, m: number) => rivalField.boostRival(i, sec, m),
+    dragRival: (i: number, sec: number, m: number) => rivalField.dragRival(i, sec, m),
+    shake: (power: number) => shakeBy(power),
+    racerId: (i: number) => (i < 0 ? myId() : FIELD_IDS[i] ?? ""),
     isRivalBoosting: (i: number) => rivalField.isRivalBoosting(i),
     getRivalSpeed: (i: number) => rivalField.rivalSpeed(i),
     getRivalPersona: (i: number) => rivalField.personaOf(i),
@@ -3413,6 +3417,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     try { localStorage.setItem("drr-smart-steer", "0"); } catch { /* ignore */ }
   } catch { /* defaults */ }
   const touchControls = createSpikeTouchControls({
+    onHorn: () => Sfx.sfxHorn(myId()),
     container,
     keys,
     setSteerAxis: (v: number | null) => {
@@ -3674,6 +3679,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       e.preventDefault();
       return;
     }
+    if (e.code === "KeyH" && !e.repeat) Sfx.sfxHorn(myId());
     if (e.code === "KeyF") {
       e.preventDefault();
       spikeItems.useItem();

@@ -35,6 +35,7 @@ export function createSpikeTouchControls(opts: {
   setDriftPad?: (down: boolean) => void;
   /** Unused by Tour. Kept so a keyboard hop can still be pulsed. */
   onHop?: () => void;
+  onHorn?: () => void;
   countdownLeft?: () => number | null;
   /** Course name on the rotate-your-phone card. */
   courseName?: () => string;
@@ -79,6 +80,10 @@ export function createSpikeTouchControls(opts: {
 .stc-boost.is-ready{color:#1b0d12;background:#ffb52e;box-shadow:0 0 0 3px #1b0d12b3,0 0 18px #ffb52e99}
 .stc-boost.is-on{display:grid}
 .stc-drift{position:absolute;z-index:6;right:max(.9rem,env(safe-area-inset-right));bottom:max(.9rem,env(safe-area-inset-bottom));width:104px;height:104px;border-radius:50%;pointer-events:auto;display:none;place-items:center;padding:0;border:4px solid var(--tier,#ffffffcc);background:radial-gradient(circle at 50% 30%,#ff7a4a,#e8492b 60%,#c4351b);color:#fff6e9;font:400 25px/1 L3cLG,system-ui,sans-serif;text-shadow:0 2px 0 #7d1c12;box-shadow:0 0 0 3px #1b0d12b3, 0 0 var(--glow,0px) var(--tier,#fff0), 0 6px 16px #1b0d1280;touch-action:none;-webkit-tap-highlight-color:transparent}
+.stc-horn{position:absolute;z-index:6;right:calc(max(.9rem,env(safe-area-inset-right)) + 26px);bottom:calc(max(.9rem,env(safe-area-inset-bottom)) + 118px);width:52px;height:52px;border-radius:50%;pointer-events:auto;display:none;place-items:center;padding:0;border:0;background:#1b0d12b3;color:#ffe9b8;touch-action:none;-webkit-tap-highlight-color:transparent}
+.stc-horn svg{width:28px;height:28px}
+.stc-horn:active{transform:scale(.9);background:#ffb52e;color:#1b0d12}
+.stc-horn.is-on{display:grid}
 .stc-drift.is-on{display:grid}
 .stc-drift.is-down{transform:scale(.92);filter:brightness(1.2)}
 .stc-rotate{position:fixed;inset:0;z-index:2147483000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:radial-gradient(ellipse at 50% 40%, rgba(80,30,120,.55), transparent 55%), linear-gradient(180deg,#140820 0%,#070812 70%);color:#f6ecd4;text-align:center;pointer-events:auto;touch-action:none}
@@ -128,6 +133,13 @@ export function createSpikeTouchControls(opts: {
     opts.onBoost?.();
   });
   root.append(orb);
+  const horn = document.createElement("button");
+  horn.type = "button";
+  horn.className = "stc-horn";
+  horn.setAttribute("aria-label", "Horn");
+  horn.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9.5v5a1 1 0 0 0 1 1h3.2L14 20a1 1 0 0 0 1.5-.9V4.9A1 1 0 0 0 14 4L7.200 8.500H4a1 1 0 0 0-1 1z"/><path d="M18 8.500a5 5 0 0 1 0 7M20.300 6a8.500 8.500 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round"/></svg>`;
+  horn.addEventListener("pointerdown", (e) => { e.preventDefault(); e.stopPropagation(); opts.onHorn?.(); });
+  root.append(horn);
   // Hop and drift in one button, for the thumb that is not steering. Hold it through the corner, let go for the turbo.
   const drift = document.createElement("button");
   drift.type = "button";
@@ -363,7 +375,7 @@ export function createSpikeTouchControls(opts: {
   const kindAt = (x: number, y: number): "skip" | "item" | "steer" => {
     for (const el of document.elementsFromPoint(x, y)) {
       if (!(el instanceof Element)) continue;
-      if (el.closest(".spike-boot,.pz-screen,.stc-gear,.stc-panel,.stc-boost,.stc-drift,.l3c-sph,.l3c-pause,[data-hud='l3c-item'],[data-hud='l3c-item2'],[data-hud='item']")) return "skip";
+      if (el.closest(".spike-boot,.pz-screen,.stc-gear,.stc-panel,.stc-boost,.stc-drift,.stc-horn,.l3c-sph,.l3c-pause,[data-hud='l3c-item'],[data-hud='l3c-item2'],[data-hud='item']")) return "skip";
       if (el.closest("button,a,input,[role='button']")) return "skip";
     }
     return "steer";
@@ -460,6 +472,7 @@ export function createSpikeTouchControls(opts: {
     orb.classList.toggle("is-on", isPhone() && !counting);
     orb.classList.toggle("is-ready", isPhone() && !counting && ready);
     drift.classList.toggle("is-on", isPhone());
+    horn.classList.toggle("is-on", isPhone());
     const tier = opts.driftLook?.() ?? 0;
     if (tier !== lastTier) {
       if (tier > 1 && tier > lastTier) buzz(tier * 9);
