@@ -4059,6 +4059,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
       __spikeItemsApi?: unknown;
     };
     w.__spikeItems = handle;
+    (handle as unknown as { __fx: () => typeof fx3 }).__fx = () => fx3;
     w.__spikeItemsApi = {
       onSpinout,
       spinoutProgress,

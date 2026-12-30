@@ -3256,6 +3256,8 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
   });
   const ghost = raceMode === "trial" ? createGhost({ scene, ship: shipGroup, container, theme: currentTheme, lap: spikeTrack.lap }) : null;
   let ridersAt = 0;
+  /** Trailer camera: moves the camera after the game has placed it. Debug only. */
+  let filmHook: ((c: THREE.PerspectiveCamera) => void) | null = null;
   const drawFrame = () => {
     const nowMs = performance.now();
     const over = spikeTrack.lap.raceState === "finished";
@@ -3266,6 +3268,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     });
     ridersAt = nowMs;
     clearGate();
+    filmHook?.(camera);
     if (look && countdownArmed) look.render();
     else renderer.render(scene, camera);
   };
@@ -5226,6 +5229,11 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
         for (const i of issues) count[i.what] = (count[i.what] ?? 0) + 1;
         return { seconds: +(n / 60).toFixed(1), lapM: Math.round(trackLength), avg: +(speedSum / n).toFixed(1), done: spikeTrack.lap.lapsCompleted - from, state: spikeTrack.lap.raceState, brakeS: +brakeS.toFixed(1), driftS: +driftS.toFixed(1), top: +topV.toFixed(0), offS: +offS.toFixed(1), airS: +airS.toFixed(1), falls, missed: spikeTrack.lap.invalidLaps, camJolt: +camJolt.toFixed(1), log, count, issues };
       },
+      /** stepFixed without drawing. */
+      traceFixedQuiet: (ms: number, dtMs = 16.667) => {
+        if (!debugStepping) { debugStepping = true; simNow = lastTs; }
+        for (let i = 0; i < Math.max(1, Math.round(ms / dtMs)); i++) { simNow += dtMs; simStep(dtMs / 1000, simNow, false); }
+      },
       /** Like stepFixed but returns one sample per fixed step (renders once at the end). */
       traceFixed: (ms: number, dtMs = 16.667) => {
         if (!debugStepping) {
@@ -5251,6 +5259,10 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       mtLog: () => mtAll.slice(),
       // Drive Feel r1 (DEV-only QA): rival internals, Coin Hunt rival coins, width source, course features, warp.
       rivals: () => rivalField.debugStates(),
+      film: (fn: typeof filmHook) => { filmHook = fn; },
+      stage: (i: number, s: { progress?: number; lateral?: number; speed?: number }) => rivalField.debugStage(i, s),
+      ships: () => [{ id: myId(), group: shipGroup as THREE.Object3D }, ...aiRacerGroups.map((a, i) => ({ id: FIELD_IDS[i] ?? "", group: a.group as THREE.Object3D }))],
+      scene, camera, renderer, THREE,
       /** Drive Feel r1 task 8: shipGroup pose (tick output, BEFORE Exhaust FX's leveller) + hullRoot world pose (after it). */
       shipPose: () => {
         shipGroup.updateMatrixWorld(true);

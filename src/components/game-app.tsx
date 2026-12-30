@@ -8,7 +8,10 @@ import { createRally } from "@/game/rally";
 import { startSpike3d } from "@/game/spike3d";
 import * as Sfx from "@/game/audio";
 import { mountFrontMenu } from "@/game/front/menu";
-import { pickedRacer } from "@/game/front/roster";
+import { pickedRacer, racerOf } from "@/game/front/roster";
+import { mountLoading } from "@/game/front/loading";
+import { mountResults, resultId } from "@/game/front/results";
+import { saveCup } from "@/game/front/kit";
 import { speedClass } from "@/game/spikeClass";
 /** Each speed class has its own Grand Prix board. */
 const boardMode = (mode) => mode === "gp" && speedClass() !== "rally" ? `gp-${speedClass()}` : mode;
@@ -23,55 +26,55 @@ const SHIPS = [
 	{
 		id: "dogelon",
 		name: "Dogelon",
-		src: "/sprites/menu/ship-dogelon.png?v=4",
+		src: "/sprites/menu/ship-dogelon.png?v=5",
 		color: "#e24b3a"
 	},
 	{
 		id: "elon",
 		name: "Steel",
-		src: "/sprites/menu/ship-elon.png?v=4",
+		src: "/sprites/menu/ship-elon.png?v=5",
 		color: "#c9a227"
 	},
 	{
 		id: "saylor",
 		name: "Vault",
-		src: "/sprites/menu/ship-saylor.png?v=4",
+		src: "/sprites/menu/ship-saylor.png?v=5",
 		color: "#e07a28"
 	},
 	{
 		id: "vitalik",
 		name: "Crystal",
-		src: "/sprites/menu/ship-vitalik.png?v=4",
+		src: "/sprites/menu/ship-vitalik.png?v=5",
 		color: "#7b6cff"
 	},
 	{
 		id: "cz",
 		name: "Stinger",
-		src: "/sprites/menu/ship-cz.png?v=4",
+		src: "/sprites/menu/ship-cz.png?v=5",
 		color: "#f0b90b"
 	},
 	{
 		id: "coinbase",
 		name: "Bubble",
-		src: "/sprites/menu/ship-coinbase.png?v=4",
+		src: "/sprites/menu/ship-coinbase.png?v=5",
 		color: "#1652f0"
 	},
 	{
 		id: "kraken",
 		name: "Deep",
-		src: "/sprites/menu/ship-kraken.png?v=4",
+		src: "/sprites/menu/ship-kraken.png?v=5",
 		color: "#7132f5"
 	},
 	{
 		id: "robinhood",
 		name: "Arrow",
-		src: "/sprites/menu/ship-robinhood.png?v=4",
+		src: "/sprites/menu/ship-robinhood.png?v=5",
 		color: "#00c805"
 	},
 	{
 		id: "cryptocom",
 		name: "Admiral",
-		src: "/sprites/menu/ship-cryptocom.png?v=4",
+		src: "/sprites/menu/ship-cryptocom.png?v=5",
 		color: "#1199fa"
 	}
 ];
@@ -1065,78 +1068,14 @@ export function GameApp() {
 				lineNumber: 829,
 				columnNumber: 9
 			}, this),
-			spikeRun && spikeBoot && /* @__PURE__ */ _jsxDEV("div", {
-				className: "spike-boot",
-				style: { backgroundImage: `url(/hud-l3c/track-${spikeRun.theme}.jpg)` },
-				role: "status",
-				"aria-live": "polite",
-				children: [
-					/* @__PURE__ */ _jsxDEV("div", {
-						className: "spike-boot-ship",
-						"aria-hidden": true,
-						children: /* @__PURE__ */ _jsxDEV("i", {}, void 0, false, { fileName: _jsxFileName, lineNumber: 1, columnNumber: 1 }, this)
-					}, void 0, false, { fileName: _jsxFileName, lineNumber: 1, columnNumber: 1 }, this),
-					/* @__PURE__ */ _jsxDEV("p", {
-						className: "spike-boot-kicker",
-						children: spikeRun.mode === "gp" ? `Grand Prix · Race ${spikeRun.round} of 3` : spikeRun.mode === "trial" ? "Time Trial" : "Coin Hunt"
-					}, void 0, false, {
-						fileName: _jsxFileName,
-						lineNumber: 839,
-						columnNumber: 11
-					}, this),
-					/* @__PURE__ */ _jsxDEV("h2", {
-						className: "spike-boot-title",
-						children: SPIKE_THEME_NAME[spikeRun.theme] ?? "Track"
-					}, void 0, false, {
-						fileName: _jsxFileName,
-						lineNumber: 840,
-						columnNumber: 11
-					}, this),
-					/* @__PURE__ */ _jsxDEV("p", {
-						className: "spike-boot-label",
-						children: spikeBoot.error ? spikeBoot.error : ["Loading ", spikeBoot.label]
-					}, void 0, true, {
-						fileName: _jsxFileName,
-						lineNumber: 841,
-						columnNumber: 11
-					}, this),
-					/* @__PURE__ */ _jsxDEV("div", {
-						className: "spike-boot-track",
-						"aria-hidden": true,
-						children: /* @__PURE__ */ _jsxDEV("div", {
-							className: "spike-boot-fill",
-							style: { width: `${Math.max(8, Math.round(spikeBoot.ratio * 100))}%` }
-						}, void 0, false, {
-							fileName: _jsxFileName,
-							lineNumber: 843,
-							columnNumber: 13
-						}, this)
-					}, void 0, false, {
-						fileName: _jsxFileName,
-						lineNumber: 842,
-						columnNumber: 11
-					}, this),
-					/* @__PURE__ */ _jsxDEV("p", {
-						className: "spike-boot-pct",
-						children: [Math.round(spikeBoot.ratio * 100), "%"]
-					}, void 0, true, {
-						fileName: _jsxFileName,
-						lineNumber: 845,
-						columnNumber: 11
-					}, this),
-					spikeBoot.error && /* @__PURE__ */ _jsxDEV("div", {
-						className: "spike-boot-actions",
-						children: [
-							/* @__PURE__ */ _jsxDEV("button", { type: "button", className: "res-go", onClick: (e) => { e.preventDefault(); e.stopPropagation(); Sfx.unlockAudio(); setSpikeBoot({ ratio: 0, label: "Track" }); setSpikeRun((rr) => rr ? { ...rr, key: Date.now() } : rr); }, children: "Retry" }, void 0, false, { fileName: _jsxFileName, lineNumber: 1, columnNumber: 1 }, this),
-							/* @__PURE__ */ _jsxDEV("button", { type: "button", className: "res-quiet", onClick: (e) => { e.preventDefault(); e.stopPropagation(); exitSpike(); }, children: "Menu" }, void 0, false, { fileName: _jsxFileName, lineNumber: 1, columnNumber: 1 }, this)
-						]
-					}, void 0, true, { fileName: _jsxFileName, lineNumber: 1, columnNumber: 1 }, this)
-				]
-			}, void 0, true, {
-				fileName: _jsxFileName,
-				lineNumber: 838,
-				columnNumber: 9
-			}, this),
+			spikeRun && spikeBoot && /* @__PURE__ */ _jsxDEV(SpikeLoading, {
+				theme: spikeRun.theme,
+				solo: spikeRun.mode !== "gp",
+				kicker: spikeRun.mode === "gp" ? `${SPIKE_CUPS.find((c) => c.id === spikeRun.cupId)?.name ?? "Grand Prix"} Cup, race ${spikeRun.round} of 3` : spikeRun.mode === "trial" ? "Time trial" : "Coin hunt",
+				boot: spikeBoot,
+				onRetry: () => { Sfx.unlockAudio(); setSpikeBoot({ ratio: 0, label: "Track" }); setSpikeRun((rr) => rr ? { ...rr, key: Date.now() } : rr); },
+				onMenu: exitSpike
+			}, `load-${spikeRun.key}`),
 			spikeRun && spikeFinish && !spikeBoardOpen && /* @__PURE__ */ _jsxDEV(SpikeResults, {
 				r: spikeFinish,
 				onNext: () => spikeFinish.mode === "gp" && spikeFinish.round < (SPIKE_CUPS.find((c) => c.id === spikeFinish.cupId)?.tracks.length ?? 3) ? startSpike("gp", spikeFinish.round + 1) : startSpike(spikeFinish.mode, 1),
@@ -3318,64 +3257,55 @@ function CupPodium({ rows, cup, onDone }) {
 	}, []);
 	return <div ref={host} className="absolute inset-0 z-[70]" data-spike-screen="podium" />;
 }
+/** Loading screen: the same one the test page uses. */
+function SpikeLoading({ theme, kicker, solo, boot, onRetry, onMenu }) {
+	const host = useRef(null);
+	const live = useRef(null);
+	const acts = useRef({});
+	acts.current = { onRetry, onMenu };
+	useEffect(() => {
+		live.current = mountLoading(host.current, { theme, kicker, solo });
+		return () => live.current?.dispose();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+	useEffect(() => {
+		if (boot.error) live.current?.fail(boot.error, [{ label: "Try again", onClick: () => acts.current.onRetry() }, { label: "Main menu", onClick: () => acts.current.onMenu() }]);
+		else live.current?.set(boot.ratio, `Loading ${boot.label}`.replace(/^Loading (.)/, (_, c) => `Loading ${c.toLowerCase()}`));
+	}, [boot]);
+	return <div ref={host} className="absolute inset-0 z-[55]" />;
+}
 function SpikeResults({ r, onNext, onMenu }) {
 	const [podium, setPodium] = useState(true);
 	const cup = SPIKE_CUPS.find((c) => c.id === r.cupId) ?? SPIKE_CUPS[0];
 	const cupDone = r.mode === "gp" && r.round >= cup.tracks.length;
-	const cupWin = cupDone && r.cup[0]?.isPlayer;
-	const you = r.racers.find((x) => x.isPlayer);
-	const playerPts = r.racePts[you?.id ?? ""] ?? r.racePts.player ?? 0;
-	const cupPts = r.cup.find((c) => c.isPlayer)?.pts ?? playerPts;
-	const stand = r.racers.slice().sort((a, b) => a.place - b.place);
-	const headline = r.mode === "trial" ? fmt(r.time) : r.mode === "gp" && cupDone ? cupWin ? "Champion" : ordinal(Math.max(1, r.cup.findIndex((c) => c.isPlayer) + 1)) : ordinal(r.place);
-	const stat = r.mode === "coins" ? `${r.coins} coins` : r.mode === "gp" ? cupDone ? `${cupPts} cup pts` : `+${playerPts} pts · ${fmt(r.time)}` : `${r.coins} coins`;
-	const nextLabel = r.mode === "gp" ? r.round < cup.tracks.length ? `Next · ${SPIKE_THEME_NAME[cup.tracks[r.round] ?? "station"]}` : "New cup" : "Race again";
-	if (cupDone && podium) {
-		const rows = r.cup.map((c) => ({ id: c.isPlayer ? pickedRacer().id : c.id, name: c.isPlayer ? pickedRacer().name : c.name, points: c.pts, me: !!c.isPlayer }));
-		return <CupPodium rows={rows} cup={`${cup.name} Cup`} onDone={() => setPodium(false)} />;
-	}
-	return (
-		<div className={`res-screen res-hue-${courseHue(r.theme)} absolute inset-0 z-[60] grid place-items-center p-2`} data-spike-screen="results">
-			<div className="res-card">
-				<p className="res-kicker">
-					{r.themeLabel}
-					{" · "}
-					{r.mode === "gp" ? (cupDone ? `${cup.name} cup` : `Race ${r.round} of ${cup.tracks.length}`) : MODE_LABEL[r.mode]}
-				</p>
-				<h2 className="res-place">{headline}</h2>
-				<p className="res-stat">
-					{stat}
-					{r.newRecord ? <span className="res-record">New record</span> : null}
-				</p>
-				{r.mode === "trial" && r.lapSplits.length > 0 ? (
-					<ol className="res-list">
-						{r.lapSplits.map((t, i) => (
-							<li key={i} className={r.bestLap != null && Math.abs(t - r.bestLap) < 1e-6 ? "res-you" : ""}>
-								<span className="res-pos">{i + 1}</span>
-								<span className="res-name">Lap {i + 1}</span>
-								<span className="res-meta">{fmt(t)}</span>
-							</li>
-						))}
-					</ol>
-				) : null}
-				{r.mode !== "trial" ? (
-					<ol className="res-list">
-						{stand.map((row) => (
-							<li key={row.id} className={row.isPlayer ? "res-you" : ""}>
-								<span className="res-pos">{row.place}</span>
-								<span className="res-name">{row.name}{row.isPlayer ? " · you" : ""}</span>
-								<span className="res-meta">{r.mode === "coins" ? row.coins : r.mode === "gp" ? `+${r.racePts[row.id] ?? 0}` : fmt(row.time)}</span>
-							</li>
-						))}
-					</ol>
-				) : null}
-				<div className="res-actions">
-					<button type="button" className="res-go" onClick={onNext} autoFocus data-spk-next>{nextLabel}</button>
-					<button type="button" className="res-quiet" onClick={onMenu} data-spk-menu>Menu</button>
-				</div>
-			</div>
-		</div>
-	);
+	const host = useRef(null);
+	const live = useRef(null);
+	const acts = useRef({});
+	acts.current = { onNext, onMenu };
+	const showPodium = cupDone && podium;
+	const rows = r.racers.map((x) => {
+		const id = resultId(x.id, x.isPlayer);
+		return { id, name: x.isPlayer ? pickedRacer().name : racerOf(id).name, me: x.isPlayer, place: x.place, time: x.time, finished: x.finished, coins: x.coins, won: r.racePts[x.id] ?? 0, total: r.cup.find((c) => c.id === x.id)?.pts ?? 0 };
+	});
+	const table = [...rows].sort((a, b) => b.total - a.total || Number(b.me) - Number(a.me));
+	useEffect(() => {
+		if (cupDone) saveCup(cup.id, table.findIndex((x) => x.me) + 1);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+	useEffect(() => {
+		if (showPodium || !host.current) return;
+		const next = r.mode === "gp" ? (cupDone ? "New cup" : "Next race") : "Race again";
+		live.current = mountResults(host.current, {
+			mode: r.mode, theme: r.theme, rows, time: r.time, best: r.bestLap, laps: r.lapSplits, coins: r.coins, record: r.newRecord, final: cupDone,
+			kicker: r.mode === "gp" ? (cupDone ? `${cup.name} Cup, final standings` : `${cup.name} Cup, race ${r.round} of ${cup.tracks.length}`) : MODE_LABEL[r.mode],
+			acts: [{ label: next, onClick: () => acts.current.onNext() }, { label: "Main menu", onClick: () => acts.current.onMenu() }]
+		});
+		return () => { live.current?.dispose(); live.current = null; };
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [showPodium]);
+	useEffect(() => { live.current?.update(rows); });
+	if (showPodium) return <CupPodium rows={table.map((x) => ({ id: x.id, name: x.name, points: x.total, me: x.me }))} cup={`${cup.name} Cup`} onDone={() => setPodium(false)} />;
+	return <div ref={host} className="absolute inset-0 z-[60]" data-spike-screen="results" />;
 }
 
 function SpikeBoard({ rows, sel, onSel, you, highlight, onBack, backLabel, onMenu }) {

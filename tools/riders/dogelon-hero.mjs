@@ -1,7 +1,8 @@
 /**
- * Bakes Edwin's Dogelon (github.com/generaledwin/Dogelon2420, used with his permission) into a race pilot:
+ * Bakes Edwin's Dogelon (github.com/generaledwin/Dogelon2420, a community character) into a race pilot:
  * seated, hands on the controls, cut into body, head and two arms so spikeRiders can animate him.
- * node tools/riders/dogelon-hero.mjs <folder with dogelon.glb and the textures' atlas.jpg>
+ * 1. node dogelon-hero.mjs <folder> dump   2. python3 dogelon-clean.py <folder>   3. node dogelon-hero.mjs <folder>
+ * The folder holds dogelon.glb, atlas.jpg and atlas-lite.jpg. Step 2 remakes the hair and clothes as solid shapes.
  */
 import fs from "node:fs";
 import * as THREE from "three";
@@ -9,6 +10,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { pathToFileURL } from "node:url";
 globalThis.self = globalThis;
 const dir = process.argv[2];
+const out = process.argv[3] ?? "public/glb";
 // Needs meshoptimizer 1.x, installed in the same folder.
 const { MeshoptSimplifier } = await import(pathToFileURL(`${dir}/node_modules/meshoptimizer/index.js`).href);
 const raw = fs.readFileSync(`${dir}/dogelon.glb`);
@@ -70,33 +72,24 @@ root.traverse((m) => {
   }
   ["body", "head", "armL", "armR"].forEach((k, i) => lists[i].length && pieces[k].push({ name, ...out, i: new Uint32Array(lists[i]) }));
 });
-// Fur right under the jacket would show through once both are simplified, so it goes.
-{
-  const cell = new Map(), key = (x, y, z) => `${Math.floor(x / 0.03)},${Math.floor(y / 0.03)},${Math.floor(z / 0.03)}`;
-  const cloth = Object.values(pieces).flat().find((m) => m.name === "cloth");
-  for (let i = 0; i < cloth.p.length; i += 3) { const k = key(cloth.p[i], cloth.p[i + 1], cloth.p[i + 2]); (cell.get(k) ?? cell.set(k, []).get(k)).push(i); }
-  const near = (p, i) => {
-    const [x, y, z] = [p[i * 3], p[i * 3 + 1], p[i * 3 + 2]];
-    for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) for (let c = -1; c < 2; c++) for (const q of cell.get(key(x + a * 0.03, y + b * 0.03, z + c * 0.03)) ?? []) if (Math.hypot(cloth.p[q] - x, cloth.p[q + 1] - y, cloth.p[q + 2] - z) < 0.03) return true;
-    return false;
-  };
-  for (const k of ["body", "armL", "armR"]) for (const m of pieces[k]) if (m.name === "body") {
-    const hide = new Map(), test = (i) => hide.get(i) ?? hide.set(i, near(m.p, i)).get(i), keep = [];
-    for (let t = 0; t < m.i.length; t += 3) if (!(test(m.i[t]) && test(m.i[t + 1]) && test(m.i[t + 2]))) keep.push(m.i[t], m.i[t + 1], m.i[t + 2]);
-    m.i = new Uint32Array(keep);
-  }
-}
 // The model's right is our left once it faces the other way.
 [pieces.armL, pieces.armR] = [pieces.armR, pieces.armL];
 const pivot = {};
 for (const [k, b] of [["head", B.neck], ["armL", B.armR], ["armR", B.armL]]) { const p = pos(b).add(OFF); pivot[k] = [-p.x, p.y, -p.z]; }
 pivot.body = [0, 0, 0];
-const weld = (m) => {
-  const map = new Map(), remap = new Uint32Array(m.p.length / 3), keep = [];
-  for (let i = 0; i < remap.length; i++) { const k = `${Math.round(m.p[i * 3] * 5e3)},${Math.round(m.p[i * 3 + 1] * 5e3)},${Math.round(m.p[i * 3 + 2] * 5e3)}`; let j = map.get(k); if (j === undefined) { map.set(k, (j = i)); } remap[i] = j; }
-  void keep;
-  return remap;
-};
+if (process.argv[3] === "dump") {
+  const out = [];
+  for (const [k, l] of Object.entries(pieces)) l.forEach((m, j) => { for (const c of ["p", "n", "u", "i"]) fs.writeFileSync(`${dir}/w/${k}_${j}_${c}.bin`, Buffer.from(m[c].buffer)); out.push([k, j, m.name]); });
+  fs.writeFileSync(`${dir}/w/list.json`, JSON.stringify({ out, pivot }));
+  process.exit(0);
+}
+{
+  const { solid } = JSON.parse(fs.readFileSync(`${dir}/w/solid.json`));
+  const rd = (f, T) => { const b = fs.readFileSync(`${dir}/w/${f}.bin`); return new T(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)); };
+  pieces.head = pieces.head.filter((m) => m.name !== "hair");
+  pieces.body = []; pieces.armL = []; pieces.armR = [];
+  for (const [k, name] of solid) pieces[k].push({ name: "solid", p: rd(`s_${k}_${name}_p`, Float32Array), n: rd(`s_${k}_${name}_n`, Float32Array), u: rd(`s_${k}_${name}_u`, Float32Array), i: rd(`s_${k}_${name}_i`, Uint32Array), fine: name });
+}
 const build = (goal, file) => {
   const chunks = [], views = [], accessors = [], meshes = [], nodes = [];
   let size = 0;
@@ -105,13 +98,9 @@ const build = (goal, file) => {
   for (const [k, list] of Object.entries(pieces)) {
     const P = [], N = [], U = [], I = [];
     for (const m of list) {
-      const want = goal[m.name === "hair" ? "hair" : m.name === "cloth" ? "cloth" : m.name === "body" ? "skin" : "eye"];
       let idx = m.i;
-      if (want < 1) {
-        // Hair is thousands of separate locks, which only thin out if the simplifier may merge across gaps.
-        if (m.name === "hair") { const r = weld(m), w = new Uint32Array(idx.map((i) => r[i])); idx = MeshoptSimplifier.simplifySloppy(w, m.p, 3, null, Math.floor(idx.length * want / 3) * 3, 1)[0]; }
-        else idx = MeshoptSimplifier.simplifyWithAttributes(idx, m.p, 3, m.u, 2, [0.6, 0.6], null, Math.floor(idx.length * want / 3) * 3, 0.08)[0];
-      }
+      if (m.name === "solid") idx = MeshoptSimplifier.simplifyWithAttributes(idx, m.p, 3, new Float32Array(m.n), 3, [0.4, 0.4, 0.4], null, 60, goal.err * (m.fine === "hair" ? 1.3 : 1), ["ErrorAbsolute", "Prune"])[0];
+      else { const want = goal[m.name === "body" ? "skin" : "eye"]; if (want < 1) idx = MeshoptSimplifier.simplifyWithAttributes(idx, m.p, 3, m.u, 2, [1.2, 1.2], null, Math.floor(idx.length * want / 3) * 3, 0.05)[0]; }
       const map = new Map();
       for (const i of idx) {
         let j = map.get(i);
@@ -137,5 +126,5 @@ const build = (goal, file) => {
   fs.writeFileSync(file, Buffer.concat([head, jp, bh, bin]));
   console.log(file, "tris", tris, (28 + jp.length + bin.length) / 1e3, "KB");
 };
-build({ hair: 0.13, cloth: 0.3, skin: 0.32, eye: 1, atlas: "atlas.jpg" }, "public/glb/rider-hero.glb");
-build({ hair: 0.03, cloth: 0.08, skin: 0.1, eye: 0.4, atlas: "atlas-lite.jpg" }, "public/glb/rider-hero-lite.glb");
+build({ err: 0.0011, skin: 0.4, eye: 1, atlas: "atlas2.jpg" }, `${out}/rider-hero.glb`);
+build({ err: 0.0042, skin: 0.24, eye: 1, atlas: "atlas2-lite.jpg" }, `${out}/rider-hero-lite.glb`);

@@ -716,6 +716,8 @@ export type RivalField = {
    */
   boostRival: (i: number, sec: number, mult: number) => void;
   /** Holds rival i back: speed × mult for sec. Ends any item boost. */
+  /** Filming and tests: puts a rival somewhere. */
+  debugStage: (i: number, s: { progress?: number; lateral?: number; speed?: number }) => void;
   dragRival: (i: number, sec: number, mult: number) => void;
   /** R3: true while rival i has an item boost (or a Space boost) running. */
   isRivalBoosting: (i: number) => boolean;
@@ -1523,6 +1525,13 @@ export function createRivalField(
         boosting: r.boostTimer > 0,
         drifting: r.drifting,
       })),
+    debugStage: (i, s) => {
+      const r = rivals[i];
+      if (!r) return;
+      Object.assign(r, s);
+      if (s.lateral !== undefined) r.lineTarget = s.lateral;
+      place(r);
+    },
     debugStates: () =>
       rivals.map((r, index) => ({
         index,

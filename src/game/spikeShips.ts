@@ -964,7 +964,7 @@ export const RIDERS_ON: boolean = (() => {
 })();
 /** Pilots are modelled by tools/pilots/make.py. */
 /** The red rocket is flown by Dogelon himself. Model by generaledwin, used with his permission. */
-export const riderGlbUrl = (id: string, lite = false) => `/glb/rider-${id === "dogelon" ? "hero" : id}${lite ? "-lite" : ""}.glb?v=2`;
+export const riderGlbUrl = (id: string, lite = false) => `/glb/rider-${id === "dogelon" ? "hero" : id}${lite ? "-lite" : ""}.glb?v=3`;
 export function attachRiderGlb(root: THREE.Object3D, id: string, _loader: unknown, rival = false): Promise<void> {
   if (!RIDERS_ON) return Promise.resolve();
   root.updateMatrixWorld(true);

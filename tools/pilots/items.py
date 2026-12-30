@@ -116,6 +116,18 @@ def trophy():
     for s_ in (1, -1): k.add('metal', uni(cap((s_*.27, .52, 0), (s_*.44, .60, 0), .030), cap((s_*.44, .60, 0), (s_*.43, .36, 0), .030), cap((s_*.43, .36, 0), (s_*.22, .24, 0), .028)), GOLD, res=.011); k.add('metal', su(cap((s_*.20, .60, 0), (s_*.25, .82, 0), .075, .018), k=.01), GOLD, res=.011)
     k.add('paint', lambda p: np.maximum(np.maximum(np.abs(p[..., 0]), np.abs(p[..., 2]))-.17, np.abs(p[..., 1]+.33)-.075)-.018, '#3a1f16', res=.012); k.add('metal', lambda p: np.maximum(np.maximum(np.abs(p[..., 0])-.11, np.abs(p[..., 1]+.33)-.045), np.abs(p[..., 2])-.198)-.004, GOLD, res=.010)
     k.add('paint', lambda p: np.maximum(paw((0, 0, 0), .125)(np.stack([p[..., 0]*0, p[..., 1]-.40, p[..., 0]], -1)), np.maximum(np.hypot(p[..., 0], p[..., 2])-.335, -(np.hypot(p[..., 0], p[..., 2])-.26)*0-1)), '#c8301e', res=.009); return k
-ALL = dict(trophy=trophy, rocket=rocket, hound=hound, bone=bone, mine=mine, magnet=magnet, meteor=flare, boost=boost, shield=shield, emp=emp, star=star, slick=slick, laser=laser, mine3=mine3, bark=bark, warp=warp)
+def coin():
+    k = K_('coin'); cy = lambda r, h: (lambda p: np.maximum(np.hypot(p[..., 0], p[..., 1])-r, np.abs(p[..., 2])-h)-.012)
+    k.add('metal', cy(.44, .055), '#ffb81e', res=.011); k.add('metal', tor((0, 0, -.045), .40, .045, (0, 0, 1)), '#ffd95a', res=.010); P = lambda p: np.stack([p[..., 0]*0, p[..., 1], p[..., 0]], -1)
+    k.add('metal', lambda p: np.maximum(paw((0, .0, 0), .235)(P(p)), np.abs(p[..., 2]+.07)-.028)-.010, '#fff0a0', res=.009); return k
+def watch():
+    k = K_('watch'); cy = lambda r, z, h: (lambda p: np.maximum(np.hypot(p[..., 0], p[..., 1])-r, np.abs(p[..., 2]-z)-h)-.014)
+    k.add('metal', cy(.42, .02, .10), '#7a3cf0', res=.012); k.add('metal', tor((0, 0, -.085), .395, .040, (0, 0, 1)), GOLD, res=.010); k.add('paint', cy(.345, -.09, .012), '#fdfbff', res=.010)
+    for a in np.arange(12)/12*6.283: k.add('paint', cap((np.sin(a)*.30, np.cos(a)*.30, -.118), (np.sin(a)*(.26 if round(a/1.5708*100) % 100 else .235), np.cos(a)*(.26 if round(a/1.5708*100) % 100 else .235), -.118), .014), DARK, res=.007)
+    k.add('paint', su(cap((0, -.05, -.128), (.13, .17, -.128), .020, .010), ell((0, 0, -.13), (.042, .042, .02)), k=.01), RED, res=.007); k.add('paint', cap((0, 0, -.124), (-.02, .13, -.124), .015), DARK, res=.007)
+    k.add('metal', cap((0, .44, .02), (0, .54, .02), .055), GOLD, res=.009); k.add('metal', cap((-.07, .575, .02), (.07, .575, .02), .048), '#ffe08a', res=.009)
+    for s_ in (1, -1): k.add('metal', cap((s_*.31, .33, .02), (s_*.385, .41, .02), .042), GOLD, res=.009)
+    return k
+ALL = dict(trophy=trophy, coin=coin, watch=watch, rocket=rocket, hound=hound, bone=bone, mine=mine, magnet=magnet, meteor=flare, boost=boost, shield=shield, emp=emp, star=star, slick=slick, laser=laser, mine3=mine3, bark=bark, warp=warp)
 if __name__ == '__main__':
     for i in sys.argv[2:] or list(ALL): RK.write(ALL[i](), sys.argv[1])

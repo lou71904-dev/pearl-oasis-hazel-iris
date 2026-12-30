@@ -97,11 +97,26 @@ export function mountPodium(host: HTMLElement, o: { rows: PodiumRow[]; cup: stri
   const add = (g: THREE.BufferGeometry, m: THREE.Material, x: number, y: number, z: number, cast = true) => { const o3 = new THREE.Mesh(g, m); o3.position.set(x, y, z); o3.castShadow = cast; o3.receiveShadow = true; scene.add(o3); return o3; };
   const ground = add(new THREE.CircleGeometry(120, 48), std(0x9a4226, 0.95), 0, -0.42, 0, false);
   ground.rotation.x = -Math.PI / 2;
-  add(new THREE.CylinderGeometry(9, 9.4, 0.4, 64), std(0x2a1838, 0.35, 0.2), 0, -0.2, 0);
+  add(new THREE.CylinderGeometry(9, 9.4, 0.4, 64), std(0x2a1838, 0.72, 0.05), 0, -0.2, 0);
   add(new THREE.TorusGeometry(9.1, 0.09, 8, 90).rotateX(Math.PI / 2), std(0xffc93c, 0.3, 0.9), 0, 0, 0);
-  // Rocky hills behind the stage.
-  const rock = std(0x7a3420, 0.95, 0, { flatShading: true });
-  for (let i = 0; i < 26; i++) { const a = -Math.PI * 0.05 - (i / 25) * Math.PI * 0.9, r = 46 + ((i * 37) % 23), s = 4 + ((i * 53) % 7); const m = add(new THREE.IcosahedronGeometry(1, 1), rock, Math.cos(a) * r, 0, Math.sin(a) * r, false); m.scale.set(s * 1.5, s * (0.7 + ((i * 29) % 10) / 9), s); m.rotation.y = i; }
+  const col0 = new THREE.Color(), HAZE = new THREE.Color(0xd87a58);
+  // Banded sandstone buttes behind the stage.
+  const rock = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 });
+  const wob = (x: number, y: number, z: number) => Math.sin(x * 1.7 + z * 0.9) * Math.cos(z * 1.9 - x * 0.6) + 0.45 * Math.sin(x * 4.1 + y * 0.7) * Math.cos(z * 3.7 + y * 0.5) + 0.2 * Math.sin(x * 9.3 - z * 8.1);
+  const BAND = [0xb4552e, 0xd07a45, 0x99401f, 0xe09a62, 0xa84c28, 0xc66a3a].map((x) => new THREE.Color(x));
+  for (let i = 0; i < 20; i++) {
+    const a = -Math.PI * 0.02 - (i / 19) * Math.PI * 0.96, r = 44 + ((i * 37) % 27), tall = 7 + ((i * 53) % 11), wide = 5 + ((i * 29) % 6);
+    const g = new THREE.CylinderGeometry(wide * 0.72, wide * 1.15, tall, lite ? 40 : 64, lite ? 22 : 36, false), p = g.getAttribute("position"), cs = new Float32Array(p.count * 3), v = new THREE.Vector3();
+    for (let k = 0; k < p.count; k++) {
+      v.fromBufferAttribute(p, k);
+      const y = v.y / tall + 0.5, an = Math.atan2(v.z, v.x), n = wob(Math.cos(an) * 2.2 + i * 3, y * 2, Math.sin(an) * 2.2), ledge = Math.floor(y * 9 + n * 0.25);
+      const edge = Math.hypot(v.x, v.z) > wide * 0.4 ? 1 + n * 0.17 + (ledge % 2 ? 0.05 : 0) - (y > 0.94 ? 0.08 : 0) : 1;
+      p.setXYZ(k, v.x * edge, v.y + (y > 0.97 ? n * 0.35 : 0), v.z * edge);
+      col0.copy(BAND[(((ledge + i) % 6) + 6) % 6]!).multiplyScalar(0.62 + y * 0.3).lerp(HAZE, (r - 40) / 75).toArray(cs, k * 3);
+    }
+    g.setAttribute("color", new THREE.BufferAttribute(cs, 3)); g.computeVertexNormals();
+    const m = add(g, rock, Math.cos(a) * r, tall / 2 - 0.8, Math.sin(a) * r, false); m.scale.x = 1.5; m.rotation.y = -a + Math.PI / 2; m.receiveShadow = false;
+  }
   // Bulbs on an arch.
   const bulbs = new THREE.InstancedMesh(new THREE.SphereGeometry(0.11, 10, 8), new THREE.MeshBasicMaterial({ toneMapped: false }), 58);
   const arch = std(0x3a2250, 0.4, 0.5);
@@ -194,7 +209,7 @@ export function mountPodium(host: HTMLElement, o: { rows: PodiumRow[]; cup: stri
     t += dt;
     const nw = Math.max(1, root.clientWidth), nh = Math.max(1, root.clientHeight);
     if (nw !== w || nh !== h) { w = nw; h = nh; gl.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
-    const tall = h > w ? 1.75 : 1, k = calm ? 1 : 1 - Math.exp(-t * 0.9), a = calm ? 0 : Math.sin(t * 0.25) * 0.16;
+    const tall = h > w ? 2.5 : 1, k = calm ? 1 : 1 - Math.exp(-t * 0.9), a = calm ? 0 : Math.sin(t * 0.25) * 0.16;
     const d = (9.2 + k * 4.2) * tall;
     camera.position.set(Math.sin(a) * d, 2.2 + k * 1.5, Math.cos(a) * d);
     camera.lookAt(0, 2.25 + k * 0.25, 0);

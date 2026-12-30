@@ -1,17 +1,18 @@
-/** Title, racer and track screens. One module for the site and the test page. */
+/** Title, main menu, racer and track screens. One module for the site and the test page. */
 import * as Sfx from "../audio";
 import { dailyChallenge, dailyState, loadGhost } from "../spikeGhost";
 import { formatRaceTime } from "../spikeTrack";
-import { setSpeedClass, speedClass, SPEED_CLASSES } from "../spikeClass";
+import { setSpeedClass, type SpeedClass, speedClass, SPEED_CLASSES } from "../spikeClass";
 import { MAPS } from "./maps";
 import { CUPS, pickedRacer, pickRacer, RACERS, racerOf, TRACK_LIST, type Racer } from "./roster";
 import { mountFrontScene } from "./scene";
 import { FRONT_CSS } from "./style";
+import { button, cupWins, el, faceArt, KIT_CSS, pic, trackArt, wipe } from "./kit";
 
 export type FrontMode = "race" | "gp" | "trial" | "coins";
 export type FrontPick = { mode: FrontMode; theme: string; cup: string; ai: string; racer: string };
 export type FrontOptions = {
-  screen?: "title" | "racer" | "track";
+  screen?: "title" | "hub" | "racer" | "track";
   modes: FrontMode[];
   pick?: Partial<FrontPick>;
   ai: string;
@@ -21,31 +22,14 @@ export type FrontOptions = {
   /** Small links on the title screen. */
   links: { label: string; onClick: () => void }[];
 };
-const MODE: Record<FrontMode, [string, string]> = {
-  gp: ["Grand Prix", "Three tracks, eight rivals, points for every finish."],
-  race: ["Race", "Three laps against eight rivals."],
-  trial: ["Time trial", "Three laps alone. Your best lap comes back as a ghost to chase."],
-  coins: ["Coin hunt", "45 seconds to grab every coin you can."],
+const MODE: Record<FrontMode, { name: string; line: string; art: string; a: string; b: string }> = {
+  gp: { name: "Grand Prix", line: "Three tracks, nine racers, one trophy", art: "trophy", a: "#ff9a1f", b: "#d61f1f" },
+  race: { name: "Quick race", line: "One track, three laps", art: "race", a: "#2fb4ff", b: "#1a4fe0" },
+  trial: { name: "Time trial", line: "Chase your own ghost", art: "watch", a: "#b06aff", b: "#5a22d0" },
+  coins: { name: "Coin hunt", line: "45 seconds to grab them all", art: "coin", a: "#37d67a", b: "#0c8a6a" },
 };
 const AI: [string, string][] = [["easy", "Easy"], ["normal", "Medium"], ["hard", "Hard"]];
 const track = (id: string) => TRACK_LIST.find((t) => t.id === id) ?? TRACK_LIST[0]!;
-const art = (id: string, small = false) => `/hud-l3c/track-${id}${small ? "-s" : ""}.jpg`;
-
-const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = "", text = ""): HTMLElementTagNameMap[K] => {
-  const e = document.createElement(tag);
-  if (cls) e.className = cls;
-  if (text) e.textContent = text;
-  return e;
-};
-const button = (cls: string, text: string, onClick: () => void) => {
-  const b = el("button", cls, text);
-  b.type = "button";
-  b.addEventListener("click", (e) => {
-    e.stopPropagation();
-    onClick();
-  });
-  return b;
-};
 export const mapPath = (id: string) => {
   const p = MAPS[id];
   return p ? `M${p.map(([x, y]) => `${x} ${y}`).join("L")}Z` : "";
@@ -53,18 +37,29 @@ export const mapPath = (id: string) => {
 
 export function mountFrontMenu(host: HTMLElement, o: FrontOptions): { dispose: () => void } {
   const lite = matchMedia("(pointer: coarse)").matches;
-  const root = el("div", "fm");
+  const root = el("div", "gx fm");
   const style = el("style");
-  style.textContent = FRONT_CSS;
+  style.textContent = KIT_CSS + FRONT_CSS;
   const stage = el("div", "fm-stage");
   const photo = el("div", "fm-photo");
-  root.append(style, stage, photo);
+  // Real race footage plays behind the title.
+  const reel = el("div", "fm-reel");
+  const film = el("video");
+  film.src = "/hud-l3c/title.mp4";
+  film.poster = "/hud-l3c/title.jpg";
+  film.muted = film.loop = film.playsInline = film.autoplay = true;
+  film.setAttribute("muted", "");
+  film.setAttribute("playsinline", "");
+  film.setAttribute("aria-hidden", "true");
+  reel.append(film);
+  root.append(style, stage, photo, reel);
   host.append(root);
 
   let racer: Racer = pickedRacer();
   const pick: FrontPick = { mode: o.modes[0]!, theme: "valles", cup: "comet", ai: o.ai, racer: racer.id, ...o.pick };
   if (!o.modes.includes(pick.mode)) pick.mode = o.modes[0]!;
-  let screen: "title" | "racer" | "track" = o.screen ?? "title";
+  type Screen = "title" | "hub" | "racer" | "track";
+  let screen: Screen = o.screen ?? "title";
 
   const scene = (() => {
     try {
@@ -77,27 +72,77 @@ export function mountFrontMenu(host: HTMLElement, o: FrontOptions): { dispose: (
 
   /* ---- title ---- */
   const title = el("section", "fm-title");
-  const logo = el("h1", "fm-logo");
-  logo.append(el("span", "fm-logo-a", "Dogelon"), el("span", "fm-logo-b", "Rocket Rally"));
-  const go = button("fm-go fm-start", lite ? "Tap to start" : "Start", () => show("racer"));
+  const logoWrap = el("h1", "fm-logo");
+  const logo = pic("/hud-l3c/logo.webp");
+  logo.alt = "Dogelon Rocket Rally";
+  logoWrap.append(logo);
+  const press = button("fm-press gx-big", lite ? "Tap to start" : "Press start", () => show("hub"));
+  title.append(logoWrap, press);
+  title.addEventListener("click", () => show("hub"));
+
+  /* ---- main menu ---- */
+  const hub = el("section", "fm-hub");
+  const hubTop = el("header", "fm-top");
+  const small = pic("/hud-l3c/logo.webp", "fm-mark");
+  const id = button("fm-id", "", () => show("racer"));
+  const idFace = el("span", "fm-id-face"), idName = el("b"), idSub = el("small");
+  const idWords = el("span", "fm-id-words");
+  idWords.append(idName, idSub);
+  id.append(idFace, idWords);
+  id.setAttribute("aria-label", "Change racer");
+  hubTop.append(small, id);
+  const tiles = el("div", "fm-tiles");
+  tiles.dataset.n = String(o.modes.length);
+  const tileB = o.modes.map((m, i) => {
+    const d = MODE[m];
+    const b = button(`fm-tile${i ? "" : " main"}`, "", () => {
+      pick.mode = m;
+      Sfx.sfxItemGet();
+      show("racer");
+    });
+    b.style.setProperty("--a", d.a);
+    b.style.setProperty("--b", d.b);
+    b.style.setProperty("--d", `${0.05 + i * 0.07}s`);
+    const words = el("span", "fm-tile-words");
+    words.append(el("b", "gx-big", d.name), el("span", "", d.line));
+    b.append(el("i", "fm-tile-bg"), pic(`/hud-l3c/art-${d.art}.webp`), words);
+    tiles.append(b);
+    return b;
+  });
   const links = el("nav", "fm-links");
-  for (const l of o.links) links.append(button("fm-link", l.label, l.onClick));
-  const sound = button("fm-link", "", () => {
+  for (const l of o.links) links.append(button("gx-flat", l.label, l.onClick));
+  const sound = button("gx-flat", "", () => {
     Sfx.setMuted(!Sfx.isMuted());
     paintSound();
   });
-  const paintSound = () => { sound.textContent = Sfx.isMuted() ? "Sound off" : "Sound on"; };
+  const paintSound = () => { sound.textContent = Sfx.isMuted() ? "Sound: off" : "Sound: on"; };
   paintSound();
   links.append(sound);
-  title.append(logo, go, links);
-  title.addEventListener("click", () => show("racer"));
+  const daily = button("fm-daily", "", () => {
+    pick.mode = "trial";
+    pick.theme = dailyChallenge().theme;
+    o.onRace({ ...pick });
+  });
+  const hubLow = el("footer", "fm-low");
+  hubLow.append(daily, links);
+  hub.append(hubTop, tiles, hubLow);
+  const paintHub = () => {
+    idFace.replaceChildren(pic(faceArt(racer.id)));
+    idName.textContent = racer.name;
+    const w = Object.values(cupWins());
+    const gold = w.filter((x) => x === 1).length;
+    idSub.textContent = gold ? `${gold} of ${CUPS.length} gold cups` : w.length ? `${w.length} of ${CUPS.length} cups placed` : "Tap to change racer";
+    const d = dailyChallenge(), st = dailyState();
+    daily.replaceChildren(el("b", "", st.done ? `Daily done, streak ${st.streak}` : "Daily challenge"), el("span", "", st.done ? "Back tomorrow with a new track" : `${track(d.theme).name}, lap under ${d.goal.toFixed(1)} s`));
+    daily.hidden = !o.modes.includes("trial");
+  };
 
   /* ---- racer ---- */
   const racerS = el("section", "fm-racer");
   const rHead = el("header", "fm-head");
-  rHead.append(button("fm-back", "Back", () => show("title")), el("h2", "", "Choose your racer"));
+  rHead.append(button("fm-back gx-flat", "Back", () => show("hub")), el("h2", "gx-big", "Choose your racer"));
   const card = el("div", "fm-card");
-  const rName = el("h3", "fm-name");
+  const rName = el("h3", "fm-name gx-big");
   const rLine = el("p", "fm-line");
   const stats = el("dl", "fm-stats");
   const bars = (["speed", "accel", "handling", "drift"] as const).map((k) => {
@@ -114,16 +159,13 @@ export function mountFrontMenu(host: HTMLElement, o: FrontOptions): { dispose: (
     const b = button("fm-face", "", () => {
       if (racer.id === r.id && screen === "racer") return choose();
       setRacer(r);
+      Sfx.sfxVoice(r.id, "yay", 0.8);
       Sfx.sfxCoin();
     });
     b.style.setProperty("--c", r.color);
     b.setAttribute("role", "radio");
     b.setAttribute("aria-label", r.name);
-    const im = el("img");
-    im.src = `/hud-l3c/face_${r.id}.png`;
-    im.alt = "";
-    im.draggable = false;
-    b.append(im, el("span", "", r.name));
+    b.append(pic(faceArt(r.id)), el("span", "", r.name));
     grid.append(b);
     return b;
   });
@@ -135,9 +177,10 @@ export function mountFrontMenu(host: HTMLElement, o: FrontOptions): { dispose: (
     }, scene ? 750 : 0);
     scene?.cheer(racer.id);
     Sfx.sfxItemGet();
+    Sfx.sfxHorn(racer.id, 0.8);
   };
   let leaving = 0;
-  const pickB = button("fm-go", "", choose);
+  const pickB = button("gx-go", "", choose);
   const rFoot = el("footer", "fm-foot");
   rFoot.append(grid, pickB);
   racerS.append(rHead, card, rFoot);
@@ -148,6 +191,9 @@ export function mountFrontMenu(host: HTMLElement, o: FrontOptions): { dispose: (
     o.onRacer?.(r.id);
     root.style.setProperty("--racer", r.color);
     rName.textContent = r.name;
+    rName.style.animation = "none";
+    void rName.offsetWidth;
+    rName.style.animation = "";
     rLine.textContent = r.line;
     pickB.textContent = `Race as ${r.name}`;
     for (const [k, dd] of bars) {
@@ -160,35 +206,21 @@ export function mountFrontMenu(host: HTMLElement, o: FrontOptions): { dispose: (
       b.setAttribute("aria-checked", String(on));
       b.tabIndex = on ? 0 : -1;
     });
-    if (screen === "racer") scene?.view("racer", r.id);
+    if (screen === "racer" || screen === "hub") scene?.view("racer", r.id);
+    paintHub();
   };
 
   /* ---- track ---- */
   const trackS = el("section", "fm-track");
   const tHead = el("header", "fm-head");
-  const tabs = el("div", "fm-tabs");
-  tabs.setAttribute("role", "tablist");
-  const tabB = o.modes.map((m) => {
-    const b = button("fm-tab", MODE[m][0], () => {
-      pick.mode = m;
-      Sfx.sfxCoin();
-      paintTrack(true);
-    });
-    b.setAttribute("role", "tab");
-    tabs.append(b);
-    return [m, b] as const;
-  });
-  const daily = button("fm-daily", "", () => {
-    pick.mode = "trial";
-    pick.theme = dailyChallenge().theme;
-    o.onRace({ ...pick });
-  });
-  tHead.append(button("fm-back", "Back", () => show("racer")), tabs, daily);
+  const tTitle = el("h2", "gx-big");
+  tHead.append(button("fm-back gx-flat", "Back", () => show("racer")), tTitle);
   const info = el("div", "fm-info");
-  const tName = el("h3", "fm-name");
+  const tName = el("h3", "fm-name gx-big");
   const tLine = el("p", "fm-line");
   const tBest = el("p", "fm-best");
-  info.append(tName, tLine, tBest);
+  const trio = el("div", "fm-trio");
+  info.append(tName, tLine, tBest, trio);
   const map = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   map.setAttribute("class", "fm-map");
   map.setAttribute("viewBox", "-8 -8 116 116");
@@ -196,37 +228,23 @@ export function mountFrontMenu(host: HTMLElement, o: FrontOptions): { dispose: (
   const tFoot = el("footer", "fm-foot");
   const strip = el("div", "fm-strip");
   const side = el("div", "fm-side");
-  const aiRow = el("div", "fm-ai");
-  aiRow.setAttribute("role", "radiogroup");
-  aiRow.setAttribute("aria-label", "Rivals");
-  const paceRow = el("div", "fm-ai");
-  paceRow.setAttribute("role", "radiogroup");
-  paceRow.setAttribute("aria-label", "Speed");
-  const paceB = SPEED_CLASSES.map((c) => {
-    const b = button("", c.name, () => {
-      setSpeedClass(c.id);
-      Sfx.sfxCoin();
-      paintTrack();
+  const choice = (label: string, list: [string, string][], pickIt: (id: string) => void) => {
+    const row = el("div", "fm-seg"), box = el("div", "fm-opt");
+    row.setAttribute("role", "radiogroup");
+    row.setAttribute("aria-label", label);
+    const all = list.map(([v, name]) => {
+      const b = button("", name, () => { pickIt(v); Sfx.sfxCoin(); paintTrack(); });
+      b.setAttribute("role", "radio");
+      row.append(b);
+      return [v, b] as const;
     });
-    b.setAttribute("role", "radio");
-    paceRow.append(b);
-    return [c.id, b] as const;
-  });
-  const paceBox = el("div", "fm-opt"), aiBox = el("div", "fm-opt");
-  paceBox.append(el("span", "", "Speed"), paceRow);
-  aiBox.append(el("span", "", "Rivals"), aiRow);
-  const aiB = AI.map(([id, label]) => {
-    const b = button("", label, () => {
-      pick.ai = id;
-      o.onAi?.(id);
-      paintTrack();
-    });
-    b.setAttribute("role", "radio");
-    aiRow.append(b);
-    return [id, b] as const;
-  });
-  const raceB = button("fm-go", "", () => o.onRace({ ...pick }));
-  side.append(paceBox, aiBox, raceB);
+    box.append(el("span", "", label), row);
+    return { box, set: (v: string) => all.forEach(([x, b]) => { b.classList.toggle("on", x === v); b.setAttribute("aria-checked", String(x === v)); }) };
+  };
+  const pace = choice("Speed", SPEED_CLASSES.map((c) => [c.id, c.name]), (v) => setSpeedClass(v as SpeedClass));
+  const rivals = choice("Rivals", AI, (v) => { pick.ai = v; o.onAi?.(v); });
+  const raceB = button("gx-go", "", () => o.onRace({ ...pick }));
+  side.append(pace.box, rivals.box, raceB);
   tFoot.append(strip, side);
   trackS.append(tHead, info, map, tFoot);
 
@@ -235,9 +253,7 @@ export function mountFrontMenu(host: HTMLElement, o: FrontOptions): { dispose: (
   const setPhoto = (id: string) => {
     if (shown === id) return;
     shown = id;
-    const im = el("img");
-    im.alt = "";
-    im.src = art(id);
+    const im = pic(trackArt(id));
     im.decode().catch(() => undefined).then(() => {
       if (shown !== id) return;
       photo.append(im);
@@ -247,54 +263,39 @@ export function mountFrontMenu(host: HTMLElement, o: FrontOptions): { dispose: (
       }, 700);
     });
   };
-  const paintMap = (ids: string[], at: string) => {
-    map.innerHTML = `<path class="u" d="${mapPath(at)}"/><path class="l" pathLength="1" d="${mapPath(at)}"/>`;
-    const [x, y] = MAPS[at]?.[0] ?? [0, 0];
-    map.insertAdjacentHTML("beforeend", `<circle cx="${x}" cy="${y}" r="3.4"/>`);
-    void ids;
-  };
-  const focusTrack = (id: string, ids = [id]) => {
+  const focusTrack = (id: string) => {
     const t = track(id);
-    tName.textContent = t.name;
     tLine.textContent = t.line;
     setPhoto(id);
-    paintMap(ids, id);
+    const [x, y] = MAPS[id]?.[0] ?? [0, 0];
+    map.innerHTML = `<path class="u" d="${mapPath(id)}"/><path class="l" pathLength="1" d="${mapPath(id)}"/><circle cx="${x}" cy="${y}" r="4.4"/>`;
+    return t;
   };
   const paintTrack = (rebuild = false) => {
     const gp = pick.mode === "gp";
-    for (const [m, b] of tabB) {
-      b.classList.toggle("on", m === pick.mode);
-      b.setAttribute("aria-selected", String(m === pick.mode));
-    }
-    for (const [id, b] of aiB) {
-      b.classList.toggle("on", id === pick.ai);
-      b.setAttribute("aria-checked", String(id === pick.ai));
-    }
-    for (const [id, b] of paceB) {
-      b.classList.toggle("on", id === speedClass());
-      b.setAttribute("aria-checked", String(id === speedClass()));
-    }
-    paceBox.hidden = pick.mode === "trial";
-    aiBox.hidden = pick.mode === "trial" || !o.onAi;
+    tTitle.textContent = gp ? "Choose a cup" : "Choose a track";
+    trackS.classList.toggle("gp", gp);
+    pace.set(speedClass());
+    rivals.set(pick.ai);
+    pace.box.hidden = pick.mode === "trial";
+    rivals.box.hidden = pick.mode === "trial" || !o.onAi;
     raceB.textContent = gp ? "Start cup" : pick.mode === "trial" ? "Start trial" : pick.mode === "coins" ? "Start hunt" : "Start race";
     window.clearInterval(cycle);
     if (rebuild || !strip.childElementCount) {
+      const wins = cupWins();
       strip.replaceChildren(...(gp
         ? CUPS.map((c) => {
           const b = button("fm-cup", "", () => { pick.cup = c.id; Sfx.sfxCoin(); paintTrack(); });
           b.dataset.id = c.id;
-          const row = el("span", "fm-cup-pics");
-          for (const id of c.tracks) { const im = el("img"); im.src = art(id, true); im.alt = ""; row.append(im); }
-          b.append(row, el("span", "fm-cap", c.name));
+          const cup = pic("/hud-l3c/art-trophy.webp");
+          cup.dataset.won = String(wins[c.id] ?? 0);
+          b.append(cup, el("span", "fm-cap", c.name));
           return b;
         })
         : TRACK_LIST.map((t) => {
           const b = button("fm-pic", "", () => { pick.theme = t.id; Sfx.sfxCoin(); paintTrack(); });
           b.dataset.id = t.id;
-          const im = el("img");
-          im.src = art(t.id, true);
-          im.alt = "";
-          b.append(im, el("span", "fm-cap", t.name));
+          b.append(pic(trackArt(t.id, true)), el("span", "fm-cap", t.name));
           return b;
         })));
     }
@@ -304,57 +305,70 @@ export function mountFrontMenu(host: HTMLElement, o: FrontOptions): { dispose: (
       b.setAttribute("aria-pressed", String(on));
       if (on && screen === "track") strip.scrollTo({ left: b.offsetLeft - strip.clientWidth / 2 + b.offsetWidth / 2, behavior: rebuild ? "auto" : "smooth" });
     }
+    trio.hidden = !gp;
+    tBest.hidden = gp;
     if (gp) {
       const c = CUPS.find((x) => x.id === pick.cup) ?? CUPS[0]!;
+      tName.textContent = c.name;
+      trio.replaceChildren(...c.tracks.map((id, i) => { const f = el("figure"); f.append(pic(trackArt(id, true)), el("b", "", String(i + 1)), el("figcaption", "", track(id).name)); return f; }));
       let i = 0;
       const step = () => {
-        focusTrack(c.tracks[i]!, c.tracks);
-        tBest.textContent = `Race ${i + 1} of 3 in the ${c.name}`;
+        const t = focusTrack(c.tracks[i]!);
+        tLine.textContent = `${t.name}: ${t.line}`;
+        [...trio.children].forEach((f, n) => f.classList.toggle("on", n === i));
         i = (i + 1) % 3;
       };
       step();
-      cycle = window.setInterval(step, 3600);
+      cycle = window.setInterval(step, 3200);
     } else {
-      focusTrack(pick.theme);
+      tName.textContent = focusTrack(pick.theme).name;
       const g = pick.mode === "trial" ? loadGhost(pick.theme) : null;
-      tBest.textContent = g ? `Your best lap: ${formatRaceTime(g.lap)}` : MODE[pick.mode][1];
+      tBest.textContent = g ? `Your best lap: ${formatRaceTime(g.lap)}` : MODE[pick.mode].line;
     }
-    const d = dailyChallenge();
-    const st = dailyState();
-    daily.textContent = st.done ? `Daily challenge done, streak ${st.streak}` : `Daily: ${track(d.theme).name}, lap under ${d.goal.toFixed(1)} s`;
-    daily.hidden = !o.modes.includes("trial");
   };
 
-  root.append(title, racerS, trackS);
+  root.append(title, hub, racerS, trackS);
   const aim = () => {
     const tall = root.clientHeight > root.clientWidth;
-    if (screen === "title") scene?.aim(tall ? 0 : 0.235, tall ? 0.14 : 0.1);
+    if (screen === "hub") scene?.aim(tall ? 0 : 0.27, tall ? 0.2 : 0.07);
     else scene?.aim(tall ? 0 : 0.14, tall ? 0.09 : -0.05);
   };
-  const show = (s: typeof screen) => {
-    if (s !== screen) Sfx.sfxUse();
-    Sfx.unlockAudio();
-    window.clearTimeout(leaving);
-    leaving = 0;
+  const put = (s: Screen) => {
     screen = s;
     root.dataset.screen = s;
     title.inert = s !== "title";
+    hub.inert = s !== "hub";
     racerS.inert = s !== "racer";
     trackS.inert = s !== "track";
     window.clearInterval(cycle);
-    if (s === "track") {
-      paintTrack(true);
-    }
-    scene?.view(s === "track" ? "rest" : s, racer.id);
+    if (s === "track") paintTrack(true);
+    if (s === "hub") paintHub();
+    if (s === "title") void film.play().catch(() => undefined);
+    else film.pause();
+    scene?.view(s === "track" || s === "title" ? "rest" : "racer", racer.id);
     aim();
+  };
+  let moving = 0;
+  const show = (s: Screen) => {
+    if (s === screen || moving) return;
+    Sfx.sfxUse();
+    Sfx.unlockAudio();
+    void Sfx.loadClips();
+    window.clearTimeout(leaving);
+    leaving = 0;
+    moving = window.setTimeout(() => { moving = 0; }, 420);
+    wipe(root, () => put(s));
   };
   const ro = new ResizeObserver(aim);
   ro.observe(root);
   setRacer(racer);
-  show(screen);
+  put(screen);
 
   const step = (d: number) => {
-    if (screen === "racer") setRacer(RACERS[(RACERS.indexOf(racer) + d + RACERS.length) % RACERS.length]!);
+    if (screen === "hub") {
+      const at = tileB.indexOf(document.activeElement as HTMLButtonElement);
+      tileB[(Math.max(0, at) + (at < 0 ? 0 : d) + tileB.length) % tileB.length]!.focus();
+    } else if (screen === "racer") setRacer(RACERS[(RACERS.indexOf(racer) + d + RACERS.length) % RACERS.length]!);
     else if (screen === "track" && pick.mode === "gp") {
       pick.cup = CUPS[(CUPS.findIndex((c) => c.id === pick.cup) + d + CUPS.length) % CUPS.length]!.id;
       paintTrack();
@@ -367,16 +381,17 @@ export function mountFrontMenu(host: HTMLElement, o: FrontOptions): { dispose: (
   const onKey = (e: KeyboardEvent) => {
     if (e.ctrlKey || e.metaKey || e.altKey || !root.isConnected || root.closest("[inert]")) return;
     if ((e.target as HTMLElement | null)?.matches?.("input,textarea,select")) return;
-    const left = e.code === "ArrowLeft" || e.code === "KeyA";
-    if (left || e.code === "ArrowRight" || e.code === "KeyD") {
+    const back = e.code === "ArrowLeft" || e.code === "KeyA" || e.code === "ArrowUp" || e.code === "KeyW";
+    if (back || e.code === "ArrowRight" || e.code === "KeyD" || e.code === "ArrowDown" || e.code === "KeyS") {
       e.preventDefault();
-      step(left ? -1 : 1);
-    } else if (e.code === "Escape" && screen !== "title") show(screen === "track" ? "racer" : "title");
+      step(back ? -1 : 1);
+    } else if (e.code === "Escape" && screen !== "title") show(screen === "track" ? "racer" : screen === "racer" ? "hub" : "title");
     else if (e.code === "Enter" || e.code === "Space") {
       // A focused button keeps its own meaning.
       if ((document.activeElement as HTMLElement | null)?.closest?.("button") && root.contains(document.activeElement)) return;
       e.preventDefault();
-      if (screen === "title") show("racer");
+      if (screen === "title") show("hub");
+      else if (screen === "hub") tileB[0]?.click();
       else if (screen === "racer") choose();
       else o.onRace({ ...pick });
     } else return;
@@ -390,6 +405,9 @@ export function mountFrontMenu(host: HTMLElement, o: FrontOptions): { dispose: (
       window.clearInterval(cycle);
       window.clearTimeout(leaving);
       ro.disconnect();
+      film.pause();
+      film.removeAttribute("src");
+      film.load();
       scene?.dispose();
       root.remove();
     },
