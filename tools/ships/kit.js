@@ -163,7 +163,7 @@ export class Ship {
     return this;
   }
   yoke(seat, { mat = "metal" } = {}) {
-    const y = seat[1] + 0.1, z = seat[2] - 0.49;
+    const y = seat[1] + 0.1, z = seat[2] - 0.395;
     this.add(mat, tubeAlong([[0, y - 0.16, z - 0.03], [0, y - 0.05, z - 0.02], [0, y, z]].map((p) => new T.Vector3(...p)), 0.014, 8));
     this.add(mat, tubeAlong([[-0.15, y + 0.02, z + 0.02], [-0.08, y, z], [0, y - 0.004, z - 0.006], [0.08, y, z], [0.15, y + 0.02, z + 0.02]].map((p) => new T.Vector3(...p)), 0.011, 8));
     this.add("pad", new T.CapsuleGeometry(0.018, 0.06, 4, 10).rotateZ(Math.PI / 2 - 0.2), { at: [0.14, y + 0.017, z + 0.018], mirror: true });

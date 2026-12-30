@@ -30,6 +30,7 @@ export type GlbPayload = {
   linear?: boolean[];
   pbr?: boolean;
   meshes: {
+    name: string;
     pos: Float32Array;
     norm: Float32Array | null;
     uv: Float32Array | null;
@@ -160,6 +161,7 @@ ctx.onmessage = (e) => {
             ? g.groups.map((gr) => ({ start: gr.start, count: gr.count, materialIndex: gr.materialIndex ?? 0 }))
             : [{ start: 0, count, materialIndex: 0 }];
           meshes.push({
+            name: obj.name,
             pos: new Float32Array(pos.array as ArrayLike<number>),
             norm: norm ? new Float32Array(norm.array as ArrayLike<number>) : null,
             uv: uv ? new Float32Array(uv.array as ArrayLike<number>) : null,

@@ -5,6 +5,7 @@ import { buildKenneyTrack, applyKenneyRoadTexture } from "./buildKenneyTrack";
 import { surfaceAtOf, frameAtOf, newSurfaceSample, newTrackFrame, courseFor } from "./spikeCourses"; // R3 T1 surface API (Track Mesh)
 import { createCine } from "./spikeCine";
 import { createGhost } from "./spikeGhost";
+import { clearRiders, stepRiders } from "./spikeRiders";
 import { createRivalField, gridSlot, dealGridSlots, RIVAL_KNOBS, type RivalDifficulty, type RivalField } from "./spikeRivals";
 import {
   DRIFT_CHARGE_PINK,
@@ -210,7 +211,7 @@ const RACER_IDS = GLB_RIVAL_IDS;
 /** Player = live /sprites/ship-dogelon.png ONLY (Unity likeness lock). */
 const SHIP_URL = "/sprites/ship-dogelon.png";
 /** Hangar Dogelon files. A failed GLB is a load error, not a billboard. */
-const PLAYER_SHIP_DEFAULT = { rocket: "/glb/ship-dogelon-rocket.glb?v=built1", v3: "/glb/ship-dogelon-rocket-v3.glb?v=1", old: "/glb/ship-dogelon-rocket-old.glb?v=1", bikeA: "/glb/ship-dogelon.glb?v=r2", png: SHIP_URL } as const; // [drive-feel meshy] r3 = Meshy hero; v3/old hangar picks
+const PLAYER_SHIP_DEFAULT = { rocket: "/glb/ship-dogelon-rocket.glb?v=built2", v3: "/glb/ship-dogelon-rocket-v3.glb?v=1", old: "/glb/ship-dogelon-rocket-old.glb?v=1", bikeA: "/glb/ship-dogelon.glb?v=r2", png: SHIP_URL } as const; // [drive-feel meshy] r3 = Meshy hero; v3/old hangar picks
 
 /** Drive Feel v1 on Pass A tick (world units along curve). Pace: 38 → 42 m/s. */
 const MAX_SPEED = 52;
@@ -1222,6 +1223,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
   // The procedural hull stays under the loader until that GLB arrives. A failed file is a load error.
   // thrusterL/R (Exhaust FX plume parents) are moved onto the GLB's thrusterL/R empties; Exhaust FX code is untouched.
   const dfBike = { bike: "rocket" as "rocket" | "v3" | "old" | "bikeA", /* [drive-feel meshy] */ thrusterL2: null as number[] | null, thrusterR2: null as number[] | null, url: "", loaded: "", status: "loading" as "loading" | "glb" | "png" | "error", size: [0, 0, 0] as number[], min: [0, 0, 0] as number[], max: [0, 0, 0] as number[], thrusterL: null as number[] | null, thrusterR: null as number[] | null, tris: 0, meshes: 0 };
+  let dfRider = "";
   {
     let qs: URLSearchParams | null = null;
     try { qs = new URLSearchParams(window.location.search); } catch { /* ignore */ }
@@ -1276,6 +1278,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
         clearHull();
         hullRoot.add(root);
         const riderId = playerGlbId ?? (dfBike.bike === "rocket" ? "dogelon" : "");
+        dfRider = riderId;
         const rider = riderId ? attachRiderGlb(root, riderId, gltfLoader) : Promise.resolve();
         void rider.then(markShip).catch(() => {
           failBoot(new Error("Rider failed to load"));
@@ -3234,7 +3237,16 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     },
   });
   const ghost = raceMode === "trial" ? createGhost({ scene, ship: shipGroup, container, theme: currentTheme, lap: spikeTrack.lap }) : null;
+  let ridersAt = 0;
   const drawFrame = () => {
+    const nowMs = performance.now();
+    const over = spikeTrack.lap.raceState === "finished";
+    const mine = race?.snap().place ?? 9;
+    stepRiders(ridersAt ? Math.min(0.1, (nowMs - ridersAt) / 1000) : 0, {
+      racing: spikeTrack.lap.raceState === "racing",
+      cheering: (id) => over && mine <= 3 && id === (dfRider || "dogelon"),
+    });
+    ridersAt = nowMs;
     clearGate();
     if (look && countdownArmed) look.render();
     else renderer.render(scene, camera);
@@ -5526,6 +5538,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       cancelAnimationFrame(raf);
       look?.dispose();
       cine.dispose();
+      clearRiders();
       ghost?.dispose();
       Sfx.setPlace(0, 0);
       window.removeEventListener("resize", onResize);

@@ -18,6 +18,7 @@
  * Materials/geometries are cached for the run; call disposeSpikeShips() on teardown.
  */
 import * as THREE from "three";
+import { addRider } from "./spikeRiders";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 export const RIVAL_SHIP_IDS = ["elon", "saylor", "vitalik", "jelly", "crab", "moth", "cactus"] as const;
@@ -889,7 +890,7 @@ export const GLB_SHIP_SPECS: Readonly<Record<GlbShipId, { thrusterL: V3; thruste
   cryptocom: { thrusterL: [-0.16, 0.025, 0.867], thrusterR: [0.16, 0.025, 0.867], mouthR: 0.1, bounds: [-0.6, 0.601, -0.353, 0.362, -1.064, 1.002], extra: { thrusterL2: [-0.4, -0.1, 0.861], thrusterR2: [0.4, -0.1, 0.861] } }, // [drive-feel meshy-rivals]
 };
 /** Ships are built by tools/ships. The lite ones have about a third of the detail, for rivals on a phone. */
-export const glbShipUrl = (id: string, lite = false) => `/glb/ship-${id}${lite ? "-lite" : ""}.glb?v=built1`;
+export const glbShipUrl = (id: string, lite = false) => `/glb/ship-${id}${lite ? "-lite" : ""}.glb?v=built2`;
 
 /** Renames a loaded GLB's own thrusterL/R empties (so plume scans only see our hardpoint Groups) and returns them in model space. */
 export function takeGlbEmpties(root: THREE.Object3D): { thrusterL?: number[]; thrusterR?: number[]; thrusterL2?: number[]; thrusterR2?: number[] } {
@@ -935,7 +936,7 @@ export function mountRivalGlb(group: THREE.Object3D, id: GlbShipId, loader: { lo
       const d = Math.max(off(e.thrusterL, spec.thrusterL), off(e.thrusterR, spec.thrusterR));
       if (d > 0.01) console.warn(`[drive-feel glb] ${id}: GLB thruster empties differ from rockets2 by ${d.toFixed(3)} m`, e);
       visual.userData.glbEmpties = e;
-      void attachRiderGlb(root, id, loader).then(() => onReady?.()).catch(() => onFail());
+      void attachRiderGlb(root, id, loader, true).then(() => onReady?.()).catch(() => onFail());
       visual.add(root);
       visual.userData.glb = "ok";
     })
@@ -958,15 +959,17 @@ export const RIDERS_ON: boolean = (() => {
     return window.localStorage.getItem("drr-riders") !== "0";
   } catch { return true; }
 })();
-export const riderGlbUrl = (id: string) => `/glb/rider-${id}-meshy.glb?v=v7`;
-export function attachRiderGlb(root: THREE.Object3D, id: string, _loader: { load: (url: string, ok: (g: { scene: THREE.Group }) => void, p?: undefined, err?: (e: unknown) => void) => void }): Promise<void> {
+/** Pilots are built by tools/riders from their front, side and back pictures. */
+export const riderGlbUrl = (id: string, lite = false) => `/glb/rider-${id}${lite ? "-lite" : ""}.glb?v=1`;
+export function attachRiderGlb(root: THREE.Object3D, id: string, _loader: unknown, rival = false): Promise<void> {
   if (!RIDERS_ON) return Promise.resolve();
   root.updateMatrixWorld(true);
   const seat = root.getObjectByName("riderSeat");
   if (!seat) return Promise.reject(new Error(`no rider seat on ${id}`));
-  return import("./spikeRacerBoards").then((m) => m.loadSlimGlb(riderGlbUrl(id))).then((r) => {
+  return import("./spikeRacerBoards").then((m) => m.loadSlimGlb(riderGlbUrl(id, rival && m.isPhoneDevice()))).then((r) => {
     r.name = `rider_${id}`;
     seat.add(r);
+    addRider(r, id);
   });
 }
 // [meshy-riders] end

@@ -613,7 +613,7 @@ const rasterImage = (bytes: Uint8Array, mime: string, edge: number) => new Promi
 /** City stays tiny so a phone can finish the pack. Ships and riders are on camera. */
 const phoneTexEdge = (url?: string) => {
   const u = url ?? "";
-  if (u.includes("/glb/ship-dogelon")) return 1024;
+  if (u.includes("/glb/ship-dogelon") || u.includes("/glb/rider-")) return 1024;
   if (u.includes("/glb/")) return 512;
   // A whole city shares about a dozen 128 px textures, so full size costs a phone roughly 1 MB.
   if (u.includes("/tracks/")) return 256;
@@ -954,6 +954,7 @@ const payloadGroup = (payload: GlbPayload) => {
     const mesh = new THREE.Mesh(geo, mats.length <= 1 ? mats[0] ?? new THREE.MeshLambertMaterial() : mats);
     mesh.matrixAutoUpdate = false;
     mesh.matrix.fromArray(spec.matrix);
+    if (spec.name) mesh.name = spec.name;
     mesh.matrix.decompose(mesh.position, mesh.quaternion, mesh.scale);
     mesh.matrixAutoUpdate = true;
     group.add(mesh);
