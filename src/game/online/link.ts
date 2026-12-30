@@ -62,11 +62,11 @@ export type Connector = {
 const now = () => performance.now();
 const isObj = (x: unknown): x is Record<string, unknown> => !!x && typeof x === "object";
 export const cleanName = (s: unknown) => String(s ?? "").replace(/[\p{C}<>]/gu, "").trim().slice(0, 12);
-const okCard = (c: unknown): Card | null => (isObj(c) && typeof c.n === "string" && typeof c.r === "string" && Number.isFinite(c.j) && Number.isFinite(c.h) && Number.isFinite(c.no) && isObj(c.fin) ? { ...(c as unknown as Card), n: cleanName(c.n) || "Racer" } : null);
+export const okCard = (c: unknown): Card | null => (isObj(c) && typeof c.n === "string" && typeof c.r === "string" && Number.isFinite(c.j) && Number.isFinite(c.h) && Number.isFinite(c.no) && isObj(c.fin) ? { ...(c as unknown as Card), n: cleanName(c.n) || "Racer" } : null);
 const okPose = (p: unknown): PosePack | null => (isObj(p) && Number.isFinite(p.s) && Array.isArray(p.a) && p.a.length <= 9 && p.a.every((x) => Array.isArray(x) && typeof x[0] === "string" && x.slice(1, 8).length === 7 && x.slice(1, 8).every(Number.isFinite)) ? (p as unknown as PosePack) : null);
-const okEvent = (e: unknown): NetEvent | null => (isObj(e) && (e.k === "use" || e.k === "horn") && typeof e.o === "string" ? (e as unknown as NetEvent) : null);
-const newPeer = (id: string): Peer => ({ id, card: null, pose: null, at: 0, off: Infinity, lag: 0.03 });
-const takePose = (p: Peer, raw: unknown) => {
+export const okEvent = (e: unknown): NetEvent | null => (isObj(e) && (e.k === "use" || e.k === "horn") && typeof e.o === "string" ? (e as unknown as NetEvent) : null);
+export const newPeer = (id: string): Peer => ({ id, card: null, pose: null, at: 0, off: Infinity, lag: 0.03 });
+export const takePose = (p: Peer, raw: unknown) => {
   const pose = okPose(raw);
   if (!pose || (p.pose && pose.s <= p.pose.s)) return;
   p.pose = pose;
@@ -74,7 +74,7 @@ const takePose = (p: Peer, raw: unknown) => {
   // The quickest message so far sets the clock. It creeps back up so a clock that drifts is forgiven.
   p.off = Math.min(p.off + 0.05, p.at - pose.s);
 };
-const okRoom = (r: unknown): OpenRoom | null => (isObj(r) && /^[A-Z]{4}$/.test(String(r.code)) ? { code: String(r.code), host: cleanName(r.host) || "Racer", theme: String(r.theme).slice(0, 20), players: Math.max(1, Math.min(8, Number(r.players) || 1)), racing: !!r.racing } : null);
+export const okRoom = (r: unknown): OpenRoom | null => (isObj(r) && /^[A-Z]{4}$/.test(String(r.code)) ? { code: String(r.code), host: cleanName(r.host) || "Racer", theme: String(r.theme).slice(0, 20), players: Math.max(1, Math.min(8, Number(r.players) || 1)), racing: !!r.racing } : null);
 
 /* ------------------------------------------------ the site: browser to browser */
 const PRE = "drr3-";

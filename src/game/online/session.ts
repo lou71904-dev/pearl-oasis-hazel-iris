@@ -165,7 +165,7 @@ export function createSession(link: Link, o: { code: string; name: string; racer
     plan: () => plan,
     waiting: () => link.waiting(),
     /** Alone, and never met a host: the code was wrong. */
-    lost: () => !seenHost && now() - born > 9000,
+    lost: () => !seenHost && now() - born > 22_000,
     full: () => all().findIndex((p) => p.id === link.id) >= MAX_PLAYERS,
     onChange: (fn: () => void) => { changed.add(fn); return () => void changed.delete(fn); },
     pickRacer: (id: string) => { if (okRacer(id)) { card.r = id; push(); tick(); } },
