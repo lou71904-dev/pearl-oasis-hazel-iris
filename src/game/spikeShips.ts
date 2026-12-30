@@ -881,14 +881,15 @@ export const GLB_SHIP_SPECS: Readonly<Record<GlbShipId, { thrusterL: V3; thruste
   dogelon: { thrusterL: [-0.17, -0.1, 0.93], thrusterR: [0.17, -0.1, 0.93], mouthR: 0.12, bounds: [-0.5, 0.5, -0.35, 0.36, -1.03, 1.03] },
   elon: { thrusterL: [-0.148, -0.17, 1.002], thrusterR: [0.148, -0.17, 1.002], mouthR: 0.1, bounds: [-0.464, 0.465, -0.351, 0.331, -1.061, 1.002], extra: { thrusterL2: [-0.164, -0.01, 1.0], thrusterR2: [0.164, -0.01, 1.001] } }, // [drive-feel meshy-rivals]
   saylor: { thrusterL: [-0.227, 0.0, 1.003], thrusterR: [0.227, 0.0, 1.002], mouthR: 0.1, bounds: [-0.574, 0.572, -0.35, 0.563, -1.063, 1.003], extra: { thrusterC: [0, 0.0, 1.001], thrusterL2: [-0.175, 0.22, 1.002], thrusterR2: [0.175, 0.22, 1.003] } }, // [drive-feel meshy-rivals]
-  vitalik: { thrusterL: [-0.06, -0.03, 0.896], thrusterR: [0.06, -0.03, 0.865], mouthR: 0.1, bounds: [-0.402, 0.403, -0.35, 0.555, -1.061, 1.002] }, // [drive-feel meshy-rivals]
+  vitalik: { thrusterL: [-0.06, -0.03, 0.88], thrusterR: [0.06, -0.03, 0.88], mouthR: 0.1, bounds: [-0.402, 0.403, -0.35, 0.555, -1.061, 1.002] }, // [drive-feel meshy-rivals]
   cz: { thrusterL: [-0.318, -0.164, 0.915], thrusterR: [0.318, -0.164, 0.909], mouthR: 0.1, bounds: [-0.709, 0.709, -0.35, 0.218, -1.065, 1.003], extra: { thrusterL2: [-0.193, -0.089, 1.002], thrusterR2: [0.193, -0.089, 1.003], thrusterL3: [-0.193, -0.225, 0.997], thrusterR3: [0.193, -0.225, 0.996] } }, // [drive-feel meshy-rivals]
   coinbase: { thrusterL: [-0.222, 0.177, 0.938], thrusterR: [0.222, 0.177, 0.938], mouthR: 0.1, bounds: [-0.728, 0.72, -0.352, 0.725, -1.063, 1.003], extra: { thrusterL2: [-0.54, -0.066, 0.725], thrusterR2: [0.54, -0.066, 0.725] } }, // [drive-feel meshy-rivals]
   kraken: { thrusterL: [-0.16, 0.0, 0.827], thrusterR: [0.16, 0.0, 0.824], mouthR: 0.1, bounds: [-0.563, 0.56, -0.351, 0.636, -1.062, 1.002], extra: { thrusterL2: [-0.1, 0.14, 0.834], thrusterR2: [0.1, 0.14, 0.832], thrusterC: [0, -0.145, 0.835] } }, // [drive-feel meshy-rivals]
-  robinhood: { thrusterL: [-0.18, -0.1, 1.002], thrusterR: [0.18, -0.1, 1.002], mouthR: 0.1, bounds: [-0.455, 0.456, -0.353, 0.284, -1.061, 1.002], extra: { thrusterC: [0, -0.1, 0.779] } }, // [drive-feel meshy-rivals]
+  robinhood: { thrusterL: [-0.18, -0.1, 1.002], thrusterR: [0.18, -0.1, 1.002], mouthR: 0.1, bounds: [-0.455, 0.456, -0.353, 0.284, -1.061, 1.002], extra: { thrusterC: [0, -0.1, 0.86] } }, // [drive-feel meshy-rivals]
   cryptocom: { thrusterL: [-0.16, 0.025, 0.867], thrusterR: [0.16, 0.025, 0.867], mouthR: 0.1, bounds: [-0.6, 0.601, -0.353, 0.362, -1.064, 1.002], extra: { thrusterL2: [-0.4, -0.1, 0.861], thrusterR2: [0.4, -0.1, 0.861] } }, // [drive-feel meshy-rivals]
 };
-export const glbShipUrl = (id: string) => `/glb/ship-${id}.glb?v=cockpit7`; // [drive-feel meshy-rivals] cockpit6 textures were 2048 PNG and froze the race load
+/** Ships are built by tools/ships. The lite ones have about a third of the detail, for rivals on a phone. */
+export const glbShipUrl = (id: string, lite = false) => `/glb/ship-${id}${lite ? "-lite" : ""}.glb?v=built1`;
 
 /** Renames a loaded GLB's own thrusterL/R empties (so plume scans only see our hardpoint Groups) and returns them in model space. */
 export function takeGlbEmpties(root: THREE.Object3D): { thrusterL?: number[]; thrusterR?: number[]; thrusterL2?: number[]; thrusterR2?: number[] } {
@@ -927,7 +928,7 @@ export function mountRivalGlb(group: THREE.Object3D, id: GlbShipId, loader: { lo
   group.add(mount);
   group.userData.rivalVisual = visual;
   const file = id === "dogelon" ? "dogelon-rocket" : id;
-  void import("./spikeRacerBoards").then((m) => m.loadSlimGlb(glbShipUrl(file)))
+  void import("./spikeRacerBoards").then((m) => m.loadSlimGlb(glbShipUrl(file, m.isPhoneDevice())))
     .then((root) => {
       const e = takeGlbEmpties(root);
       const off = (a?: number[], b?: V3) => (a && b ? Math.max(...a.map((x, i) => Math.abs(x - b[i]!))) : 0);

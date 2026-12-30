@@ -210,7 +210,7 @@ const RACER_IDS = GLB_RIVAL_IDS;
 /** Player = live /sprites/ship-dogelon.png ONLY (Unity likeness lock). */
 const SHIP_URL = "/sprites/ship-dogelon.png";
 /** Hangar Dogelon files. A failed GLB is a load error, not a billboard. */
-const PLAYER_SHIP_DEFAULT = { rocket: "/glb/ship-dogelon-rocket.glb?v=cockpit7", v3: "/glb/ship-dogelon-rocket-v3.glb?v=1", old: "/glb/ship-dogelon-rocket-old.glb?v=1", bikeA: "/glb/ship-dogelon.glb?v=r2", png: SHIP_URL } as const; // [drive-feel meshy] r3 = Meshy hero; v3/old hangar picks
+const PLAYER_SHIP_DEFAULT = { rocket: "/glb/ship-dogelon-rocket.glb?v=built1", v3: "/glb/ship-dogelon-rocket-v3.glb?v=1", old: "/glb/ship-dogelon-rocket-old.glb?v=1", bikeA: "/glb/ship-dogelon.glb?v=r2", png: SHIP_URL } as const; // [drive-feel meshy] r3 = Meshy hero; v3/old hangar picks
 
 /** Drive Feel v1 on Pass A tick (world units along curve). Pace: 38 → 42 m/s. */
 const MAX_SPEED = 52;
