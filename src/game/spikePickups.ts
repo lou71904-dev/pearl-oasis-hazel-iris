@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { inZone, resolveHalfWidthAt, resolveKickers, resolveStartZone } from "./spikeDecor3d";
 import { newSweepFrame, newSweepSample, resolveSweepApi, sweepFrame } from "./spikeSweep";
 
@@ -19,8 +20,7 @@ import { newSweepFrame, newSweepSample, resolveSweepApi, sweepFrame } from "./sp
  *   pk.dispose()                                  // frees every geo/mat/texture
  * Payload `pos` is a fresh Vector3 clone of the pickup's world centre (safe to keep).
  * Boxes respawn after boxRespawn (3s), coins after coinRespawn (8s).
- * Draw calls (Spike Art v2): boxes 1 (InstancedMesh) + coins 1 (InstancedMesh,
- * single atlas material) + 2 halo Points = 4 total regardless of count. All GPU
+ * Draw calls: crates 2 (glass + gold cage) + coins 1 + 2 halo Points = 5 total regardless of count. All GPU
  * resources are owned here and freed in dispose().
  * Layout (QA): group.userData.pickupLayout = { boxRows, coinLines, hintsUsed, ... }.
  */
@@ -101,7 +101,7 @@ export type PickupsOptions = {
 };
 
 // Spike Art v2: bigger, higher, brighter (reads from the chase cam).
-const BOX_SIZE = 0.86;
+const BOX_SIZE = 0.92;
 const BOX_Y = 1.0; // above spline (ship rides at +0.55)
 const BOX_RADIUS = 1.2; // pickup distance (3D, centre to ship)
 /** Box rows keep at least this far inside the road edge (m). */
@@ -117,8 +117,8 @@ const START_WIDE_RATIO = 1.15;
 const COIN_SPREAD_FRAC = 0.6;
 /** Widest |lateral (+weave)| in DEFAULT_COIN_LINES (patterns are authored on a ±0.7 band). */
 const COIN_PATTERN_MAX = 0.7;
-const COIN_R = 0.46;
-const COIN_THICK = 0.11;
+const COIN_R = 0.5;
+const COIN_THICK = 0.12;
 const COIN_Y = 0.8;
 const COIN_RADIUS = 0.92;
 const COIN_SPACING = 1.5; // world units between coins on a line
@@ -333,111 +333,70 @@ function makeCanvas(size: number) {
   return { c, g };
 }
 
-const RAINBOW = ["#ff4a7a", "#ffa63a", "#ffe94a", "#4cff8a", "#45d2ff", "#8a5cff", "#ff4ad2"];
-
-/** Rainbow beveled face with a big white '?' (albedo). Spike Art v2. */
-function makeBoxColorTex(): THREE.CanvasTexture {
-  const S = 256;
-  const { c, g } = makeCanvas(S);
-  const grad = g.createLinearGradient(0, 0, S, S);
-  RAINBOW.forEach((col, i, a) => grad.addColorStop(i / (a.length - 1), col));
-  g.fillStyle = grad;
-  g.fillRect(0, 0, S, S);
-  // Glassy pale core so the '?' sits in a bright window.
-  const core = g.createRadialGradient(S / 2, S / 2, S * 0.05, S / 2, S / 2, S * 0.55);
-  core.addColorStop(0, "rgba(255,255,255,0.65)");
-  core.addColorStop(1, "rgba(255,255,255,0.05)");
-  g.fillStyle = core;
-  g.fillRect(0, 0, S, S);
-  // Thick white rim + thin dark inner line (reads as a bevel at distance).
-  g.lineWidth = 22;
-  g.strokeStyle = "#ffffff";
-  g.strokeRect(11, 11, S - 22, S - 22);
-  g.lineWidth = 4;
-  g.strokeStyle = "rgba(60,20,110,0.55)";
-  g.strokeRect(25, 25, S - 50, S - 50);
-  drawQuestion(g, S, "#ffffff", "rgba(50,10,100,0.95)");
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
+/** Loads a picture that this module owns. The placeholder is one flat colour, so nothing flashes black. */
+function loadTex(url: string, srgb: boolean, owned: THREE.Texture[]): THREE.Texture {
+  const tex = new THREE.TextureLoader().load(url);
+  if (srgb) tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
+  owned.push(tex);
   return tex;
 }
 
-/** Emissive: rainbow rim + glowing '?' + faint face (box glows in any light). */
-function makeBoxEmissiveTex(): THREE.CanvasTexture {
-  const S = 256;
-  const { c, g } = makeCanvas(S);
-  const grad = g.createLinearGradient(0, 0, S, S);
-  RAINBOW.forEach((col, i, a) => grad.addColorStop(i / (a.length - 1), col));
-  g.fillStyle = grad;
-  g.fillRect(0, 0, S, S);
-  g.fillStyle = "rgba(0,0,0,0.5)";
-  g.fillRect(24, 24, S - 48, S - 48);
-  g.lineWidth = 22;
-  g.strokeStyle = "rgba(255,255,255,0.85)";
-  g.strokeRect(11, 11, S - 22, S - 22);
-  g.shadowColor = "#ffffff";
-  g.shadowBlur = 20;
-  drawQuestion(g, S, "#ffffff", null);
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
-}
-
-function drawQuestion(
-  g: CanvasRenderingContext2D,
-  S: number,
-  fill: string,
-  stroke: string | null,
-) {
-  g.save();
-  g.font = `900 ${Math.round(S * 0.72)}px "Arial Black", Arial, sans-serif`;
-  g.textAlign = "center";
-  g.textBaseline = "middle";
-  if (stroke) {
-    g.lineWidth = S * 0.06;
-    g.strokeStyle = stroke;
-    g.lineJoin = "round";
-    g.strokeText("?", S / 2, S * 0.54);
+/** A struck coin: two dished faces, a rounded rim and a milled edge. Left half of the atlas is the front, right half the back. */
+function makeCoinGeo(): THREE.BufferGeometry {
+  const P: number[] = [], N: number[] = [], U: number[] = [], C: number[] = [], I: number[] = [];
+  const seg = 36, h = COIN_THICK / 2;
+  for (const f of [1, -1]) {
+    const o = P.length / 3;
+    P.push(0, 0, f * h * 0.72); N.push(0, 0, f); U.push(f > 0 ? 0.25 : 0.75, 0.5); C.push(1, 1, 1);
+    for (const [r, z] of [[0.86, 0.72], [0.9, 1.12], [1, 1]] as const) for (let k = 0; k <= seg; k++) {
+      const a = (k / seg) * Math.PI * 2, x = Math.cos(a), y = Math.sin(a);
+      P.push(x * r * COIN_R, y * r * COIN_R, f * h * z);
+      N.push(r === 1 ? x * 0.7 : 0, r === 1 ? y * 0.7 : 0, f * (r === 1 ? 0.7 : 1));
+      U.push((f > 0 ? 0.25 : 0.75) + f * x * r * 0.249, 0.5 + y * r * 0.498);
+      C.push(1, 1, 1);
+    }
+    const at = (ring: number, k: number) => o + 1 + ring * (seg + 1) + k;
+    const tri = (a: number, b: number, c: number) => (f > 0 ? I.push(a, b, c) : I.push(a, c, b));
+    for (let k = 0; k < seg; k++) {
+      tri(o, at(0, k), at(0, k + 1));
+      for (let r = 0; r < 2; r++) { tri(at(r, k), at(r + 1, k), at(r + 1, k + 1)); tri(at(r, k), at(r + 1, k + 1), at(r, k + 1)); }
+    }
   }
-  g.fillStyle = fill;
-  g.fillText("?", S / 2, S * 0.54);
-  g.restore();
+  // Milled edge: every other facet darker, painted by vertex colour over the rim's own gold.
+  for (let k = 0; k < seg * 2; k++) {
+    const a0 = (k / (seg * 2)) * Math.PI * 2, a1 = ((k + 1) / (seg * 2)) * Math.PI * 2, o = P.length / 3, d = k % 2 ? 0.5 : 0.95;
+    for (const [a, z] of [[a0, h], [a0, -h], [a1, -h], [a1, h]] as const) { P.push(Math.cos(a) * COIN_R, Math.sin(a) * COIN_R, z); N.push(Math.cos(a), Math.sin(a), 0); U.push(0.25, 0.965); C.push(d, d * 0.9, d * 0.7); }
+    I.push(o, o + 1, o + 2, o, o + 2, o + 3);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3));
+  g.setAttribute("normal", new THREE.Float32BufferAttribute(N, 3));
+  g.setAttribute("uv", new THREE.Float32BufferAttribute(U, 2));
+  g.setAttribute("color", new THREE.Float32BufferAttribute(C, 3));
+  g.setIndex(I);
+  return g;
 }
 
-/** Coin atlas (256×128): left half = face (rim + embossed Ð), right half = milled edge. */
-function makeCoinFaceTex(): THREE.CanvasTexture {
-  const S = 128;
-  const c = document.createElement("canvas");
-  c.width = S * 2;
-  c.height = S;
-  const g = c.getContext("2d")!;
-  const rg = g.createRadialGradient(S * 0.4, S * 0.35, S * 0.05, S / 2, S / 2, S / 2);
-  rg.addColorStop(0, "#fffbd0");
-  rg.addColorStop(0.55, "#ffcc33");
-  rg.addColorStop(1, "#d08a10");
-  g.fillStyle = rg;
-  g.fillRect(0, 0, S, S);
-  g.lineWidth = S * 0.08;
-  g.strokeStyle = "#a86a08";
-  g.beginPath();
-  g.arc(S / 2, S / 2, S * 0.41, 0, Math.PI * 2);
-  g.stroke();
-  g.font = `900 ${Math.round(S * 0.56)}px "Arial Black", Arial, sans-serif`;
-  g.textAlign = "center";
-  g.textBaseline = "middle";
-  g.fillStyle = "#9a5e08";
-  g.fillText("Ð", S / 2 + 3, S / 2 + 5);
-  g.fillStyle = "#fff6b8";
-  g.fillText("Ð", S / 2, S / 2 + 2);
-  // milled edge
-  g.fillStyle = "#f2b628";
-  g.fillRect(S, 0, S, S);
-  g.fillStyle = "#b07410";
-  for (let x = S; x < S * 2; x += 8) g.fillRect(x, 0, 3, S);
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
+/** The crate's gold cage: twelve rounded bars and eight corner caps, with a stud on each cap. */
+function makeCageGeo(): THREE.BufferGeometry {
+  const parts: THREE.BufferGeometry[] = [];
+  const e = BOX_SIZE / 2, w = BOX_SIZE * 0.115;
+  for (let ax = 0; ax < 3; ax++) for (const a of [-1, 1]) for (const b of [-1, 1]) {
+    const len = BOX_SIZE - w * 1.6, s: [number, number, number] = [w, w, w], p: [number, number, number] = [0, 0, 0];
+    s[ax] = len; p[(ax + 1) % 3] = a * e; p[(ax + 2) % 3] = b * e;
+    const g = new RoundedBoxGeometry(s[0], s[1], s[2], 1, w * 0.3);
+    g.translate(p[0], p[1], p[2]);
+    parts.push(g);
+  }
+  for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) {
+    const g = new RoundedBoxGeometry(w * 2.1, w * 2.1, w * 2.1, 2, w * 0.7);
+    g.translate(x * e, y * e, z * e);
+    parts.push(g);
+  }
+  const out = mergeGeometries(parts.map((g) => (g.index ? g.toNonIndexed() : g)))!;
+  parts.forEach((g) => g.dispose());
+  return out;
 }
 
 /** Radial additive halo dot. */
@@ -634,53 +593,100 @@ export function createPickups(opts: PickupsOptions): PickupsHandle {
     coins: coins.map((c) => ({ t: c.t, lat: c.lat, base: c.base.toArray() })),
   };
 
-  const boxColorTex = makeBoxColorTex();
-  const boxEmTex = makeBoxEmissiveTex();
-  const coinFaceTex = makeCoinFaceTex();
+  const owned: THREE.Texture[] = [];
   const haloTex = makeHaloTex();
 
-  // Rounded box: one InstancedMesh, opaque standard material (reads at distance).
-  const boxGeo = new RoundedBoxGeometry(BOX_SIZE, BOX_SIZE, BOX_SIZE, 2, BOX_SIZE * 0.12);
-  const boxMat = new THREE.MeshStandardMaterial({
-    map: boxColorTex,
-    emissiveMap: boxEmTex,
-    emissive: 0xffffff,
-    emissiveIntensity: 1,
-    roughness: 0.18,
-    metalness: 0.05,
-  });
-  const boxMesh = new THREE.InstancedMesh(boxGeo, boxMat, Math.max(1, boxes.length));
-  boxMesh.count = boxes.length;
-  boxMesh.frustumCulled = false; // instances span the whole lap
-  boxMesh.renderOrder = 3;
-  boxMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-  group.add(boxMesh);
-
-  // Coin: single-material cylinder (caps → face half of atlas, side → edge half) = 1 draw call.
-  const coinGeo = new THREE.CylinderGeometry(COIN_R, COIN_R, COIN_THICK, 24, 1);
+  // The crate: a gold cage around a block of Mars glass. Paws on four sides, Dogelon on two. Two draw calls.
+  const boxGeo = new RoundedBoxGeometry(BOX_SIZE * 0.95, BOX_SIZE * 0.95, BOX_SIZE * 0.95, 1, BOX_SIZE * 0.05);
   {
-    const uv = coinGeo.getAttribute("uv") as THREE.BufferAttribute;
-    const idx = coinGeo.getIndex()!;
-    const side = new Uint8Array(uv.count);
-    const g0 = coinGeo.groups[0]!;
-    for (let i = g0.start; i < g0.start + g0.count; i++) side[idx.getX(i)] = 1;
-    for (let i = 0; i < uv.count; i++) uv.setX(i, side[i] ? 0.5 + uv.getX(i) * 0.5 : uv.getX(i) * 0.5);
-    coinGeo.clearGroups();
+    // Which picture each side shows, and its own 0..1 across the side.
+    const pos = boxGeo.getAttribute("position"), nor = boxGeo.getAttribute("normal"), at = new Float32Array(pos.count * 3);
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i), ax = Math.abs(nor.getX(i)), ay = Math.abs(nor.getY(i)), az = Math.abs(nor.getZ(i)), k = 1 / (BOX_SIZE * 0.95);
+      const side = ax > ay && ax > az ? 0 : ay > az ? 1 : 2;
+      const u = side === 0 ? -Math.sign(nor.getX(i)) * z : side === 1 ? x : Math.sign(nor.getZ(i)) * x, v = side === 1 ? -Math.sign(nor.getY(i)) * z : y;
+      at[i * 3] = u * k + 0.5; at[i * 3 + 1] = v * k + 0.5; at[i * 3 + 2] = side === 2 ? 1 : 0;
+    }
+    boxGeo.setAttribute("aFace", new THREE.BufferAttribute(at, 3));
   }
-  coinGeo.rotateX(Math.PI / 2); // faces ±Z; spin around Y
-  const coinMat = new THREE.MeshStandardMaterial({
-    map: coinFaceTex,
-    emissiveMap: coinFaceTex,
-    emissive: 0xffffff,
-    emissiveIntensity: 0.6,
-    roughness: 0.3,
-    metalness: 0.35,
+  const boxMat = new THREE.ShaderMaterial({
+    uniforms: { uMap: { value: loadTex("/vfx/crate.webp", false, owned) }, uT: { value: 0 }, uGain: { value: 1 } },
+    vertexShader: /* glsl */ `
+      attribute vec3 aFace; varying vec3 vF, vN, vV; varying float vSeed, vH;
+      #include <common>
+      #include <fog_pars_vertex>
+      void main() {
+        vF = aFace;
+        mat4 m = modelMatrix * instanceMatrix;
+        vec4 w = m * vec4(position, 1.0);
+        vN = normalize(mat3(m) * normal);
+        vV = normalize(mat3(m) * position * 0.0 + cameraPosition - w.xyz);
+        vH = (w.y - m[3].y) / 0.6;
+        vSeed = fract(m[3].x * 0.13 + m[3].z * 0.17);
+        vec4 mvPosition = viewMatrix * w;
+        gl_Position = projectionMatrix * mvPosition;
+        #include <fog_vertex>
+      }`,
+    fragmentShader: /* glsl */ `
+      uniform sampler2D uMap; uniform float uT, uGain; varying vec3 vF, vN, vV; varying float vSeed, vH;
+      #include <common>
+      #include <fog_pars_fragment>
+      void main() {
+        vec2 uv = clamp(vF.xy, 0.004, 0.996);
+        float f = pow(1.0 - clamp(dot(normalize(vN), normalize(vV)), 0.0, 1.0), 2.0);
+        vec3 t = texture2D(uMap, vec2((uv.x + step(0.5, vF.z)) * 0.5, uv.y)).rgb; t.r = smoothstep(0.18, 0.82, t.r);
+        // Mars glass: deep red below, hot orange above, and a slow band of gold drifting through.
+        float band = 0.5 + 0.5 * sin((uv.x + uv.y) * 5.0 - uT * 2.6 + vSeed * 6.28);
+        vec3 glass = mix(vec3(0.26, 0.0, 0.05), vec3(0.86, 0.09, 0.01), clamp(0.55 + 0.5 * vH, 0.0, 1.0));
+        glass = mix(glass, vec3(1.0, 0.52, 0.08), band * 0.30);
+        glass += t.b * vec3(1.0, 0.55, 0.18) * (0.30 + 0.30 * band);
+        glass += f * vec3(1.0, 0.45, 0.22) * 0.5;
+        float beat = 0.92 + 0.12 * sin(uT * 5.0 + vSeed * 9.0);
+        vec3 c = mix(glass, vec3(0.20, 0.01, 0.07), t.g * 0.85);
+        c = mix(c, vec3(1.0, 0.93, 0.74) * 1.18 * beat, t.r);
+        float glint = smoothstep(0.06, 0.0, abs(fract((uv.x - uv.y) * 0.5 - uT * 0.35 + vSeed) - 0.5) - 0.02);
+        c += glint * 0.28;
+        gl_FragColor = vec4(c * uGain, 1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+        #include <fog_fragment>
+      }`,
+    fog: true,
   });
-  const coinMesh = new THREE.InstancedMesh(coinGeo, coinMat, Math.max(1, coins.length));
-  coinMesh.count = coins.length;
-  coinMesh.frustumCulled = false;
-  coinMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-  group.add(coinMesh);
+  Object.assign(boxMat.uniforms, THREE.UniformsUtils.clone(THREE.UniformsLib.fog));
+  const instanced = (geo: THREE.BufferGeometry, mat: THREE.Material, n: number) => {
+    const m = new THREE.InstancedMesh(geo, mat, Math.max(1, n));
+    m.count = n;
+    m.frustumCulled = false; // instances span the whole lap
+    m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    group.add(m);
+    return m;
+  };
+  const boxMesh = instanced(boxGeo, boxMat, boxes.length);
+  boxMesh.renderOrder = 3;
+  const cageGeo = makeCageGeo();
+  const cageMat = new THREE.MeshStandardMaterial({ color: 0xffc23a, emissive: 0xb35a08, emissiveIntensity: 0.55, roughness: 0.28, metalness: 0.55 });
+  const cageMesh = new THREE.InstancedMesh(cageGeo, cageMat, Math.max(1, boxes.length));
+  cageMesh.count = boxes.length;
+  cageMesh.frustumCulled = false;
+  cageMesh.renderOrder = 3;
+  cageMesh.instanceMatrix = boxMesh.instanceMatrix; // same place, always
+  group.add(cageMesh);
+
+  const coinGeo = makeCoinGeo(); // faces ±Z; spins around Y
+  const coinTex = loadTex("/vfx/coin.webp", true, owned);
+  const coinMat = new THREE.MeshStandardMaterial({
+    map: coinTex,
+    normalMap: loadTex("/vfx/coin-n.webp", false, owned),
+    normalScale: new THREE.Vector2(0.8, 0.8),
+    emissiveMap: coinTex,
+    emissive: 0xffffff,
+    emissiveIntensity: 0.62,
+    roughness: 0.3,
+    metalness: 0.3,
+    vertexColors: true,
+  });
+  const coinMesh = instanced(coinGeo, coinMat, coins.length);
 
   const makeHalo = (slots: Slot[], size: number) => {
     const g = new THREE.BufferGeometry();
@@ -719,7 +725,7 @@ export function createPickups(opts: PickupsOptions): PickupsHandle {
 
   const setTheme = (theme: PickupTheme) => {
     tune = THEME_TUNE[theme];
-    boxMat.emissiveIntensity = tune.boxEmissive;
+    boxMat.uniforms.uGain!.value = tune.boxEmissive;
     coinHaloCol.set(tune.coinHalo);
   };
   setTheme(opts.theme ?? "highway");
@@ -830,22 +836,18 @@ export function createPickups(opts: PickupsOptions): PickupsHandle {
       const bob = Math.sin(time * 2.6 + b.phase) * 0.14;
       _p.copy(b.base).addScaledVector(b.n, bob); // bob along the surface normal; box spin stays upright
       // boxes in a row share a phase (synced spin → never clip each other)
-      _e.set(0.32 + Math.sin(time * 0.9 + b.phase) * 0.1, time * 1.9 + b.phase, 0.22);
+      _e.set(0.26 + Math.sin(time * 1.3 + b.phase) * 0.12, time * 1.5 + b.phase, 0.16 * Math.cos(time * 1.1 + b.phase));
       _q.setFromEuler(_e);
       _s.setScalar(Math.max(1e-4, sc));
       _m.compose(_p, _q, _s);
       boxMesh.setMatrixAt(i, _m);
-      // cycling pastel rainbow tint per box
-      const hue = (time * 0.18 + i * 0.11) % 1;
-      _hsl.setHSL(hue, 0.5, 0.86); // light tint keeps the rainbow face readable
-      boxMesh.setColorAt(i, _hsl);
-      _hsl.setHSL(hue, 1, 0.6); // saturated halo
+      _hsl.setHSL(0.045 + 0.035 * Math.sin(time * 2 + i), 1, 0.55); // warm halo
       bPos.setXYZ(i, _p.x, _p.y, _p.z);
       _col.copy(_hsl).multiplyScalar(0.55 * glow * tune.boxHaloBoost * (0.85 + 0.15 * Math.sin(time * 5 + b.phase)));
       bCol.setXYZ(i, _col.r, _col.g, _col.b);
     }
     boxMesh.instanceMatrix.needsUpdate = true;
-    if (boxMesh.instanceColor) boxMesh.instanceColor.needsUpdate = true;
+    boxMat.uniforms.uT!.value = time;
     bPos.needsUpdate = true;
     bCol.needsUpdate = true;
 
@@ -950,9 +952,10 @@ export function createPickups(opts: PickupsOptions): PickupsHandle {
       boxHalo.m.dispose();
       coinHalo.g.dispose();
       coinHalo.m.dispose();
-      boxColorTex.dispose();
-      boxEmTex.dispose();
-      coinFaceTex.dispose();
+      cageMesh.dispose();
+      cageGeo.dispose();
+      cageMat.dispose();
+      owned.forEach((t) => t.dispose());
       haloTex.dispose();
     },
   };

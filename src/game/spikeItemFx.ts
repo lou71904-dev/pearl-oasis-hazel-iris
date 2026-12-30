@@ -5,7 +5,9 @@
 import * as THREE from "three";
 import { isPhoneDevice, loadSlimGlb } from "./spikeRacerBoards";
 
-export type ItemModel = "rocket" | "hound" | "bone" | "mine" | "magnet" | "meteor";
+export type ItemModel = "rocket" | "hound" | "bone" | "mine" | "magnet" | "meteor" | "boost" | "shield" | "emp" | "star" | "slick" | "bark" | "warp";
+/** What a racer is wrapped in while a speed item lasts. */
+export type Aura = "fuel" | "star" | "warp" | "sling";
 export type Blast = "fire" | "blue" | "electric" | "mud" | "gold" | "warp";
 /** Core, body, edge and smoke colours of each kind of blast. */
 const BLAST: Record<Blast, [number, number, number, number]> = {
@@ -25,6 +27,9 @@ const BOLTS = 9;
 const BOLT_N = 12;
 const ARCS = 14;
 const GATES = 3;
+const AURAS = 4;
+const BITS = 60;
+const AURA_COL: Record<Aura, [number, number, number]> = { fuel: [0xfff0a0, 0xff8a14, 0xe0200a], star: [0xffffff, 0xffe04a, 0xffa012], warp: [0xf0e0ff, 0x9a5cff, 0x24b8ff], sling: [0xffffff, 0xa8ecff, 0x3a9cff] };
 
 export type Beam = { alive: boolean; from: THREE.Vector3; to: THREE.Vector3; t: number; end: () => void };
 
@@ -156,7 +161,7 @@ export function createItemFx(root: THREE.Object3D) {
 
   // ---------- chunks thrown out by a blast ----------
   const chunkGeo = keep(new THREE.IcosahedronGeometry(1, 0));
-  const chunkMat = keep(new THREE.MeshStandardMaterial({ roughness: 0.7, flatShading: true }));
+  const chunkMat = keep(new THREE.MeshStandardMaterial({ roughness: 0.7, flatShading: true, emissive: 0x6a2410, emissiveIntensity: 0.55 }));
   const chunks = new THREE.InstancedMesh(chunkGeo, chunkMat, CHUNKS);
   chunks.frustumCulled = false; chunks.visible = false;
   root.add(chunks);
@@ -197,7 +202,7 @@ export function createItemFx(root: THREE.Object3D) {
     puff(at, null, size * 0.8, size * 2.6, 0.16, kind, 2);
     if (kind !== "electric") for (let i = 0; i < (phone ? 4 : 6); i++) {
       const a = Math.random() * 6.283;
-      puff(_a.copy(at).addScaledVector(_b.set(Math.cos(a), 0.3, Math.sin(a)), size * 0.35), _b.multiplyScalar(size * 1.6).setY(size * (1 + Math.random())).add(carry), size * 0.35, size * 0.95, 1 + Math.random() * 0.5, kind, 1, 0.12 + Math.random() * 0.12);
+      puff(_a.copy(at).addScaledVector(_b.set(Math.cos(a), 0.3, Math.sin(a)), size * 0.35), _b.multiplyScalar(size * 1.6).setY(size * (1 + Math.random())).addScaledVector(carry, 0.45), size * 0.35, size * 0.95, 1 + Math.random() * 0.5, kind, 1, 0.12 + Math.random() * 0.12);
     }
     for (let i = 0; i < n; i++) {
       const a = (i / n) * 6.283 + Math.random(), up = Math.random();
@@ -354,13 +359,13 @@ export function createItemFx(root: THREE.Object3D) {
   const arcs = Array.from({ length: ARCS }, () => {
     const m = keep(new THREE.MeshBasicMaterial({ color: 0xffd24a, transparent: true, depthWrite: false, toneMapped: false }));
     const mesh = new THREE.Mesh(arcGeo, m); mesh.visible = false; mesh.renderOrder = 10; root.add(mesh);
-    return { mesh, m, t: 1, d: 0, from: V(), to: null as THREE.Object3D | null, dir: V() };
+    return { mesh, m, t: 1, d: 0, from: V(), to: null as THREE.Object3D | null, dir: V(), by: null as THREE.Object3D | null };
   });
   /** Three waves from `from` towards `to` (or straight along `dir`). */
-  const bark = (from: THREE.Vector3, to: THREE.Object3D | null, dir: THREE.Vector3) => {
+  const bark = (from: THREE.Vector3, to: THREE.Object3D | null, dir: THREE.Vector3, by: THREE.Object3D | null = null) => {
     for (let k = 0; k < 4; k++) {
       const a = arcs.find((x) => x.t >= 1) ?? arcs[k]!;
-      a.t = -k * 0.16; a.d = 0.5; a.from.copy(from); a.to = to; a.dir.copy(dir); a.m.color.setHex(k % 2 ? 0xfff4d0 : 0xffb82e);
+      a.t = -k * 0.16; a.d = 0.5; a.from.copy(from); a.to = to; a.by = by; a.dir.copy(dir); a.m.color.setHex(k % 2 ? 0xfff4d0 : 0xffb82e);
     }
   };
   const moveArcs = (dt: number) => {
@@ -369,6 +374,7 @@ export function createItemFx(root: THREE.Object3D) {
       a.t += dt / a.d;
       a.mesh.visible = a.t > 0 && a.t < 1;
       if (!a.mesh.visible) continue;
+      if (a.by) a.from.copy(a.by.position).setY(a.by.position.y + 0.9);
       if (a.to) _a.copy(a.to.position).setY(a.to.position.y + 0.8); else _a.copy(a.from).addScaledVector(a.dir, 22);
       a.mesh.position.lerpVectors(a.from, _a, a.t);
       a.mesh.lookAt(_a);
@@ -461,11 +467,159 @@ export function createItemFx(root: THREE.Object3D) {
     g.t = 0; g.mesh.position.copy(at); g.mesh.lookAt(_a.copy(at).add(dir)); g.mesh.visible = true;
   };
 
+  // ---------- auras: flames and light that ride with the ship ----------
+  // One skin round the hull and one long flame behind it, both drawn by the same shader. Forward is +Z here.
+  const skinGeo = keep(new THREE.SphereGeometry(1, 26, 16)); skinGeo.rotateX(Math.PI / 2);
+  const flameGeo = (() => {
+    const pts = Array.from({ length: 17 }, (_, i) => { const s = i / 16; return new THREE.Vector2((0.62 + 0.9 * s) * (1 - s) ** 0.8 + 0.001, -s); });
+    const g = new THREE.LatheGeometry(pts, 20); g.rotateX(Math.PI / 2);
+    return keep(g);
+  })();
+  const auraMat = (tailPart: boolean) => keep(new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, side: tailPart ? THREE.DoubleSide : THREE.FrontSide,
+    uniforms: { uA: { value: new THREE.Color() }, uB: { value: new THREE.Color() }, uC: { value: new THREE.Color() }, uT: { value: 0 }, uOn: { value: 0 }, uRim: { value: 0 }, uSeed: { value: Math.random() * 9 } },
+    vertexShader: /* glsl */ `
+      uniform float uT, uSeed; varying vec3 vP, vN, vV; varying vec2 vU;
+      void main() {
+        vP = position; vU = uv; vec3 p = position;
+        ${tailPart ? "float s = uv.y; p.xy *= 1.0 + 0.16 * s * sin(uT * 38.0 + s * 9.0 + uSeed) ; p.x += 0.10 * s * s * sin(uT * 23.0 + uSeed);" : ""}
+        vec4 mv = modelViewMatrix * vec4(p, 1.0);
+        vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz);
+        gl_Position = projectionMatrix * mv;
+      }`,
+    fragmentShader: /* glsl */ `
+      uniform vec3 uA, uB, uC; uniform float uT, uOn, uSeed, uRim; varying vec3 vP, vN, vV; varying vec2 vU;
+      float h2(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }
+      float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y); }
+      void main() {
+        float f = 1.0 - abs(dot(normalize(vN), normalize(vV)));
+        ${tailPart ? `
+        float s = vU.y, a = abs(vU.x - 0.5) * 12.0;
+        float n = n2(vec2(a, s * 5.0 - uT * 9.0 + uSeed)) * 0.6 + n2(vec2(a * 2.3, s * 11.0 - uT * 15.0)) * 0.4;
+        float heat = (1.0 - s) * 1.15 + (n - 0.5) * 1.25 - f * 0.55 + 0.05;
+        float shape = smoothstep(0.10, 0.17, heat);
+        // Three flat tones, like the fireballs: rim, body, hot core.
+        vec3 c = mix(uC, uB, smoothstep(0.30, 0.38, heat)); c = mix(c, uA, smoothstep(0.66, 0.76, heat));
+        gl_FragColor = vec4(c * 1.15, shape * 0.94 * uOn);` : `
+        // Streaks of light running from the nose to the tail.
+        float a = atan(vP.y, vP.x) * 2.55, z = vP.z;
+        float n = n2(vec2(a, z * 1.6 + uT * 6.0 + uSeed)) * 0.65 + n2(vec2(a * 2.0, z * 3.0 + uT * 10.0)) * 0.35;
+        float streak = smoothstep(0.52, 0.72, n), rim = pow(f, 2.2);
+        vec3 c = mix(uC, uB, rim); c = mix(c, uA, streak * rim);
+        gl_FragColor = vec4(mix(c, uA, streak * 0.6), (rim * uRim + streak * (0.10 + 0.55 * f)) * smoothstep(-0.95, 0.2, z + 0.4) * uOn);`}
+        ${tail}
+      }`,
+  }));
+  type AuraSlot = { g: THREE.Group; skin: THREE.ShaderMaterial; fire: THREE.ShaderMaterial; flame: THREE.Mesh; key: number; kind: Aura; t: number; on: number; pose: (at: THREE.Vector3, dir: THREE.Vector3) => void };
+  const auras: AuraSlot[] = Array.from({ length: AURAS }, () => {
+    const skin = auraMat(false), fire = auraMat(true), g = new THREE.Group(), a = new THREE.Mesh(skinGeo, skin), b = new THREE.Mesh(flameGeo, fire);
+    a.scale.set(0.98, 0.92, 1.65); a.position.set(0, 0.32, 0.1); b.position.set(0, 0.12, -0.95);
+    a.renderOrder = 9; b.renderOrder = 9; a.frustumCulled = b.frustumCulled = false; g.visible = false; g.add(a, b); root.add(g);
+    return { g, skin, fire, flame: b, key: -99, kind: "fuel" as Aura, t: 0, on: 0, pose: () => {} };
+  });
+  /** Wraps racer `key` for `sec`. Calling again while it lasts extends it or changes its kind. */
+  const aura = (key: number, kind: Aura, sec: number, pose: AuraSlot["pose"]) => {
+    const s = auras.find((x) => x.key === key && x.t > 0) ?? auras.find((x) => x.t <= 0 && x.on <= 0) ?? (key < 0 ? auras[0] : undefined);
+    if (!s) return;
+    s.key = key; s.kind = kind; s.t = sec; s.pose = pose; s.g.visible = true;
+    for (const m of [s.skin, s.fire]) { const [a, b, c] = AURA_COL[kind]; m.uniforms.uA!.value.setHex(a); m.uniforms.uB!.value.setHex(b); m.uniforms.uC!.value.setHex(c); }
+    s.skin.uniforms.uRim!.value = kind === "star" ? 0.6 : kind === "warp" ? 0.42 : 0;
+  };
+  const auraOff = (key: number) => { for (const s of auras) if (s.key === key) s.t = 0; };
+  const moveAuras = (dt: number) => {
+    for (const s of auras) {
+      if (!s.g.visible) continue;
+      s.t -= dt;
+      s.on += ((s.t > 0 ? 1 : 0) - s.on) * (1 - Math.exp(-dt * (s.t > 0 ? 16 : 7)));
+      if (s.t <= 0 && s.on < 0.03) { s.on = 0; s.g.visible = false; s.key = -99; continue; }
+      s.pose(s.g.position, _a); _b.copy(s.g.position).add(_a); s.g.lookAt(_b);
+      const len = (s.kind === "sling" ? 2.2 : 3.1) * s.on * (0.92 + 0.08 * Math.sin(clock * 41));
+      const w = s.kind === "sling" ? 0.5 : 0.72;
+      s.flame.scale.set(w, w * 0.9, Math.max(0.05, len));
+      for (const m of [s.skin, s.fire]) { m.uniforms.uT!.value = clock; m.uniforms.uOn!.value = s.on * (s.t < 0.6 && s.t > 0 && s.kind !== "sling" ? 0.7 + 0.3 * Math.sin(clock * 40) : 1); }
+      if (s.kind === "star" && Math.random() < dt * 26) toBits(_c.copy(s.g.position).add(_b.set((Math.random() - 0.5) * 1.6, Math.random() * 1.1, (Math.random() - 0.5) * 1.6)), 1, 1.4, 0xffe27a, _a.multiplyScalar(26));
+    }
+  };
+
+  // ---------- bits: little gold stars and paws that pop out of things and shrink ----------
+  const starShape = new THREE.Shape(Array.from({ length: 10 }, (_, i) => { const r = i % 2 ? 0.46 : 1, a = (i / 10) * Math.PI * 2 + Math.PI / 2; return new THREE.Vector2(Math.cos(a) * r, Math.sin(a) * r); }));
+  const bitGeo = keep(new THREE.ExtrudeGeometry(starShape, { depth: 0.3, bevelEnabled: false })); bitGeo.translate(0, 0, -0.15);
+  const bitMat = keep(new THREE.MeshStandardMaterial({ roughness: 0.35, metalness: 0.2, emissive: 0xffffff, emissiveIntensity: 0.0 }));
+  bitMat.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace("#include <emissivemap_fragment>", "totalEmissiveRadiance += diffuseColor.rgb * 0.75;"); };
+  const bitsMesh = new THREE.InstancedMesh(bitGeo, bitMat, BITS);
+  bitsMesh.frustumCulled = false; bitsMesh.visible = false; root.add(bitsMesh);
+  const bs = Array.from({ length: BITS }, (_, i) => { bitsMesh.setMatrixAt(i, NONE); bitsMesh.setColorAt(i, new THREE.Color(1, 1, 1)); return { t: 0, life: 0, at: V(), vel: V(), r: 0, a: 0 }; });
+  let bNext = 0;
+  function toBits(at: THREE.Vector3, n: number, speed: number, tint: number, carry: THREE.Vector3 = NO_CARRY, size = 0.13) {
+    for (let k = 0; k < n; k++) {
+      const i = bNext; bNext = (bNext + 1) % BITS;
+      const b = bs[i]!, a = Math.random() * 6.283;
+      b.t = 0; b.life = 0.45 + Math.random() * 0.35; b.at.copy(at); b.a = Math.random() * 6;
+      b.vel.set(Math.cos(a) * speed * (0.4 + Math.random() * 0.8), speed * (0.35 + Math.random() * 0.9), Math.sin(a) * speed * (0.4 + Math.random() * 0.8)).add(carry);
+      b.r = size * (0.7 + Math.random() * 0.7);
+      bitsMesh.setColorAt(i, _col.setHex(tint));
+    }
+    if (bitsMesh.instanceColor) bitsMesh.instanceColor.needsUpdate = true;
+  }
+  const moveBits = (dt: number) => {
+    let live = false;
+    for (let i = 0; i < BITS; i++) {
+      const b = bs[i]!;
+      if (b.life <= 0) continue;
+      live = true; b.t += dt;
+      if (b.t >= b.life) { b.life = 0; bitsMesh.setMatrixAt(i, NONE); continue; }
+      b.vel.y -= 9 * dt; b.at.addScaledVector(b.vel, dt);
+      const f = b.t / b.life, r = b.r * Math.min(1, f * 8) * (1 - f * f);
+      bitsMesh.setMatrixAt(i, _m.compose(b.at, _q.setFromAxisAngle(_s.set(0.2, 1, 0).normalize(), b.a + b.t * 13), _s.set(r, r, r)));
+    }
+    if (live || bitsMesh.visible) bitsMesh.instanceMatrix.needsUpdate = true;
+    bitsMesh.visible = live;
+  };
+
+  // ---------- the wake behind a racer: a tunnel of moving air you can sit in ----------
+  const wakeMat = keep(new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
+    uniforms: { uT: { value: 0 }, uOn: { value: 0 }, uFull: { value: 0 }, uLen: { value: 1 } },
+    vertexShader: "uniform float uT; varying vec2 vU; varying float vZ; void main() { vU = uv; vec3 p = position; p.xy *= 1.0 + 0.05 * sin(uv.y * 20.0 - uT * 18.0); vec4 mv = modelViewMatrix * vec4(p, 1.0); vZ = -mv.z; gl_Position = projectionMatrix * mv; }",
+    fragmentShader: /* glsl */ `
+      uniform float uT, uOn, uFull, uLen; varying vec2 vU; varying float vZ;
+      float h1(float x) { return fract(sin(x * 91.7) * 43758.5); }
+      void main() {
+        // Dashes racing back along the tube, one lane each, twisting as they go.
+        float lanes = 26.0, x = (vU.x + vU.y * 0.10) * lanes, id = mod(floor(x), lanes), k = h1(id + 1.0);
+        float across = 1.0 - abs(fract(x) - 0.5) * 2.0;
+        float run = fract(vU.y * uLen * 0.10 * (0.7 + k * 0.6) - uT * (1.8 + k * 1.6) - k * 7.0);
+        float dash = smoothstep(0.42, 0.0, run) * smoothstep(0.0, 0.05, run) * step(0.35 - uFull * 0.35, k);
+        float ends = smoothstep(0.0, 0.18, vU.y) * smoothstep(1.0, 0.72, vU.y) * smoothstep(1.6, 4.0, vZ);
+        vec3 c = mix(vec3(0.62, 0.90, 1.0), vec3(1.0, 0.78, 0.22), smoothstep(0.45, 1.0, uFull));
+        gl_FragColor = vec4(c * 1.25, pow(across, 1.3) * dash * ends * uOn * (0.75 + 0.5 * uFull));
+        ${tail}
+      }`,
+  }));
+  const wakeGeo = keep(new THREE.CylinderGeometry(1, 1, 1, 26, 10, true)); wakeGeo.rotateX(Math.PI / 2);
+  const wakeMesh = new THREE.Mesh(wakeGeo, wakeMat); wakeMesh.frustumCulled = false; wakeMesh.visible = false; wakeMesh.renderOrder = 8; root.add(wakeMesh);
+  /** Call every frame: from the racer in front (or null) to the player. `pull` and `full` are 0..1. */
+  const wake = (from: THREE.Vector3 | null, to: THREE.Vector3, pull: number, full: number) => {
+    const u = wakeMat.uniforms;
+    if (from) {
+      const d = Math.max(3, from.distanceTo(to));
+      _a.copy(from).sub(to).multiplyScalar(1 / d);
+      _b.copy(to).addScaledVector(_a, -2.4); // the tunnel runs on past the player
+      wakeMesh.position.lerpVectors(from, _b, 0.5).y += 0.5;
+      wakeMesh.lookAt(_c.copy(from).setY(from.y + 0.5));
+      wakeMesh.scale.set(1.5, 1.25, d + 2.4);
+      u.uLen!.value = d + 2.4;
+    }
+    u.uT!.value = clock; u.uFull!.value = full; u.uOn!.value = pull;
+    wakeMesh.visible = pull > 0.02;
+  };
+
   return {
+    aura, auraOff, bits: toBits, wake,
     model, blast, trail, beam, bolt, pulse, bark, pop, meteor, gate, puff,
     update: (dt: number) => {
       clock += dt;
-      moveMeteors(dt); movePuffs(dt); moveChunks(dt); moveBeams(dt); moveBolts(dt); moveArcs(dt); movePops(dt);
+      moveMeteors(dt); movePuffs(dt); moveChunks(dt); moveBeams(dt); moveBolts(dt); moveArcs(dt); movePops(dt); moveAuras(dt); moveBits(dt);
       if (dome.visible) {
         domeT += dt / 0.65;
         if (domeT >= 1) dome.visible = false;
@@ -478,7 +632,7 @@ export function createItemFx(root: THREE.Object3D) {
         g.mesh.scale.setScalar(3.4 * Math.min(1, g.t * 6) * (1 - Math.max(0, g.t - 0.75) * 3)); g.m.uniforms.uF!.value = Math.min(1, (1 - g.t) * 4); g.m.uniforms.uT!.value = clock;
       }
     },
-    dispose: () => { gone = true; chunks.dispose(); for (const b of beams) b.loops.dispose(); for (const d of trash) d.dispose(); },
+    dispose: () => { gone = true; chunks.dispose(); bitsMesh.dispose(); for (const b of beams) b.loops.dispose(); for (const d of trash) d.dispose(); },
   };
 }
 export type ItemFx = ReturnType<typeof createItemFx>;

@@ -2007,7 +2007,7 @@ export function GameApp() {
 									/* @__PURE__ */ _jsxDEV("p", {
 										className: "hud-coin-row",
 										children: [/* @__PURE__ */ _jsxDEV("img", {
-											src: "/sprites/coin.png",
+											src: "/sprites/coin.png?v=12",
 											alt: "",
 											width: 18,
 											height: 18
@@ -2428,7 +2428,7 @@ export function GameApp() {
 							className: "mt-3 flex shrink-0 items-center gap-2 text-sm text-muted",
 							children: [
 								/* @__PURE__ */ _jsxDEV("img", {
-									src: "/sprites/coin.png",
+									src: "/sprites/coin.png?v=12",
 									alt: "",
 									className: "h-5 w-5 object-contain"
 								}, void 0, false, {

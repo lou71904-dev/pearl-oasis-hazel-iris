@@ -461,3 +461,13 @@ tracks/vesta/road_centre.png
 tracks/vesta/road_edge.png
 vfx/plume-core.png
 vfx/plume-soft.png
+vfx/coin.webp
+vfx/coin-n.webp
+vfx/crate.webp
+glb/item-boost.glb
+glb/item-shield.glb
+glb/item-emp.glb
+glb/item-star.glb
+glb/item-slick.glb
+glb/item-bark.glb
+glb/item-warp.glb

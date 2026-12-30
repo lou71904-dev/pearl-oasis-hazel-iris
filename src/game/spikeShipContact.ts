@@ -43,6 +43,14 @@ export const CONTACT_MIN_LONG_M = 0.35;
 export const CONTACT_SHOVE_V = 3.6;
 /** Restitution along the normal (0 = plastic, 1 = elastic). */
 export const CONTACT_RESTITUTION = 0.2;
+/**
+ * How a bump feels. A side hit throws both ships apart, and harder the faster one swerved in. The one who was hit
+ * moves more than the one who did the hitting. A hit from behind punches the front ship forward and only takes a
+ * little off the ship behind. Heavy racers (slow to pull away) hold their line, light ones fly.
+ */
+export const BUMP = { SIDE_BASE: 3.0, SIDE_GAIN: 0.75, SIDE_MAX: 9.5, REAR_BOUNCE: 0.45, ATTACKER: 0.72, REAR_LOSS: 0.55 } as const;
+const BUMP_MASS: Readonly<Partial<Record<string, number>>> = { saylor: 1.32, elon: 1.16, kraken: 1.12, robinhood: 1.08, dogelon: 1, cryptocom: 1, vitalik: 0.94, coinbase: 0.88, cz: 0.82 };
+export const bumpMass = (id: string | undefined): number => (id && BUMP_MASS[id]) || 1;
 /** Lateral decay (1/s) the shove speed is designed against (= spikeRivals KICK_DECAY 6.5). */
 export const CONTACT_SHOVE_DECAY = 6.5;
 /**
@@ -219,11 +227,23 @@ export function shipContact(a: ShipState, b: ShipState, opt: ContactOptions = {}
   const latA = Math.abs(nx * A.rx + nz * A.rz);
   const latB = Math.abs(nx * B.rx + nz * B.rz);
   const side = Math.max(latA, latB);
-  const shoveV = opt.shoveV ?? CONTACT_SHOVE_V;
-  const e = opt.restitution ?? CONTACT_RESTITUTION;
-  // target separating speed between the two ships (each moves half of it)
-  const target = Math.max(e * Math.max(0, -vn), 2 * shoveV * side * side);
-  const j = Math.max(0, (target - vn) / 2); // Δv per ship along n
+  const closing = Math.max(0, -vn);
+  // The speed they part at: a shove from the side, a punch from behind, a blend at an angle.
+  const s2 = side * side;
+  const shove = opt.shoveV !== undefined ? 2 * opt.shoveV : Math.min(BUMP.SIDE_MAX, 2 * BUMP.SIDE_BASE + closing * BUMP.SIDE_GAIN);
+  const target = Math.max(shove * s2, (opt.restitution ?? BUMP.REAR_BOUNCE) * closing * (1 - s2));
+  const J = Math.max(0, target - vn); // total change along n, shared out below
+  // Lighter moves more, and so does the one who was hit.
+  const mA = bumpMass(a.id), mB = bumpMass(b.id);
+  const inA = a.vx * nx + a.vz * nz - Math.max(0, b.vx * nx + b.vz * nz), inB = -(b.vx * nx + b.vz * nz) - Math.max(0, -(a.vx * nx + a.vz * nz));
+  let wA = mB / (mA + mB), wB = 1 - wA;
+  if (s2 > 0.5) { if (inA > inB + 0.5) wA *= BUMP.ATTACKER; else if (inB > inA + 0.5) wB *= BUMP.ATTACKER; }
+  else {
+    // Nose to tail: the ship behind loses less than the one in front gains.
+    const aBehind = nx * A.fx + nz * A.fz > 0;
+    if (aBehind) wA *= BUMP.REAR_LOSS; else wB *= BUMP.REAR_LOSS;
+  }
+  const jA = J * wA, jB = J * wB, j = J / 2;
   const p = contactPoint(A, B, nx, nz);
   // wing vs body: outboard of either real fuselage at the contact point
   const outboard = (s: ShipState, o: Obb) => Math.abs((p.x - s.x) * o.rx + (p.z - s.z) * o.rz) > getShipFootprint(s.id).body.halfLat;
@@ -235,8 +255,8 @@ export function shipContact(a: ShipState, b: ShipState, opt: ContactOptions = {}
     depth,
     pushA: { x: -nx * h, z: -nz * h },
     pushB: { x: nx * h, z: nz * h },
-    dvA: { x: -nx * j, z: -nz * j },
-    dvB: { x: nx * j, z: nz * j },
+    dvA: { x: -nx * jA, z: -nz * jA },
+    dvB: { x: nx * jB, z: nz * jB },
     kind,
     event: { pos: { x: p.x, y, z: p.z }, normal: { x: nx, z: nz }, impulse: j },
   };

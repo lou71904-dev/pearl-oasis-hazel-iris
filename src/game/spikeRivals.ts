@@ -129,8 +129,8 @@ export const RIVAL_KNOBS = {
   LEAN_DRIFT_YAW: 0.14, // rad nose-in while drifting
   LEAN_STEER_ROLL: 0.1, // rad at full lateral rate
   LEAN_STEER_YAW: 0.06,
-  LEAN_KICK_ROLL: 0.06, // rad per unit/s of contact kick (clamped)
-  LEAN_KICK_MAX: 0.16,
+  LEAN_KICK_ROLL: 0.075, // rad per unit/s of contact kick (clamped)
+  LEAN_KICK_MAX: 0.42,
   LEAN_RATE: 9, // 1/s smoothing
   AVOID_PUSH: 0.42,
   AVOID_BEHIND_MUL: 0.3, // weight of avoidance for a car BEHIND (dLong < 0)
@@ -161,15 +161,24 @@ export const RIVAL_KNOBS = {
   ITEM_HIT_SLOW_S: 0.9, // after hitRival: slowdown/spin window (= Item Juice SPIN_DURATION); boostRival ignored
   ITEM_HIT_LAT_KICK: 1.4,
   // --- slipstream (player drafting a rival) ---
-  SLIP_MAX_M: 6, // rival must be 0.8..6 m ahead
-  SLIP_MIN_M: 0.8,
-  SLIP_LAT: 0.5, // |lateral diff| to count as aligned
-  SLIP_MIN_SPEED_FRAC: 0.6, // player speed ≥ this × MAX_SPEED
-  SLIP_CHARGE_S: 1.0, // aligned time before the pop
-  SLIP_ACTIVE_S: 0.25, // slipstreamActive (speed lines) once charge passes this
-  SLIP_DECAY: 2.0, // charge decay rate when not aligned
-  SLIP_POP_DURATION: 0.55, // s — through the player's startBoost path
-  SLIP_POP_MULT: 1.25,
+  // Tuck in behind somebody and the air opens up: speed builds while you stay there, then it slings you past.
+  SLIP_MAX_M: 24, // the wake reaches this far back
+  SLIP_MIN_M: 1.6,
+  SLIP_LAT: 1.5, // half the width of the wake at its start (m)
+  SLIP_SPREAD: 0.035, // it widens by this much per metre back
+  SLIP_MIN_SPEED_FRAC: 0.5, // player speed ≥ this × MAX_SPEED
+  SLIP_CHARGE_S: 2.0, // seconds right on somebody's tail to fill it; up to twice that at the far end
+  SLIP_ACTIVE_S: 0.2,
+  SLIP_DECAY: 1.4, // charge lost per second once out of the wake
+  SLIP_TOW_IN: 1.5, // how fast the pull builds and fades (1/s)
+  SLIP_TOW_OUT: 2.4,
+  SLIP_TOW_SPEED: 0.1, // top speed gained at full pull
+  SLIP_TOW_ACCEL: 7, // m/s² at full pull
+  SLIP_REST_S: 1.6, // after a slingshot, before the next one starts to build
+  SLIP_PULL_OUT: 0.5, // pull out with at least this much charge and it still slings you, for less long
+  SLIP_POP_DURATION: 1.05, // s — through the player's startBoost path
+  SLIP_POP_MULT: 1.27,
+  AI_TOW: 1.025, // a computer racer in somebody's wake
 } as const;
 
 export type RivalPersona = "aggressive" | "steady" | "risky" | "blocker";
@@ -283,6 +292,8 @@ export type RivalDriveConsts = {
   /** Pack tracks: extra speed cap (ice, dust, craters) after the off-road rule. */
   packSpeed?: (info: { index: number; id: string; t: number; lat: number; speed: number; dt: number; boosting: boolean }) => number;
   /** Pack tracks: after placement, may rewrite progress/lateral/speed and the mesh (branches, tubes). */
+  /** The racer the player picked: how heavy and how wide they are in a bump. */
+  playerId?: string;
   packPlace?: (r: { progress: number; lateral: number; speed: number; id: string; group: THREE.Group }, index: number) => void;
   /** Coin Hunt: lateral of the first live coin at least `aheadM` metres past lap fraction t (within ~38 m), or null. */
   seekCoinAhead?: (t: number, aheadM: number) => number | null;
@@ -323,6 +334,8 @@ export type RivalFrameResult = {
   hit: RivalPlayerHit | null;
   /** True once the player has drafted long enough; call startBoost then consumeSlipstream(). */
   slipstreamReady: boolean;
+  /** 0..1: how long the slingshot lasts (less when the player pulled out early). */
+  slipPower: number;
   /** Rocket Ships R2: every new contact this frame (player↔rival and rival↔rival) for Exhaust FX sparks. */
   contacts?: ContactEvent[];
 };
@@ -700,6 +713,8 @@ export type RivalField = {
   update: (dt: number, nowS: number, player: RivalPlayerState, raceStarted: boolean) => RivalFrameResult;
   /** Reset slipstream charge after the pop fired through startBoost. */
   consumeSlipstream: () => void;
+  /** The wake the player is in: pull 0..1, charge 0..1, and which rival makes it (-1 = none). */
+  slip: { readonly tow: number; readonly charge: number; readonly on: number };
   /** For Spike Art speed lines: player is currently drafting a rival. */
   readonly slipstreamActive: boolean;
   /** Player position from the field's own unwrapped player progress (fallback until spikeTrack wires laps). */
@@ -786,6 +801,9 @@ export function createRivalField(
   let lastPlayerT: number | null = null;
   let slipCharge = 0;
   let slipActive = false;
+  /** The wake the player sits in: pull 0..1, charge 0..1, and whose it is (-1 = nobody). */
+  const slip = { tow: 0, charge: 0, on: -1 };
+  let slipRest = 0;
   let overtakes = 0;
   let prevRank: string[] = [];
 
@@ -1229,7 +1247,7 @@ export function createRivalField(
         }
       };
       for (const o of rivals) if (o !== r) avoid(o.progress, o.lateral, o.speed, o.id); // [drive-feel wide-contact]
-      avoid(playerProgress, player.lateral, player.speed, "dogelon");
+      avoid(playerProgress, player.lateral, player.speed, c.playerId ?? "dogelon");
       target = THREE.MathUtils.clamp(target, -avoidMax, avoidMax);
       if (c.packSteer) target = c.packSteer({ index: rivals.indexOf(r), id: r.id, t: frac(r.progress), lat: r.lateral, speed: r.speed, target, hw: halfHere, boosting: r.boostTimer > 0 });
 
@@ -1380,8 +1398,16 @@ export function createRivalField(
       const itemF = 1 + (r.itemMul - 1) * r.itemEnv;
       const boostF = r.boostTimer > 0 ? r.boostMul : 1;
       targetSpeed *= itemF * boostF;
+      // The computer racers draft too, a little.
+      let towed = false;
+      for (const o of rivals) {
+        const d = o === r ? 0 : wrapM((o.progress - r.progress) * L);
+        if (d > K.FOLLOW_GAP_M && d < K.SLIP_MAX_M && Math.abs(o.lateral - r.lateral) < K.SLIP_LAT) { towed = true; break; }
+      }
+      const towF = towed && raceStarted ? K.AI_TOW : 1;
+      targetSpeed *= towF;
       // A boost or an item may exceed cruise, up to the same multiplier the player gets. Catch-up may not.
-      const speedCeil = c.maxSpeed * Math.max(boostF, itemF, 1);
+      const speedCeil = c.maxSpeed * Math.max(boostF, itemF, towF);
       if (targetSpeed > speedCeil) targetSpeed = speedCeil;
       if (blockerSpeed < targetSpeed) targetSpeed = Math.max(blockerSpeed, 0);
       if (!raceStarted) targetSpeed = 0;
@@ -1391,7 +1417,7 @@ export function createRivalField(
       if (r.speed < targetSpeed) r.speed = Math.min(targetSpeed, r.speed + accel * dt);
       else r.speed = Math.max(targetSpeed, r.speed - accel * 0.6 * dt);
       if (r.drifting) r.speed = Math.max(0, r.speed - c.driftSpeedDrag * dt);
-      const runCeil = c.maxSpeed * Math.max(r.boostTimer > 0 ? r.boostMul : 1, r.itemEnv > 0 ? r.itemMul : 1, 1);
+      const runCeil = c.maxSpeed * Math.max(r.boostTimer > 0 ? r.boostMul : 1, r.itemEnv > 0 ? r.itemMul : 1, towF);
       if (r.speed > runCeil) r.speed = runCeil;
       if (c.offroad) r.speed = c.offroad(r.speed, Math.max(0, Math.abs(r.lateral) - halfHere), dt, r.boostTimer > 0);
       if (c.packSpeed) r.speed = c.packSpeed({ index: rivals.indexOf(r), id: r.id, t: frac(r.progress), lat: r.lateral, speed: r.speed, dt, boosting: r.boostTimer > 0 });
@@ -1449,23 +1475,26 @@ export function createRivalField(
     // end Rocket Ships R2 rival ↔ rival
 
     // --- rival ↔ player contact + slipstream detection ---
-    let drafting = false;
+    let drafting = 0;
+    let wakeOf = -1;
     for (const r of rivals) {
       const dLong = wrapM((playerProgress - r.progress) * L); // >0: player ahead of rival
       const dLat = player.lateral - r.lateral;
       if (
         -dLong >= K.SLIP_MIN_M &&
         -dLong <= K.SLIP_MAX_M &&
-        Math.abs(dLat) < K.SLIP_LAT &&
+        Math.abs(dLat) < K.SLIP_LAT - dLong * K.SLIP_SPREAD &&
+        r.speed > c.maxSpeed * 0.4 &&
         player.speed >= c.maxSpeed * K.SLIP_MIN_SPEED_FRAC
       ) {
-        drafting = true;
+        const near = 1 - 0.5 * ((-dLong - K.SLIP_MIN_M) / (K.SLIP_MAX_M - K.SLIP_MIN_M));
+        if (near > drafting) { drafting = near; wakeOf = rivals.indexOf(r); }
       }
       // Rocket Ships R2: with the D1 world state, shared-box contact + world push/Δv for the player.
       if (player.world) {
         if (hit || Math.abs(dLong) >= K.HIT_LONG_M) continue; // broad phase
         if (Math.abs(player.speed) < 1 && r.speed < 1) continue;
-        const ct = shipContact({ id: "dogelon", ...player.world }, rivalWorld(r, wB));
+        const ct = shipContact({ id: (c.playerId ?? "dogelon") as ShipId, ...player.world }, rivalWorld(r, wB));
         if (!ct) continue;
         applyToRival(r, wB, ct.pushB, ct.dvB);
         const fresh = ct.event.impulse > 0 && nowS - r.lastPlayerHit >= K.HIT_COOLDOWN;
@@ -1475,7 +1504,7 @@ export function createRivalField(
         hit = {
           lateralNudge: 0,
           speedMul: 1, // equal mass: the rear-end speed trade comes from dv
-          punchFrac: fresh ? K.HIT_BUMP_PUNCH_FRAC : 0,
+          punchFrac: fresh ? THREE.MathUtils.clamp(ct.event.impulse / 5, 0.3, 1.5) : 0,
           push: ct.pushA,
           dv: ct.dvA,
           event: sideHit ? "side" : "rear",
@@ -1499,8 +1528,22 @@ export function createRivalField(
         punchFrac: K.HIT_BUMP_PUNCH_FRAC,
       };
     }
-    if (drafting && raceStarted) slipCharge += dt;
-    else slipCharge = Math.max(0, slipCharge - K.SLIP_DECAY * dt);
+    slipRest = Math.max(0, slipRest - dt);
+    let sling = 0;
+    if (drafting && raceStarted) {
+      if (slipRest <= 0) slipCharge = Math.min(K.SLIP_CHARGE_S, slipCharge + dt * drafting);
+      slip.on = wakeOf;
+      if (slipCharge >= K.SLIP_CHARGE_S) sling = 1;
+    } else {
+      // Swerving out to pass cashes in what has built up.
+      if (slip.on >= 0 && slipCharge >= K.SLIP_CHARGE_S * K.SLIP_PULL_OUT && raceStarted && player.speed > c.maxSpeed * K.SLIP_MIN_SPEED_FRAC) sling = slipCharge / K.SLIP_CHARGE_S;
+      else slipCharge = Math.max(0, slipCharge - K.SLIP_DECAY * dt);
+      slip.on = -1;
+    }
+    const pull = drafting && raceStarted ? drafting : 0;
+    slip.tow += (pull - slip.tow) * (1 - Math.exp(-dt * (pull > slip.tow ? K.SLIP_TOW_IN : K.SLIP_TOW_OUT)));
+    if (slip.tow < 0.002) slip.tow = 0;
+    slip.charge = slipCharge / K.SLIP_CHARGE_S;
     slipActive = slipCharge >= K.SLIP_ACTIVE_S;
 
     leanDt = dt;
@@ -1529,7 +1572,7 @@ export function createRivalField(
       }
     }
     for (const r of rivals) place(r);
-    return { hit, slipstreamReady: slipCharge >= K.SLIP_CHARGE_S, contacts: contactEvents.slice() }; // Rocket Ships: contacts
+    return { hit, slipstreamReady: sling > 0, slipPower: sling, contacts: contactEvents.slice() }; // Rocket Ships: contacts
   };
 
   const getRacePositions: RivalField["getRacePositions"] = (playerLap, playerT, lapBase = 1) => {
@@ -1549,8 +1592,11 @@ export function createRivalField(
 
   return {
     update,
+    slip,
     consumeSlipstream: () => {
       slipCharge = 0;
+      slip.charge = 0;
+      slipRest = K.SLIP_REST_S;
       slipActive = false;
     },
     get slipstreamActive() {
@@ -1685,6 +1731,8 @@ export function createRivalField(
       lastPlayerT = null;
       playerProgress = 0;
       slipCharge = 0;
+      slipRest = slip.tow = slip.charge = 0;
+      slip.on = -1;
       slipActive = false;
       overtakes = 0;
       prevRank = [];

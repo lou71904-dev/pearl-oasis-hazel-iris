@@ -256,7 +256,7 @@ export function createSpikeRaceHud(
     gap: "0.4rem",
   });
   const coinImg = el("img", { width: "18px", height: "18px", objectFit: "contain", filter: "drop-shadow(0 1px 0 #000)" });
-  coinImg.src = "/sprites/coin.png";
+  coinImg.src = "/sprites/coin.png?v=12";
   coinImg.alt = "";
   const coinNum = el("span", {
     fontFamily: MONO,
@@ -1137,7 +1137,7 @@ export function createSpikeRaceHud(
   const ft = el("div");
   ft.className = "l3c-ft";
   ft.dataset.hud = "l3c-lapcoins";
-  ft.innerHTML = `<span data-lap>Lap&nbsp;<b>1</b><span class="dim">/3</span></span><span data-coin style="margin-left:.6em"><img class="ic" src="/sprites/coin.png" alt=""><b>0</b><span class="dim">/5</span></span>`;
+  ft.innerHTML = `<span data-lap>Lap&nbsp;<b>1</b><span class="dim">/3</span></span><span data-coin style="margin-left:.6em"><img class="ic" src="/sprites/coin.png?v=12" alt=""><b>0</b><span class="dim">/5</span></span>`;
   const ftLap = ft.querySelector("[data-lap] b") as HTMLElement, ftLaps = ft.querySelector("[data-lap] .dim") as HTMLElement;
   const ftCoinWrap = ft.querySelector("[data-coin]") as HTMLElement;
   const ftCoin = ft.querySelector("[data-coin] b") as HTMLElement, ftCoinOf = ft.querySelector("[data-coin] .dim") as HTMLElement;

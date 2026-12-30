@@ -888,6 +888,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
   const hullRoot = new THREE.Group();
   hullRoot.name = "hullRoot";
   hullRoot.position.y = HULL_Y;
+  let hullRest = HULL_Y;
   hullRoot.userData.artContract = {
     /** Spike Art: drop GLTF under hullRoot; keep thrusterL/R names + local aft +Z. */
     replaceHull: true,
@@ -1270,7 +1271,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
         dfBike.size = box.getSize(new THREE.Vector3()).toArray().map((v) => +v.toFixed(3));
         // All Meshy hulls are authored nose −Z, same as the player (shipGroup local −Z = forward). No extra yaw.
         // Hero belly sits at −0.42 under HULL_Y 0.55. A deeper belly gets the same road clearance.
-        hullRoot.position.y = HULL_Y + shipLift(box.min.y);
+        hullRoot.position.y = hullRest = HULL_Y + shipLift(box.min.y);
         // Model space: nose −Z, up +Y, origin = hull centre. [drive-feel meshy] Meshy hero belly −0.42 → HULL_Y 0.55 leaves 0.13 m.
         const em = takeGlbEmpties(root);
         if (playerGlbId) {
@@ -1774,7 +1775,11 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
         float rim = pow(f, 2.4);
         // hex-ish shimmer bands drifting over the surface
         float sh = sin(vP.x * 9.0 + uTime * 2.3) * sin(vP.y * 9.0 - uTime * 1.7) * sin(vP.z * 9.0 + uTime * 1.1);
-        float cells = smoothstep(0.55, 0.95, abs(sh));
+        // A habitat dome: hexagon panes with bright seams, one ripple of light running down.
+        vec2 hq = vec2(atan(vP.x, vP.z) * 3.2, asin(clamp(vP.y, -1.0, 1.0)) * 3.6);
+        vec2 hs = vec2(1.0, 1.7320508), ha = mod(hq, hs) - hs * 0.5, hb = mod(hq - hs * 0.5, hs) - hs * 0.5, hc = dot(ha, ha) < dot(hb, hb) ? ha : hb;
+        float seam = smoothstep(0.40, 0.49, max(abs(hc.x), dot(abs(hc), vec2(0.5, 0.8660254))));
+        float cells = seam * 3.4 + smoothstep(0.55, 0.95, abs(sh));
         float sweep = smoothstep(0.92, 1.0, sin(vP.y * 2.2 - uTime * 3.0));
         float a = uAlpha * (0.1 + rim * 0.85 + cells * 0.12 * (0.4 + rim) + sweep * 0.18) + uFlash * (0.35 + rim * 0.65);
         vec3 col = mix(uCore, uRim, rim) + vec3(uFlash);
@@ -2471,6 +2476,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       packSteer: (info) => packMech.rivalSteer(info),
       packSpeed: (info) => packMech.rivalSpeed(info),
       packPlace: (r, index) => packMech.rivalPlace(r, index),
+      playerId: myId(),
       net: net ? (id) => net.drive(id) : undefined,
       // DEV-only ?spikeAi=easy|normal|hard|legacy wins over the HUD pick (A/B checks); prod = Arcade HUD's aiDifficulty.
       difficulty:
@@ -3087,6 +3093,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     if (u.includes("STAR")) return "Star";
     if (u.includes("WARP")) return "Warp";
     if (u.includes("MAGNET")) return "Magnet";
+    if (u.includes("SLING")) return "Slingshot!";
     if (u.includes("SLIP")) return "Slip";
     return "Boost";
   };
@@ -3627,7 +3634,31 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     const gate = Math.min(tParam, 1 - tParam) * len;
     Sfx.setPlace(Math.max(0, 1 - gate / 190) ** 2, Math.min(1, Math.abs(speed) / 30));
   };
+  /** A bump throws the hull over and it rocks back. Roll, its speed, and a small hop. */
+  const rock = { roll: 0, v: 0, hop: 0 };
+  const _bumpAt = new THREE.Vector3(), _bumpGo = new THREE.Vector3();
+  let bumpNote = "", bumpN = 0;
+  const bumped = (h: NonNullable<ReturnType<RivalField["update"]>["hit"]>) => {
+    if (spikeDebug) bumpNote = `${++bumpN}:${h.event} p${h.punchFrac.toFixed(2)} dv${h.dv ? Math.hypot(h.dv.x, h.dv.z).toFixed(1) : "-"}`;
+    const n = h.contact?.normal, power = Math.min(1.5, h.punchFrac);
+    if (n) {
+      const a = fxHeading(), side = -(n.x * -Math.cos(a) + n.z * Math.sin(a)); // + = hit on the left, thrown right
+      rock.v += (h.event === "side" ? Math.sign(side) * 4.6 : (Math.random() - 0.5) * 2) * power;
+      rock.hop = Math.max(rock.hop, 0.9 * power);
+      _bumpAt.set(h.contact!.pos.x, shipGroup.position.y + 0.25, h.contact!.pos.z);
+      spikeItems.bumpFx(_bumpAt, _bumpGo.set(fd.vx, 0, fd.vz), power);
+    }
+  };
+  const _wakeAt = new THREE.Vector3();
   const applyFeel = (dt: number) => {
+    rock.v += (-rock.roll * 120 - rock.v * 9) * dt;
+    rock.roll = THREE.MathUtils.clamp(rock.roll + rock.v * dt, -0.5, 0.5);
+    rock.hop = Math.max(0, rock.hop - dt * 4.2);
+    hullRoot.rotation.z = rock.roll;
+    hullRoot.position.y = hullRest + Math.sin(Math.min(1, rock.hop) * Math.PI) * 0.16;
+    const sl = rivalField.slip, lead = sl.on >= 0 ? aiRacerGroups[sl.on]?.group : undefined;
+    spikeItems.wake(lead ? _wakeAt.copy(lead.position) : null, sl.tow, sl.charge);
+    Sfx.setDraft(sl.tow, sl.charge);
     if (bumpAmt > lastBump + 0.05) impact(Math.min(1, bumpAmt / BUMP_PUNCH) * 0.7);
     if (wasAir && !fd.airborne) impact(0.45);
     passBy(dt);
@@ -3963,6 +3994,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       },
     };
   }
+  if (spikeDebug) (window as unknown as { __slip?: object }).__slip = () => ({ ...rivalField.slip, hit: bumpNote, boosting });
   // Track Mesh (DEV-ONLY, ?spikeDebug): laps keep counting but never finish / lock input; respawn + lap readout.
   if (spikeDebug) Object.assign(((window as unknown as { __spikeDebug?: Record<string, unknown> }).__spikeDebug ??= {}), { setNoFinish: (on: boolean) => spikeTrack.lap.setNoFinish(on), requestRespawn: (why?: string) => spikeTrack.requestRespawn(why), trackLap: () => ({ lap: spikeTrack.lap.lap, lapsCompleted: spikeTrack.lap.lapsCompleted, raceState: spikeTrack.lap.raceState, lapTimes: spikeTrack.lap.lapTimes, noFinish: spikeTrack.lap.noFinish, lastRespawn: spikeTrack.lastRespawn }), grid: () => ({ playerSlot: gridDeal.playerSlot, rivalSlots: gridDeal.rivalSlots.slice(), seed: gridDeal.seed, backM: playerGrid.backM, lateral: playerGrid.lateral }) });
 
@@ -3983,7 +4015,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
   /** Drift mini-turbos and coin boosts share the speed boost, but a drift never spends coins. */
   const startBoost = (duration: number, mult: number, badge: string, fromCoins = false) => {
     if (speed < 2 && !boosting) return false;
-    const soft = !fromCoins && (badge === "MINI-TURBO" || badge === DRIFT_MT_PINK_BADGE || badge === "SLIPSTREAM");
+    const soft = !fromCoins && (badge === "MINI-TURBO" || badge === DRIFT_MT_PINK_BADGE || badge === "SLIPSTREAM" || badge === "SLINGSHOT");
     // Already surging: a stronger burst may replace it. Nothing adds time, so a pad, a draft, or a queued item cannot keep it going.
     if (boosting) {
       if (mult > boostMultActive + 0.02) {
@@ -3998,7 +4030,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     }
     boosting = true;
     if (badge === "MINI-TURBO" || badge === DRIFT_MT_PINK_BADGE) Sfx.sfxMiniTurbo();
-    else Sfx.sfxBoost();
+    else if (badge !== "SLINGSHOT") Sfx.sfxBoost();
     boostTimer = Math.min(duration, 3.2);
     boostDurationActive = boostTimer;
     boostMultActive = mult;
@@ -4090,7 +4122,10 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       }
     }
     const boostFactor = 1 + (boostMultActive - 1) * boostBlend;
-    const maxFwd = MAX_SPEED * boostFactor * stats.top;
+    // Sitting in somebody's wake: the air is moving with you, so top speed and pull both climb.
+    const tow = spikeTrack.lap.raceState === "racing" ? rivalField.slip.tow : 0;
+    const maxFwd = MAX_SPEED * boostFactor * stats.top * (1 + RIVAL_KNOBS.SLIP_TOW_SPEED * tow);
+    if (tow > 0 && keys.accel && !fd.airborne && speed > 0 && speed < maxFwd) speed = Math.min(maxFwd, speed + RIVAL_KNOBS.SLIP_TOW_ACCEL * tow * dt);
 
     if (!legacyLateral && fd.airborne) {
       // G7: no engine / coast drag in the air (air steer costs a little speed in the free-drive block); no landing bonus.
@@ -4649,7 +4684,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       }
       // Skip the cruise cap while boostBlend is easing the boost cap down, so rundown stays smooth.
       if (!boosting && !fd.airborne && boostBlend < 0.01) {
-        const cap = MAX_SPEED * stats.top * fd.capMul;
+        const cap = MAX_SPEED * stats.top * fd.capMul * (1 + RIVAL_KNOBS.SLIP_TOW_SPEED * rivalField.slip.tow);
         if (speed > cap) speed = Math.max(cap, speed - K.OFFROAD_CAP_DRAG * dt);
       }
       bumpAmt = Math.max(0, bumpAmt - BUMP_DECAY * dt);
@@ -4828,15 +4863,19 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
           lastBumpAt = now / 1000;
           fd.rsBumpSfx++;
           bumpAmt = Math.max(bumpAmt, BUMP_PUNCH * rf.hit.punchFrac);
-          Sfx.sfxBump();
+          Sfx.sfxBump(rf.hit.punchFrac / 1.5, true);
+          bumped(rf.hit);
         }
       }
       // Slipstream pop rides the existing boost path (engine rev only).
       if (
         rf.slipstreamReady &&
-        startBoost(RIVAL_KNOBS.SLIP_POP_DURATION, RIVAL_KNOBS.SLIP_POP_MULT, "SLIPSTREAM")
+        startBoost(RIVAL_KNOBS.SLIP_POP_DURATION * (0.45 + 0.55 * rf.slipPower), RIVAL_KNOBS.SLIP_POP_MULT, "SLINGSHOT")
       ) {
         rivalField.consumeSlipstream();
+        Sfx.sfxSling();
+        spikeItems.sling(RIVAL_KNOBS.SLIP_POP_DURATION * (0.45 + 0.55 * rf.slipPower));
+        shakeBy(0.35);
       }
       packMech.stepWorld(dt, tParam, Math.max(1, spikeTrack.lap.lap), spikeTrack.lap.raceState === "racing");
       if (packMech.freshHits(tParam, lateral, fd.airborne)) {
@@ -5042,7 +5081,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       const goal = boosting ? 1 : 0;
       fd.fovBoost += (goal - fd.fovBoost) * (1 - Math.exp(-(goal > fd.fovBoost ? KF.CAM_FOV_RATE_UP : KF.CAM_FOV_RATE_DOWN) * dt));
       const pace = Math.min(1, Math.abs(speed) / MAX_SPEED);
-      nextFov = Math.round((CAM_FOV + KF.CAM_SPEED_FOV * pace * pace + KF.CAM_BOOST_FOV_KICK * fd.fovBoost) * 10) / 10;
+      nextFov = Math.round((CAM_FOV + KF.CAM_SPEED_FOV * pace * pace + KF.CAM_BOOST_FOV_KICK * fd.fovBoost + 4 * rivalField.slip.tow) * 10) / 10;
     }
     if (nextFov !== lastFov) {
       lastFov = nextFov;
@@ -5058,7 +5097,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     updateExhaustFx(dt, speed01, boosting);
     // Spike Art FX: per-frame (pickups use ship world pos; MT flare on badge edge)
     pickups.update(dt, shipGroup.position, now / 1000, rivalField.getRivalStates());
-    speedFx.update(dt, speed01, boosting, false, rivalField.slipstreamActive); // Spike Art FX: MT flare now via onMiniTurbo(tier)
+    speedFx.update(dt, speed01, boosting, false, rivalField.slip.tow * (0.35 + 0.65 * rivalField.slip.charge)); // Spike Art FX: MT flare now via onMiniTurbo(tier)
 
     hudAcc += dt;
     if (hudAcc >= 0.12) {

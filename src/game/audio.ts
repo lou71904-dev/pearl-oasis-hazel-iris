@@ -134,7 +134,13 @@ function noiseBurst(dur: number, vol: number, hp = 400) {
   src.stop(t + Math.min(dur, 0.34));
 }
 
+/** Coins ring a step higher each time while they keep coming. */
+let coinRun = 0, coinLast = 0;
 export function sfxCoin() {
+  const now = performance.now();
+  coinRun = now - coinLast < 900 ? Math.min(7, coinRun + 1) : 0;
+  coinLast = now;
+  if (playClip("coin", 0.55, 2 ** ([0, 2, 4, 5, 7, 9, 11, 12][coinRun]! / 12), 0.02)) return;
   tone(1040, 0.07, "square", 0.09, 280);
   tone(1560, 0.11, "triangle", 0.08, 120);
 }
@@ -164,7 +170,9 @@ export function sfxDrift() {
   noiseBurst(0.08, 0.03, 1400);
 }
 
-export function sfxBump() {
+/** power 0..1. Ship against ship clangs; a wall or a light tap thuds. */
+export function sfxBump(power = 0.4, metal = false) {
+  if (playClip(metal && power > 0.45 ? "clang" : "thud", 0.35 + 0.6 * Math.min(1, power), 0.92 + Math.random() * 0.16)) return;
   tone(70, 0.15, "triangle", 0.09, -22);
   noiseBurst(0.1, 0.04, 80);
 }
@@ -183,8 +191,8 @@ export function loadClips(): Promise<void> {
   if (!b || clipsAsked) return Promise.resolve();
   clipsAsked = true;
   return Promise.all([
-    fetch("/sfx/fx.json").then((r) => r.json() as Promise<Record<string, [number, number]>>),
-    fetch("/sfx/fx.m4a").then((r) => r.arrayBuffer()).then((a) => b.ctx.decodeAudioData(a)),
+    fetch("/sfx/fx.json?v=2").then((r) => r.json() as Promise<Record<string, [number, number]>>),
+    fetch("/sfx/fx.m4a?v=2").then((r) => r.arrayBuffer()).then((a) => b.ctx.decodeAudioData(a)),
   ]).then(([t, buf]) => { clipAt = t; clips = buf; }).catch(() => { clipsAsked = false; });
 }
 const clipLast = new Map<string, number>();
@@ -346,6 +354,36 @@ export function sfxBoom(power: number, kind: "boom" | "rumble" | "whoosh") {
     if (power > 0.3) tone(74, 0.7, "sine", 0.4 * power, -34);
   } else if (kind === "rumble") sweep(90, 260, 4.2, 0.45 * power, 0.7, "lowpass", 1.5);
   else sweep(260, 1900, 1.7, 0.3 * power, 1.2, "bandpass", 1.2);
+}
+
+export function sfxCrate() {
+  playClip("crate", 0.8, 0.96 + Math.random() * 0.08);
+}
+export function sfxSling() {
+  if (!playClip("sling", 0.95)) sfxBoost();
+}
+/** The air opening up behind another racer: a rushing tone that climbs as the slingshot fills. */
+let draft: { g: GainNode; f: BiquadFilterNode } | null = null;
+export function setDraft(pull: number, full: number) {
+  const b = bus;
+  if (!b) return;
+  if (!draft) {
+    if (pull <= 0.02) return;
+    const s = b.ctx.createBufferSource(), f = b.ctx.createBiquadFilter(), g = b.ctx.createGain();
+    s.buffer = steadyNoise(b);
+    s.loop = true;
+    f.type = "bandpass";
+    f.Q.value = 2.6;
+    g.gain.value = 0.0001;
+    s.connect(f);
+    f.connect(g);
+    g.connect(b.sfx);
+    s.start();
+    draft = { g, f };
+  }
+  const t = b.ctx.currentTime;
+  draft.g.gain.setTargetAtTime(Math.max(0.0001, pull * (0.05 + full * 0.13)), t, 0.08);
+  draft.f.frequency.setTargetAtTime(420 + full * full * 2300, t, 0.08);
 }
 
 /** A rival going past. */

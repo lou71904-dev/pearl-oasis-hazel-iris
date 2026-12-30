@@ -23,7 +23,8 @@ export type SpeedFxHandle = {
     speed01: number,
     boosting: boolean,
     mtFlash: boolean | number,
-    slipstream?: boolean,
+    /** 0..1: how hard the wake ahead is pulling. */
+    slipstream?: number,
   ) => void;
   dispose: () => void;
 };
@@ -148,7 +149,7 @@ export function createSpeedFx(camera: THREE.PerspectiveCamera, scene: THREE.Scen
     speed01: number,
     boosting: boolean,
     mtFlash: boolean | number,
-    slipstream = false,
+    slipstream = 0,
   ) => {
     const mt = typeof mtFlash === "number" ? mtFlash > 0 : !!mtFlash;
     if ((mt && !lastMt) || flareQueued) flare = 1;
@@ -158,7 +159,7 @@ export function createSpeedFx(camera: THREE.PerspectiveCamera, scene: THREE.Scen
 
     // spike3d speed01 = |speed|/(MAX*BOOST_MULT): cruise top ≈ 0.57, boost → 1.
     const base = THREE.MathUtils.smoothstep(speed01, 0.3, 0.57) * 0.55 + THREE.MathUtils.smoothstep(speed01, 0.57, 1) * 0.3;
-    const slip = slipstream && speed01 > 0.15 ? 0.32 : 0;
+    const slip = speed01 > 0.15 ? slipstream * 0.95 : 0;
     const target =
       speed01 < 0.05 ? 0 : Math.min(1.4, Math.max(base, slip) + (boosting ? 0.35 : 0) + flare * 0.7);
     intensity += (target - intensity) * (1 - Math.exp(-dt * (target > intensity ? 10 : 4)));

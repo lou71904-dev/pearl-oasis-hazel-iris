@@ -66,6 +66,13 @@ open(f'{work}/horns.cjs', 'w').write('''const fs=require("fs"),path=require("pat
 for(const [k,h] of Object.entries(JSON.parse(fs.readFileSync(w+"/horns.json")))){s.midiAllSoundsOff(0);s.midiProgramSelect(0,id,0,h.p);const N=Math.ceil((Math.max(...h.n.map(n=>n[0]+n[1]))+.5)*44100),a=new Float32Array(N),b=new Float32Array(N),e=[];for(const [t,l,n] of h.n)e.push([Math.round(t*44100),1,n],[Math.round((t+l)*44100),0,n]);e.sort((p,q)=>p[0]-q[0]||p[1]-q[1]);let at=0,i=0;while(at<N){while(i<e.length&&e[i][0]<=at){const v=e[i++];v[1]?s.midiNoteOn(0,v[2],118):s.midiNoteOff(0,v[2])}const to=Math.min(N,i<e.length?e[i][0]:N,at+8192),p=new Float32Array(to-at),q=new Float32Array(to-at);s.render([p,q]);a.set(p,at);b.set(q,at);at=to}for(let j=0;j<N;j++)a[j]=(a[j]+b[j])/2;fs.writeFileSync(w+"/h_"+k+".f32",Buffer.from(a.buffer))}process.exit(0)})()''')
 subprocess.run(['node', f'{work}/horns.cjs', mods, work], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 for k in sc: C[k if k == 'fanfare' else f'{k}_horn'] = np.fromfile(f'{work}/h_{k}.f32', np.float32).astype(float)
+# Bumps, the slingshot, a crate breaking and a coin
+ring_ = lambda fs, d, dec: sum(np.sin(2*np.pi*f*T(d)+i)*env(int(d*SR), .001, dec/(1+i*.35))/(1+i*.4) for i, f in enumerate(fs))
+C['thud'] = sat(mix((np.sin(sweep(190, 52, .28))*env(int(.28*SR), .001, .12), 0, 1.5), (lp(noise(.16), 1500)*env(int(.16*SR), .001, .05), 0, 1.1), (ring_((310, 742, 1190), .3, .07), 0, .35)))
+C['clang'] = room(sat(mix((np.sin(sweep(240, 60, .3))*env(int(.3*SR), .001, .13), 0, 1.6), (ring_((523, 1130, 1717, 2540, 3390), .6, .20), 0, .75), (hp(noise(.12), 2200)*env(int(.12*SR), .001, .03), 0, .9))), .3, .14)
+C['sling'] = room(mix((swept(noise(1.0)*env(int(1.0*SR), .05, .6), 500, 7000, 2.2), 0, 1.1), (np.sin(np.cumsum(np.geomspace(160, 980, int(.5*SR)))/SR*6.283)*env(int(.5*SR), .02, .3), 0, .7), (np.sin(sweep(90, 45, .5))*env(int(.5*SR), .004, .25), 0, .9)), .4, .2)
+C['crate'] = room(sat(mix((hp(noise(.35), 2600)*env(int(.35*SR), .001, .10), 0, 1.0), *[(ring_((f, f*2.76), .5, .13), t, .5) for f, t in ((1568, 0), (1976, .035), (2349, .075), (3136, .12))], (np.sin(sweep(210, 70, .2))*env(int(.2*SR), .001, .08), 0, 1.0))), .4, .2)
+C['coin'] = room(mix((ring_((1319, 2638, 5300), .12, .10), 0, .8), (ring_((1976, 3952, 7900), .55, .24), .065, 1.0)), .25, .1)
 LOUD = dict(boom=1., bigboom=1.1, throw=.5, drop=.6, rocket=.75, hound=.75, magnet=.45, fall=.55, block=.6, fanfare=.95)
 tab, parts, at = {}, [], 0.
 for k, x in C.items():

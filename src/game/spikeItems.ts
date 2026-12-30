@@ -4,7 +4,7 @@ import * as Sfx from "./audio";
 import type { ItemId } from "./types";
 // Item Juice r3 (I4): Rocket Ships R1 hull bounds, read defensively (fallback values if the export is absent).
 import * as SpikeShipsMod from "./spikeShips";
-import { createItemFx, type Beam, type Blast } from "./spikeItemFx";
+import { createItemFx, type Beam, type Blast, type Aura, type ItemModel } from "./spikeItemFx";
 
 /**
  * Item Juice — 3D Spike item layer (round 2).
@@ -492,6 +492,12 @@ export type SpikeItemsHandle = {
   aheadPoint: (m: number, yOff?: number) => THREE.Vector3;
   /** DEV/test: force an AI item use (owner rival, item, optional victim; -1 = player). */
   aiUse: (owner: number, id: ItemId, victim?: RacerIdx) => boolean;
+  /** The slingshot out of somebody's wake. */
+  sling: (sec: number) => void;
+  /** Sparks, stars and a flash where two ships meet. power 0..1.5. */
+  bumpFx: (at: THREE.Vector3, go: THREE.Vector3, power: number) => void;
+  /** The tunnel of air from the racer in front. */
+  wake: (from: THREE.Vector3 | null, pull: number, full: number) => void;
   /** Online: replay an item used on another machine. */
   netUse: (owner: number, id: ItemId, victim: RacerIdx) => void;
   /** Online: that racer's own report: spinning, shield up, untouchable. */
@@ -1331,7 +1337,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
   const coinMat = track(
     new THREE.SpriteMaterial({ transparent: true, depthWrite: false }),
   );
-  loader.load("/sprites/coin.png", (tex) => {
+  loader.load("/sprites/coin.png?v=12", (tex) => {
     if (disposedFlag) {
       tex.dispose();
       return;
@@ -1402,21 +1408,12 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
     }
   };
   // ---------- box shards ----------
-  const shardGeo = track(new THREE.TetrahedronGeometry(0.13, 0));
-  const shardMats = [0x4de8ff, 0xff5ad8, 0xffd060].map((c) =>
-    track(
-      new THREE.MeshBasicMaterial({
-        color: c,
-        transparent: true,
-        opacity: 0.85,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false,
-      }),
-    ),
-  );
+  // A crate breaks into gold bars and slivers of red glass.
+  const barGeo = track(new THREE.BoxGeometry(0.1, 0.1, 0.46)), sliverGeo = track(new THREE.TetrahedronGeometry(0.2, 0)).scale(1, 0.35, 1.4);
+  const shardMats = [0xffc23a, 0xff3a12, 0xff7a20].map((c, i) => track(new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: i ? 0.8 : 0.35, roughness: 0.3, metalness: i ? 0 : 0.5 })));
   const shards: Shard[] = [];
   for (let i = 0; i < 18; i++) {
-    const mesh = new THREE.Mesh(shardGeo, shardMats[i % shardMats.length]);
+    const mesh = new THREE.Mesh(i % 3 ? sliverGeo : barGeo, shardMats[i % shardMats.length]);
     mesh.visible = false;
     root.add(mesh);
     shards.push({
@@ -1444,7 +1441,8 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
         2.5 + Math.random() * 4,
         (Math.random() - 0.5) * 6,
       );
-      s.vel.addScaledVector(fwd, 3 + Math.random() * 3);
+      // They fly on with the ship that broke the crate, so the driver sees them.
+      s.vel.addScaledVector(fwd, Math.max(3, opts.getPlayer().speed * 0.86) + Math.random() * 3);
       s.spin.set(Math.random() * 14, Math.random() * 14, Math.random() * 14);
       s.mesh.scale.setScalar(0.6 + Math.random() * 0.7);
     }
@@ -1467,13 +1465,27 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
     }
   };
   // ---------- shockwave rings ----------
-  const ringGeo = track(new THREE.RingGeometry(0.82, 1, 48, 1));
+  const ringGeo = track(new THREE.RingGeometry(0.3, 1, 48, 1));
   ringGeo.rotateX(-Math.PI / 2);
+  // Sharp at the front, fading inwards, with rays thrown back towards the middle.
+  const ringTex = (() => {
+    const N = 256, c = document.createElement("canvas"); c.width = c.height = N;
+    const g = c.getContext("2d")!, im = g.createImageData(N, N), h = N / 2;
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const dx = (x + 0.5 - h) / h, dy = (y + 0.5 - h) / h, r = Math.hypot(dx, dy), a = Math.atan2(dy, dx);
+      const ray = 0.5 + 0.5 * Math.sin(a * 17 + Math.sin(a * 5) * 2.4), front = r > 1 ? 0 : Math.max(0, 1 - Math.abs(r - 0.93) / 0.055);
+      const back = r < 0.93 ? Math.max(0, (r - 0.42 - ray * 0.2) / 0.51) ** 2.2 * 0.75 : 0;
+      im.data.set([255, 255, 255, Math.min(1, front + back) * 255], (y * N + x) * 4);
+    }
+    g.putImageData(im, 0, 0);
+    return track(new THREE.CanvasTexture(c));
+  })();
   const rings: Ring[] = [];
   for (let i = 0; i < 5; i++) {
     const mat = track(
       new THREE.MeshBasicMaterial({
         color: 0x4de8ff,
+        map: ringTex,
         transparent: true,
         opacity: 0,
         side: THREE.DoubleSide,
@@ -2447,6 +2459,12 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
     const go = () => { if (!disposedFlag) Sfx.sfxVoice(id, what, who < 0 ? 1 : near(racerPos(who)) * 0.85); };
     if (wait) window.setTimeout(go, wait); else go();
   };
+  /** A hit racer is still rolling on, so the fire rolls with it. */
+  const carryOf = (pos: THREE.Vector3): THREE.Vector3 | undefined => {
+    if (pos === shipGroup.position) return _carry.copy(forwardOf(-1, _fwd)).multiplyScalar(34);
+    const i = rivals().findIndex((r) => r.position === pos);
+    return i < 0 ? undefined : _carry.copy(forwardOf(i, _fwd)).multiplyScalar(Math.min(30, rivalSpeed(i) * 0.75));
+  };
   const boom = (kind: string, pos: THREE.Vector3) => {
     const b = BLAST_OF[kind];
     _at.copy(pos).y += 0.6;
@@ -2454,8 +2472,9 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
     if (b === "electric") { fx3.puff(_at, null, 1.2, 3.4, 0.25, "electric", 2); return; }
     if (b === "gold") { fx3.puff(_at, null, 1.4, 4, 0.25, "gold", 2); fx3.pop("BONK!", { position: pos } as THREE.Object3D); }
     else if (b === "mud") fx3.blast(_at, 1.2, "mud");
-    else if (b) { fx3.blast(_at, kind === "hunter" ? 4 : kind === "laser" ? 2 : 2.6, b, pos === shipGroup.position ? _carry.copy(forwardOf(-1, _fwd)).multiplyScalar(34) : undefined); shockwave(_at, b === "blue" ? 0x5ac8ff : 0xffa030, 0.4, kind === "hunter" ? 4.4 : 2.6, 0.45); }
+    else if (b) { fx3.blast(_at, kind === "hunter" ? 4 : kind === "laser" ? 2 : 2.6, b, carryOf(pos)); shockwave(_at, b === "blue" ? 0x5ac8ff : 0xffa030, 0.4, kind === "hunter" ? 4.4 : 2.6, 0.45); }
     else if (kind === "bone") { fx3.puff(_at, null, 1, 3, 0.2, "gold", 2); fx3.pop("BONK!", { position: pos } as THREE.Object3D); }
+    fx3.bits(_at, b === "mud" ? 5 : 14, 6, kind === "hunter" ? 0x8ad4ff : 0xffd23a, carryOf(pos), 0.2);
     if (b !== "mud") quake(pos, kind === "hunter" || kind === "flare" ? 1 : b === "fire" ? 0.8 : 0.4);
   };
 
@@ -3107,7 +3126,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
   const doBark = (owner: RacerIdx, victim: RacerIdx) => {
     if (owner >= 0) Sfx.playClip("bark", near(racerPos(owner)));
     const op = racerPos(owner);
-    fx3.bark(_v.copy(op).setY(op.y + 0.9), victim >= -1 ? racerObj(victim) : null, forwardOf(owner, _fwd));
+    fx3.bark(_v.copy(op).setY(op.y + 0.9), victim >= -1 ? racerObj(victim) : null, forwardOf(owner, _fwd), racerObj(owner));
     fx3.pop("WOOF!", racerObj(owner)!);
     if (owner < 0) opts.shake?.(0.45);
     emit(_v.copy(op).setY(op.y + 0.5 * shipLen), 14, 0xf4d48a, 0xffffff, 6, 0.4, 0.3, 0.2, 0);
@@ -3190,6 +3209,61 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
     return { hits, first };
   };
 
+  // ---------- auras: the light a racer is wrapped in while a speed item lasts ----------
+  const wrap = (who: RacerIdx, kind: Aura, sec: number) =>
+    fx3.aura(who, kind, sec, (at, dir) => {
+      const o = who < 0 ? shipGroup : rivals()[who];
+      if (!o) return;
+      forwardOf(who, dir);
+      at.copy(o.position).y += who < 0 ? 0.2 : 0.22;
+    });
+
+  // ---------- held item: it rides behind the rocket, so everybody can see what is coming ----------
+  const HELD: Partial<Record<ItemId, [ItemModel, number]>> = {
+    boost: ["boost", 0.95], shield: ["shield", 0.95], star: ["star", 1.05], emp: ["emp", 1.05], magnet: ["magnet", 1.0], laser: ["rocket", 0.72], mine: ["mine", 0.95],
+    mine3: ["mine", 0.85], slick: ["slick", 0.95], bark: ["bark", 0.95], warp: ["warp", 1.05], hunter: ["hound", 0.95], flare: ["meteor", 1.0], bone: ["bone", 0.8],
+  };
+  type Held = { g: THREE.Group; kinds: Map<ItemModel, THREE.Group>; show: ItemModel | null; pop: number; swing: number };
+  const makeHeld = (): Held => { const g = new THREE.Group(); g.visible = false; root.add(g); return { g, kinds: new Map(), show: null, pop: 0, swing: 0 }; };
+  const heldMine = [makeHeld(), makeHeld(), makeHeld()], heldAi: (Held | undefined)[] = [];
+  const _hd = new THREE.Vector3(), _hq = new THREE.Vector3();
+  const showHeld = (h: Held, what: [ItemModel, number] | undefined, who: RacerIdx, slot: number, dt: number) => {
+    const kind = what?.[0] ?? null;
+    if (kind !== h.show) {
+      h.show = kind;
+      h.pop = 0;
+      if (kind && !h.kinds.has(kind)) { const k = new THREE.Group(); fx3.model(kind, k, what![1]); h.kinds.set(kind, k); h.g.add(k); }
+      for (const [k, g] of h.kinds) g.visible = k === kind;
+    }
+    h.g.visible = !!kind;
+    if (!kind) return;
+    h.pop = Math.min(1, h.pop + dt * 5);
+    const o = who < 0 ? shipGroup : rivals()[who];
+    if (!o) { h.g.visible = false; return; }
+    forwardOf(who, _hd);
+    // It trails a beat behind the turn, like something on a rope.
+    const yaw = Math.atan2(_hd.x, _hd.z);
+    let d = yaw - h.swing;
+    d -= Math.round(d / (Math.PI * 2)) * Math.PI * 2;
+    h.swing += Math.abs(d) > 1.2 ? d : d * (1 - Math.exp(-dt * (9 - slot * 2)));
+    _hq.set(Math.sin(h.swing), 0, Math.cos(h.swing));
+    const back = tailDist(who) + 0.95 + slot * 1.02, f = h.pop, s = f < 1 ? 1 + 0.5 * Math.sin(f * Math.PI) * f : 1;
+    h.g.position.copy(o.position).addScaledVector(_hq, -back);
+    h.g.position.y += 0.12 + Math.sin(time * 4.6 + slot * 1.7) * 0.07;
+    h.g.rotation.set(0, h.swing + Math.PI + (kind === "rocket" || kind === "hound" || kind === "bark" ? 0 : Math.sin(time * 1.6 + slot) * 0.5), Math.sin(time * 3.1 + slot) * 0.12);
+    h.g.scale.setScalar(Math.max(0.01, f * s) * 1.05);
+  };
+  const updateHeld = (dt: number) => {
+    const on = item && !rolling && item !== "bone" ? HELD[item] : undefined;
+    const n = item === "laser" ? charges : item === "mine3" ? charges : 1;
+    for (let i = 0; i < 3; i++) showHeld(heldMine[i]!, i < n ? on : undefined, -1, i, dt);
+    for (let i = 0; i < nR; i++) {
+      const id = aiHeld[i];
+      if (!id && !heldAi[i]) continue;
+      showHeld((heldAi[i] ??= makeHeld()), id ? HELD[id] : undefined, i, 0, dt);
+    }
+  };
+
   // ---------- item use (player) ----------
   const shipAt = (yOff: number) => _v.copy(shipGroup.position).setY(shipGroup.position.y + yOff);
   /** r3 Task A: drop point = racer − forward·(|tailZ| + 0.6), forward = drive heading (player, D1) or the hull's
@@ -3244,6 +3318,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
     switch (id) {
       case "boost": {
         queueBoost(K.BOOST_ITEM_SEC, "MARS FUEL");
+        wrap(-1, "fuel", K.BOOST_ITEM_SEC);
         fx3.blast(_at.copy(shipGroup.position).addScaledVector(forwardOf(-1, _fwd), -1.6).setY(shipGroup.position.y + 0.6), 1.1);
         opts.shake?.(0.35);
         emit(shipAt(0.6), 24, 0xffb040, 0xff4418, 5, 0.45, 0.35, 0.2);
@@ -3271,6 +3346,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
       case "star":
         starT = K.STAR_SEC;
         queueBoost(K.STAR_BOOST_SEC, "GOOD BOY STAR");
+        wrap(-1, "star", K.STAR_SEC);
         fx3.blast(_at.copy(shipGroup.position).setY(shipGroup.position.y + 0.8), 1.8, "gold");
         Sfx.sfxStar();
         screenFlash(
@@ -3348,6 +3424,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
       case "warp":
         starT = Math.max(starT, 3);
         queueBoost(3, "WARP GATE");
+        wrap(-1, "warp", 3);
         warpFx(-1);
         say("Warp Gate", def.color, 1);
         showName = false;
@@ -3488,6 +3565,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
         if (boosting && !blind) return false; // don't stack onto a running boost (caps don't stack)
         if (!blind && persona === "steady" && nearestAheadOf(owner, 90) < -1 && nearestBehindOf(owner, 40) < -1) return false;
         boostRival!(owner, K.AI_BOOST_SEC, K.AI_BOOST_MULT);
+        wrap(owner, "fuel", K.AI_BOOST_SEC);
         aiSpeedFx(owner, 0xffb040);
         logEvent("boost", owner, owner, "hit");
         stats.aiSpeed++;
@@ -3496,6 +3574,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
       case "star": {
         if (boosting && !blind) return false;
         boostRival!(owner, K.AI_STAR_SEC, K.AI_STAR_MULT);
+        wrap(owner, "star", K.AI_STAR_SEC);
         aiStar[owner] = K.AI_STAR_SEC; // immune to item hits for the star's duration
         aiSpeedFx(owner, 0xffe27a);
         logEvent("star", owner, owner, "hit");
@@ -3506,6 +3585,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
       case "warp": {
         if (boosting && !blind) return false;
         boostRival!(owner, 3, K.AI_BOOST_MULT);
+        wrap(owner, "warp", 3);
         aiStar[owner] = 3;
         warpFx(owner);
         aiSpeedFx(owner, 0x9a7bff);
@@ -3660,7 +3740,9 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
     _v.copy(pos);
     playSheet("pickup", _v, 1.6);
     emit(_v, 16, 0xffe27a, 0xffa020, 4.2, 0.4, 0.26, 0.5);
-    emit(_v, 4, 0xffffff, 0xfff2c0, 2, 0.25, 0.4, 0.3, 0);
+    _carry.copy(forwardOf(-1, _fwd)).multiplyScalar(opts.getPlayer().speed);
+    fx3.puff(_v, _carry, 0.25, 1.15, 0.2, "gold", 2);
+    fx3.bits(_v, 4, 2.6, 0xffe27a, _carry, 0.11);
     const c = takeCoin();
     c.mode = 1;
     c.t = 0;
@@ -3672,14 +3754,15 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
     stats.boxes++;
     _v.copy(pos);
     playSheet("pickup", _v, 3.4);
-    emit(_v, 26, 0x4de8ff, 0xff5ad8, 6.5, 0.55, 0.34, 0.4);
-    emit(_v, 18, 0xffd060, 0xfff6e0, 5, 0.5, 0.3, 0.5);
+    emit(_v, 20, 0xffb040, 0xff3a12, 6.5, 0.5, 0.3, 0.4);
     shatter(_v);
-    ring(_v2.copy(pos).setY(pos.y - 0.4), 0x4de8ff, 0.4, 3.2, 0.35);
-    screenFlash(
-      "radial-gradient(circle at 50% 50%, rgba(77,232,255,0.22) 0%, rgba(255,90,216,0.1) 40%, rgba(0,0,0,0) 70%)",
-      0.22,
-    );
+    Sfx.sfxCrate();
+    _carry.copy(forwardOf(-1, _fwd)).multiplyScalar(opts.getPlayer().speed);
+    fx3.puff(_v, _carry, 0.7, 3, 0.24, "gold", 2);
+    fx3.bits(_v, 12, 4.2, 0xffd23a, _carry.multiplyScalar(0.95), 0.17);
+    ring(_v2.copy(pos).setY(pos.y - 0.4), 0xffb030, 0.4, 3.4, 0.4, shipGroup);
+    opts.shake?.(0.22);
+    screenFlash("radial-gradient(circle at 50% 55%, rgba(255,190,70,0.26) 0%, rgba(255,90,20,0.10) 45%, rgba(0,0,0,0) 70%)", 0.24);
     startRoulette();
   };
 
@@ -3822,7 +3905,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
         _v.x += (Math.random() - 0.5) * 1.4;
         _v.y += 0.4 + Math.random() * 0.8;
         _v.z += (Math.random() - 0.5) * 1.4;
-        emit(_v, 1, Math.random() < 0.5 ? 0xffe27a : 0xff5ad8, 0x4de8ff, 1.2, 0.4, 0.3, 0.3, 0);
+        emit(_v, 1, Math.random() < 0.5 ? 0xffe27a : 0xffffff, 0xffa020, 1.2, 0.4, 0.3, 0.3, 0);
       }
       const b = rivalBubbles[i];
       if (b) {
@@ -3852,6 +3935,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
     updateShocks(dt);
     updateSheets(dt);
     updateOrbit(dt);
+    updateHeld(dt);
 
     if (shieldT > 0) {
       shieldT -= dt;
@@ -3864,7 +3948,7 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
         _v.x += (Math.random() - 0.5) * 1.4;
         _v.y += 0.4 + Math.random() * 0.8;
         _v.z += (Math.random() - 0.5) * 1.4;
-        emit(_v, 1, Math.random() < 0.5 ? 0xffe27a : 0xff5ad8, 0x4de8ff, 1.2, 0.4, 0.3, 0.3, 0);
+        emit(_v, 1, Math.random() < 0.5 ? 0xffe27a : 0xffffff, 0xffa020, 1.2, 0.4, 0.3, 0.3, 0);
       }
       // star ram: touching rivals spins them (shielded rivals block it)
       for (let i = 0; i < nR; i++) {
@@ -3892,8 +3976,8 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
       halo.position.copy(shipGroup.position).y += 0.3 * shipLen;
       const pulse = 0.5 + 0.5 * Math.sin(time * (starT > 0 ? 18 : 5));
       if (starT > 0) {
-        haloMat.color.setHSL((time * 1.5) % 1, 0.9, 0.65);
-        haloMat.opacity = 0.55 + 0.3 * pulse;
+        haloMat.color.setHSL(0.115 + 0.03 * pulse, 1, 0.6);
+        haloMat.opacity = 0.4 + 0.25 * pulse;
         halo.scale.setScalar((1.6 + pulse * 0.2) * shipLen);
       } else {
         haloMat.color.setHex(0x7ef0ff);
@@ -3971,6 +4055,17 @@ export function createSpikeItems(opts: SpikeItemsOpts): SpikeItemsHandle {
       refreshRacers();
       return aiUse(owner, id, victim);
     },
+    sling: (sec) => {
+      wrap(-1, "sling", sec);
+      ring(shipAt(0.1), 0x9fe8ff, 0.6, 4, 0.45, shipGroup);
+    },
+    bumpFx: (at, go, power) => {
+      fx3.puff(at, go, 0.25, 0.9 + power * 1.1, 0.16, power > 0.8 ? "gold" : "electric", 2);
+      if (power > 0.45) fx3.bits(at, Math.round(3 + power * 6), 3 + power * 2, 0xffe27a, go, 0.13);
+      if (power > 0.45) for (let i = 0; i < 3; i++) fx3.puff(at, _v2.copy(go).multiplyScalar(0.8).setY(0.8), 0.18, 0.5, 0.2, "gold", 1, i * 0.05);
+      if (power > 1.25) fx3.pop("BUMP!", shipGroup);
+    },
+    wake: (from, pull, full) => fx3.wake(from, shipGroup.position, pull, full),
     netUse: (owner, id, victim) => {
       refreshRacers();
       fromNet = true;

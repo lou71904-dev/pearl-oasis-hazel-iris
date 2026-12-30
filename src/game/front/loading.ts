@@ -50,7 +50,7 @@ const TIPS: [string, string, string][] = [
   [I("bone"), "Bone Toss", "Hold a turn to throw it sideways, or brake to throw it back."],
   [I("bark"), "Big Bark", "One loud woof shakes the racer in front off their line."],
   [I("emp"), "Blackout", "Lightning for everyone near you. Save it for a crowd."],
-  ["/hud-l3c/art-coin.webp", "Coins", "Five coins charge your boost."],
+  ["/hud-l3c/art-coin.webp?v=2", "Coins", "Five coins charge your boost."],
   ["", "Drift turbo", "Hold a drift until the sparks turn pink, then let go."],
   ["", "Tricks", "Tap Drift as you leave a ramp and you land with a turbo."],
   ["", "Fast start", "Press go on the last count, not before it."],
