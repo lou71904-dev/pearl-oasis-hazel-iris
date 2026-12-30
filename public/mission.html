@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dogelon Mission Control</title>
+  <!-- v7-polish -->
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { overflow: hidden; background: #000; font-family: system-ui, -apple-system, sans-serif; color: #fff; }
+    #canvas { display: block; width: 100vw; height: 100vh; }
+    #ui {
+      position: absolute; top: 10px; left: 10px;
+      background: rgba(4, 6, 14, 0.82); backdrop-filter: blur(10px);
+      border: 1px solid rgba(90, 140, 255, 0.28); border-radius: 8px;
+      padding: 6px 9px; min-width: 0; width: 200px; pointer-events: none;
+      z-index: 10; box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    }
+    #ui h1 { font-size: 0.78rem; margin-bottom: 2px; color: #8ab4ff; letter-spacing: -0.01em; }
+    #ui p { font-size: 0.68rem; opacity: 0.9; margin: 1px 0; }
+    #info {
+      position: absolute; bottom: 16px; left: 16px;
+      background: rgba(4, 6, 14, 0.88); border-radius: 10px;
+      padding: 10px 14px; font-size: 0.8rem; display: none;
+      border: 1px solid rgba(90, 140, 255, 0.25);
+      z-index: 10; max-width: 380px;
+    }
+    .btn {
+      position: absolute; top: 10px; right: 10px;
+      background: linear-gradient(135deg, #3b82f6, #60a5fa);
+      color: #fff; border: none; padding: 6px 11px;
+      border-radius: 7px; font-weight: 600; cursor: pointer;
+      z-index: 10; font-size: 0.72rem;
+      box-shadow: 0 3px 10px rgba(59, 130, 246, 0.35);
+      transition: transform 0.12s;
+    }
+    .btn:hover { transform: scale(1.05); }
+    #price-change { font-size: 0.75rem; margin-left: 4px; font-weight: 600; }
+    .up { color: #4ade80; }
+    .down { color: #f87171; }
+    #status {
+      position: absolute; bottom: 12px; right: 12px;
+      font-size: 0.65rem; opacity: 0.45; z-index: 10; pointer-events: none;
+    }
+    #ui { pointer-events: auto; }
+    #ui .row-btns { display: flex; gap: 6px; margin-top: 8px; }
+    #ui button.mini {
+      pointer-events: auto; cursor: pointer;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+      color: #ccc; border-radius: 6px; padding: 4px 8px; font-size: 0.72rem;
+    }
+    #ui button.mini:hover { background: rgba(255,255,255,0.15); color: #fff; }
+    #ui button.mini.active { background: rgba(74,222,128,0.2); border-color: #4ade80; color: #4ade80; }
+    #tradesWrap {
+      margin-top: 4px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 3px;
+      pointer-events: auto;
+    }
+    #tradesWrap summary {
+      cursor: pointer; font-size: 0.65rem; opacity: 0.75; user-select: none;
+      list-style: none; outline: none;
+    }
+    #tradesWrap summary::-webkit-details-marker { display: none; }
+    #tradesWrap summary::before { content: '▸ '; opacity: 0.6; }
+    #tradesWrap[open] summary::before { content: '▾ '; }
+    #trades {
+      max-height: 160px; overflow-x: auto; overflow-y: auto; margin-top: 4px;
+      font-size: 0.58rem; line-height: 1.35;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,0.35) transparent;
+    }
+    #trades::-webkit-scrollbar { width: 5px; height: 5px; }
+    #trades::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,0.3); border-radius: 4px;
+    }
+    #trades table { border-collapse: collapse; min-width: 420px; width: max-content; }
+    #trades th, #trades td {
+      padding: 2px 6px; white-space: nowrap; text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    #trades th { opacity: 0.55; font-weight: 600; position: sticky; top: 0; background: rgba(4,6,14,0.95); }
+    #pnlHelp {
+      font-size: 0.55rem; opacity: 0.55; margin-top: 3px; line-height: 1.25;
+    }
+    #colonize {
+      margin-top: 5px; padding-top: 4px; border-top: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.62rem; line-height: 1.35;
+    }
+    #colonize .label { opacity: 0.6; }
+
+    #trades .t { opacity: 0.85; margin: 1px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #trades .buy { color: #4ade80; }
+    #trades .sell { color: #f87171; }
+    .pnl-tag {
+      display: inline-block; font-size: 0.58rem; font-weight: 700;
+      padding: 1px 5px; border-radius: 4px; margin-left: 3px; vertical-align: middle;
+    }
+    .pnl-profit { background: rgba(74,222,128,0.25); color: #4ade80; border: 1px solid rgba(74,222,128,0.5); }
+    .pnl-loss { background: rgba(248,113,113,0.25); color: #f87171; border: 1px solid rgba(248,113,113,0.5); }
+    .pnl-flat { background: rgba(255,255,255,0.08); color: #bbb; border: 1px solid rgba(255,255,255,0.15); }
+
+    #banner {
+      position: absolute; top: 48px; left: 50%; transform: translateX(-50%);
+      background: rgba(4,6,14,0.92); border: 1px solid rgba(255,180,50,0.5);
+      border-radius: 8px; padding: 7px 14px; font-size: 0.8rem; font-weight: 600;
+      z-index: 20; display: none; pointer-events: none;
+      box-shadow: 0 0 24px rgba(255,120,0,0.35);
+    }
+    #banner.buy { border-color: rgba(74,222,128,0.55); box-shadow: 0 0 24px rgba(74,222,128,0.3); }
+    #banner.sell { border-color: rgba(248,113,113,0.55); box-shadow: 0 0 24px rgba(248,113,113,0.3); }
+    #flash {
+      position: fixed; inset: 0; pointer-events: none; z-index: 15;
+      background: radial-gradient(circle, rgba(255,200,80,0.25), transparent 60%);
+      opacity: 0; transition: opacity 0.15s;
+    }
+    .btn-mute {
+      position: absolute; top: 10px; right: 112px;
+      background: rgba(20,24,40,0.9); color: #ccc; border: 1px solid rgba(255,255,255,0.2);
+      padding: 6px 10px; border-radius: 7px; font-weight: 600; cursor: pointer;
+      z-index: 10; font-size: 0.72rem;
+    }
+    .btn-mute:hover { color: #fff; border-color: rgba(255,255,255,0.4); }
+  </style>
+</head>
+<body>
+  <div id="ui">
+    <h1>Mission Control</h1>
+    <p id="mode">Waiting for trades…</p>
+    <p id="launches">Buys → Mars: 0</p>
+    <p id="returns">Sells → Earth: 0</p>
+    <p id="price">Price: —</p>
+    <p id="vol">Vol: $0</p>
+    <p id="flow" style="font-size:0.68rem">Buys: 0 · Sells: 0</p>
+    <p id="livecount" style="font-size:0.72rem;opacity:0.8">Live: 0</p>
+    <details id="tradesWrap">
+      <summary>Recent trades (scroll ↔↕)</summary>
+      <div id="trades"><div style="opacity:0.5">No trades yet</div></div>
+      <div id="pnlHelp">P/L = sell price vs recent mid (not personal cost basis)</div>
+    </details>
+    <div id="colonize">
+      <div><span class="label">Mars colony</span></div>
+      <div id="holders">Holders: —</div>
+      <div id="colonyNote" style="opacity:0.55;font-size:0.55rem">ELON wallet count</div>
+    </div>
+  </div>
+  <button class="btn-mute" id="muteBtn" title="Mute / Unmute">🔊 Sound</button>
+  <button class="btn" id="manualBtn">Manual Launch</button>
+  <div id="banner"></div>
+  <div id="flash"></div>
+  <div id="info"></div>
+  <div id="status">Live feed • Space = launch</div>
+  <canvas id="canvas"></canvas>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    // ========== AUDIO ==========
+    let audioCtx = null;
+    let muted = false;
+    try { muted = localStorage.getItem('dogelon_muted') === '1'; } catch(e) {}
+    function ensureAudio() {
+      if (muted) return null;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        return audioCtx;
+      } catch (e) {
+        console.warn('Audio init failed', e);
+        return null;
+      }
+    }
+    // Unlock audio on first user gesture (required by browsers)
+    function unlockAudio() {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      // silent blip to unlock
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      g.gain.value = 0.0001;
+      o.connect(g); g.connect(ctx.destination);
+      o.start(); o.stop(ctx.currentTime + 0.01);
+    }
+    function playLaunchSound(returning = false, big = false) {
+      try {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const dur = big ? 2.4 : 1.7;
+        const master = ctx.createGain();
+        master.gain.value = big ? 0.85 : 0.65;
+        master.connect(ctx.destination);
+
+        // Deep engine rumble (sine)
+        const rumble = ctx.createOscillator();
+        const rg = ctx.createGain();
+        rumble.type = 'sine';
+        rumble.frequency.setValueAtTime(returning ? 42 : 55, now);
+        rumble.frequency.exponentialRampToValueAtTime(28, now + dur);
+        rg.gain.setValueAtTime(0.0001, now);
+        rg.gain.exponentialRampToValueAtTime(0.55, now + 0.08);
+        rg.gain.exponentialRampToValueAtTime(0.25, now + dur * 0.5);
+        rg.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        rumble.connect(rg); rg.connect(master);
+        rumble.start(now); rumble.stop(now + dur + 0.05);
+
+        // Low saw layer (body)
+        const body = ctx.createOscillator();
+        const bg = ctx.createGain();
+        body.type = 'sawtooth';
+        body.frequency.setValueAtTime(returning ? 70 : 90, now);
+        body.frequency.exponentialRampToValueAtTime(35, now + dur);
+        bg.gain.setValueAtTime(0.0001, now);
+        bg.gain.exponentialRampToValueAtTime(0.12, now + 0.05);
+        bg.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        const bodyFilter = ctx.createBiquadFilter();
+        bodyFilter.type = 'lowpass';
+        bodyFilter.frequency.setValueAtTime(400, now);
+        bodyFilter.frequency.exponentialRampToValueAtTime(120, now + dur);
+        body.connect(bodyFilter); bodyFilter.connect(bg); bg.connect(master);
+        body.start(now); body.stop(now + dur + 0.05);
+
+        // Filtered noise whoosh (exhaust)
+        const nLen = Math.floor(ctx.sampleRate * dur);
+        const nBuf = ctx.createBuffer(1, nLen, ctx.sampleRate);
+        const nd = nBuf.getChannelData(0);
+        for (let i = 0; i < nLen; i++) {
+          const t = i / nLen;
+          nd[i] = (Math.random() * 2 - 1) * Math.pow(1 - t, 1.2);
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = nBuf;
+        const nf = ctx.createBiquadFilter();
+        nf.type = 'bandpass';
+        nf.frequency.setValueAtTime(900, now);
+        nf.frequency.exponentialRampToValueAtTime(180, now + dur * 0.7);
+        nf.Q.value = 0.8;
+        const ng = ctx.createGain();
+        ng.gain.setValueAtTime(0.0001, now);
+        ng.gain.exponentialRampToValueAtTime(0.45, now + 0.04);
+        ng.gain.exponentialRampToValueAtTime(0.15, now + dur * 0.4);
+        ng.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        noise.connect(nf); nf.connect(ng); ng.connect(master);
+        noise.start(now);
+
+        // Soft ignition tick
+        const tick = ctx.createOscillator();
+        const tg = ctx.createGain();
+        tick.type = 'triangle';
+        tick.frequency.setValueAtTime(180, now);
+        tick.frequency.exponentialRampToValueAtTime(40, now + 0.12);
+        tg.gain.setValueAtTime(0.0001, now);
+        tg.gain.exponentialRampToValueAtTime(0.2, now + 0.01);
+        tg.gain.exponentialRampToValueAtTime(0.0001, now + 0.15);
+        tick.connect(tg); tg.connect(master);
+        tick.start(now); tick.stop(now + 0.16);
+      } catch(e) {}
+    }
+
+    // ========== SCENE ==========
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x010105);
+    scene.fog = new THREE.FogExp2(0x030308, 0.0009);
+
+    const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.5, 3000);
+    camera.position.set(0, 80, 220);
+
+    const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('canvas'), antialias: false });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.15));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+    controls.minDistance = 60;
+    controls.maxDistance = 600;
+    controls.target.set(0, 0, 0);
+
+    // Lights – brighter so planet colors show
+    scene.add(new THREE.AmbientLight(0x445566, 0.75));
+    const sunLight = new THREE.PointLight(0xffcc66, 7.0, 1400);
+    sunLight.position.set(0, 0, 0);
+    scene.add(sunLight);
+    const fillLight = new THREE.DirectionalLight(0xaabbdd, 0.55);
+    fillLight.position.set(-120, 60, -90);
+    scene.add(fillLight);
+    const fill2 = new THREE.DirectionalLight(0x6688aa, 0.3);
+    fill2.position.set(80, 40, 100);
+    scene.add(fill2);
+
+    // ========== STARS + SHOOTING STARS ==========
+    const starsGeo = new THREE.BufferGeometry();
+    const starPos = [];
+    for (let i = 0; i < 900; i++) {
+      starPos.push((Math.random()-0.5)*1600, (Math.random()-0.5)*1000, (Math.random()-0.5)*1600);
+    }
+    starsGeo.setAttribute('position', new THREE.Float32BufferAttribute(starPos, 3));
+    scene.add(new THREE.Points(starsGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.5, transparent: true, opacity: 0.9 })));
+
+    // Shooting stars
+    const meteors = [];
+    function spawnMeteor() {
+      const geo = new THREE.BufferGeometry();
+      const positions = new Float32Array(6);
+      const start = new THREE.Vector3(
+        (Math.random()-0.5)*400,
+        80 + Math.random()*120,
+        (Math.random()-0.5)*400
+      );
+      const dir = new THREE.Vector3((Math.random()-0.5)*2, -1 - Math.random(), (Math.random()-0.5)*2).normalize();
+      positions[0] = start.x; positions[1] = start.y; positions[2] = start.z;
+      positions[3] = start.x - dir.x*18; positions[4] = start.y - dir.y*18; positions[5] = start.z - dir.z*18;
+      geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      const mat = new THREE.LineBasicMaterial({ color: 0xaaccff, transparent: true, opacity: 0.9 });
+      const line = new THREE.Line(geo, mat);
+      line.userData = { life: 0, maxLife: 0.7 + Math.random()*0.5, dir, speed: 90 + Math.random()*60 };
+      scene.add(line);
+      meteors.push(line);
+    }
+    setInterval(() => { if (meteors.length < 2 && Math.random() < 0.25) spawnMeteor(); }, 4000);
+
+    // ========== SOLAR SYSTEM (compressed) ==========
+    // Fireball Sun
+    const sunGroup = new THREE.Group();
+    // Bright core
+    const sunCore = new THREE.Mesh(
+      new THREE.SphereGeometry(15, 48, 48),
+      new THREE.MeshBasicMaterial({ color: 0xfff8e0 })
+    );
+    sunGroup.add(sunCore);
+    // Inner fire
+    const sunInner = new THREE.Mesh(
+      new THREE.SphereGeometry(16.8, 32, 32),
+      new THREE.MeshBasicMaterial({ color: 0xffcc33, transparent: true, opacity: 0.85 })
+    );
+    sunGroup.add(sunInner);
+    // Mid orange
+    const sunMid = new THREE.Mesh(
+      new THREE.SphereGeometry(18.5, 32, 32),
+      new THREE.MeshBasicMaterial({ color: 0xff7700, transparent: true, opacity: 0.6 })
+    );
+    sunGroup.add(sunMid);
+    // Outer red
+    const sunOuter = new THREE.Mesh(
+      new THREE.SphereGeometry(21, 28, 28),
+      new THREE.MeshBasicMaterial({ color: 0xff3300, transparent: true, opacity: 0.35 })
+    );
+    sunGroup.add(sunOuter);
+    // Soft corona glow
+    const sunGlow = new THREE.Mesh(
+      new THREE.SphereGeometry(32, 24, 24),
+      new THREE.MeshBasicMaterial({ color: 0xff5500, transparent: true, opacity: 0.18 })
+    );
+    sunGroup.add(sunGlow);
+    // Outer haze
+    const sunHaze = new THREE.Mesh(
+      new THREE.SphereGeometry(42, 20, 20),
+      new THREE.MeshBasicMaterial({ color: 0xff4400, transparent: true, opacity: 0.07 })
+    );
+    sunGroup.add(sunHaze);
+    scene.add(sunGroup);
+
+
+    // ========== PROCEDURAL TEXTURES ==========
+    function makeCanvasTexture(drawFn, size = 512) {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      drawFn(ctx, size);
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    // Earth texture
+    const earthTex = makeCanvasTexture((ctx, s) => {
+      // Ocean
+      ctx.fillStyle = '#1a4a9c';
+      ctx.fillRect(0, 0, s, s);
+      // Continents
+      ctx.fillStyle = '#2d6b3a';
+      for (let i = 0; i < 18; i++) {
+        const x = Math.random() * s;
+        const y = Math.random() * s;
+        const r = 30 + Math.random() * 70;
+        ctx.beginPath();
+        ctx.ellipse(x, y, r, r * (0.5 + Math.random()*0.5), Math.random()*Math.PI, 0, Math.PI*2);
+        ctx.fill();
+      }
+      // Ice caps
+      ctx.fillStyle = '#e8eef5';
+      ctx.beginPath(); ctx.ellipse(s/2, 20, s*0.35, 25, 0, 0, Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(s/2, s-20, s*0.3, 22, 0, 0, Math.PI*2); ctx.fill();
+      // Clouds
+      ctx.fillStyle = 'rgba(255,255,255,0.35)';
+      for (let i = 0; i < 25; i++) {
+        const x = Math.random()*s, y = Math.random()*s, r = 15+Math.random()*40;
+        ctx.beginPath(); ctx.ellipse(x,y,r,r*0.4, Math.random(),0,Math.PI*2); ctx.fill();
+      }
+    });
+
+    // Mars texture
+    const marsTex = makeCanvasTexture((ctx, s) => {
+      ctx.fillStyle = '#c14a2a';
+      ctx.fillRect(0, 0, s, s);
+      // Darker regions
+      ctx.fillStyle = '#8a3018';
+      for (let i = 0; i < 14; i++) {
+        const x = Math.random()*s, y = Math.random()*s, r = 25+Math.random()*60;
+        ctx.beginPath(); ctx.ellipse(x,y,r,r*(0.4+Math.random()*0.5),0,0,Math.PI*2); ctx.fill();
+      }
+      // Lighter dusty areas
+      ctx.fillStyle = '#a05a35';
+      for (let i = 0; i < 10; i++) {
+        ctx.beginPath();
+        ctx.ellipse(Math.random()*s, Math.random()*s, 20+Math.random()*40, 15, 0,0,Math.PI*2);
+        ctx.fill();
+      }
+      // Polar caps
+      ctx.fillStyle = '#f0e8e0';
+      ctx.beginPath(); ctx.ellipse(s/2, 18, s*0.28, 18, 0,0,Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(s/2, s-16, s*0.22, 14, 0,0,Math.PI*2); ctx.fill();
+    });
+
+    // Jupiter texture (bands)
+    const jupiterTex = makeCanvasTexture((ctx, s) => {
+      const bands = ['#e8c090','#d4a870','#f0d0a0','#c09060','#e0b888','#b88050','#f0d8b0'];
+      const h = s / bands.length;
+      bands.forEach((c, i) => {
+        ctx.fillStyle = c;
+        ctx.fillRect(0, i*h, s, h+2);
+      });
+      // Storm
+      ctx.fillStyle = '#c07050';
+      ctx.beginPath(); ctx.ellipse(s*0.65, s*0.55, 40, 22, 0.2, 0, Math.PI*2); ctx.fill();
+    });
+
+    // Saturn
+    const saturnTex = makeCanvasTexture((ctx, s) => {
+      const bands = ['#f0d898','#e8c878','#f8e0a8','#d8b868','#f0d090'];
+      const h = s / bands.length;
+      bands.forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(0, i*h, s, h+2); });
+    });
+
+    // Generic rocky / ice
+    function makeSimpleTex(base, dark) {
+      return makeCanvasTexture((ctx, s) => {
+        ctx.fillStyle = base;
+        ctx.fillRect(0,0,s,s);
+        ctx.fillStyle = dark;
+        for (let i=0;i<20;i++) {
+          ctx.beginPath();
+          ctx.arc(Math.random()*s, Math.random()*s, 5+Math.random()*25, 0, Math.PI*2);
+          ctx.fill();
+        }
+      }, 256);
+    }
+    const mercuryTex = makeSimpleTex('#a0a090', '#707060');
+    const venusTex   = makeSimpleTex('#e8c878', '#d0a858');
+    const uranusTex  = makeSimpleTex('#90d0e0', '#70b0c0');
+    const neptuneTex = makeSimpleTex('#3a70d0', '#2a50b0');
+
+    // ========== PLANET FACTORY ==========
+    function makePlanet(radius, texture, orbitRadius, speed, extras = {}) {
+      const group = new THREE.Group();
+      const mesh = new THREE.Mesh(
+        new THREE.SphereGeometry(radius, 24, 24),
+        new THREE.MeshStandardMaterial({
+          map: texture,
+          roughness: extras.roughness ?? 0.65,
+          metalness: extras.metalness ?? 0.05,
+          emissive: extras.emissive || 0x000000,
+          emissiveIntensity: extras.emissiveIntensity || 0.05
+        })
+      );
+      group.add(mesh);
+
+      if (extras.clouds) {
+        const clouds = new THREE.Mesh(
+          new THREE.SphereGeometry(radius * 1.02, 32, 32),
+          new THREE.MeshStandardMaterial({
+            color: 0xffffff, transparent: true, opacity: 0.28, roughness: 1
+          })
+        );
+        group.add(clouds);
+        group.userData.clouds = clouds;
+      }
+      if (extras.rings) {
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(radius * 1.45, radius * 2.4, 64),
+          new THREE.MeshBasicMaterial({ color: 0xd4c090, side: THREE.DoubleSide, transparent: true, opacity: 0.7 })
+        );
+        ring.rotation.x = Math.PI / 2.25;
+        group.add(ring);
+      }
+      if (extras.atmos) {
+        const atmos = new THREE.Mesh(
+          new THREE.SphereGeometry(radius * 1.07, 24, 24),
+          new THREE.MeshBasicMaterial({ color: extras.atmos, transparent: true, opacity: 0.13, side: THREE.BackSide })
+        );
+        group.add(atmos);
+      }
+
+      group.userData = { orbitRadius, speed, angle: Math.random() * Math.PI * 2, mesh };
+      scene.add(group);
+      return group;
+    }
+
+    // Planets
+    const mercury = makePlanet(2.2, mercuryTex, 42, 0.48);
+    const venus   = makePlanet(4.1, venusTex, 58, 0.35, { atmos: 0xffcc88 });
+    const earth   = makePlanet(4.6, earthTex, 78, 0.28, { clouds: true, atmos: 0x4488ff });
+    const mars    = makePlanet(3.5, marsTex, 105, 0.22, { atmos: 0xaa4422 });
+    const jupiter = makePlanet(11, jupiterTex, 155, 0.11);
+    const saturn  = makePlanet(9.2, saturnTex, 210, 0.08, { rings: true });
+    const uranus  = makePlanet(5.5, uranusTex, 260, 0.05);
+    const neptune = makePlanet(5.2, neptuneTex, 300, 0.04);
+
+    // Planet click info
+    const planetInfo = {
+      mercury: { name: 'Mercury', blurb: 'Smallest planet · Closest to the Sun · No atmosphere' },
+      venus:   { name: 'Venus', blurb: 'Hottest planet · Thick CO₂ atmosphere · Earth\'s twin in size' },
+      earth:   { name: 'Earth', blurb: 'Home · Buy launches start here → Mars' },
+      mars:    { name: 'Mars', blurb: 'The Red Planet · Dogelon destination · Sells return from here' },
+      jupiter: { name: 'Jupiter', blurb: 'Largest planet · Gas giant · Great Red Spot' },
+      saturn:  { name: 'Saturn', blurb: 'Ringed gas giant · Lowest density of all planets' },
+      uranus:  { name: 'Uranus', blurb: 'Ice giant · Rotates on its side' },
+      neptune: { name: 'Neptune', blurb: 'Farthest planet · Strongest winds in the solar system' },
+    };
+    mercury.userData.info = planetInfo.mercury;
+    venus.userData.info = planetInfo.venus;
+    earth.userData.info = planetInfo.earth;
+    mars.userData.info = planetInfo.mars;
+    jupiter.userData.info = planetInfo.jupiter;
+    saturn.userData.info = planetInfo.saturn;
+    uranus.userData.info = planetInfo.uranus;
+    neptune.userData.info = planetInfo.neptune;
+    const clickablePlanets = [mercury, venus, earth, mars, jupiter, saturn, uranus, neptune];
+
+    // Orbit lines
+    function addOrbit(radius) {
+      const curve = new THREE.EllipseCurve(0, 0, radius, radius, 0, Math.PI*2, false, 0);
+      const pts = curve.getPoints(64);
+      const geo = new THREE.BufferGeometry().setFromPoints(pts.map(p => new THREE.Vector3(p.x, 0, p.y)));
+      scene.add(new THREE.Line(geo, new THREE.LineBasicMaterial({ color: 0x334455, transparent: true, opacity: 0.15 })));
+    }
+    [42,58,78,105,155,210,260,300].forEach(addOrbit);
+
+    // ========== ASTEROID BELT (between Mars ~105 and Jupiter ~155) ==========
+    const asteroids = [];
+    const asteroidMat = new THREE.MeshStandardMaterial({ color: 0x8a7a6a, roughness: 0.9, metalness: 0.1 });
+    for (let i = 0; i < 55; i++) {
+      const size = 0.15 + Math.random() * 0.55;
+      const geo = Math.random() > 0.5
+        ? new THREE.DodecahedronGeometry(size, 0)
+        : new THREE.TetrahedronGeometry(size, 0);
+      const rock = new THREE.Mesh(geo, asteroidMat);
+      const angle = Math.random() * Math.PI * 2;
+      const radius = 120 + Math.random() * 28; // between Mars and Jupiter
+      const y = (Math.random() - 0.5) * 8;
+      rock.position.set(Math.cos(angle) * radius, y, Math.sin(angle) * radius);
+      rock.rotation.set(Math.random()*6, Math.random()*6, Math.random()*6);
+      rock.userData = { angle, radius, speed: 0.04 + Math.random()*0.06, y };
+      scene.add(rock);
+      asteroids.push(rock);
+    }
+
+    // ========== EARTH MOON ==========
+    const moon = new THREE.Mesh(
+      new THREE.SphereGeometry(1.15, 16, 16),
+      new THREE.MeshStandardMaterial({ color: 0xbbbbbb, roughness: 0.85 })
+    );
+    moon.userData = { angle: 0, radius: 9, speed: 0.9 };
+    scene.add(moon);
+
+    // ========== JUPITER MOONS (Io, Europa feel) ==========
+    const jupMoons = [];
+    for (let i = 0; i < 2; i++) {
+      const m = new THREE.Mesh(
+        new THREE.SphereGeometry(0.55 + Math.random()*0.35, 8, 8),
+        new THREE.MeshStandardMaterial({ color: 0xccbb99, roughness: 0.8 })
+      );
+      m.userData = { angle: Math.random()*6.28, radius: 14 + i*3.5, speed: 0.6 - i*0.1 };
+      scene.add(m);
+      jupMoons.push(m);
+    }
+
+    // ========== SPACE STATION (near Earth) ==========
+    const station = new THREE.Group();
+    // Core module
+    const core = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.45, 0.45, 2.2, 8),
+      new THREE.MeshStandardMaterial({ color: 0xdddddd, metalness: 0.6, roughness: 0.3 })
+    );
+    station.add(core);
+    // Solar panels
+    for (let side of [-1, 1]) {
+      const panel = new THREE.Mesh(
+        new THREE.BoxGeometry(3.2, 0.08, 1.1),
+        new THREE.MeshStandardMaterial({ color: 0x2244aa, metalness: 0.4, roughness: 0.2, emissive: 0x112244, emissiveIntensity: 0.3 })
+      );
+      panel.position.set(side * 2.1, 0, 0);
+      station.add(panel);
+    }
+    // Docking ports
+    for (let i = 0; i < 3; i++) {
+      const port = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.25, 0.25, 0.9, 6),
+        new THREE.MeshStandardMaterial({ color: 0x888888 })
+      );
+      const a = (i/3)*Math.PI*2;
+      port.position.set(Math.cos(a)*0.7, Math.sin(a)*0.7, 0);
+      port.rotation.z = a;
+      station.add(port);
+    }
+    station.scale.setScalar(1.4);
+    station.userData = {
+      angle: 1.2, radius: 11, speed: 0.55,
+      info: {
+        name: 'Orbital Station',
+        blurb: 'Crew habitat & docking hub in Earth orbit · Solar arrays · Resupply & research modules'
+      }
+    };
+    scene.add(station);
+
+    // ========== SPACEX-STYLE SATELLITES (Starlink-inspired) ==========
+    const satellites = [];
+    const satCatalog = [
+      { name: 'Starlink-1042', blurb: 'Ku/Ka-band broadband · ~550 km LEO · SpaceX' },
+      { name: 'Starlink-2188', blurb: 'Laser inter-satellite links · Polar plane · SpaceX' },
+      { name: 'Starlink-3310', blurb: 'V-band capable stack · Direct-to-cell test · SpaceX' },
+      { name: 'Starlink-4501', blurb: 'Gen2 mini · Higher throughput · SpaceX' },
+      { name: 'Starlink-5022', blurb: 'Optical mesh node · Constellation backbone · SpaceX' },
+      { name: 'Starlink-6115', blurb: 'Shell 1 spare · Station-keeping ion thrusters · SpaceX' },
+      { name: 'Starlink-7203', blurb: 'Inclined plane · Coverage fill-in · SpaceX' },
+      { name: 'Starlink-8044', blurb: 'Latest batch · Phased-array antennas · SpaceX' },
+    ];
+    for (let i = 0; i < satCatalog.length; i++) {
+      const sat = new THREE.Group();
+      // Flat Starlink-ish body
+      const body = new THREE.Mesh(
+        new THREE.BoxGeometry(1.7, 0.2, 1.05),
+        new THREE.MeshStandardMaterial({ color: 0xe8e8ec, metalness: 0.55, roughness: 0.35 })
+      );
+      sat.add(body);
+      // Single large solar wing
+      const wing = new THREE.Mesh(
+        new THREE.BoxGeometry(4.5, 0.06, 1.3),
+        new THREE.MeshStandardMaterial({
+          color: 0x1a3a8a, metalness: 0.3, roughness: 0.25,
+          emissive: 0x0a1a44, emissiveIntensity: 0.35
+        })
+      );
+      wing.position.x = 2.8;
+      sat.add(wing);
+      // Antenna
+      const ant = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.12, 0.18, 0.4, 6),
+        new THREE.MeshStandardMaterial({ color: 0x333338 })
+      );
+      ant.position.y = 0.28;
+      sat.add(ant);
+      sat.userData = {
+        angle: (i / satCatalog.length) * Math.PI * 2 + Math.random() * 0.2,
+        radius: 6.5 + (i % 4) * 1.4 + Math.random() * 0.8,
+        speed: 0.55 + (i % 5) * 0.12,
+        yOff: ((i % 3) - 1) * 1.8,
+        info: satCatalog[i]
+      };
+      scene.add(sat);
+      satellites.push(sat);
+    }
+
+
+
+    // ========== SPACEX ROCKET ==========
+    // Official brand colors + embedded SVG marks (no external CORS for logos)
+    const EXCHANGE_BRANDS = {
+      MEXC:   { color: 0x147BFC, label: 'MEXC', svg: `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 32"><rect width="64" height="32" rx="4" fill="#147BFC"/><text x="32" y="21" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="12" fill="#fff">MEXC</text></svg>` },
+      KuCoin: { color: 0x23CD78, label: 'KuCoin', svg: `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 32"><rect width="64" height="32" rx="4" fill="#23CD78"/><circle cx="14" cy="16" r="6" fill="#fff"/><circle cx="14" cy="16" r="2.5" fill="#23CD78"/><text x="40" y="21" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="9" fill="#042">KuCoin</text></svg>` },
+      Gate:   { color: 0x17E6A1, label: 'Gate', svg: `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 32"><rect width="64" height="32" rx="4" fill="#0D111C"/><text x="32" y="21" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="12" fill="#17E6A1">Gate</text></svg>` },
+      BingX:  { color: 0x0047FF, label: 'BingX', svg: `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 32"><rect width="64" height="32" rx="4" fill="#0047FF"/><text x="32" y="21" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="12" fill="#fff">BingX</text></svg>` },
+      CoinEx: { color: 0x0ECB81, label: 'CoinEx', svg: `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 32"><rect width="64" height="32" rx="4" fill="#0ECB81"/><text x="32" y="21" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#012">CoinEx</text></svg>` },
+      LBank: { color: 0x1BB0FF, label: 'LBank', svg: `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 32"><rect width="64" height="32" rx="4" fill="#1BB0FF"/><text x="32" y="21" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#fff">LBank</text></svg>` },
+      HTX:   { color: 0x1D91FF, label: 'HTX', svg: `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 32"><rect width="64" height="32" rx="4" fill="#1D91FF"/><text x="32" y="21" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="14" fill="#fff">HTX</text></svg>` },
+      CRO:   { color: 0x103F68, label: 'CRO', svg: `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 32"><rect width="64" height="32" rx="4" fill="#103F68"/><text x="32" y="21" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#7EC8FF">CRO</text></svg>` },
+      'Crypto.com': { color: 0x103F68, label: 'CRO', svg: `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 32"><rect width="64" height="32" rx="4" fill="#103F68"/><text x="32" y="21" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#7EC8FF">CRO</text></svg>` },
+      DEX:   { color: 0xFF6B35, label: 'DEX', svg: `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 32"><rect width="64" height="32" rx="4" fill="#FF6B35"/><text x="32" y="21" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="12" fill="#fff">DEX</text></svg>` },
+      Uniswap:{ color: 0xFF007A, label: 'UNI', svg: `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 32"><rect width="64" height="32" rx="4" fill="#FF007A"/><text x="32" y="21" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="12" fill="#fff">UNI</text></svg>` },
+      manual:{ color: 0x6B7280, label: 'MAN', svg: `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 32"><rect width="64" height="32" rx="4" fill="#6B7280"/><text x="32" y="21" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#fff">MAN</text></svg>` },
+    };
+
+    function brandFor(source) {
+      if (!source) return EXCHANGE_BRANDS.manual;
+      const s = String(source);
+      if (EXCHANGE_BRANDS[s]) return EXCHANGE_BRANDS[s];
+      for (const k of Object.keys(EXCHANGE_BRANDS)) {
+        if (s.toLowerCase().includes(k.toLowerCase())) return EXCHANGE_BRANDS[k];
+      }
+      return EXCHANGE_BRANDS.DEX;
+    }
+
+    function makeLogoTexture(brand) {
+      const svg = (brand.svg || '').trim();
+      const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      const tex = new THREE.TextureLoader().load(url);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+
+    function createRocket(source) {
+      const brand = brandFor(source);
+      const group = new THREE.Group();
+      // Body – slight tint from exchange
+      const body = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.95, 1.05, 10.5, 16),
+        new THREE.MeshStandardMaterial({ color: 0xf4f4f4, metalness: 0.4, roughness: 0.3 })
+      );
+      body.position.y = 5.6;
+      group.add(body);
+      // Exchange-colored band (replaces plain black interstage)
+      const band = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.98, 0.98, 0.85, 16),
+        new THREE.MeshStandardMaterial({
+          color: brand.color, metalness: 0.45, roughness: 0.35,
+          emissive: brand.color, emissiveIntensity: 0.25
+        })
+      );
+      band.position.y = 10.7;
+      group.add(band);
+      // Logo badge on body
+      const logoMat = new THREE.MeshBasicMaterial({
+        map: makeLogoTexture(brand),
+        transparent: true
+      });
+      const logo = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 0.9), logoMat);
+      logo.position.set(0, 5.5, 1.02);
+      group.add(logo);
+      const logo2 = logo.clone();
+      logo2.position.z = -1.02;
+      logo2.rotation.y = Math.PI;
+      group.add(logo2);
+      // Nose – also tinted slightly
+      const nose = new THREE.Mesh(
+        new THREE.ConeGeometry(0.95, 2.6, 16),
+        new THREE.MeshStandardMaterial({
+          color: brand.color, metalness: 0.5, roughness: 0.3,
+          emissive: brand.color, emissiveIntensity: 0.15
+        })
+      );
+      nose.position.y = 12.6;
+      group.add(nose);
+      // Grid fins
+      for (let i = 0; i < 4; i++) {
+        const fin = new THREE.Mesh(
+          new THREE.BoxGeometry(0.1, 1.5, 1.25),
+          new THREE.MeshStandardMaterial({ color: 0x222222 })
+        );
+        const a = (i/4)*Math.PI*2 + Math.PI/4;
+        fin.position.set(Math.cos(a)*1.25, 9.1, Math.sin(a)*1.25);
+        fin.rotation.y = a;
+        group.add(fin);
+      }
+      // Legs
+      for (let i = 0; i < 4; i++) {
+        const leg = new THREE.Mesh(
+          new THREE.BoxGeometry(0.12, 2.3, 0.18),
+          new THREE.MeshStandardMaterial({ color: 0x333333 })
+        );
+        const a = (i/4)*Math.PI*2;
+        leg.position.set(Math.cos(a)*1.0, 1.15, Math.sin(a)*1.0);
+        leg.rotation.z = Math.cos(a)*0.3;
+        leg.rotation.x = Math.sin(a)*0.3;
+        group.add(leg);
+      }
+      // Engines
+      for (let i = 0; i < 3; i++) {
+        const eng = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.28, 0.4, 0.9, 10),
+          new THREE.MeshStandardMaterial({ color: 0x444444, metalness: 0.7 })
+        );
+        const a = (i/3)*Math.PI*2;
+        eng.position.set(Math.cos(a)*0.45, 0.15, Math.sin(a)*0.45);
+        group.add(eng);
+      }
+      // Exhaust
+      const exhaust = new THREE.Mesh(
+        new THREE.ConeGeometry(0.75, 3.4, 10),
+        new THREE.MeshBasicMaterial({ color: 0xff6622, transparent: true, opacity: 0.7 })
+      );
+      exhaust.position.y = -1.5;
+      exhaust.rotation.x = Math.PI;
+      exhaust.visible = false;
+      group.add(exhaust);
+
+      // Particles
+      const particles = new ExhaustParticles(36);
+      group.add(particles.points);
+
+      group.userData = { exhaust, particles };
+      return group;
+    }
+
+    class ExhaustParticles {
+      constructor(count = 36) {
+        this.count = count;
+        this.positions = new Float32Array(count * 3);
+        this.velocities = new Float32Array(count * 3);
+        this.lives = new Float32Array(count);
+        this.geo = new THREE.BufferGeometry();
+        this.geo.setAttribute('position', new THREE.BufferAttribute(this.positions, 3));
+        this.mat = new THREE.PointsMaterial({
+          color: 0xff6622, size: 0.7, transparent: true, opacity: 0.85,
+          depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true
+        });
+        this.points = new THREE.Points(this.geo, this.mat);
+        this.points.visible = false;
+        this.active = false;
+      }
+      // Positions are LOCAL to the rocket (parent transform handles world position)
+      resetParticle(i) {
+        const i3 = i * 3;
+        this.positions[i3]     = (Math.random() - 0.5) * 0.55;
+        this.positions[i3 + 1] = -2.0 - Math.random() * 0.5;
+        this.positions[i3 + 2] = (Math.random() - 0.5) * 0.55;
+        this.velocities[i3]     = (Math.random() - 0.5) * 1.8;
+        this.velocities[i3 + 1] = -3.8 - Math.random() * 4.5;
+        this.velocities[i3 + 2] = (Math.random() - 0.5) * 1.8;
+        this.lives[i] = 0.28 + Math.random() * 0.55;
+      }
+      start() {
+        this.active = true;
+        this.points.visible = true;
+        for (let i = 0; i < this.count; i++) this.resetParticle(i);
+      }
+      update(dt) {
+        if (!this.active) return;
+        for (let i = 0; i < this.count; i++) {
+          this.lives[i] -= dt;
+          if (this.lives[i] <= 0) { this.resetParticle(i); continue; }
+          const i3 = i * 3;
+          this.positions[i3]     += this.velocities[i3] * dt;
+          this.positions[i3 + 1] += this.velocities[i3 + 1] * dt;
+          this.positions[i3 + 2] += this.velocities[i3 + 2] * dt;
+          this.velocities[i3 + 1] -= 8 * dt;
+        }
+        this.geo.attributes.position.needsUpdate = true;
+      }
+      stop() { this.active = false; this.points.visible = false; }
+    }
+
+    // ========== ROCKET LOGIC ==========
+    const rockets = [];
+    let launchCount = 0, returnCount = 0, liveTxCount = 0;
+    let sessionVolUsd = 0, sessionBuys = 0, sessionSells = 0;
+    const seenHashes = new Set();
+    const recentTrades = [];
+    const infoEl = document.getElementById('info');
+    const launchesEl = document.getElementById('launches');
+    const returnsEl = document.getElementById('returns');
+    const liveCountEl = document.getElementById('livecount');
+    const modeEl = document.getElementById('mode');
+    const tradesEl = document.getElementById('trades');
+    const bannerEl = document.getElementById('banner');
+    const flashEl = document.getElementById('flash');
+    const muteBtn = document.getElementById('muteBtn');
+
+    // Mute button
+    function syncMuteBtn() {
+      muteBtn.textContent = muted ? '🔇 Muted' : '🔊 Sound';
+    }
+    syncMuteBtn();
+    muteBtn.addEventListener('click', () => {
+      muted = !muted;
+      try { localStorage.setItem('dogelon_muted', muted ? '1' : '0'); } catch(e) {}
+      syncMuteBtn();
+      if (!muted) ensureAudio();
+    });
+
+    function formatUsd(n) {
+      n = Number(n) || 0;
+      if (n >= 1e6) return '$' + (n / 1e6).toFixed(2) + 'M';
+      if (n >= 1e3) return '$' + (n / 1e3).toFixed(1) + 'K';
+      if (n >= 1) return '$' + n.toFixed(2);
+      if (n > 0) return '$' + n.toFixed(4);
+      return '$0';
+    }
+    function formatAmt(n) {
+      n = Number(n);
+      if (n >= 1e12) return (n/1e12).toFixed(1) + 'T';
+      if (n >= 1e9) return (n/1e9).toFixed(1) + 'B';
+      if (n >= 1e6) return (n/1e6).toFixed(1) + 'M';
+      return n.toLocaleString();
+    }
+
+
+    // On-chain wallet memory (session) for new-buyer / hold-time estimates
+    const walletFirstIn = new Map();  // address -> timestamp ms first received ELON (seen by us)
+    const walletLastIn = new Map();
+
+    function formatHold(ms) {
+      if (ms == null || ms < 0) return '—';
+      const s = Math.floor(ms / 1000);
+      if (s < 60) return `Held ${s}s`;
+      const m = Math.floor(s / 60);
+      if (m < 60) return `Held ${m}m`;
+      const h = Math.floor(m / 60);
+      if (h < 48) return `Held ${h}h`;
+      const d = Math.floor(h / 24);
+      return `Held ${d}d`;
+    }
+
+    function tagDexWallet(kind, from, to) {
+      const now = Date.now();
+      const out = { isNewBuyer: null, holdLabel: null };
+      if (kind === 'buy' && to) {
+        const key = to.toLowerCase();
+        if (!walletFirstIn.has(key)) {
+          walletFirstIn.set(key, now);
+          walletLastIn.set(key, now);
+          out.isNewBuyer = true;
+        } else {
+          walletLastIn.set(key, now);
+          out.isNewBuyer = false;
+        }
+      }
+      if (kind === 'sell' && from) {
+        const key = from.toLowerCase();
+        if (walletFirstIn.has(key)) {
+          out.holdLabel = formatHold(now - walletFirstIn.get(key));
+        } else {
+          // First time we see this seller — unknown entry, mark as unknown hold
+          out.holdLabel = 'Hold unknown';
+          walletFirstIn.set(key, now); // seed so later sells get duration
+        }
+      }
+      return out;
+    }
+
+    function pushTrade(kind, amount, live, source, extra) {
+      recentTrades.unshift({ kind, amount, live, source: source || '', t: new Date().toLocaleTimeString(), ...(extra || {}) });
+      if (recentTrades.length > 24) recentTrades.pop();
+      const rows = recentTrades.map(tr => {
+        const tag = tr.live ? (tr.source ? tr.source : 'DEX') : 'manual';
+        const b = brandFor(tag);
+        const hex = '#' + b.color.toString(16).padStart(6, '0');
+        const side = tr.kind === 'sell' ? 'SELL' : 'BUY';
+        const sideCol = tr.kind === 'sell' ? '#f87171' : '#4ade80';
+        let pnl = '—';
+        if (tr.kind === 'sell' && tr.pnl) {
+          const pct = tr.pnlPct != null ? ` ${tr.pnlPct >= 0 ? '+' : ''}${tr.pnlPct.toFixed(1)}%` : '';
+          if (tr.pnl === 'profit') pnl = `<span class="pnl-tag pnl-profit">PROFIT${pct}</span>`;
+          else if (tr.pnl === 'loss') pnl = `<span class="pnl-tag pnl-loss">LOSS${pct}</span>`;
+          else pnl = `<span class="pnl-tag pnl-flat">FLAT${pct}</span>`;
+        }
+        let wallet = '—';
+        if (tr.kind === 'buy') {
+          if (tr.isNewBuyer === true) wallet = '<span style="color:#7dd3fc">NEW buyer</span>';
+          else if (tr.isNewBuyer === false) wallet = 'Returning';
+          else if (tag !== 'DEX' && tag !== 'manual') wallet = 'CEX (unknown)';
+        } else if (tr.kind === 'sell') {
+          if (tr.holdLabel) wallet = tr.holdLabel;
+          else if (tag !== 'DEX' && tag !== 'manual') wallet = 'CEX (unknown)';
+        }
+        return `<tr>
+          <td style="color:${sideCol}">${side}</td>
+          <td>${formatAmt(tr.amount)}</td>
+          <td style="color:${hex}">${tag}</td>
+          <td>${pnl}</td>
+          <td>${wallet}</td>
+          <td style="opacity:0.6">${tr.t}</td>
+        </tr>`;
+      }).join('');
+      tradesEl.innerHTML = `<table>
+        <thead><tr>
+          <th>Side</th><th>Amount</th><th>Venue</th><th>P/L vs mid</th><th>Wallet</th><th>Time</th>
+        </tr></thead>
+        <tbody>${rows}</tbody>
+      </table>`;
+    }
+
+    function celebrate(kind, amount, pnl, pnlPct) {
+      const big = Number(amount) >= 5e10; // 50B+
+      if (!big) return;
+      bannerEl.className = kind === 'sell' ? 'sell' : 'buy';
+      let extra = '';
+      if (kind === 'sell' && pnl === 'profit') extra = '  ▲ PROFIT';
+      if (kind === 'sell' && pnl === 'loss') extra = '  ▼ LOSS';
+      if (kind === 'sell' && pnlPct != null) extra += ` (${pnlPct >= 0 ? '+' : ''}${pnlPct.toFixed(1)}%)`;
+      bannerEl.textContent = kind === 'sell'
+        ? `💥 LARGE SELL  ${formatAmt(amount)} ELON → Earth${extra}`
+        : `🔥 LARGE BUY  ${formatAmt(amount)} ELON → Mars`;
+      bannerEl.style.display = 'block';
+      flashEl.style.opacity = '1';
+      setTimeout(() => { flashEl.style.opacity = '0'; }, 180);
+      // Screen shake via camera
+      const orig = camera.position.clone();
+      let shakes = 0;
+      const shakeId = setInterval(() => {
+        camera.position.x = orig.x + (Math.random()-0.5)*2.5;
+        camera.position.y = orig.y + (Math.random()-0.5)*2.5;
+        shakes++;
+        if (shakes > 10) {
+          clearInterval(shakeId);
+          camera.position.copy(orig);
+        }
+      }, 30);
+      clearTimeout(bannerEl._hide);
+      bannerEl._hide = setTimeout(() => { bannerEl.style.display = 'none'; }, 4500);
+    }
+
+    function getPlanetWorldPos(planet) {
+      return planet.position.clone();
+    }
+
+    // Rolling mid price for fairer sell P&L (vs recent trades, not only DexScreener)
+    window.marketPrice = window.marketPrice || 0;
+    const recentPrices = [];
+    function notePrice(p) {
+      p = Number(p);
+      if (!p || p <= 0) return;
+      recentPrices.push(p);
+      if (recentPrices.length > 40) recentPrices.shift();
+      window.marketPrice = p; // keep last trade/Dex price
+    }
+    function midPrice() {
+      if (recentPrices.length >= 3) {
+        const s = recentPrices.reduce((a, b) => a + b, 0);
+        return s / recentPrices.length;
+      }
+      return window.marketPrice || 0;
+    }
+
+    function buildTransferCurve(returning, jitter, isBig) {
+      // Full solar-system cruise: swing outward and travel AROUND the sun
+      // radius peaks near the outer system (asteroid belt / Jupiter / Saturn)
+      const startBody = returning ? mars : earth;
+      const endBody = returning ? earth : mars;
+      const r0 = startBody.userData.orbitRadius;
+      const r1 = endBody.userData.orbitRadius;
+      // Outer swing: normal → Jupiter belt; big trades → Saturn region
+      const rOuter = isBig ? 220 : 165;
+      const sp = startBody.position;
+      const ep = endBody.position;
+      let a0 = Math.atan2(sp.z, sp.x);
+      let a1 = Math.atan2(ep.z, ep.x);
+      let delta = a1 - a0;
+      while (delta > Math.PI) delta -= Math.PI * 2;
+      while (delta < -Math.PI) delta += Math.PI * 2;
+      // Buys one way, sells the opposite way — scenic but still ends at destination angle
+      const buySign = delta >= 0 ? 1 : -1;
+      let sign = returning ? buySign : -buySign;
+      // Sweep around the system (about 3/4 to 1 lap) ending on dest angle
+      let longWay = sign * (Math.PI * 2 - Math.abs(delta));
+      if (Math.abs(longWay) < Math.PI * 1.0) longWay = sign * Math.PI * 1.35;
+      // Cap extreme multi-lapping
+      if (Math.abs(longWay) > Math.PI * 1.85) longWay = sign * Math.PI * 1.75;
+      delta = longWay;
+
+      const pts = [];
+      const N = 24;
+      const elev = (isBig ? 14 : 9) + Math.random() * 6;
+      for (let i = 0; i <= N; i++) {
+        const t = i / N;
+        const smooth = t * t * (3 - 2 * t);
+        const a = a0 + delta * smooth;
+        // Quadratic-ish radius: start → outer mid → end (tours the system)
+        const r = r0 * (1 - smooth) * (1 - smooth)
+                + rOuter * 2 * smooth * (1 - smooth)
+                + r1 * smooth * smooth;
+        const y = Math.sin(t * Math.PI) * elev;
+        const jx = (Math.random() - 0.5) * jitter * 0.12;
+        const jz = (Math.random() - 0.5) * jitter * 0.12;
+        pts.push(new THREE.Vector3(Math.cos(a) * r + jx, y, Math.sin(a) * r + jz));
+      }
+      const sr = startBody.children[0].geometry.parameters.radius + 2.8;
+      const er = endBody.children[0].geometry.parameters.radius + 2.8;
+      pts[0] = sp.clone(); pts[0].y += sr;
+      pts[pts.length - 1] = ep.clone(); pts[pts.length - 1].y += er;
+      return new THREE.CatmullRomCurve3(pts, false, 'centripetal', 0.5);
+    }
+
+    function spawnRocket(data = null, returning = false) {
+      const src = (data && data.source) ? data.source : (data && data.live ? 'DEX' : 'manual');
+      const rocket = createRocket(src);
+      rocket.scale.setScalar(0.82);
+
+      const amount = data ? Number(data.amount) : (Math.random()*5e10 + 5e8);
+      const isBig = amount >= 5e10;
+      if (isBig) rocket.scale.setScalar(1.15);
+
+      const curve = buildTransferCurve(returning, 5, isBig);
+      const start = curve.getPoint(0);
+      rocket.position.copy(start);
+
+      const payload = data || {
+        amount: Math.round(amount).toString(),
+        hash: '0x' + Math.random().toString(16).slice(2,12) + '…',
+        time: new Date().toLocaleTimeString(),
+        kind: returning ? 'sell' : 'buy',
+        live: false
+      };
+
+      // Sell P&L vs recent mid (proxy — not trader cost basis)
+      if (returning && payload.price != null) {
+        const px = Number(payload.price);
+        notePrice(px);
+        const mid = midPrice();
+        if (mid > 0 && px > 0) {
+          const pct = ((px - mid) / mid) * 100;
+          // small dead zone so tiny noise doesn't flip labels
+          if (pct > 0.05) { payload.pnl = 'profit'; payload.pnlPct = pct; }
+          else if (pct < -0.05) { payload.pnl = 'loss'; payload.pnlPct = pct; }
+          else { payload.pnl = 'flat'; payload.pnlPct = pct; }
+        }
+      }
+
+      rocket.userData = {
+        ...rocket.userData,
+        state: 'fueling',
+        fuel: 0,
+        progress: 0,
+        curve,
+        returning,
+        isBig,
+        moonPause: 0, // buys pause briefly near moon (t ~ 0.35-0.45)
+        data: payload
+      };
+
+      const look = curve.getPoint(0.02).sub(start).normalize();
+      if (look.lengthSq() > 0.001) {
+        rocket.lookAt(rocket.position.clone().add(look));
+        rocket.rotateX(Math.PI/2);
+      }
+
+      // Visible profit/loss tag on sell rockets
+      if (returning && payload.pnl) {
+        const col = payload.pnl === 'profit' ? 0x4ade80 : (payload.pnl === 'loss' ? 0xf87171 : 0xaaaaaa);
+        const ring = new THREE.Mesh(
+          new THREE.TorusGeometry(1.35, 0.12, 6, 20),
+          new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.9 })
+        );
+        ring.position.y = 7.2;
+        ring.rotation.x = Math.PI / 2;
+        rocket.add(ring);
+        // Second stripe on nose
+        const stripe = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.96, 0.96, 0.35, 12),
+          new THREE.MeshBasicMaterial({ color: col })
+        );
+        stripe.position.y = 11.3;
+        rocket.add(stripe);
+      }
+
+      // Cap rockets: prefer removing ones already near destination, never mid-path if avoidable
+      while (rockets.length >= 18) {
+        let idx = rockets.findIndex(r => (r.userData.progress || 0) >= 0.85);
+        if (idx < 0) idx = 0; // only if all are early
+        const old = rockets.splice(idx, 1)[0];
+        if (old.userData.particles) old.userData.particles.stop();
+        scene.remove(old);
+      }
+      scene.add(rocket);
+      rockets.push(rocket);
+
+      pushTrade(payload.kind, payload.amount, !!payload.live, payload.source, { pnl: payload.pnl, pnlPct: payload.pnlPct, isNewBuyer: payload.isNewBuyer, holdLabel: payload.holdLabel });
+      if (payload.live) celebrate(payload.kind, payload.amount, payload.pnl, payload.pnlPct);
+
+      return rocket;
+    }
+
+    function doManualLaunch() {
+      unlockAudio();
+      spawnRocket(null, false);
+      sessionBuys++;
+      const flowEl = document.getElementById('flow');
+      if (flowEl) flowEl.textContent = `Buys: ${sessionBuys} · Sells: ${sessionSells}`;
+    }
+    document.getElementById('manualBtn').addEventListener('click', doManualLaunch);
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && !e.repeat && !e.target.matches('input,textarea')) {
+        e.preventDefault();
+        doManualLaunch();
+      }
+    });
+
+    // Click rockets or planets
+    const raycaster = new THREE.Raycaster();
+    const mouse = new THREE.Vector2();
+    window.addEventListener('pointerdown', e => {
+      if (e.target.closest('.btn') || e.target.closest('.btn-mute') || e.target.closest('#ui')) return;
+      mouse.x = (e.clientX / window.innerWidth)*2 - 1;
+      mouse.y = -(e.clientY / window.innerHeight)*2 + 1;
+      raycaster.setFromCamera(mouse, camera);
+
+      // Rockets first
+      const rocketHits = raycaster.intersectObjects(rockets, true);
+      if (rocketHits.length) {
+        let obj = rocketHits[0].object;
+        while (obj.parent && !obj.userData.state) obj = obj.parent;
+        if (obj.userData.data) {
+          const d = obj.userData.data;
+          const badge = d.live
+            ? (d.kind === 'sell' ? '<span style="color:#f87171"> ● SELL</span>' : '<span style="color:#4ade80"> ● BUY</span>')
+            : '<span style="opacity:0.5"> (manual)</span>';
+          infoEl.style.display = 'block';
+          let pnlLine = '';
+          if (d.kind === 'sell' && d.pnl) {
+            if (d.pnl === 'profit')
+              pnlLine = `<br><span style="color:#4ade80">▲ Profit vs recent mid ${d.pnlPct != null ? '(' + (d.pnlPct >= 0 ? '+' : '') + d.pnlPct.toFixed(2) + '%)' : ''}</span>`;
+            else if (d.pnl === 'loss')
+              pnlLine = `<br><span style="color:#f87171">▼ Loss vs recent mid ${d.pnlPct != null ? '(' + d.pnlPct.toFixed(2) + '%)' : ''}</span>`;
+            else
+              pnlLine = `<br><span style="opacity:0.75">● Near mid price</span>`;
+          }
+          const pathLine = d.kind === 'sell' ? 'Path: Mars ↻ full system → Earth' : 'Path: Earth ↻ full system → Mars';
+          infoEl.innerHTML = `<strong>${d.kind==='sell'?'↩️ Mars → Earth':'🚀 Earth → Mars'}${badge}</strong><br>
+            ${Number(d.amount).toLocaleString()} ELON<br>${pathLine}${pnlLine}<br>Tx: ${d.hash}<br>${d.time}`;
+          clearTimeout(infoEl._hide);
+          infoEl._hide = setTimeout(() => infoEl.style.display = 'none', 5500);
+        }
+        return;
+      }
+
+      // Planets, station, satellites
+      const extraTargets = [...clickablePlanets, station, ...satellites];
+      const hits2 = raycaster.intersectObjects(extraTargets, true);
+      if (hits2.length) {
+        let obj = hits2[0].object;
+        while (obj.parent && !obj.userData.info) obj = obj.parent;
+        if (obj.userData.info) {
+          const p = obj.userData.info;
+          const icon = p.name && p.name.includes('Starlink') ? '📡' : (p.name && p.name.includes('Station') ? '🛰️' : '🪐');
+          infoEl.style.display = 'block';
+          infoEl.innerHTML = `<strong>${icon} ${p.name}</strong><br>${p.blurb}`;
+          clearTimeout(infoEl._hide);
+          infoEl._hide = setTimeout(() => infoEl.style.display = 'none', 5500);
+        }
+      }
+    });
+
+    // ========== ANIMATION ==========
+    const clock = new THREE.Clock();
+    const planets = [mercury, venus, earth, mars, jupiter, saturn, uranus, neptune];
+
+    function animate() {
+      requestAnimationFrame(animate);
+      let dt;
+      try {
+      dt = Math.min(clock.getDelta(), 0.05);
+
+      // Orbit planets
+      planets.forEach(p => {
+        p.userData.angle += p.userData.speed * dt * 0.15;
+        p.position.x = Math.cos(p.userData.angle) * p.userData.orbitRadius;
+        p.position.z = Math.sin(p.userData.angle) * p.userData.orbitRadius;
+        p.rotation.y += dt * 0.3;
+        if (p.userData.clouds) p.userData.clouds.rotation.y += dt * 0.08;
+      });
+
+      // Sun fireball pulse
+      const pulse = 1 + Math.sin(performance.now() * 0.0015) * 0.04;
+      sunGroup.scale.setScalar(pulse);
+
+      // Asteroid belt
+      asteroids.forEach(a => {
+        a.userData.angle += a.userData.speed * dt * 0.12;
+        a.position.x = Math.cos(a.userData.angle) * a.userData.radius;
+        a.position.z = Math.sin(a.userData.angle) * a.userData.radius;
+        a.position.y = a.userData.y;
+        a.rotation.x += dt * 0.4;
+        a.rotation.y += dt * 0.3;
+      });
+
+      // Earth Moon
+      moon.userData.angle += moon.userData.speed * dt * 0.15;
+      const earthPos = earth.position;
+      moon.position.x = earthPos.x + Math.cos(moon.userData.angle) * moon.userData.radius;
+      moon.position.z = earthPos.z + Math.sin(moon.userData.angle) * moon.userData.radius;
+      moon.position.y = earthPos.y + Math.sin(moon.userData.angle * 0.5) * 1.5;
+
+      // Jupiter moons
+      const jupPos = jupiter.position;
+      jupMoons.forEach(m => {
+        m.userData.angle += m.userData.speed * dt * 0.15;
+        m.position.x = jupPos.x + Math.cos(m.userData.angle) * m.userData.radius;
+        m.position.z = jupPos.z + Math.sin(m.userData.angle) * m.userData.radius;
+        m.position.y = jupPos.y + Math.sin(m.userData.angle) * 1.2;
+      });
+
+      // Space Station
+      station.userData.angle += station.userData.speed * dt * 0.15;
+      station.position.x = earthPos.x + Math.cos(station.userData.angle) * station.userData.radius;
+      station.position.z = earthPos.z + Math.sin(station.userData.angle) * station.userData.radius;
+      station.position.y = earthPos.y + 2;
+      station.lookAt(earthPos);
+
+      // Satellites
+      satellites.forEach(s => {
+        s.userData.angle += s.userData.speed * dt * 0.15;
+        s.position.x = earthPos.x + Math.cos(s.userData.angle) * s.userData.radius;
+        s.position.z = earthPos.z + Math.sin(s.userData.angle) * s.userData.radius;
+        s.position.y = earthPos.y + s.userData.yOff;
+        s.rotation.y += dt * 0.8;
+      });
+
+      // Meteors
+      for (let i = meteors.length-1; i >= 0; i--) {
+        const m = meteors[i];
+        m.userData.life += dt;
+        const t = m.userData.life / m.userData.maxLife;
+        m.position.addScaledVector(m.userData.dir, m.userData.speed * dt);
+        m.material.opacity = 0.9 * (1 - t);
+        if (t >= 1) {
+          scene.remove(m);
+          meteors.splice(i, 1);
+        }
+      }
+
+      // Rockets
+      for (let i = rockets.length-1; i >= 0; i--) {
+        const rocket = rockets[i];
+        const ud = rocket.userData;
+
+        if (ud.state === 'fueling') {
+          ud.fuel += dt * 0.7;
+          if (ud.fuel >= 1) {
+            ud.state = 'flying';
+            ud.exhaust.visible = true;
+            ud.particles.start();
+            playLaunchSound(ud.returning, ud.isBig);
+            if (ud.returning) {
+              returnCount++;
+              returnsEl.textContent = `Sells → Earth: ${returnCount}`;
+            } else {
+              launchCount++;
+              launchesEl.textContent = `Buys → Mars: ${launchCount}`;
+            }
+          }
+        } else if (ud.state === 'flying') {
+          // Cruise along curve, then home in on the LIVE destination planet
+          const speed = ud.isBig ? 0.034 : 0.042;
+          ud.progress += dt * speed;
+          const t = Math.min(ud.progress, 1);
+
+          const destPlanet = ud.returning ? earth : mars;
+          const dest = getPlanetWorldPos(destPlanet);
+          dest.y += destPlanet.children[0].geometry.parameters.radius + 2.8;
+
+          if (ud.curve) {
+            let pos = ud.curve.getPoint(t);
+            // Final approach: blend to real destination so we never overshoot past it
+            if (t > 0.72) {
+              const w = (t - 0.72) / 0.28; // 0→1
+              const ease = w * w * (3 - 2 * w);
+              pos = pos.clone().lerp(dest, ease);
+            }
+            rocket.position.copy(pos);
+
+            let ahead;
+            if (t > 0.72) ahead = dest.clone();
+            else {
+              const t2 = Math.min(t + 0.02, 0.72);
+              ahead = ud.curve.getPoint(t2);
+            }
+            const look = ahead.clone().sub(rocket.position);
+            if (look.lengthSq() > 1e-6) {
+              rocket.lookAt(rocket.position.clone().add(look.normalize()));
+              rocket.rotateX(Math.PI / 2);
+            }
+          }
+
+          if (ud.exhaust) {
+            ud.exhaust.scale.y = 0.65 + Math.random() * 0.45;
+            ud.exhaust.material.opacity = 0.45 + Math.random() * 0.35;
+          }
+          ud.particles.update(dt);
+
+          if (ud.progress >= 1) {
+            rocket.position.copy(dest); // snap to destination
+            ud.particles.stop();
+            scene.remove(rocket);
+            rockets.splice(i, 1);
+          }
+        }
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+      } catch (err) {
+        console.warn('frame skip', err);
+      }
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // ========== LIVE DATA ==========
+    async function updateMarket() {
+      try {
+        // DexScreener – more reliable free public API for ELON
+        const res = await fetch(apiUrl('https://api.dexscreener.com/latest/dex/tokens/0x761d38e5ddf6ccf6cf7c55759d5210750b5d60f3'));
+        const data = await res.json();
+        const pairs = data.pairs || [];
+        if (!pairs.length) {
+          document.getElementById('price').textContent = 'Price: —';
+          document.getElementById('vol').textContent = 'Vol: —';
+          return;
+        }
+        // Prefer the main Uniswap ELON/WETH pool if present, else highest liquidity
+        let best = pairs[0];
+        for (const p of pairs) {
+          if ((p.pairAddress || '').toLowerCase() === '0x7b73644935b8e68019ac6356c40661e1bc315860') {
+            best = p; break;
+          }
+          const liq = Number(p.liquidity?.usd || 0);
+          const bestLiq = Number(best.liquidity?.usd || 0);
+          if (liq > bestLiq) best = p;
+        }
+        const price = Number(best.priceUsd || 0);
+        window.marketPrice = price;
+        notePrice(price);
+        const vol = Number(best.volume?.h24 || 0);
+        const change = Number(best.priceChange?.h24 || 0);
+
+        let priceStr = price > 0 ? ('$' + price.toFixed(12).replace(/\.?0+$/, '')) : '—';
+        let ch = '';
+        if (!isNaN(change)) {
+          const cls = change >= 0 ? 'up' : 'down';
+          ch = `<span class="${cls}">${change >= 0 ? '+' : ''}${change.toFixed(1)}%</span>`;
+        }
+        document.getElementById('price').innerHTML = `Price: ${priceStr} ${ch}`;
+        if (vol > 0) {
+          document.getElementById('vol').textContent = vol >= 1e6
+            ? `Vol: $${(vol / 1e6).toFixed(2)}M`
+            : `Vol: $${(vol / 1e3).toFixed(1)}K`;
+        } else {
+          document.getElementById('vol').textContent = 'Vol: —';
+        }
+      } catch (e) {
+        document.getElementById('price').textContent = 'Price: —';
+        document.getElementById('vol').textContent = 'Vol: —';
+      }
+    }
+
+
+
+    async function updateColonyStats() {
+      const el = document.getElementById('holders');
+      if (!el) return;
+      try {
+        const res = await fetch(apiUrl('https://api.ethplorer.io/getTokenInfo/0x761d38e5ddf6ccf6cf7c55759d5210750b5d60f3?apiKey=freekey'));
+        const data = await res.json();
+        const n = data.holdersCount;
+        if (n) {
+          el.innerHTML =
+            `Holders: <strong>${Number(n).toLocaleString()}</strong> <span style="opacity:0.6">colonists</span>`;
+        }
+      } catch (e) {
+        el.textContent = 'Holders: —';
+      }
+    }
+
+    // ========== LIVE DATA (local / personal use) ==========
+    // If you run cors-proxy.py, CEX calls go through /proxy?url= to bypass browser CORS
+    function apiUrl(url) {
+      // Public deploy: browser only talks to same-origin function (no keys here)
+      try {
+        if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+          if (url.startsWith('/api/live')) return url;
+          return '/proxy?url=' + encodeURIComponent(url);
+        }
+      } catch (e) {}
+      return url;
+    }
+
+    async function fetchLiveBundle() {
+      const res = await fetch('/api/live');
+      if (!res.ok) throw new Error('live ' + res.status);
+      return res.json();
+    }
+
+    // Live data via /api/live (API key stays on server)
+    const ELON_CONTRACT = '0x761d38e5ddf6ccf6cf7c55759d5210750b5d60f3';
+    // Tokens FROM pool/router = BUY | Tokens TO pool/router = SELL
+    const MAIN_POOL = '0x7b73644935b8e68019ac6356c40661e1bc315860';
+    const DEX_ADDRESSES = new Set([
+      MAIN_POOL,
+      '0x7a250d5630b4cf539739df2c5dacb4c659f2488d',
+      '0xe592427a0aece92de3edee1f18e0157c05861564',
+      '0x68b3465833fb72a70ecdf485e0e4c7bd8665fc45',
+      '0x3fc91a3afd70395cd496c647d5a6cc9d4b2b7fad',
+      '0x1111111254eeb25477b68fb85ed929f73a960582',
+      '0x111111125421ca6bd6781672ed9908d959b5b3ef',
+      '0xdef1c0ded9bec7f1a1670819833240f027b25eff',
+      '0x6131b5fae19ea4f9d964eac0408e4408b66337b5',
+    ].map(a => a.toLowerCase()));
+
+    // Seen keys for CEX trades (exchange-specific ids)
+    const seenCex = new Set();
+
+    function handleTradeEvent(dataObj, kind) {
+      spawnRocket(dataObj, kind === 'sell');
+      liveTxCount++;
+      liveCountEl.textContent = `Live: ${liveTxCount}`;
+      modeEl.innerHTML = '● <span style="color:#4ade80">Live DEX + CEX</span>';
+    }
+
+    const seenLiveIds = new Set();
+
+    async function fetchLiveTrades() {
+      try {
+        const data = await fetchLiveBundle();
+        const trades = data.trades || [];
+
+        // Market + combined volume from all venues
+        if (data.market) {
+          const price = Number(data.market.price || 0);
+          if (price > 0) {
+            window.marketPrice = price;
+            if (typeof notePrice === 'function') notePrice(price);
+            let priceStr = '$' + price.toFixed(12).replace(/\.?0+$/, '');
+            let ch = '';
+            const change = Number(data.market.change || 0);
+            if (!isNaN(change)) {
+              const cls = change >= 0 ? 'up' : 'down';
+              ch = `<span class="${cls}">${change >= 0 ? '+' : ''}${change.toFixed(1)}%</span>`;
+            }
+            document.getElementById('price').innerHTML = `Price: ${priceStr} ${ch}`;
+          }
+          // Price only from market feed — vol/buys/sells accumulate as rockets come in
+        }
+        if (data.holders) {
+          const el = document.getElementById('holders');
+          if (el) el.innerHTML = `Holders: <strong>${Number(data.holders).toLocaleString()}</strong> <span style="opacity:0.6">colonists</span>`;
+        }
+        if (data.warning) {
+          modeEl.textContent = data.warning;
+        }
+
+        let newCount = 0;
+        for (const t of trades) {
+          const id = t.id || t.hash;
+          if (!id || seenLiveIds.has(id)) continue;
+          seenLiveIds.add(id);
+          if (seenLiveIds.size > 400) seenLiveIds.delete(seenLiveIds.values().next().value);
+
+          const kind = t.kind === 'sell' ? 'sell' : 'buy';
+          let isNewBuyer = null, holdLabel = null;
+          if (t.source === 'DEX' && typeof tagDexWallet === 'function') {
+            const w = tagDexWallet(kind, t.from, t.to);
+            isNewBuyer = w.isNewBuyer;
+            holdLabel = w.holdLabel;
+          }
+
+          const dataObj = {
+            amount: String(t.amount),
+            hash: t.hash || id,
+            time: t.time ? new Date(t.time).toLocaleTimeString() : new Date().toLocaleTimeString(),
+            kind,
+            live: true,
+            source: t.source || 'DEX',
+            price: t.price,
+            isNewBuyer,
+            holdLabel
+          };
+
+          setTimeout(() => {
+            spawnRocket(dataObj, kind === 'sell');
+            liveTxCount++;
+            liveCountEl.textContent = `Live: ${liveTxCount}`;
+            modeEl.innerHTML = '● <span style="color:#4ade80">Live</span>';
+            // Running totals as trades come in (not 24h)
+            const amt = Number(dataObj.amount) || 0;
+            const px = Number(dataObj.price) || Number(window.marketPrice) || 0;
+            const usd = px > 0 ? amt * px : 0;
+            sessionVolUsd += usd;
+            if (kind === 'sell') sessionSells++;
+            else sessionBuys++;
+            const volEl = document.getElementById('vol');
+            const flowEl = document.getElementById('flow');
+            if (volEl) volEl.textContent = 'Vol: ' + formatUsd(sessionVolUsd) + ' (live)';
+            if (flowEl) flowEl.textContent = `Buys: ${sessionBuys} · Sells: ${sessionSells}`;
+          }, newCount * 400);
+          newCount++;
+          if (newCount >= 8) break;
+        }
+
+        if (newCount === 0 && liveTxCount === 0) {
+          modeEl.textContent = 'Waiting for trades…';
+        }
+      } catch (e) {
+        console.warn(e);
+        modeEl.textContent = 'Feed error – retrying…';
+      }
+    }
+
+    // Market + holders + trades all from secure /api/live
+    fetchLiveTrades();
+    setInterval(fetchLiveTrades, 14000);
+
+    window.addEventListener('pointerdown', () => unlockAudio(), { once: true });
+    window.addEventListener('keydown', () => unlockAudio(), { once: true });
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+node_modules
+.env
+.env.*
+.data
+.vercel
+.tanstack
+.output
+dist
+dist-site
+.node_modules.lock
+*.bak-polish
+__pycache__

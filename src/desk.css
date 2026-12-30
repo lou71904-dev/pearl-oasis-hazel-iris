@@ -1,0 +1,38 @@
+/* Mission Control's desk. Grey-green enamel panels, black bezels, lamps behind coloured lenses. */
+@import "@fontsource/b612/latin-400.css";
+@import "@fontsource/b612/latin-700.css";
+@import "@fontsource/b612-mono/latin-400.css";
+@import "@fontsource/b612-mono/latin-700.css";
+:root{--enamel:#8f9c90;--enamel-hi:#a9b5a8;--enamel-lo:#66726a;--bezel:#15181a;--ink:#101314;--paper:#f0eee2;--amber:#ffb52e;--green:#7be28b;--red:#ff5b3c;--blue:#7cc4ff;--white:#fff4d6;
+ --desk-font:"B612",system-ui,sans-serif;--desk-mono:"B612 Mono",ui-monospace,monospace}
+.desk-app,.desk-app *{box-sizing:border-box;margin:0;padding:0}
+.desk-app{font-family:var(--desk-font);color:var(--paper);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.desk-app button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.desk-app [hidden]{display:none!important}
+.desk-app :focus-visible{outline:3px solid var(--white);outline-offset:2px}
+
+/* the panel everything is screwed into */
+.desk{position:relative;z-index:5;display:flex;gap:8px;align-items:stretch;padding:12px max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+ background:linear-gradient(180deg,#fff3 0 1px,#0000 2px),linear-gradient(180deg,var(--enamel-hi),var(--enamel) 30%,var(--enamel-lo));border-top:3px solid #3a423d;box-shadow:0 -10px 30px #000a}
+.mod{position:relative;display:flex;gap:7px;align-items:center;padding:9px 10px;border-radius:4px;background:linear-gradient(180deg,#59645d,#48524c);box-shadow:inset 0 2px 3px #0007,inset 0 -1px 0 #fff2,0 1px 0 #fff4}
+/* backlit push-button: dark when idle, its lens glows when on */
+.key{--lamp:var(--amber);position:relative;flex:1 1 0;min-width:62px;min-height:52px;padding:5px;border-radius:5px;background:var(--bezel);box-shadow:0 1px 0 #fff3,0 3px 5px #0007;font-weight:700;font-size:14px;line-height:1.1}
+.desk-app .key{background:var(--bezel)}
+.key.green{--lamp:var(--green)}.key.red{--lamp:var(--red)}.key.blue{--lamp:var(--blue)}.key.white{--lamp:var(--white)}
+.key>span{display:grid;place-items:center;height:100%;min-height:40px;padding:3px 7px;border-radius:3px;text-align:center;white-space:nowrap;color:color-mix(in srgb,var(--lamp) 78%,#fff);
+ background:linear-gradient(180deg,color-mix(in srgb,var(--lamp) 22%,#17191a),color-mix(in srgb,var(--lamp) 12%,#101213));box-shadow:inset 0 1px 0 #fff2,inset 0 -8px 12px #0006;transition:background .12s,color .12s,box-shadow .12s}
+.key:hover>span{background:linear-gradient(180deg,color-mix(in srgb,var(--lamp) 40%,#17191a),color-mix(in srgb,var(--lamp) 24%,#101213))}
+.key.lit>span{color:#14110a;background:radial-gradient(120% 130% at 50% 40%,color-mix(in srgb,var(--lamp) 70%,#fff),var(--lamp) 55%,color-mix(in srgb,var(--lamp) 74%,#000));box-shadow:0 0 16px color-mix(in srgb,var(--lamp) 60%,#0000),inset 0 1px 0 #fff9}
+.key:active{transform:translateY(2px)}
+.key:disabled{opacity:.45;cursor:default}
+.key.small{min-height:44px;min-width:0;flex:0 1 auto;font-size:13px}.key.small>span{min-height:34px;padding:3px 11px}
+/* readouts */
+.read{min-width:0;flex:1 1 0;padding:5px 9px 6px;border-radius:3px;background:#0d1110;box-shadow:inset 0 2px 5px #000,0 1px 0 #fff3}
+.read span{display:block;font-size:12px;line-height:1.15;color:#a8b3aa}
+.read output{display:block;font:700 16px/1.25 var(--desk-mono);color:var(--amber);white-space:nowrap;text-shadow:0 0 9px #ffb52e66}
+/* a slide lever */
+.lever{appearance:none;-webkit-appearance:none;width:100%;height:32px;background:none;cursor:grab;touch-action:pan-y}
+.lever::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#0b0e0d;box-shadow:inset 0 1px 3px #000,0 1px 0 #fff3}
+.lever::-moz-range-track{height:8px;border-radius:4px;background:#0b0e0d;box-shadow:inset 0 1px 3px #000,0 1px 0 #fff3}
+.lever::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:32px;margin-top:-12px;border:0;border-radius:4px;background:linear-gradient(90deg,#0000 45%,#e8401c 45% 55%,#0000 55%),linear-gradient(180deg,#f4f2e8,#b9bab0);box-shadow:0 3px 5px #000a}
+.lever::-moz-range-thumb{width:24px;height:32px;border:0;border-radius:4px;background:linear-gradient(90deg,#0000 45%,#e8401c 45% 55%,#0000 55%),linear-gradient(180deg,#f4f2e8,#b9bab0);box-shadow:0 3px 5px #000a}
