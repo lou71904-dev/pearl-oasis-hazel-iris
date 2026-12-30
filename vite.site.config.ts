@@ -14,5 +14,5 @@ export default defineConfig({
   resolve: { alias: { "@": at("src") }, dedupe: ["three", "react", "react-dom"] },
   worker: { format: "es" },
   build: { outDir: at("dist-site"), emptyOutDir: true, chunkSizeWarningLimit: 2000 },
-  plugins: [viteReact(), { name: "copy-files", closeBundle() { for (const p of ["worlds", "story-drops", "favicon.svg", "og.jpg"]) cpSync(at("public/" + p), at("dist-site/" + p), { recursive: true }); rmSync(at("dist-site/xp-test.html"), { force: true }); } }],
+  plugins: [viteReact(), { name: "copy-files", closeBundle() { for (const p of ["worlds", "textures", "sprites", "tour-ship-tex", "tour-ship.glb", "tour-ship.png", "favicon.svg", "og.jpg"]) cpSync(at("public/" + p), at("dist-site/" + p), { recursive: true }); rmSync(at("dist-site/xp-test.html"), { force: true }); } }],
 });

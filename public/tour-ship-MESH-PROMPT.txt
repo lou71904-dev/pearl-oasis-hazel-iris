@@ -1,0 +1,87 @@
+DOGELON × ORBITAL STACK — 3D MESH (GLB)
+======================================
+Engine file: tour-ship.glb
+Runtime: three.js, Y-up, mesh default faces +Z.
+Tour uses Object3D.lookAt so the model's +Z MUST be the nose.
+
+World: meters. Target length 5.2 m nose-to-bell. Origin at the
+visual CG (mid-stack, slightly forward of the engine cluster),
+not the nose and not the bells.
+
+
+PASTE THIS INTO THE MESH GENERATOR (primary)
+--------------------------------------------
+
+A single original Mars-courier spacecraft as a watertight game-ready 3D
+mesh. Isolated object. No scene, no ground plane, no planet, no hangar,
+no stand, no astronaut, no exhaust plume, no glow sprites, no cameras.
+
+Rest pose: level cruise, wings level, zero bank, zero pitch. The long
+axis of the fuselage is the Z axis. The pointed ogive NOSE points toward
++Z. The three engine bells point toward −Z (aft). Dorsal spine is +Y.
+Port is +X. Starboard is −X. Origin (0,0,0) is inside the barrel at the
+visual center of gravity, about 40% of the length forward of the engine
+plane. Apply all transforms. Uniform scale. No empty locators.
+
+Silhouette to match a specific 2D concept: a short stainless shuttle /
+next-generation steel hopper, not a needle rocket and not a spaceplane.
+Tall, slightly tapered 301/304 brushed-stainless barrel with visible
+longitudinal weld seams and circumferential stringers. Sharp ogive nose.
+Short copper-orange delta winglets low on the aft quarter, one port and
+one starboard. Four folded lattice grid-fins hugging mid-body like
+stowed canards. Aft heat-shield face is a dark charcoal hexagonal-tile
+plug with three vacuum engine bells in a tight triangle (two up, one
+down / two outboard one center). Bells are real geometry: thick sooted
+rims, inner cones, no intersecting mesh. Underside belly armored in
+matte hexagonal ablative tiles, irregular and slightly sooted.
+
+Livery is original, not licensed: one copper-orange satin racing stripe
+#FF6B24 down the dorsal spine from nose to empennage, a few centimeters
+wide. Port flank: a painted graphic orange shiba courier-mark (round
+skull, pricked ears, cream blaze, dark irises) as raised or textured
+decal, stylized and flat, never a photograph. Starboard flank: a small
+rust-red Mars disc with a white polar cap. Narrow dark photovoltaic
+ribbon along the upper starboard shoulder. No letters, no numbers, no
+flags, no NASA worm, no SpaceX wordmark, no Tesla mark, no flags, no
+ELON text.
+
+Materials (PBR): anisotropic brushed stainless hull (high metalness,
+mid-low roughness, cool grey #C5CDD6); ceramic heat tiles (low
+metalness, high roughness, #16181E); sooted nozzle alloy (high
+metalness, low roughness, dark bronze-grey); satin orange paint on
+stripe, winglets, and shiba (metalness ~0.25, roughness ~0.4,
+emissive off). Do not bake a cyan engine bloom into the mesh — bells
+are empty throats, the game adds glow.
+
+Topology: one mesh or a small set of named submeshes (Hull, Tiles,
+Bells, Fins, Decals). Quads preferred, triangulate on export. No
+non-manifold edges, no interior faces, no inverted normals. Texel
+density even. UVs: unique 0–1, no overlapping except mirrored
+internals. 2K PBR set: BaseColor, MetallicRoughness (or Metal + Rough),
+Normal. Optional Emissive all-black.
+
+Poly budget: 25k–40k triangles, game LOD0. Readable at 12 meters.
+
+Negative: second vehicle, launch tower, plume, fire, stars, HDRI
+backdrop, human, cockpit interior, landing legs deployed, animation
+rig, 45-degree presentation pose, magenta background, floating logos.
+
+
+SHORTER FALLBACK
+----------------
+
+Game-ready 3D model of one stainless Mars courier rocket. Isolated,
+watertight. Nose points +Z, engines −Z, up +Y, origin at mid-hull CG.
+Brushed steel barrel, ogive nose, charcoal hex heat-tile belly, three
+vacuum bells in a rear triangle, short copper-orange winglets, folded
+grid-fins, dorsal orange stripe, painted orange shiba on the left
+flank, small Mars roundel on the right. No text, no plume, no scene.
+PBR GLB, ~30k tris, 2K textures.
+
+
+EXPORT
+------
+tour-ship.glb
+glTF 2.0 binary, Y-up, meters, transforms applied
++Z = nose   −Z = engines   +Y = dorsal   origin = CG
+No animation. No cameras. No lights. No extra nodes.

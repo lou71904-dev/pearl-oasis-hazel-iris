@@ -1,7 +1,7 @@
 /** A whole world you can fall into: a quadtree of ground squares that sharpen as you come close, drawn around the camera so nothing shakes. */
 import * as THREE from "three";
 import type { ChunkMsg } from "./terrain.worker";
-import { type Grid, type Ground, heightAt, unpack } from "./height";
+import { type Grid, type Ground, heightAt, lay, unpack } from "./height";
 import type { World } from "./worlds";
 import type { How, LonLat, Route } from "./route";
 
@@ -110,6 +110,14 @@ const FRAG = /* glsl */ `
   }`;
 
 const blank = (r: number, g: number, b: number) => { const t = new THREE.DataTexture(new Uint8Array([r, g, b, 255]), 1, 1); t.needsUpdate = true; return t; };
+/** Load a picture without stopping the screen while it opens. */
+export const picture = async (url: string, signal?: AbortSignal): Promise<THREE.Texture> => {
+  if (typeof createImageBitmap === "undefined") return new THREE.TextureLoader().loadAsync(url);
+  const r = await fetch(url, { signal });
+  if (!r.ok) throw new Error(url);
+  const t = new THREE.Texture(await createImageBitmap(await r.blob(), { imageOrientation: "flipY", premultiplyAlpha: "none", colorSpaceConversion: "none" }) as unknown as HTMLImageElement);
+  t.flipY = false; t.needsUpdate = true; return t;
+};
 const pixels = async (url: string) => {
   const im = new Image();
   im.src = url;
@@ -178,10 +186,10 @@ export class Globe {
     this.air.uRk.value = w.R / 1000;
     this.shared = { uMap: { value: this.map }, uNight: { value: this.white }, uEx: { value: 1 }, uLook: { value: 0 }, uLo: { value: w.span[0] }, uHi: { value: w.span[1] }, uTime: { value: 0 }, uKind: { value: w.kind === "star" ? 2 : w.kind === "gas" ? 1 : 0 }, uGrid: { value: 0 }, uGain: { value: w.gain ?? 1 }, uBright: { value: (w.live?.bright ?? 1) * (w.gain ?? 1) }, uDust: { value: new THREE.Vector3(...(w.dust ?? [1.12, 1.1, 1.06])) }, uRock: { value: new THREE.Vector3(...(w.rock ?? [0.7, 0.68, 0.7])) }, ...this.air };
     this.roots = [this.node(0, 0, 0), this.node(0, 1, 0)];
-    const n = phone ? 2 : Math.min(3, Math.max(2, (navigator.hardwareConcurrency || 4) - 1));
+    const n = Math.min(phone ? 2 : 3, Math.max(2, (navigator.hardwareConcurrency || 4) - 1));
     for (let i = 0; i < n; i++) {
       const k = new Worker(new URL("./terrain.worker.ts", import.meta.url), { type: "module" });
-      k.onmessage = (e) => { if (this.dead) return; if (e.data.t === "route") { this.routeCb.get(e.data.id)?.(e.data.route); this.routeCb.delete(e.data.id); } else { this.load[i]!--; this.take(e.data); } };
+      k.onmessage = (e) => { if (this.dead) return; if (e.data.t === "loaded") { this.fileCb.get(e.data.id)?.(e.data.data); this.fileCb.delete(e.data.id); } else if (e.data.t === "route") { this.routeCb.get(e.data.id)?.(e.data.route); this.routeCb.delete(e.data.id); } else { this.load[i]!--; this.take(e.data); } };
       k.postMessage({ t: "world", ground: this.ground });
       this.workers.push(k);
       this.load.push(0);
@@ -191,12 +199,29 @@ export class Globe {
 
   /** Colour first, then heights. Resolves when the world is ready to look at. */
   async start(base: string) {
-    const w = this.w, big = !this.phone && w.big, tex = (u: string) => new THREE.TextureLoader().loadAsync(base + u).then((t) => { t.wrapS = THREE.RepeatWrapping; t.anisotropy = Math.min(8, this.maxAniso); t.generateMipmaps = true; return t; });
-    const first = tex(`${w.map ?? w.id}.webp`).then((t) => { if (this.dead) return t.dispose(); this.shared.uMap!.value = this.map = t; });
-    if (big) void first.then(() => tex(`${w.id}-8k.webp`)).then((t) => { if (this.dead) return t.dispose(); const o = this.map; this.shared.uMap!.value = this.map = t; o.dispose(); }).catch(() => {});
-    if (w.id === "earth") void tex("earth-night.webp").then((t) => { this.shared.uNight!.value = this.night = t; });
-    const heights = w.h ? this.addGrid(base + `${w.id}-h.webp`, { ...w.h, lon: -180, lat: 90, d: 360 / w.h.w, wrap: true, ppd: w.h.w / 360 }) : Promise.resolve();
-    await Promise.all([first, heights]);
+    const w = this.w, big = !this.phone && w.big, tex = (u: string) => picture(base + u, this.stop.signal).then((t) => { t.wrapS = THREE.RepeatWrapping; t.anisotropy = Math.min(8, this.maxAniso); t.generateMipmaps = true; return t; });
+    const wear = (t: THREE.Texture) => { if (this.dead) return t.dispose(); const o = this.map; this.shared.uMap!.value = this.map = t; o.dispose(); };
+    const whole = (g: NonNullable<World["h"]>, u: string) => this.addGrid(base + u, { ...g, lon: -180, lat: 90, d: 360 / g.w, wrap: true, ppd: g.w / 360 });
+    // A first look in one small download, then the sharp files one at a time behind it.
+    await Promise.all([tex(`${w.id}-s.webp`).then(wear), w.s ? whole(w.s, `${w.id}-hs.webp`) : null]);
+    void (async () => {
+      const wait = () => new Promise((r) => setTimeout(r, 250));
+      if (w.h) await whole(w.h, `${w.id}-h.webp`);
+      if (this.dead) return;
+      wear(await tex(`${w.map ?? w.id}.webp`));
+      if (w.id === "earth" && !this.dead) this.shared.uNight!.value = this.night = await tex("earth-night.webp");
+      if (!big) return;
+      // The biggest picture only when you are close enough to see it, and NASA's own are not coming in.
+      while (!this.dead && (this.alt > w.R * 0.5 || (this.live && this.tiles.got > 0) || (!!w.live && this.live && this.tiles.bad < 8))) await wait();
+      if (!this.dead) wear(await tex(`${w.id}-8k.webp`));
+    })().catch(() => {});
+  }
+  /** Height above the average surface, kept up to date by update(). */
+  alt = 1e12;
+  private fileCb = new Map<number, (d: Uint16Array | null) => void>(); private fileId = 0; private stop = new AbortController();
+  private file(url: string, w: number, h: number): Promise<Uint16Array> {
+    if (typeof OffscreenCanvas === "undefined" || typeof createImageBitmap === "undefined") return pixels(url).then((p) => unpack(p, w, h));
+    const id = ++this.fileId; return new Promise((ok, no) => { this.fileCb.set(id, (d) => (d ? ok(d) : no(new Error(url)))); this.workers[id % this.workers.length]!.postMessage({ t: "load", id, url: new URL(url, location.href).href, w, h }); });
   }
   private sites = new Set<string>();
   /** Bring in the close-up ground for a place, if there is one. */
@@ -210,9 +235,9 @@ export class Globe {
     }
   }
   private async addGrid(url: string, g: Omit<Grid, "data">) {
-    const grid: Grid = { min: g.min, q: g.q, w: g.w, h: g.h, lon: g.lon, lat: g.lat, d: g.d, wrap: g.wrap, ppd: g.ppd, data: unpack(await pixels(url), g.w, g.h) };
+    const grid: Grid = { min: g.min, q: g.q, w: g.w, h: g.h, lon: g.lon, lat: g.lat, d: g.d, wrap: g.wrap, ppd: g.ppd, data: await this.file(url, g.w, g.h) };
     if (this.dead) return;
-    this.ground.grids.push(grid);
+    lay(this.ground, grid);
     for (const k of this.workers) k.postMessage({ t: "grid", grid });
     if (grid.wrap) this.redo(-180, 90, 360, 180);
   }
@@ -287,7 +312,7 @@ export class Globe {
   }
 
   update(cam: D3, camera: THREE.PerspectiveCamera, dt: number) {
-    this.frame++;
+    this.frame++; this.alt = Math.hypot(...cam) - this.w.R;
     const R = this.w.R, d = Math.hypot(...cam), low = R + Math.min(0, this.w.span[0]) * this.ex, sees = Math.sqrt(Math.max(0, d * d - low * low)) + Math.sqrt(Math.max(0, (R + this.w.span[1] * this.ex) ** 2 - low * low));
     this.shared.uEx!.value = this.ex; this.shared.uLook!.value = this.look; this.shared.uGrid!.value = this.gridOn ? 1 : 0; (this.shared.uTime!.value as number) += dt;
     this.shared.uTime!.value = (this.shared.uTime!.value as number);
@@ -342,7 +367,7 @@ export class Globe {
     const p = [...this.pics].filter(([, v]) => v.tex), max = this.phone ? 90 : 200;
     if (p.length > max) { p.sort((a, b) => a[1].seen - b[1].seen); for (const [k, v] of p.slice(0, p.length - max)) if (this.frame - v.seen > 60) { v.tex!.dispose(); this.pics.delete(k); } }
   }
-  dispose() {
+  dispose() { this.stop.abort();
     this.dead = true;
     for (const k of this.workers) k.terminate();
     for (const n of this.nodes.values()) this.drop(n);

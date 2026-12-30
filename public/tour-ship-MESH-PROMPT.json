@@ -1,0 +1,140 @@
+{
+  "task": "game_ready_glb",
+  "name": "dogelon_mars_courier",
+  "output": {
+    "filename": "tour-ship.glb",
+    "format": "glb",
+    "gltf": "2.0",
+    "up": "+Y",
+    "forward": "+Z",
+    "units": "meters",
+    "apply_transforms": true,
+    "include_cameras": false,
+    "include_lights": false,
+    "include_animation": false,
+    "include_extras": false
+  },
+  "rig": {
+    "pose": "level_cruise",
+    "bank_deg": 0,
+    "pitch_deg": 0,
+    "yaw_deg": 0,
+    "axis": {
+      "nose": "+Z",
+      "engines": "-Z",
+      "dorsal": "+Y",
+      "port": "+X",
+      "starboard": "-X"
+    },
+    "origin": {
+      "at": "visual_cg",
+      "note": "Inside barrel, ~40% of length forward of engine plane. Not the nose. Not the bells."
+    },
+    "length_m": 5.2,
+    "scale": "uniform"
+  },
+  "subject": {
+    "count": 1,
+    "type": "original_mars_courier_spacecraft",
+    "silhouette": "short stainless shuttle / next-gen steel hopper — not a needle rocket, not a spaceplane, not Starship replica",
+    "parts": {
+      "hull": "tapered 301/304 brushed-stainless barrel, longitudinal weld seams, circumferential stringers, sharp ogive nose",
+      "belly": "matte charcoal hexagonal ablative tiles, irregular, slightly sooted",
+      "aft_plug": "dark hexagonal-tile heat-shield disk",
+      "engines": {
+        "count": 3,
+        "layout": "tight rear triangle, two outboard-upper, one center-lower",
+        "form": "vacuum bell nozzles, thick sooted rims, real inner cones, empty throats",
+        "do_not": "bake plume, glow sprites, or intersecting bells"
+      },
+      "winglets": {
+        "count": 2,
+        "where": "low aft quarter, port and starboard",
+        "form": "short copper-orange delta fins"
+      },
+      "grid_fins": {
+        "count": 4,
+        "where": "mid-body, stowed flush like cruise canards",
+        "form": "lattice, not solid plates"
+      },
+      "solar": "narrow dark photovoltaic ribbon on upper starboard shoulder"
+    }
+  },
+  "livery": {
+    "original": true,
+    "dorsal_stripe": {
+      "color": "#FF6B24",
+      "path": "nose to empennage",
+      "width": "narrow satin racing stripe"
+    },
+    "port_decal": {
+      "motif": "stylized orange shiba courier-mark",
+      "traits": "round skull, pricked ears, cream blaze, dark irises",
+      "style": "flat painted graphic, never a photograph, no suit, no clothes"
+    },
+    "starboard_decal": {
+      "motif": "small rust-red Mars disc with white polar cap"
+    },
+    "forbidden_marks": [
+      "letters",
+      "numbers",
+      "NASA",
+      "SpaceX",
+      "Tesla",
+      "flags",
+      "ELON text",
+      "wordmarks"
+    ]
+  },
+  "materials_pbr": {
+    "hull": { "name": "brushed_stainless", "base": "#C5CDD6", "metalness": 0.85, "roughness": 0.28, "anisotropic": true },
+    "tiles": { "name": "ablative_ceramic", "base": "#16181E", "metalness": 0.08, "roughness": 0.78 },
+    "bells": { "name": "sooted_nozzle_alloy", "base": "#3A342E", "metalness": 0.88, "roughness": 0.22 },
+    "orange": { "name": "satin_elon_orange", "base": "#FF6B24", "metalness": 0.25, "roughness": 0.4, "emissive": 0 },
+    "engine_glow": "NOT in mesh — empty throats, runtime adds glow"
+  },
+  "topology": {
+    "watertight": true,
+    "manifold": true,
+    "tris": { "min": 25000, "max": 40000, "target": 32000 },
+    "quads_preferred": true,
+    "no_interior_faces": true,
+    "no_inverted_normals": true,
+    "submeshes": ["Hull", "Tiles", "Bells", "Fins", "Decals"],
+    "uv": { "unique": true, "range": "0-1", "overlap": "none_except_hidden" },
+    "textures": {
+      "size": 2048,
+      "maps": ["baseColor", "metallicRoughness", "normal"],
+      "emissive": "black"
+    }
+  },
+  "scene": {
+    "isolated": true,
+    "background": "none",
+    "ground": false,
+    "hdr": false,
+    "presentation_pose": false
+  },
+  "negatives": [
+    "second vehicle",
+    "launch tower",
+    "exhaust plume",
+    "fire",
+    "stars",
+    "human",
+    "cockpit interior",
+    "deployed landing legs",
+    "animation rig",
+    "45-degree turntable pose baked into mesh",
+    "two engines only",
+    "needle ICBM",
+    "licensed replica"
+  ],
+  "quality_gate": [
+    "Exactly 3 engine bells, none intersecting",
+    "Nose is +Z after export, engines -Z",
+    "Origin at CG, not bounding-box corner",
+    "Shiba is a painted graphic, not a 3D snout",
+    "Readable silhouette at 12 meters"
+  ]
+}

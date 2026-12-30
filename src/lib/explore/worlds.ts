@@ -9,13 +9,13 @@ export type World = {
   /** body it travels round the Sun with */ sun: string; /** what hangs in its sky: id, distance in metres */ hang?: readonly [string, number];
   map?: string; big?: boolean; /** brightness of the picture */ gain?: number; tone: C3; rough: number; craters: number; dunes?: number;
   air?: { h: number; tau: C3; col: C3; mie: number }; clouds?: { file: string; alt: number; see: number; col?: C3 };
-  span: readonly [number, number]; h?: (typeof MEASURED)[string]["h"]; sites?: (typeof MEASURED)[string]["sites"];
+  span: readonly [number, number]; h?: (typeof MEASURED)[string]["h"]; /** the small first-look heights */ s?: (typeof MEASURED)[string]["s"]; sites?: (typeof MEASURED)[string]["sites"];
   live?: { url: string; z: number; bright: number; credit: string };
   dust?: C3; rock?: C3; ring?: { file: string; r0: number; r1: number };
   /** where the heights come from */ src: "measured" | "relief" | "made"; fact: string; spots: Spot[];
 };
 const s = (name: string, lon: number, lat: number, range: number, line: string): Spot => ({ name, lon, lat, range, line });
-const w = (o: Omit<World, "h" | "sites">): World => ({ ...o, ...(MEASURED[o.id] ?? {}) });
+const w = (o: Omit<World, "h" | "s" | "sites">): World => ({ ...o, ...(MEASURED[o.id] ?? {}) });
 const TREK = "https://trek.nasa.gov/tiles/";
 export const WORLDS: World[] = [
   w({ id: "sun", name: "The Sun", group: "Star", kind: "star", R: 695_700_000, g: 274, day: 609, spin: [286.13, 63.87, 84.176, 14.1844], sun: "sun", tone: [255, 150, 40], rough: 1, craters: 0, span: [-1e6, 3e6], src: "made", fact: "99.8% of everything in the solar system is right here.",

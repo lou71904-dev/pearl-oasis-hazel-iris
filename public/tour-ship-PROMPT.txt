@@ -1,0 +1,37 @@
+DOGELON × ORBITAL STACK — PNG TOUR SPRITE
+========================================
+Save as: tour-ship.png
+Format: PNG-24, sRGB, 1024×1024, lossless. NEVER JPEG.
+Runtime: Three.js chase-cam sprite. Magenta #FF00FF is keyed to alpha.
+
+
+PASTE THIS (primary)
+--------------------
+
+Single original Mars-courier spacecraft, isolated on a perfectly flat solid magenta field of pure #FF00FF. Square 1024×1024 PNG. No environment, no stars, no planet, no ground, no contact shadow, no vignette, no frame, no caption.
+
+Camera: rear three-quarter chase seat, 85mm, f/5.6. Lens two ship-lengths aft and a half-length above the spine, yawed only twelve degrees to starboard. CRITICAL COMPOSITION FOR FLIGHT: engines sit LOWER-CENTER of the canvas (closest to us); the pointed nose recedes STRAIGHT UP toward UPPER-CENTER. Fuselage vanishing line is nearly vertical, not a 45-degree diagonal. Horizon-level cruise. Two degrees of bank, no more. Not a side profile, not top-down, not head-on, not cockpit, not isometric, not a steep undershot.
+
+The look to match: brushed stainless shuttle / next-gen steel hopper with a short delta empennage. Tall slightly tapered 301 stainless barrel, longitudinal welds, circumferential stringers, sharp ogive nose. Underside armored in matte charcoal hexagonal heat tiles, sooted, never glossy. Three bell-nozzle vacuum engines in a tight rear triangle FACE THE CAMERA — inner throats ember-hot, cyan-white recombination glow sitting INSIDE the bells only, no long plume, no shock diamonds.
+
+Livery: one copper-orange #FF6B24 dorsal racing stripe nose to tail. Port flank: painted orange shiba courier-mark (round skull, pricked ears, cream blaze), graphic and flat, never a photo. Starboard: small rust-red Mars disc with a white polar cap. Folded lattice grid-fins mid-body. Short copper winglets. Narrow dark photovoltaic ribbon on the upper starboard shoulder. No letters, no numbers, no SpaceX / NASA / Tesla marks, no flags.
+
+Materials: anisotropic stainless, mill-scale blush, ceramic tile matte, sooted nozzle alloy, satin orange paint. Hard G2 key from upper-right, cool void fill from the left, thin copper kick on the dorsal stripe, local cyan engine bloom that does not spill onto magenta.
+
+Composition lock: entire ship plus compact engine glow occupies only the central 60–66% of the square. Generous magenta margin on all four sides. Nothing touches an edge. Geometric center of the canvas sits on the mid-stack, slightly forward of the engine cluster, so sprite anchor (0.50, 0.40) is the hull.
+
+Color lock: hull #C5CDD6 / #9AA3AE; tiles #16181E; stripe and shiba #FF6B24; engine glow #7EE7FF. The vehicle contains ZERO magenta, fuchsia, hot pink, or purple — those are the keying color.
+
+Negative: JPEG, diagonal 45-degree pose, long exhaust, fireball, second ship, astronaut, planet, nebula, checkerboard, HUD, animation sheet, drop shadow on the magenta, gradient sky, wordmarks.
+
+
+SHORTER FALLBACK
+----------------
+
+1024×1024 PNG game sprite, solid #FF00FF magenta background. One stainless Mars courier rocket. Rear ¾ chase-cam: three engine bells toward the viewer at LOWER CENTER, steel nose receding STRAIGHT UP. Not a 45-degree diagonal. Black hex heat tiles, copper-orange dorsal stripe, painted orange shiba on the left flank, small Mars roundel on the right, folded grid fins, short copper winglets. Compact cyan glow inside the bells only. Generous magenta margin. No text, no planet, no long flame. Lossless PNG only.
+
+
+EXPORT
+------
+tour-ship.png · 1024×1024 · PNG-24 · sRGB · no JPEG
+Magenta must be a single flat #FF00FF with no dither.

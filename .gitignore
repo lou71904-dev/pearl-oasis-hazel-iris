@@ -8,5 +8,9 @@ node_modules
 dist
 dist-site
 .node_modules.lock
+attachments
+screenshots
+artifacts
+*.mp4
 *.bak-polish
 __pycache__

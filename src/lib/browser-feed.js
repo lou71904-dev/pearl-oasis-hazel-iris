@@ -1,7 +1,7 @@
 /** Price and trades straight from public sources, for when the app is hosted without its own server. */
 const PAIR = 'https://api.dexscreener.com/latest/dex/pairs/ethereum/0x7b73644935b8e68019ac6356c40661e1bc315860';
 const TOKEN = '0x761d38e5ddf6ccf6cf7c55759d5210750b5d60f3';
-const get = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error('feed ' + r.status); return r.json(); };
+const get = async (u) => { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) throw new Error('feed ' + r.status); return r.json(); };
 let market = null, marketAt = 0, trades = [], tradesAt = 0;
 async function spot() {
   if (Date.now() - marketAt < 15000) return market;
@@ -22,11 +22,23 @@ async function tape() {
   }
   return (trades = out);
 }
-let own = import.meta.env.VITE_NO_SERVER !== '1', misses = 0;
-/** Ask our own server first. After three misses, go direct for good. */
+const direct1 = import.meta.env.VITE_NO_SERVER === '1', misses = {};
+/** Ask our own server first. After three misses, go direct for two minutes, then try it again. */
 async function ask(path, direct) {
-  if (own) { try { const r = await fetch(path); if (!r.ok) throw new Error(path + ' ' + r.status); const j = await r.json(); misses = 0; return j; } catch (e) { if (++misses >= 3) own = false; } }
+  if (!direct1 && !(misses[path]?.n >= 3 && Date.now() - misses[path].at < 120000)) { try { const r = await fetch(path, { cache: 'no-store' }); if (!r.ok) throw new Error(path + ' ' + r.status); const j = await r.json(); delete misses[path]; return j; } catch (e) { misses[path] = { n: (misses[path]?.n || 0) + 1, at: Date.now() }; } }
   return direct();
 }
 export const liveBundle = () => ask('/api/live', async () => { const [m, t] = await Promise.allSettled([spot(), tape()]); if (m.status === 'rejected' && t.status === 'rejected') throw m.reason; return { market: m.value || null, trades: t.value || [], holders: null }; });
 export const spotTick = () => ask('/api/spot', spot);
+
+/** The next rocket launch, for the television on the desk. */
+let next = null, nextAt = 0;
+export const launchFeed = () => ask('/api/launch', async () => {
+  if (Date.now() - nextAt > 1800000) {
+    nextAt = Date.now();
+    const d = await get('https://ll.thespacedevs.com/2.3.0/launches/upcoming/?limit=1&hide_recent_previous=true');
+    const l = d.results?.[0];
+    if (l) next = { id: String(l.id), provider: l.launch_service_provider?.name || '', rocket: l.rocket?.configuration?.name || '', mission: l.mission?.name || l.name || '', pad: l.pad?.name || '', net: l.net, status: l.status?.abbrev || '', live: false, watchUrl: null, embedUrl: null, pageUrl: '' };
+  }
+  return { active: null, next, air: { featured: '', picks: [] } };
+});

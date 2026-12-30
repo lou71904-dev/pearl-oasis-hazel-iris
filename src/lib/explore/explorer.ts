@@ -46,6 +46,8 @@ export function openExplorer(o: ExplorerOptions) {
   let rover: Craft | null = null, rocket: Craft | null = null, lastCam: D3 = [0, 0, 1];
   const sun = new THREE.Vector3(0, 0, 1), sunTo = new THREE.Vector3();
   let hour = 8.6, realTime = false;
+  let roverP: Promise<void> | null = null;
+  const getRover = () => (roverP ??= makeRover(o.base).then((c) => { if (dead) return; rover = c; c.root.visible = false; actors.add(c.root); }).catch(() => { roverP = null; }));
   const lights = { key: new THREE.DirectionalLight(0xffffff, 3), hemi: new THREE.HemisphereLight(0xffffff, 0x442211, 0.7) };
   const extras = new THREE.Group(), actors = new THREE.Scene();
   let route: { r: Route; a: LonLat; b: LonLat; an: string; bn: string; how: How } | null = null;
@@ -98,7 +100,7 @@ export function openExplorer(o: ExplorerOptions) {
     nowB.classList.toggle("lit", realTime);
     const h = realTime ? localHour() : hour; timeV.textContent = `${String(Math.floor(h)).padStart(2, "0")}:${String(Math.floor((h % 1) * 60)).padStart(2, "0")}`; if (realTime) time.value = String(h);
     root.dataset.mode = mode;
-    wName.textContent = w.name; wSub.textContent = "Change world"; wPic.style.backgroundImage = `url(${o.base}${w.id}.webp)`;
+    wName.textContent = w.name; wSub.textContent = "Change world"; { const im = `url("${o.base}thumb/${w.id}.webp")`; if (wPic.style.backgroundImage !== im) wPic.style.backgroundImage = im; }
   };
   const here = (): LonLat => (mode === "look" ? [view.lon, view.lat] : toLL(craft.dir));
   const localHour = () => { const s = sunDir(w, julian(Date.now())), [lo] = toLL(s); return (((12 + (wrap(here()[0] - lo) / 15)) % 24) + 24) % 24; };
@@ -108,7 +110,7 @@ export function openExplorer(o: ExplorerOptions) {
     if (mode !== "look") setMode("look", true);
     void globe.near(o.base, lon, lat);
     const b = { lon, lat, range, tilt, head: view.head + wrap(head - view.head) }, gap = angle([view.lon, view.lat], [lon, lat]);
-    fly = { t: 0, dur: clamp(1.6 + gap * 1.5 + Math.abs(Math.log(range / view.range)) * 0.34, 1.6, 6), a: { ...view }, b, hump: Math.max(0, Math.log(Math.max(1, (gap * w.R * 1.6) / Math.max(view.range, range)))), done };
+    fly = { t: 0, dur: clamp(1 + gap * 0.9 + Math.abs(Math.log(range / view.range)) * 0.22, 1.1, 3.8), a: { ...view }, b, hump: Math.max(0, Math.log(Math.max(1, (gap * w.R * 1.6) / Math.max(view.range, range)))), done };
   };
   const showSpot = (s: { name: string; lon: number; lat: number; range: number; line: string; kind?: string; size?: number }) => {
     flyTo(s.lon, s.lat, s.range, w.kind === "rock" ? 52 : 40);
@@ -248,7 +250,7 @@ export function openExplorer(o: ExplorerOptions) {
       if (was === "look") { craft.dir = dirOf(view.lon, view.lat); craft.head = view.head; craft.v = 0; void globe.near(o.base, view.lon, view.lat); }
       const g = globe.height(...toLL(craft.dir));
       craft.vy = 0; craft.pitch = 0; craft.camHead = craft.head; craft.camPitch = 0.22;
-      if (m === "drive") { craft.alt = g; craft.up = false; void (rover ? 0 : makeRover(o.base).then((c) => { rover = c; if (dead) return; actors.add(c.root); })); }
+      if (m === "drive") { craft.alt = g; craft.up = false; void getRover(); }
       else { craft.alt = Math.max(g + (w.kind === "rock" ? 60 : w.R * 0.004), was === "look" ? g + clamp(view.range * 0.55, 60, w.R * 0.8) : craft.alt + 40); craft.v = 30; void (rocket ? 0 : makeRocket(o.base).then((c) => { rocket = c; if (dead) return; actors.add(c.root); })); }
       if (!quiet) say(m === "drive" ? (phone ? "Left stick drives. Drag the view to look around." : "W A S D to drive, Space to jump, Shift to boost. Drag to look around.") : phone ? "Left stick steers. Up and Down change height." : "W A S D to steer, E and Q to climb and drop, Shift to boost.");
     }
@@ -284,6 +286,8 @@ export function openExplorer(o: ExplorerOptions) {
     await globe.start(o.base).catch(() => say(`Some of ${n.name} did not load. Check your connection.`, 9000));
     if (g !== gen || dead) return;
     wait.classList.remove("on");
+    // Have Dogelon and his rover waiting before you ask for them.
+    if (w.kind === "rock") setTimeout(() => { if (!dead) void getRover(); }, 600);
     if (first) showSpot(first); else { flyTo(view.lon + 42, 8, view.range * 0.8, 0); say(w.fact, 7000); }
   };
 

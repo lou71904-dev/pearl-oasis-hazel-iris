@@ -11,21 +11,24 @@
 .desk-app [hidden]{display:none!important}
 .desk-app :focus-visible{outline:3px solid var(--white);outline-offset:2px}
 
-/* the panel everything is screwed into */
-.desk{position:relative;z-index:5;display:flex;gap:8px;align-items:stretch;padding:12px max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
- background:linear-gradient(180deg,#fff3 0 1px,#0000 2px),linear-gradient(180deg,var(--enamel-hi),var(--enamel) 30%,var(--enamel-lo));border-top:3px solid #3a423d;box-shadow:0 -10px 30px #000a}
-.mod{position:relative;display:flex;gap:7px;align-items:center;padding:9px 10px;border-radius:4px;background:linear-gradient(180deg,#59645d,#48524c);box-shadow:inset 0 2px 3px #0007,inset 0 -1px 0 #fff2,0 1px 0 #fff4}
-/* backlit push-button: dark when idle, its lens glows when on */
-.key{--lamp:var(--amber);position:relative;flex:1 1 0;min-width:62px;min-height:52px;padding:5px;border-radius:5px;background:var(--bezel);box-shadow:0 1px 0 #fff3,0 3px 5px #0007;font-weight:700;font-size:14px;line-height:1.1}
-.desk-app .key{background:var(--bezel)}
-.key.green{--lamp:var(--green)}.key.red{--lamp:var(--red)}.key.blue{--lamp:var(--blue)}.key.white{--lamp:var(--white)}
-.key>span{display:grid;place-items:center;height:100%;min-height:40px;padding:3px 7px;border-radius:3px;text-align:center;white-space:nowrap;color:color-mix(in srgb,var(--lamp) 78%,#fff);
- background:linear-gradient(180deg,color-mix(in srgb,var(--lamp) 22%,#17191a),color-mix(in srgb,var(--lamp) 12%,#101213));box-shadow:inset 0 1px 0 #fff2,inset 0 -8px 12px #0006;transition:background .12s,color .12s,box-shadow .12s}
-.key:hover>span{background:linear-gradient(180deg,color-mix(in srgb,var(--lamp) 40%,#17191a),color-mix(in srgb,var(--lamp) 24%,#101213))}
-.key.lit>span{color:#14110a;background:radial-gradient(120% 130% at 50% 40%,color-mix(in srgb,var(--lamp) 70%,#fff),var(--lamp) 55%,color-mix(in srgb,var(--lamp) 74%,#000));box-shadow:0 0 16px color-mix(in srgb,var(--lamp) 60%,#0000),inset 0 1px 0 #fff9}
-.key:active{transform:translateY(2px)}
-.key:disabled{opacity:.45;cursor:default}
-.key.small{min-height:44px;min-width:0;flex:0 1 auto;font-size:13px}.key.small>span{min-height:34px;padding:3px 11px}
+/* The hardware is rendered in 3D (tools/desk/render.py). Each part is cut in nine so it fits any size. */
+.desk,.deck{border-style:solid;border-width:22px 0 26px;border-image:url(./desk-parts/desk.webp) 70 0 120 fill/22px 0 26px stretch}
+.desk{position:relative;z-index:5;display:flex;gap:4px;align-items:stretch;padding:0 max(8px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px,env(safe-area-inset-left))}
+.desk::before{content:'';position:absolute;inset:-34px 0 auto;height:14px;background:linear-gradient(#0000,#000a);pointer-events:none}
+.mod,.plate9{position:relative;display:flex;gap:2px;align-items:center;border:0 solid #0000;border-image:url(./desk-parts/plate.webp) 78 fill/22px stretch;padding:12px 13px}
+/* A backlit push-button: dark glass when idle, lit from inside when on. */
+.key,.desk-app .key{position:relative;flex:1 1 0;min-width:58px;min-height:52px;border:0 solid #0000;padding:0 9px;border-image:url(./desk-parts/key-white-off.webp) 56 fill/15px stretch;font-weight:700;font-size:14px;line-height:1.1;color:#fff3dc}
+.key>span{display:grid;place-items:center;height:100%;min-height:22px;text-align:center;text-shadow:0 1px 2px #000,0 0 5px #000;white-space:nowrap}
+.key.amber{border-image-source:url(./desk-parts/key-amber-off.webp)!important;color:#ffd48a}.key.green{border-image-source:url(./desk-parts/key-green-off.webp)!important;color:#b8ffc3}.key.red{border-image-source:url(./desk-parts/key-red-off.webp)!important;color:#ffb5a3}.key.blue{border-image-source:url(./desk-parts/key-blue-off.webp)!important;color:#b5deff}
+.key.lit,.key.active{border-image-source:url(./desk-parts/key-white-on.webp)!important;color:#1b1408!important}.key.lit>span,.key.active>span{text-shadow:0 0 5px #fff8}
+.key.amber.lit{border-image-source:url(./desk-parts/key-amber-on.webp)!important}.key.green.lit,.key.green.active{border-image-source:url(./desk-parts/key-green-on.webp)!important}.key.red.lit{border-image-source:url(./desk-parts/key-red-on.webp)!important;color:#fff!important}.key.red.lit>span{text-shadow:0 1px 3px #6a0f00,0 0 6px #6a0f00}.key.blue.lit{border-image-source:url(./desk-parts/key-blue-on.webp)!important}
+.key:hover{filter:brightness(1.22)}.key:active{transform:translateY(2px) scale(.985);filter:brightness(.92)}
+.key:disabled{opacity:.45;cursor:default;filter:none}
+.key.small,.desk-app .key.small{min-height:44px;min-width:0;border-image-width:13px;font-size:13px}
+/* a screen set in its housing */
+.screen{position:relative;border:34px solid #0000;border-image:url(./desk-parts/screen.webp) 130 fill/34px stretch;filter:drop-shadow(0 8px 8px #000a)}
+.glass{position:absolute;inset:-11px;overflow:hidden;border-radius:13px;font-family:var(--desk-mono);color:#a9f5b7;background:radial-gradient(120% 120% at 50% 40%,#0b2718,#04120b 78%)}
+.glass::after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;background:linear-gradient(168deg,#ffffff1c,#ffffff05 24%,#0000 25%),repeating-linear-gradient(0deg,#0000 0 2px,#0000002b 2px 3px);box-shadow:inset 0 0 26px #000c}
 /* readouts */
 .read{min-width:0;flex:1 1 0;padding:5px 9px 6px;border-radius:3px;background:#0d1110;box-shadow:inset 0 2px 5px #000,0 1px 0 #fff3}
 .read span{display:block;font-size:12px;line-height:1.15;color:#a8b3aa}

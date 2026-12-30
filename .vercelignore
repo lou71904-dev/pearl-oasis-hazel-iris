@@ -1,0 +1,8 @@
+node_modules
+.vercel
+attachments
+screenshots
+artifacts
+.grok
+*.mp4
+.git

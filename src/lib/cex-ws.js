@@ -17,7 +17,7 @@ export function startCexSockets(onTrade, onStatus) {
   const connected = new Set();
   const lastTick = new Map();
   const status = new Map();
-  const venues = ["MEXC", "Gate", "KuCoin", "LBank", "CoinEx", "CRO"];
+  const venues = ["MEXC", "Gate", "LBank", "CoinEx", "CRO"];
 
   function notify(name) {
     const dropped = venues.filter((v) => !connected.has(v));
@@ -286,39 +286,6 @@ export function startCexSockets(onTrade, onStatus) {
     pong: (_ws, raw) => {
       const msg = parseJson(raw);
       return msg?.channel === "spot.pong" || msg?.event === "pong";
-    },
-  });
-
-  persist("KuCoin", async () => {
-    const res = await fetch("https://api.kucoin.com/api/v1/bullet-public", { method: "POST" });
-    if (!res.ok) throw new Error("kucoin token");
-    const body = await res.json();
-    const tok = body?.data?.token;
-    const srv = body?.data?.instanceServers?.[0]?.endpoint;
-    if (!tok || !srv) throw new Error("kucoin endpoint");
-    return `${srv}?token=${tok}&connectId=dogelon`;
-  }, {
-    pingMs: 18000,
-    ping: (ws) => ws.send(JSON.stringify({ id: Date.now(), type: "ping" })),
-    onOpen: (ws) => {
-      ws.send(JSON.stringify({
-        id: Date.now(),
-        type: "subscribe",
-        topic: "/market/match:ELON-USDT",
-        privateChannel: false,
-        response: true,
-      }));
-    },
-    onMessage: (_ws, raw) => {
-      const msg = parseJson(raw);
-      if (msg?.type !== "message" || !msg.data) return;
-      const t = msg.data;
-      const ms = Number(t.time) > 1e15 ? Number(t.time) / 1e6 : Number(t.time);
-      emit("KuCoin", t.tradeId || t.sequence, t.size, t.side, ms, t.price);
-    },
-    pong: (_ws, raw) => {
-      const msg = parseJson(raw);
-      return msg?.type === "pong" || msg?.type === "welcome" || msg?.type === "ack";
     },
   });
 

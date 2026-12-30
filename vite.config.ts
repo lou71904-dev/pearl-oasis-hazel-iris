@@ -131,6 +131,10 @@ export default defineConfig(({ command, isPreview }) => ({
     host: "0.0.0.0",
     port: 8080,
     strictPort: true,
+    watch: {
+      // Runtime ledgers. Watching them reloads the preview on every save.
+      ignored: ["**/data/**", "**/.data/**"],
+    },
   },
   preview: {
     host: "127.0.0.1",
@@ -150,10 +154,11 @@ export default defineConfig(({ command, isPreview }) => ({
       ? [
           nitro({
             preset: "vercel",
-            // Auto-registers server/middleware/* (the PWA install page +
-            // manifest + head-tag middleware). Nitro v3 defaults serverDir to
-            // false, so removing this silently unwires /?install=1 on deploys.
             serverDir: "./server",
+            experimental: { tasks: true },
+            scheduledTasks: {
+              "* * * * *": ["whale-watch"],
+            },
           }),
         ]
       : []),

@@ -48,7 +48,7 @@ export class Sky {
       // Locked moons always show the same face, so the planet stays put in the sky.
       this.hang.position.set(0, 0, 3).applyAxisAngle(new THREE.Vector3(0, 1, 0), 0);
       this.hang.rotation.y = Math.PI; this.hang.renderOrder = 2; this.back.add(this.hang);
-      new THREE.TextureLoader().load(`${base}${o.id}.webp`, (t) => { m.uniforms.m!.value = t; m.uniforms.on!.value = 1; });
+      new THREE.TextureLoader().load(`${base}${o.id}-s.webp`, (t) => { m.uniforms.m!.value = t; m.uniforms.on!.value = 1; });
       if (o.ring) new THREE.TextureLoader().load(base + o.ring.file, (t) => { const g = ringGeo(o.ring!.r0 / o.R * r, o.ring!.r1 / o.R * r), k = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: t, transparent: true, side: THREE.DoubleSide, opacity: 0.9 })); k.rotation.x = Math.PI / 2 + 0.006; k.renderOrder = 3; this.hang!.add(k); });
     }
     this.veil = new THREE.Mesh(new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3)), new THREE.ShaderMaterial({

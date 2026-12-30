@@ -12,6 +12,8 @@ export type Ground = {
   grids: Grid[];
 };
 const RAD = Math.PI / 180;
+/** Add measurements. The whole-world map always comes first, and a sharper one takes the place of the first look. */
+export function lay(G: Ground, g: Grid) { if (!g.wrap) G.grids.push(g); else if (G.grids[0]?.wrap) G.grids[0] = g; else G.grids.unshift(g); }
 
 /** 16-bit steps, stored as the miss from left + up - upleft. */
 export function unpack(px: Uint8ClampedArray, w: number, h: number): Uint16Array {

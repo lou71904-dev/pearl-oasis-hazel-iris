@@ -11,8 +11,12 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as ApiLaunchRouteImport } from './routes/api/launch'
 import { Route as ApiLiveRouteImport } from './routes/api/live'
+import { Route as ApiPushRouteImport } from './routes/api/push'
 import { Route as ApiSpotRouteImport } from './routes/api/spot'
+import { Route as ApiWebcastRouteImport } from './routes/api/webcast'
+import { Route as ApiWhaleWatchRouteImport } from './routes/api/whale-watch'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
 const IndexRoute = IndexRouteImport.update({
@@ -25,14 +29,34 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiLaunchRoute = ApiLaunchRouteImport.update({
+  id: '/api/launch',
+  path: '/api/launch',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiLiveRoute = ApiLiveRouteImport.update({
   id: '/api/live',
   path: '/api/live',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPushRoute = ApiPushRouteImport.update({
+  id: '/api/push',
+  path: '/api/push',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiSpotRoute = ApiSpotRouteImport.update({
   id: '/api/spot',
   path: '/api/spot',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiWebcastRoute = ApiWebcastRouteImport.update({
+  id: '/api/webcast',
+  path: '/api/webcast',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiWhaleWatchRoute = ApiWhaleWatchRouteImport.update({
+  id: '/api/whale-watch',
+  path: '/api/whale-watch',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
@@ -44,38 +68,82 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
+  '/api/launch': typeof ApiLaunchRoute
   '/api/live': typeof ApiLiveRoute
+  '/api/push': typeof ApiPushRoute
   '/api/spot': typeof ApiSpotRoute
+  '/api/webcast': typeof ApiWebcastRoute
+  '/api/whale-watch': typeof ApiWhaleWatchRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
+  '/api/launch': typeof ApiLaunchRoute
   '/api/live': typeof ApiLiveRoute
+  '/api/push': typeof ApiPushRoute
   '/api/spot': typeof ApiSpotRoute
+  '/api/webcast': typeof ApiWebcastRoute
+  '/api/whale-watch': typeof ApiWhaleWatchRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
+  '/api/launch': typeof ApiLaunchRoute
   '/api/live': typeof ApiLiveRoute
+  '/api/push': typeof ApiPushRoute
   '/api/spot': typeof ApiSpotRoute
+  '/api/webcast': typeof ApiWebcastRoute
+  '/api/whale-watch': typeof ApiWhaleWatchRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/login' | '/api/live' | '/api/spot' | '/api/auth/$'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/api/launch'
+    | '/api/live'
+    | '/api/push'
+    | '/api/spot'
+    | '/api/webcast'
+    | '/api/whale-watch'
+    | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/login' | '/api/live' | '/api/spot' | '/api/auth/$'
-  id: '__root__' | '/' | '/login' | '/api/live' | '/api/spot' | '/api/auth/$'
+  to:
+    | '/'
+    | '/login'
+    | '/api/launch'
+    | '/api/live'
+    | '/api/push'
+    | '/api/spot'
+    | '/api/webcast'
+    | '/api/whale-watch'
+    | '/api/auth/$'
+  id:
+    | '__root__'
+    | '/'
+    | '/login'
+    | '/api/launch'
+    | '/api/live'
+    | '/api/push'
+    | '/api/spot'
+    | '/api/webcast'
+    | '/api/whale-watch'
+    | '/api/auth/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   LoginRoute: typeof LoginRoute
+  ApiLaunchRoute: typeof ApiLaunchRoute
   ApiLiveRoute: typeof ApiLiveRoute
+  ApiPushRoute: typeof ApiPushRoute
   ApiSpotRoute: typeof ApiSpotRoute
+  ApiWebcastRoute: typeof ApiWebcastRoute
+  ApiWhaleWatchRoute: typeof ApiWhaleWatchRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
@@ -95,6 +163,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/launch': {
+      id: '/api/launch'
+      path: '/api/launch'
+      fullPath: '/api/launch'
+      preLoaderRoute: typeof ApiLaunchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/live': {
       id: '/api/live'
       path: '/api/live'
@@ -102,11 +177,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiLiveRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/push': {
+      id: '/api/push'
+      path: '/api/push'
+      fullPath: '/api/push'
+      preLoaderRoute: typeof ApiPushRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/spot': {
       id: '/api/spot'
       path: '/api/spot'
       fullPath: '/api/spot'
       preLoaderRoute: typeof ApiSpotRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/webcast': {
+      id: '/api/webcast'
+      path: '/api/webcast'
+      fullPath: '/api/webcast'
+      preLoaderRoute: typeof ApiWebcastRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/whale-watch': {
+      id: '/api/whale-watch'
+      path: '/api/whale-watch'
+      fullPath: '/api/whale-watch'
+      preLoaderRoute: typeof ApiWhaleWatchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/auth/$': {
@@ -122,8 +218,12 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   LoginRoute: LoginRoute,
+  ApiLaunchRoute: ApiLaunchRoute,
   ApiLiveRoute: ApiLiveRoute,
+  ApiPushRoute: ApiPushRoute,
   ApiSpotRoute: ApiSpotRoute,
+  ApiWebcastRoute: ApiWebcastRoute,
+  ApiWhaleWatchRoute: ApiWhaleWatchRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport
