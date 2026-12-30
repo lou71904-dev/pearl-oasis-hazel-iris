@@ -100,7 +100,7 @@ void main() {
   float grow = smoke ? 0.35 + 1.9 * sqrt(u) : 1.0 - 0.5 * u;
   gl_PointSize = clamp(uPx * aLife.z * grow / max(-mv.z, 1.0), smoke ? 2.0 : 1.5, 380.0);
   float fade = smoke ? smoothstep(0.0, 0.06, u) * pow(1.0 - u, 1.5) * 0.5 : pow(1.0 - u, 0.8);
-  if (vKind > 1.5 && vKind < 2.5) fade *= 0.65 + 0.35 * sin(age * 40.0 + vSeed.x * 60.0);
+  if (vKind > 1.5 && vKind < 2.5) fade *= smoothstep(0.0, 0.1, u) * 0.65 + 0.35 * sin(age * 40.0 + vSeed.x * 60.0);
   vTint = vec4(aTint, fade);
 }`;
 const SPARK_FRAG = /* glsl */ `
@@ -811,7 +811,7 @@ export function createLife(o: {
         // Crosses overhead, travelling the way you are.
         const whale = o.kind === "whale";
         const secs = whale ? 13 : 9;
-        const h = whale ? 38 : 56;
+        const h = whale ? 38 : 72;
         hooks.onBoom(whale ? 0.12 : 0.4, whale ? "whoosh" : "rumble");
         const base = s.t * o.length;
         return (age) => {
