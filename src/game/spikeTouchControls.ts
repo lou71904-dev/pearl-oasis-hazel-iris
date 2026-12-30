@@ -63,29 +63,29 @@ export function createSpikeTouchControls(opts: {
 .stc-wash{position:absolute;top:0;bottom:0;width:28%;pointer-events:none;opacity:0}
 .stc-wash-l{left:0;background:linear-gradient(90deg, rgba(var(--wash, 232,177,90), var(--wash-a, .0)), transparent)}
 .stc-wash-r{right:0;background:linear-gradient(270deg, rgba(var(--wash, 232,177,90), var(--wash-a, .0)), transparent)}
-.stc-gear{position:absolute;z-index:5;right:max(.35rem,env(safe-area-inset-right));top:calc(max(.4rem,env(safe-area-inset-top)) + 3.15rem);pointer-events:auto;min-width:44px;min-height:32px;border-radius:16px;border:1.5px solid rgba(90,200,255,.45);background:rgba(14,24,46,.72);color:#7fcbe8;font:700 12px/1 system-ui,sans-serif;letter-spacing:.08em;backdrop-filter:blur(12px)}
-.stc-panel{position:absolute;right:max(.35rem,env(safe-area-inset-right));top:calc(max(.4rem,env(safe-area-inset-top)) + 5.4rem);display:none;flex-direction:column;gap:.45rem;width:min(16rem,70vw);padding:.8rem .9rem;border-radius:18px;border:1.5px solid rgba(90,200,255,.45);background:linear-gradient(165deg,rgba(16,26,48,.86),rgba(8,8,22,.9));color:#cfe8ff;font:600 12px/1.3 system-ui,sans-serif;pointer-events:auto;z-index:6;box-shadow:0 14px 44px rgba(0,0,0,.6), inset 0 1px 0 rgba(120,210,255,.28);backdrop-filter:blur(16px)}
+.stc-gear{position:absolute;z-index:5;right:max(.35rem,env(safe-area-inset-right));top:calc(max(.4rem,env(safe-area-inset-top)) + 3.15rem);pointer-events:auto;min-width:44px;min-height:32px;border-radius:16px;border:1.5px solid #fff6e900;background:#1b0d12b3;color:#fff6e9;font:700 12px/1 Kanit,system-ui,sans-serif;letter-spacing:.08em;backdrop-filter:blur(12px)}
+.stc-panel{position:absolute;right:max(.35rem,env(safe-area-inset-right));top:calc(max(.4rem,env(safe-area-inset-top)) + 5.4rem);display:none;flex-direction:column;gap:.45rem;width:min(16rem,70vw);padding:.8rem .9rem;border-radius:18px;border:1.5px solid #fff6e900;background:linear-gradient(165deg,rgba(16,26,48,.86),rgba(8,8,22,.9));color:#cfe8ff;font:600 12px/1.3 Kanit,system-ui,sans-serif;pointer-events:auto;z-index:6;box-shadow:0 14px 44px rgba(0,0,0,.6), inset 0 1px 0 rgba(120,210,255,.28);backdrop-filter:blur(16px)}
 .stc-panel.is-on{display:flex}
-.stc-panel h3{margin:0;font:900 1rem/1 L3cRU,system-ui,sans-serif;letter-spacing:.14em;background:linear-gradient(90deg,#4fd8ff,#9be8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.stc-panel button{min-height:32px;padding:0 .7rem;border-radius:12px;border:1px solid rgba(90,200,255,.28);background:rgba(14,24,46,.55);color:#a9cde6;font:700 12px/1 system-ui,sans-serif}
-.stc-panel button[aria-pressed=true]{background:linear-gradient(180deg,#ffd27a,#e07a10);color:#2a1000;border-color:#ffcf6a}
-.stc-panel .stc-done{min-height:36px;border-radius:14px;border:1.5px solid #ffcf6a;background:linear-gradient(180deg,#ffd27a,#ffb547 35%,#e07a10);color:#2a1000;box-shadow:0 0 18px rgba(255,170,60,.45)}
-.stc-row{display:flex;gap:.4rem;align-items:center;padding:.35rem 0;border-bottom:1px solid rgba(90,200,255,.14)}
-.stc-hint{position:absolute;left:50%;bottom:max(.75rem,env(safe-area-inset-bottom));transform:translateX(-50%);font:700 12px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,210,144,.7);-webkit-text-stroke:2px #2a0f3d;paint-order:stroke fill;text-shadow:0 1px 0 #12031c, 0 0 10px rgba(0,0,0,.65);pointer-events:none;white-space:nowrap}
+.stc-panel h3{margin:0;font:900 1rem/1 L3cRU,system-ui,sans-serif;letter-spacing:0;color:#fff6e9}
+.stc-panel button{min-height:32px;padding:0 .7rem;border-radius:12px;border:1px solid #fff6e900;background:#fff6e91f;color:#fff6e9;font:700 12px/1 Kanit,system-ui,sans-serif}
+.stc-panel button[aria-pressed=true]{background:#ffb52e;color:#1b0d12;border-color:#ffcf6a}
+.stc-panel .stc-done{min-height:36px;border-radius:14px;border:1.5px solid #ffcf6a;background:#ffb52e;color:#1b0d12;box-shadow:none}
+.stc-row{display:flex;gap:.4rem;align-items:center;padding:.35rem 0;border-bottom:1px solid #fff6e922}
+.stc-hint{position:absolute;left:50%;bottom:max(.75rem,env(safe-area-inset-bottom));transform:translateX(-50%);font:700 12px/1 Kanit,system-ui,sans-serif;letter-spacing:0;text-transform:uppercase;color:rgba(243,210,144,.7);-webkit-text-stroke:2px #1b0d12;paint-order:stroke fill;text-shadow:0 1px 0 #12031c, 0 0 10px rgba(0,0,0,.65);pointer-events:none;white-space:nowrap}
 @media (pointer: coarse){.stc-hint{display:none}}
-.stc-boost{position:absolute;z-index:6;right:calc(max(.9rem,env(safe-area-inset-right)) + 112px);bottom:max(.9rem,env(safe-area-inset-bottom));width:64px;height:64px;border-radius:50%;pointer-events:auto;display:none;place-items:center;padding:0;border:2px solid #c88400;background:radial-gradient(circle at 50% 42%, #3a1458, #140820 72%);color:#8a7048;box-shadow:0 0 0 3px #2a0a3a, 0 8px 16px rgba(0,0,0,.45)}
+.stc-boost{position:absolute;z-index:6;right:calc(max(.9rem,env(safe-area-inset-right)) + 112px);bottom:max(.9rem,env(safe-area-inset-bottom));width:64px;height:64px;border-radius:50%;pointer-events:auto;display:none;place-items:center;padding:0;border:0;background:#1b0d12b3;color:#fff6e9a0}
 .stc-boost svg{width:34px;height:34px;display:block;margin:6px auto 0}
-.stc-boost span{display:block;margin-top:-2px;font:700 8px/1 system-ui,sans-serif;letter-spacing:.08em}
-.stc-boost.is-ready{color:#ffd23a;border-color:#ffd23a;box-shadow:0 0 0 3px #2a0a3a, 0 0 16px rgba(255,160,40,.55)}
+.stc-boost span{display:block;margin-top:-2px;font:700 12px/1 Kanit,system-ui,sans-serif}
+.stc-boost.is-ready{color:#1b0d12;background:#ffb52e;box-shadow:0 0 0 3px #1b0d12b3,0 0 18px #ffb52e99}
 .stc-boost.is-on{display:grid}
-.stc-drift{position:absolute;z-index:6;right:max(.9rem,env(safe-area-inset-right));bottom:max(.9rem,env(safe-area-inset-bottom));width:104px;height:104px;border-radius:50%;pointer-events:auto;display:none;place-items:center;padding:0;border:4px solid var(--tier,#ffffffcc);background:radial-gradient(circle at 50% 38%, #ff8a3c, #d2321c 75%);color:#fff;font:400 23px/1 L3cLG,system-ui,sans-serif;text-shadow:0 2px 0 #0006;box-shadow:0 0 0 3px #2a0a3a, 0 0 var(--glow,0px) var(--tier,#fff0), 0 8px 18px rgba(0,0,0,.5);touch-action:none;-webkit-tap-highlight-color:transparent}
+.stc-drift{position:absolute;z-index:6;right:max(.9rem,env(safe-area-inset-right));bottom:max(.9rem,env(safe-area-inset-bottom));width:104px;height:104px;border-radius:50%;pointer-events:auto;display:none;place-items:center;padding:0;border:4px solid var(--tier,#ffffffcc);background:radial-gradient(circle at 50% 30%,#ff7a4a,#e8492b 60%,#c4351b);color:#fff6e9;font:400 25px/1 L3cLG,system-ui,sans-serif;text-shadow:0 2px 0 #7d1c12;box-shadow:0 0 0 3px #1b0d12b3, 0 0 var(--glow,0px) var(--tier,#fff0), 0 6px 16px #1b0d1280;touch-action:none;-webkit-tap-highlight-color:transparent}
 .stc-drift.is-on{display:grid}
 .stc-drift.is-down{transform:scale(.92);filter:brightness(1.2)}
 .stc-rotate{position:fixed;inset:0;z-index:2147483000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:radial-gradient(ellipse at 50% 40%, rgba(80,30,120,.55), transparent 55%), linear-gradient(180deg,#140820 0%,#070812 70%);color:#f6ecd4;text-align:center;pointer-events:auto;touch-action:none}
 .stc-rotate.is-on{display:flex}
-.stc-rot-kicker{margin:0;font:700 12px/1 system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#e0a030}
-.stc-rot-title{margin:.2rem 0 .35rem;font:400 clamp(1.8rem,6vw,2.8rem)/1 L3cLG,system-ui,sans-serif;letter-spacing:.04em;color:#ffd23a;-webkit-text-stroke:2px #2a0a3a;paint-order:stroke fill}
-.stc-rot-body{margin:0;font:700 1.05rem/1.3 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#f3d290}
+.stc-rot-kicker{margin:0;font:700 12px/1 Kanit,system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#e0a030}
+.stc-rot-title{margin:.2rem 0 .35rem;font:400 clamp(1.8rem,6vw,2.8rem)/1 L3cLG,system-ui,sans-serif;letter-spacing:.04em;color:#ffd23a;-webkit-text-stroke:2px #1b0d12;paint-order:stroke fill}
+.stc-rot-body{margin:0;font:700 1.05rem/1.3 Kanit,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#f3d290}
 .stc-rotate small{font-weight:500;font-size:13px;letter-spacing:.04em;color:rgba(244,212,138,.75)}
 `;
   container.appendChild(style);
@@ -113,14 +113,14 @@ export function createSpikeTouchControls(opts: {
   const panel = document.createElement("div");
   panel.className = "stc-panel";
   panel.dataset.ctl = "settings";
-  panel.innerHTML = `<h3>SETTINGS</h3><div class="stc-row">Steering sensitivity</div><div class="stc-row" data-sens></div><div class="stc-row"><span style="flex:1">Tilt to steer</span><button type="button" data-tilt aria-pressed="false">Off</button></div><div class="stc-row"><span style="flex:1">Drift on a held turn</span><button type="button" data-autodrift aria-pressed="false">Off</button></div><small data-tilt-msg style="color:#7fcbe8"></small><button type="button" class="stc-done" data-done>Done</button>`;
+  panel.innerHTML = `<h3>Settings</h3><div class="stc-row">Steering sensitivity</div><div class="stc-row" data-sens></div><div class="stc-row"><span style="flex:1">Tilt to steer</span><button type="button" data-tilt aria-pressed="false">Off</button></div><div class="stc-row"><span style="flex:1">Drift on a held turn</span><button type="button" data-autodrift aria-pressed="false">Off</button></div><small data-tilt-msg style="color:#fff6e9"></small><button type="button" class="stc-done" data-done>Done</button>`;
   root.append(steer, washL, washR, hint, gear, panel);
   const orb = document.createElement("button");
   orb.type = "button";
   orb.className = "stc-boost";
   orb.dataset.ctl = "boost";
   orb.setAttribute("aria-label", "Boost");
-  orb.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><ellipse cx="50" cy="66" rx="22" ry="18"/><ellipse cx="24" cy="40" rx="9" ry="12"/><ellipse cx="41" cy="26" rx="9" ry="12"/><ellipse cx="59" cy="26" rx="9" ry="12"/><ellipse cx="76" cy="40" rx="9" ry="12"/></g></svg><span>BOOST</span>`;
+  orb.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><ellipse cx="50" cy="66" rx="22" ry="18"/><ellipse cx="24" cy="40" rx="9" ry="12"/><ellipse cx="41" cy="26" rx="9" ry="12"/><ellipse cx="59" cy="26" rx="9" ry="12"/><ellipse cx="76" cy="40" rx="9" ry="12"/></g></svg><span>Boost</span>`;
   orb.addEventListener("pointerdown", (e) => {
     e.preventDefault();
     e.stopPropagation();

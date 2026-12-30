@@ -7,6 +7,7 @@ import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import { createRally } from "@/game/rally";
 import { startSpike3d } from "@/game/spike3d";
 import * as Sfx from "@/game/audio";
+import { mountFrontMenu } from "@/game/front/menu";
 import { ITEM_LABEL, TRACKS } from "@/game/types";
 import { useP2PRoom } from "@/lib/multiplayer/use-p2p-room";
 import { listScores, submitScore } from "@/game/scores";
@@ -220,6 +221,25 @@ const SPIKE_THEME_NAME = {
 	belt: "Neon Belt"
 };
 /** Four cups, three courses each. */
+/** Title, racer and track screens. They keep their own state, so React only mounts them. */
+function FrontScreens({ blocked, screen, pick, ai, links, onAi, onRacer, onRace }) {
+	const host = useRef(null);
+	const live = useRef({});
+	live.current = { links, onAi, onRacer, onRace };
+	useEffect(() => {
+		const m = mountFrontMenu(host.current, {
+			screen, ai, pick,
+			modes: ["gp", "trial", "coins"],
+			onAi: (v) => live.current.onAi(v),
+			onRacer: (v) => live.current.onRacer(v),
+			onRace: (v) => live.current.onRace(v),
+			links: links.map((l, i) => ({ label: l.label, onClick: () => live.current.links[i].onClick() }))
+		});
+		return m.dispose;
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+	return <div ref={host} className="absolute inset-0 z-30" inert={blocked} />;
+}
 const SPIKE_CUPS = [
 	{
 		id: "rocket",
@@ -417,6 +437,8 @@ export function GameApp() {
 	const [peerPicks, setPeerPicks] = useState({});
 	const [guestStats, setGuestStats] = useState(loadGuestStats);
 	const [menuOpen, setMenuOpen] = useState(false);
+	const [frontScreen, setFrontScreen] = useState("title");
+	const frontPick = useRef({});
 	const [spikeRun, setSpikeRun] = useState(null);
 	const spike3d = spikeRun !== null;
 	const [spikeFinish, setSpikeFinish] = useState(null);
@@ -591,21 +613,6 @@ export function GameApp() {
 		setMenuOpen(true);
 	};
 	useEffect(() => {
-		if (ui.mode !== "title" || menuOpen || spike3d) return;
-		const onKey = (e) => {
-			if (e.code === "Space" || e.code === "Enter") {
-				e.preventDefault();
-				openMenu();
-			}
-		};
-		window.addEventListener("keydown", onKey);
-		return () => window.removeEventListener("keydown", onKey);
-	}, [
-		ui.mode,
-		menuOpen,
-		spike3d
-	]);
-	useEffect(() => {
 		if (spike3d) return;
 		if (ui.mode !== "title" || !menuOpen) return;
 		const onKey = (e) => {
@@ -627,8 +634,8 @@ export function GameApp() {
 	};
 	const curAi = () => ui.difficulty === "easy" || ui.difficulty === "hard" ? ui.difficulty : "normal";
 	const spikePlayer = () => showName(guestName(racerName) || SHIPS.find((s) => s.id === shipId)?.name, "Dogelon");
-	const startSpike = (mode, round = 1, only = null) => {
-		const cup = SPIKE_CUPS.find((c) => c.id === spikeCupId) ?? SPIKE_CUPS[0];
+	const startSpike = (mode, round = 1, only = null, cupId = spikeCupId, ai = curAi()) => {
+		const cup = SPIKE_CUPS.find((c) => c.id === cupId) ?? SPIKE_CUPS[0];
 		const theme = mode === "gp" ? cup.tracks[Math.max(0, Math.min(cup.tracks.length - 1, round - 1))] : only ?? spikeTheme;
 		if (mode === "gp" && round === 1) spikeCup.current = {};
 		saveGuestName(racerName);
@@ -646,7 +653,7 @@ export function GameApp() {
 			theme,
 			round,
 			key: Date.now(),
-			ai: curAi(),
+			ai,
 			cupId: cup.id
 		});
 	};
@@ -655,7 +662,8 @@ export function GameApp() {
 		setSpikeFinish(null);
 		setSpikeBoardOpen(false);
 		setSpikeBoot(null);
-		openMenu();
+		setMenuOpen(false);
+		Sfx.startBed("hangar");
 	};
 	// [arcade-hud r2c] cup = base (before this race) + this race's points by current standing.
 	const scoreCup = (racers, name) => {
@@ -1055,6 +1063,7 @@ export function GameApp() {
 			}, this),
 			spikeRun && spikeBoot && /* @__PURE__ */ _jsxDEV("div", {
 				className: "spike-boot",
+				style: { backgroundImage: `url(/hud-l3c/track-${spikeRun.theme}.jpg)` },
 				role: "status",
 				"aria-live": "polite",
 				children: [
@@ -1172,6 +1181,27 @@ export function GameApp() {
 				lineNumber: 873,
 				columnNumber: 9
 			}, this),
+			!spikeRun && ui.mode === "title" && !menuOpen && <FrontScreens
+				blocked={spikeBoardOpen}
+				screen={frontScreen}
+				pick={frontPick.current}
+				ai={curAi()}
+				onAi={setAi}
+				onRacer={setShipId}
+				onRace={(p) => {
+					frontPick.current = p;
+					setFrontScreen("track");
+					gameRef.current?.setPlayMode(p.mode);
+					setSpikeCupId(p.cup);
+					setSpikeTheme(p.theme);
+					startSpike(p.mode, 1, p.theme, p.cup, p.ai);
+				}}
+				links={[
+					{ label: "How to play", onClick: () => gameRef.current?.showHowTo() },
+					{ label: "Leaderboard", onClick: () => { setSpikeBoardSel({ mode: "trial", theme: spikeTheme }); setSpikeBoardOpen(true); } },
+					{ label: "Multiplayer and options", onClick: openMenu }
+				]}
+			/>,
 			!spikeRun && (ui.mode === "title" || ui.mode === "howto") && /* @__PURE__ */ _jsxDEV("div", {
 				"data-title-layer": true,
 				className: "absolute inset-0 flex flex-col justify-between overflow-hidden p-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-7",
@@ -1196,75 +1226,12 @@ export function GameApp() {
 						lineNumber: 900,
 						columnNumber: 11
 					}, this),
-					ui.mode === "title" && !menuOpen && /* @__PURE__ */ _jsxDEV("header", {
-						className: "relative z-30 pointer-events-none",
-						children: /* @__PURE__ */ _jsxDEV("p", {
-							className: "title-vibecon",
-							children: "Vibecon 2026"
-						}, void 0, false, {
-							fileName: _jsxFileName,
-							lineNumber: 916,
-							columnNumber: 15
-						}, this)
-					}, void 0, false, {
-						fileName: _jsxFileName,
-						lineNumber: 915,
-						columnNumber: 13
-					}, this),
-					ui.mode === "title" && !menuOpen && /* @__PURE__ */ _jsxDEV("button", {
-						type: "button",
-						className: "absolute inset-0 z-30 flex flex-col items-center justify-between px-6 py-10 sm:py-20",
-						onClick: openMenu,
-						children: [
-							/* @__PURE__ */ _jsxDEV("div", {
-								className: "title-chrome-wrap mt-[8vh] text-center",
-								children: [/* @__PURE__ */ _jsxDEV("h1", {
-									className: "title-chrome text-4xl sm:text-7xl",
-									children: "Dogelon"
-								}, void 0, false, {
-									fileName: _jsxFileName,
-									lineNumber: 926,
-									columnNumber: 17
-								}, this), /* @__PURE__ */ _jsxDEV("p", {
-									className: "title-sub text-sm sm:text-base",
-									children: "Rocket Rally"
-								}, void 0, false, {
-									fileName: _jsxFileName,
-									lineNumber: 927,
-									columnNumber: 17
-								}, this)]
-							}, void 0, true, {
-								fileName: _jsxFileName,
-								lineNumber: 925,
-								columnNumber: 15
-							}, this),
-							/* @__PURE__ */ _jsxDEV("p", {
-								className: "title-press pb-2",
-								children: touch ? "Tap to continue" : "Press space to continue"
-							}, void 0, false, {
-								fileName: _jsxFileName,
-								lineNumber: 929,
-								columnNumber: 15
-							}, this),
-							!touch && /* @__PURE__ */ _jsxDEV("p", {
-								className: "title-keys text-[10px] tracking-[0.18em] uppercase",
-								children: "W drive · A/D steer · space hop · F item · E boost"
-							}, void 0, false, {
-								fileName: _jsxFileName,
-								lineNumber: 930,
-								columnNumber: 26
-							}, this)
-						]
-					}, void 0, true, {
-						fileName: _jsxFileName,
-						lineNumber: 920,
-						columnNumber: 13
-					}, this),
 					/* @__PURE__ */ _jsxDEV("div", {
 						className: `menu-wrap relative z-10 mx-auto flex w-full max-w-lg items-center justify-center lg:max-w-4xl ${ui.mode === "title" && menuOpen ? "my-auto max-h-[calc(100dvh-48px)]" : "pointer-events-none mt-auto"}`,
 						children: ui.mode === "title" && menuOpen ? /* @__PURE__ */ _jsxDEV("div", {
 							className: "menu-slide menu-card w-full p-3.5 sm:p-5",
 							children: [
+								<button type="button" className="res-quiet mb-2" onClick={() => setMenuOpen(false)}>Back</button>,
 								/* @__PURE__ */ _jsxDEV("div", {
 									className: "menu-grid lg:grid lg:grid-cols-[1fr_1.1fr] lg:gap-6",
 									children: [/* @__PURE__ */ _jsxDEV("div", {
@@ -1875,7 +1842,7 @@ export function GameApp() {
 											fileName: _jsxFileName,
 											lineNumber: 1262,
 											columnNumber: 21
-										}, this), " — W drive, A/D steer, Shift drift, F item, E boost, Space hop."] }, void 0, true, {
+										}, this), ": W drive, A and D steer, Shift drift, F item, E boost."] }, void 0, true, {
 											fileName: _jsxFileName,
 											lineNumber: 1261,
 											columnNumber: 19

@@ -55,13 +55,13 @@ export function createCine(o: {
   } as Partial<CSSStyleDeclaration>);
   const h = document.createElement("div");
   h.textContent = o.title;
-  Object.assign(h.style, { font: "400 clamp(38px, 9vw, 92px)/1 L3cLG, 'Trebuchet MS', sans-serif", textShadow: "0 4px 24px #000a" } as Partial<CSSStyleDeclaration>);
+  Object.assign(h.style, { font: "400 clamp(38px, 9vw, 92px)/1 L3cLG, Kanit, sans-serif", textShadow: "0 4px 24px #000a" } as Partial<CSSStyleDeclaration>);
   const p = document.createElement("div");
   p.textContent = o.subtitle;
-  Object.assign(p.style, { font: "600 clamp(14px, 2.2vw, 20px)/1.4 'Trebuchet MS', system-ui, sans-serif", marginTop: "8px", textShadow: "0 2px 10px #000c" } as Partial<CSSStyleDeclaration>);
+  Object.assign(p.style, { font: "600 clamp(14px, 2.2vw, 20px)/1.4 Kanit, system-ui, sans-serif", marginTop: "8px", textShadow: "0 2px 10px #000c" } as Partial<CSSStyleDeclaration>);
   const tip = document.createElement("div");
   tip.textContent = matchMedia("(pointer: coarse)").matches ? "Tap to skip" : "Press Space to skip";
-  Object.assign(tip.style, { position: "absolute", right: "4vw", bottom: "calc(9vh + 14px)", font: "600 14px 'Trebuchet MS', system-ui, sans-serif", opacity: "0.8" } as Partial<CSSStyleDeclaration>);
+  Object.assign(tip.style, { position: "absolute", right: "4vw", bottom: "calc(9vh + 14px)", font: "600 14px Kanit, system-ui, sans-serif", opacity: "0.8" } as Partial<CSSStyleDeclaration>);
   card.append(h, p, tip);
   o.container.append(card);
 
@@ -71,7 +71,7 @@ export function createCine(o: {
   Object.assign(meter.style, {
     position: "absolute", left: "50%", bottom: "5vh", width: "min(300px, 52vw)", transform: "translateX(-50%)", zIndex: "6",
     pointerEvents: "none", opacity: "0", transition: "opacity .25s", textAlign: "center", color: "#fff",
-    font: "700 15px 'Trebuchet MS', system-ui, sans-serif", textShadow: "0 1px 6px #000c",
+    font: "700 15px Kanit, system-ui, sans-serif", textShadow: "0 1px 6px #000c",
   } as Partial<CSSStyleDeclaration>);
   const word = document.createElement("div");
   const bar = document.createElement("div");

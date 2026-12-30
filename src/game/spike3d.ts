@@ -31,6 +31,8 @@ import {
 } from "./spikeFeelExtras";
 import { courseFromPack, isPackTheme, type PackHole } from "./spikePackCourses";
 import { mountPackMech } from "./spikePackMech";
+import { pickedRacer, statEffects } from "./front/roster";
+import { mountTrackMap } from "./spikeMap";
 import { getShipBounds, PLAYER_SHIP_ID } from "./spikeShips"; // R3 R1 hull bounds (Rocket Ships)
 import { onWallHit } from "./spikeFeelExtras"; // Exhaust FX R3: D3 wall-hit sparks
 import { createExhaustR3, createSurfaceLeveller, leanFromBank, onShipContact, shipDims, type ShipContactEvent } from "./spikeExhaustR3"; // Exhaust FX R3 (E1–E3)
@@ -3219,6 +3221,8 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     for (const part of gateParts) part.visible = show;
   };
   let turnOutT = 0;
+  /** The chosen racer's strengths. Small on purpose: every racer can win. */
+  const stats = statEffects(pickedRacer());
   /** Drift turn rate now, the nose's swing back after a drift, and mid-air tricks. */
   let driftTurn = 0;
   let noseSwing = 0;
@@ -3233,7 +3237,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
   if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) cineOn = false;
   const cine = createCine({
     container, theme: currentTheme,
-    title: currentTheme === "io" ? "Io, Jupiter" : THEMES[currentTheme].label, // "Io" alone reads as 10 in this typeface
+    title: THEMES[currentTheme].label,
     subtitle: raceMode === "trial" ? "Time trial, 3 laps" : raceMode === "coins" ? "Coin hunt, 45 seconds" : "Grand prix, 3 laps, 8 rivals",
     length: trackCurve.getLength(),
     enabled: cineOn && !!look,
@@ -3738,6 +3742,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
   let racePaused = false;
   let raceReported = false;
   let raceHud: SpikeRaceHud | null = null;
+  let trackMap: ReturnType<typeof mountTrackMap> | null = null;
   let mtUnsub: (() => void) | null = null;
   if (!raceMode) {
     // Arcade HUD final b: explicit free drive keeps Track Mesh's lap plate top-centre; park the
@@ -3813,6 +3818,8 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       },
     });
     raceHud.ready();
+    const chrome = container.querySelector(".l3c");
+    if (chrome) trackMap = mountTrackMap(chrome, trackCurve, FIELD_IDS);
     syncTouchBar();
     mtUnsub = onMiniTurbo(() => {
       // Chip already says Turbo. Don't cover the road with a second word.
@@ -3860,6 +3867,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
   if (spikeDebug && race) {
     // DEV-ONLY QA hook (?spikeDebug): jump to just before the next start line.
     (window as unknown as { __spikeDebug?: object }).__spikeDebug = {
+      curve: trackCurve,
       snap: () => race.snap(),
       trackLength,
       packProbe: () => packMech.probe(),
@@ -4005,7 +4013,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       }
     }
     const boostFactor = 1 + (boostMultActive - 1) * boostBlend;
-    const maxFwd = MAX_SPEED * boostFactor;
+    const maxFwd = MAX_SPEED * boostFactor * stats.top;
 
     if (!legacyLateral && fd.airborne) {
       // G7: no engine / coast drag in the air (air steer costs a little speed in the free-drive block); no landing bonus.
@@ -4015,7 +4023,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       // ACCEL × boostFactor punch outran the 16 m/s² soft cap and kept climbing).
       if (!legacyLateral && speed >= 0 && speed < maxFwd) {
         const KG = FREE_DRIVE_KNOBS;
-        speed += Math.max(KG.ACCEL_FLOOR, KG.ACCEL_A0 * Math.sqrt(Math.max(0, 1 - speed / maxFwd))) * dt;
+        speed += Math.max(KG.ACCEL_FLOOR, KG.ACCEL_A0 * stats.pull * Math.sqrt(Math.max(0, 1 - speed / maxFwd))) * dt;
       } else if (legacyLateral) speed += ACCEL * boostFactor * dt;
     } else if (keys.brake) {
       if (speed > 0.15) speed -= BRAKE * dt;
@@ -4185,7 +4193,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       turnOffT = 0;
     }
     if (turnCharging && onAsphalt && turnHard >= KEEP) {
-      driftCharge += dt;
+      driftCharge += dt * stats.charge;
       speed = Math.max(0, speed - 6 * dt);
       phoneWas = true;
     } else if (!turnCharging && phoneWas) {
@@ -4294,7 +4302,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
         driftTurn += (wantTurn - driftTurn) * (1 - Math.exp(-dt / K.DRIFT_TURN_EASE_S));
         const vM = Math.hypot(fd.vx, fd.vz);
         let psiV = vM > 0.5 ? Math.atan2(fd.vx, fd.vz) : fd.heading;
-        psiV = wrapPi(psiV - fd.driftDir * driftTurn * dt);
+        psiV = wrapPi(psiV - fd.driftDir * driftTurn * stats.turn * dt);
         fd.driftSlipMag += (slipT - fd.driftSlipMag) * (1 - Math.exp(-K.DRIFT_SLIP_RATE * dt));
         const prevH = fd.heading;
         fd.heading = wrapPi(psiV - fd.driftDir * fd.driftSlipMag);
@@ -4310,7 +4318,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
         fd.driftSlipMag = 0;
         // Boost does not add yaw. Extra rotation at the higher speed is what made the ship feel loose.
         const yawV = Math.min(Math.abs(speed), MAX_SPEED);
-        fd.yawRate = fd.steerSm * freeYawMax(yawV) * Math.sign(speed);
+        fd.yawRate = fd.steerSm * freeYawMax(yawV) * stats.turn * Math.sign(speed);
         if (analogSteer) fd.yawRate *= 1.05;
         slideLoose += (0 - slideLoose) * (1 - Math.exp(-dt / 0.1));
         // D5: turning toward the low side of a bank adds grip (bankRad + = right edge up → a left turn leans in).
@@ -4564,7 +4572,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       }
       // Skip the cruise cap while boostBlend is easing the boost cap down, so rundown stays smooth.
       if (!boosting && !fd.airborne && boostBlend < 0.01) {
-        const cap = MAX_SPEED * fd.capMul;
+        const cap = MAX_SPEED * stats.top * fd.capMul;
         if (speed > cap) speed = Math.max(cap, speed - K.OFFROAD_CAP_DRAG * dt);
       }
       bumpAmt = Math.max(0, bumpAmt - BUMP_DECAY * dt);
@@ -4985,6 +4993,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       // Arcade HUD final: session rules + chrome; results hand-off to React after FINISH hold.
       race.update(dt);
       raceHud.update(race.snap());
+      trackMap?.update(dt, shipGroup.position, rivalField.getRivalStates());
       // [arcade-hud r3] begin — H3 WRONG WAY + Addendum G off-road depth (display only)
       raceHud.setWrongWay(wrongWayBanner && race.phase === "race");
       raceHud.setSurface(race.phase === "race" && !legacyLateral ? fdSurf.zone : "road");

@@ -1,4 +1,5 @@
 import type { RaceEvent, RaceMode, RaceSnap } from "./spikeRace";
+import { pickedRacer, RACERS } from "./front/roster";
 import { SPIKE_ITEMS } from "./spikeItems";
 import type { MiniTurboTier } from "./spikeFeelExtras";
 
@@ -24,7 +25,7 @@ const PLATE_SHADOW =
 const OUTLINE =
   "0 0 3px #000, 3px 3px 0 #000, -3px 3px 0 #000, 3px -3px 0 #000, -3px -3px 0 #000, 0 4px 0 #000, 0 8px 22px rgba(0,0,0,0.65)";
 const SMALL_OUTLINE = "0 0 2px #000, 2px 2px 0 #000, -2px 2px 0 #000, 0 3px 10px rgba(0,0,0,0.75)";
-const FONT = '"Segoe UI", "Trebuchet MS", system-ui, sans-serif';
+const FONT = 'Kanit, "Trebuchet MS", system-ui, sans-serif';
 const MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
 
 type Style = Partial<Record<keyof CSSStyleDeclaration, string>>;
@@ -394,16 +395,15 @@ export function createSpikeRaceHud(
       margin: "0",
       whiteSpace: "nowrap",
       fontFamily: FONT,
-      fontSize: "0.58rem",
+      fontSize: "0.95rem",
       fontWeight: "700",
-      letterSpacing: "0.14em",
-      textTransform: "uppercase",
-      color: "rgba(244,236,220,0.78)",
+      whiteSpaceCollapse: "preserve",
+            color: "#fff6e9",
       textShadow: "0 1px 0 #000, 0 1px 8px rgba(0,0,0,0.85)",
       transition: "opacity 0.6s ease",
       display: opts.coarse ? "none" : "block",
     },
-    "W accel · A/D steer · Shift drift · Space hop · E boost · F item · Esc pause",
+    "W drive   A D steer   Shift drift   E boost   F item   Esc pause",
   );
   whisper.dataset.hud = "whisper";
 
@@ -421,24 +421,13 @@ export function createSpikeRaceHud(
     opacity: "0",
   });
   const popMain = el("div", {
-    fontSize: "clamp(1.15rem, min(5vw, 5.5vh), 3.1rem)",
-    fontWeight: "900",
-    fontStyle: "italic",
-    letterSpacing: "0.06em",
-    textTransform: "uppercase",
-    lineHeight: "1",
-    textShadow: OUTLINE,
+    fontFamily: "L3cLG, Kanit, sans-serif",
+    fontSize: "clamp(2rem, 15vh, 6.5rem)",
+    letterSpacing: "-0.03em",
+    lineHeight: "0.9",
+    whiteSpace: "nowrap",
   });
-  popMain.style.setProperty("-webkit-text-stroke", "1.5px #0a0b10");
-  (popMain.style as CSSStyleDeclaration & { paintOrder?: string }).paintOrder = "stroke fill";
-  const popSub = el("div", {
-    marginTop: "0.55rem",
-    fontFamily: MONO,
-    fontSize: "clamp(1rem, 2.4vw, 1.45rem)",
-    fontWeight: "900",
-    color: FG,
-    textShadow: SMALL_OUTLINE,
-  });
+  const popSub = el("div", { marginTop: "0.3rem", fontFamily: FONT, fontSize: "clamp(1rem, 4.6vh, 1.7rem)", fontWeight: "700", color: "#fff6e9", textShadow: "0 1px 8px #1b0d12" });
   popup.dataset.spikePopup = "";
   popup.append(popMain, popSub);
   let popAnim: Animation | null = null;
@@ -446,8 +435,8 @@ export function createSpikeRaceHud(
   const slam = (text: string, color: string, o: { sub?: string; hold?: number; scale?: number; glow?: string } = {}) => {
     popMain.textContent = text;
     popMain.style.color = color;
-    popMain.style.fontSize = `calc(clamp(1.15rem, min(5vw, 5.5vh), 3.1rem) * ${o.scale ?? 1})`;
-    // [arcade-hud r2] fit long slams ("FINAL LAP", "FINISH!") between the POS and TIME plates:
+    popMain.style.fontSize = `calc(clamp(2rem, 15vh, 6.5rem) * ${o.scale ?? 1})`;
+    // [arcade-hud r2] fit long slams ("Final lap", "Finish!") between the POS and TIME plates:
     // centred text may use at most 2 × the distance from screen centre to the nearer plate edge.
     {
       const cx = window.innerWidth / 2;
@@ -455,9 +444,9 @@ export function createSpikeRaceHud(
       const tr = topRight.getBoundingClientRect();
       const room = 2 * Math.min(pr.width ? cx - pr.right : cx, tr.width ? tr.left - cx : cx) - 24;
       const w = popMain.offsetWidth;
-      if (room > 0 && w > room) popMain.style.fontSize = `calc(clamp(1.15rem, min(5vw, 5.5vh), 3.1rem) * ${((o.scale ?? 1) * room) / w})`;
+      if (room > 0 && w > room) popMain.style.fontSize = `calc(clamp(2rem, 15vh, 6.5rem) * ${((o.scale ?? 1) * room) / w})`;
     }
-    popMain.style.textShadow = o.glow ? `0 0 12px ${o.glow}` : "0 1px 0 #000";
+    popMain.style.textShadow = "0.035em 0.045em 0 #1b0d12, 0 0.05em 0.25em #1b0d12a0";
     popSub.textContent = o.sub ?? "";
     popSub.style.display = o.sub ? "block" : "none";
     popAnim?.cancel();
@@ -474,7 +463,7 @@ export function createSpikeRaceHud(
       { duration: total, easing: "ease-out", fill: "forwards" },
     );
     // While a race slam is up, Item Juice's centre toast (27%) steps down below the MT line
-    // so "FINISH!" and an item name never print on top of each other.
+    // so "Finish!" and an item name never print on top of each other.
     container.setAttribute("data-spike-slam", "");
     const mine = popAnim;
     mine.onfinish = () => {
@@ -486,9 +475,9 @@ export function createSpikeRaceHud(
   // Display-only (Drive Feel onMiniTurbo). Sits where the pass-1 BOOST badge slams (42%),
   // below the main popup (30%), so a LAP slam and an MT burst never stack on each other.
   const MT_STYLE: Record<MiniTurboTier, { text: string; color: string; glow: string }> = {
-    blue: { text: "MINI TURBO", color: "#6fe9ff", glow: "rgba(77,200,255,0.85)" },
-    orange: { text: "SUPER MINI TURBO", color: "#ffa23e", glow: "rgba(255,140,40,0.9)" },
-    pink: { text: "ULTRA MINI TURBO", color: "#ff78e6", glow: "rgba(179,107,255,0.95)" },
+    blue: { text: "Turbo", color: "#6fe9ff", glow: "rgba(77,200,255,0.85)" },
+    orange: { text: "Super turbo", color: "#ffa23e", glow: "rgba(255,140,40,0.9)" },
+    pink: { text: "Ultra turbo", color: "#ff78e6", glow: "rgba(179,107,255,0.95)" },
   };
   const mt = el("div", {
     position: "absolute",
@@ -506,15 +495,14 @@ export function createSpikeRaceHud(
     textTransform: "uppercase",
     opacity: "0",
   });
-  mt.style.setProperty("-webkit-text-stroke", "2px #0a0b10");
-  (mt.style as CSSStyleDeclaration & { paintOrder?: string }).paintOrder = "stroke fill";
+  Object.assign(mt.style, { fontFamily: "L3cLG, Kanit, sans-serif", fontStyle: "normal", fontWeight: "400", letterSpacing: "-0.02em", textTransform: "none", fontSize: "clamp(1.4rem, 9vh, 3.6rem)" });
   mt.dataset.spikeMt = "";
   let mtAnim: Animation | null = null;
   const miniTurbo = (tier: MiniTurboTier) => {
     const st = MT_STYLE[tier] ?? MT_STYLE.blue;
     mt.textContent = st.text;
     mt.style.color = st.color;
-    mt.style.textShadow = `${SMALL_OUTLINE}, 0 0 26px ${st.glow}`;
+    mt.style.textShadow = "0.04em 0.05em 0 #1b0d12, 0 0.05em 0.25em #1b0d12a0";
     mtAnim?.cancel();
     const base = "translate(-50%, -50%)";
     mtAnim = mt.animate(
@@ -656,8 +644,8 @@ export function createSpikeRaceHud(
     // [arcade-hud r3] 3x: shoulder 0.38→0.42, medium 0.62→0.68 (proportional nudge); deep uses its own
     // warmer, more saturated gradient at full opacity + a slow pulse (centre stays clear: 0 until 50%).
     shoulder: { text: "Shoulder", color: GOLD_SOFT, vig: 0.42, dots: 1 },
-    medium: { text: "Off-road", color: ORANGE, vig: 0.68, dots: 2 },
-    deep: { text: "Deep", color: "#ff6a3a", vig: 1, dots: 3 },
+    medium: { text: "Off-road", color: ORANGE, vig: 0.45, dots: 2 },
+    deep: { text: "Deep", color: "#ff6a3a", vig: 0.6, dots: 3 },
   };
   const vignette = el("div", {
     position: "absolute",
@@ -690,6 +678,7 @@ export function createSpikeRaceHud(
     transition: "opacity 0.2s ease, border-color 0.2s ease",
   });
   surfChip.dataset.spikeOffroad = "road";
+  surfChip.style.display = "none"; // The dusty screen edge already says it.
   const surfDots = el("span", { display: "flex", gap: "3px" });
   const dotEls = [0, 1, 2].map(() => {
     const d = el("span", { width: "0.42rem", height: "0.42rem", borderRadius: "1px", transform: "rotate(45deg)", background: "rgba(244,212,138,0.18)", boxShadow: "0 0 0 1px #0a0b10" });
@@ -722,7 +711,7 @@ export function createSpikeRaceHud(
     }
     const st = SURF[z];
     vignette.style.opacity = String(st.vig);
-    if (z === "deep") vigPulse = vignette.animate([{ opacity: 1 }, { opacity: 0.78 }], { duration: 1400, iterations: Infinity, direction: "alternate", easing: "ease-in-out", delay: 250 });
+    if (z === "deep") vigPulse = vignette.animate([{ opacity: 0.6 }, { opacity: 0.45 }], { duration: 1400, iterations: Infinity, direction: "alternate", easing: "ease-in-out", delay: 250 });
     surfText.textContent = st.text;
     surfText.style.color = st.color;
     surfChip.style.borderColor = st.color;
@@ -758,10 +747,10 @@ export function createSpikeRaceHud(
       color: GOLD_SOFT,
       textShadow: OUTLINE,
     },
-    "PAUSED",
+    "Paused",
   );
   pauseTitle.style.setProperty("-webkit-text-stroke", "1.5px #0a0b10");
-  const pauseSub = label(`${opts.themeLabel}${opts.cupLabel ? ` · ${opts.cupLabel}` : ""}`, {
+  const pauseSub = label(opts.cupLabel ? `${opts.themeLabel}. ${opts.cupLabel.replace(/^(.+) (\d+)\/(\d+)$/, "$1 Cup, race $2 of $3")}` : opts.themeLabel, {
     marginBottom: "1rem",
     color: MUTED,
   });
@@ -1027,78 +1016,57 @@ export function createSpikeRaceHud(
   // (see artifacts/arcade-hud-r3/L3c_mobile_controls_spec.md). Display only.
   const L3C_ASSET = "/hud-l3c/";
   const L3C_CSS = `
-@font-face{font-family:L3cLG;src:url('${L3C_ASSET}LuckiestGuy-Regular.ttf');font-display:block}
-@font-face{font-family:L3cRU;src:url('${L3C_ASSET}RussoOne-Regular.ttf');font-display:block}
+@font-face{font-family:L3cLG;src:url('${L3C_ASSET}Kanit-900i.woff2');font-display:block}
+@font-face{font-family:L3cRU;src:url('${L3C_ASSET}Kanit-700.woff2');font-display:block}
 [data-l3c] [data-hud=pos],[data-l3c] [data-hud=tr],[data-l3c] [data-hud=mspeed],[data-l3c] [data-hud=item]{visibility:hidden!important;pointer-events:none!important}
-.l3c{position:absolute;inset:0;pointer-events:none;font-family:L3cRU,${FONT}}
+.l3c{position:absolute;inset:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);pointer-events:none;font-family:L3cRU,${FONT};color:#fff6e9;--ink:#1b0d12;--amber:#ffb52e}
 .l3c *{box-sizing:border-box}
-.l3c-fr{position:absolute}
-.l3c-fr .l{position:absolute;inset:0;border-radius:50%;overflow:hidden}
-.l3c-fr .g1{background:linear-gradient(150deg,#ffe98a,#c88400 40%,#ffd23a 55%,#7a3c00)}
-.l3c-fr .r1{inset:9%;background:linear-gradient(160deg,#ff5a6a,#c8102e 50%,#5a0010)}
-.l3c-fr .k1{inset:15%;background:radial-gradient(circle at 50% 30%,#7a2ab0,#2a0a4e 75%)}
-.l3c-fr .im{inset:15%;display:flex;align-items:center;justify-content:center}
-.l3c-fr .im img{width:100%;height:100%;object-fit:cover}
-.l3c-fr .im svg{width:52%;color:rgba(255,194,26,.38)}
-.l3c-fr .gl{inset:15%;background:linear-gradient(rgba(255,220,140,.35),transparent 40%)}
-.l3c-fr.me{filter:drop-shadow(0 0 6px #ff8a00) drop-shadow(0 0 14px rgba(255,80,0,.8))}
-.l3c-fr.dim{opacity:.92;filter:saturate(.85) drop-shadow(0 3px 0 #12031c)}
-.l3c-badge{position:absolute;width:42%;height:42%;right:-10%;bottom:-10%;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(#ffe07a,#c88400);display:flex;align-items:center;justify-content:center}
-.l3c-badge::before{content:'';position:absolute;inset:12%;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(#e0263c,#7a0616)}
-.l3c-badge span{position:relative;font-family:L3cLG;color:#ffd23a;-webkit-text-stroke:.14em #2a0a3a;paint-order:stroke fill;line-height:1}
-.l3c-ghost{position:absolute;pointer-events:none;opacity:0}
-.l3c-streak{position:absolute;background:repeating-linear-gradient(180deg,transparent 0 5px,rgba(255,170,30,.95) 5px 8px,transparent 8px 12px);-webkit-mask:linear-gradient(180deg,transparent,#000);mask:linear-gradient(180deg,transparent,#000);border-radius:4px;opacity:.55}
-.l3c-chev{position:absolute;font-family:L3cLG;color:#3dff8a;-webkit-text-stroke:.14em #0a3a1a;paint-order:stroke fill;text-shadow:0 0 10px #3dff8a;line-height:.7;opacity:0}
-.l3c-plus{position:absolute;font-family:L3cLG;color:#ffd23a;-webkit-text-stroke:.14em #5a0010;paint-order:stroke fill;text-shadow:0 0 12px #ff8a00,0 0 24px #ff5a00;transform:rotate(-8deg);opacity:0;white-space:nowrap}
-.l3c-chev.dn{color:#ff5a6a;-webkit-text-stroke-color:#3a0a12;text-shadow:0 0 10px #ff3a4a}
-.l3c-pb{position:absolute;border-radius:50%;background:radial-gradient(rgba(30,6,50,.7),transparent 70%)}
-.l3c-pos{position:absolute;font-family:L3cLG;line-height:.8;display:flex;align-items:flex-end;white-space:nowrap}
-.l3c-pos .n,.l3c-pos .s{position:relative;display:inline-block;background:linear-gradient(180deg,#ffe98a 0%,#ffc21a 38%,#ff8a00 62%,#d4380d 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.l3c-pos .n::before,.l3c-pos .s::before,.l3c-pos .n::after,.l3c-pos .s::after{content:attr(data-t);position:absolute;left:0;top:0;z-index:-1}
-.l3c-pos .n::before,.l3c-pos .s::before{-webkit-text-stroke:.16em #2a0a3a;color:#2a0a3a;filter:drop-shadow(0 .06em 0 #12031c) drop-shadow(0 0 .12em rgba(255,140,0,.55))}
-.l3c-pos .n::after,.l3c-pos .s::after{-webkit-text-stroke:.07em #c8102e;color:transparent}
-.l3c-pos .s{font-size:.38em;margin-left:.04em;margin-bottom:.06em}
-.l3c-strip{position:absolute;font-family:L3cLG;white-space:nowrap;-webkit-text-stroke:.14em #2a0a3a;paint-order:stroke fill}
-.l3c-strip i{font-style:normal;font-family:L3cRU;color:#e0a030;font-size:.72em;margin:0 .45em;-webkit-text-stroke:0}
-/* [arcade-hud r7b] place history as chips: 9TH → 6TH → 4TH (oldest → now) */
-.l3c-strip{display:flex;align-items:center}
-.l3c-strip em{font-style:normal;display:inline-block;padding:.12em .42em .08em;clip-path:polygon(.35em 0,100% 0,calc(100% - .35em) 100%,0 100%);background:linear-gradient(180deg,#3a0f4e,#1c0630);font-size:.72em;letter-spacing:.04em;color:#c88a40}
-.l3c-strip em sup{font-size:.6em;vertical-align:.35em}
-.l3c-strip em.now{background:linear-gradient(180deg,#ffd23a,#c88400);color:#2a0a3a;-webkit-text-stroke:0}
-.l3c-strip i{margin:0 .3em!important;font-size:.62em!important}
-.l3c-sph{position:absolute;border-radius:50%;background:radial-gradient(circle at 50% 55%,rgba(120,40,190,.35),rgba(40,8,80,.75) 70%,rgba(20,4,40,.95));box-shadow:0 0 0 2px #2a0a3a,0 0 0 4px #c88400,0 0 0 6px #2a0a3a,inset 0 -8px 14px rgba(255,120,40,.45),inset 0 6px 10px rgba(0,0,0,.6),0 8px 10px rgba(0,0,0,.5)}
-.l3c-sph::after{content:'';position:absolute;z-index:0;left:24%;top:4%;width:42%;height:11%;border-radius:50%;background:linear-gradient(rgba(255,226,150,.6),rgba(255,200,100,0));transform:rotate(-14deg)}
-.l3c-sph::before{content:'';position:absolute;z-index:0;right:12%;bottom:9%;width:12%;height:12%;border-radius:50%;background:rgba(255,190,90,.5);filter:blur(2px)}
-.l3c-sph img{position:absolute;z-index:1;left:19%;top:20%;width:62%;height:62%;object-fit:contain;filter:drop-shadow(0 4px 3px rgba(0,0,0,.6))}
-.l3c-sph.empty{opacity:.6}
-/* [arcade-hud r7c] begin — no empty sphere: shown only while an item is held/rolling (visibility keeps layout for WRONG WAY placement) */
+/* who is ahead, you, who is behind */
+.l3c-fr{position:absolute;display:flex;align-items:center;background:#1b0d12b3;clip-path:polygon(.35em 0,100% 0,calc(100% - .35em) 100%,0 100%);transition:background .2s}
+.l3c-fr .im{height:100%;aspect-ratio:1;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;order:2}
+.l3c-fr .im img{height:112%;width:auto;max-width:none}
+.l3c-badge{order:1;width:1.9em;text-align:right;padding-right:.15em;font-family:L3cLG;line-height:1}
+.l3c-fr.me{background:var(--amber);color:var(--ink)}
+.l3c-ghost,.l3c-streak,.l3c-pb,.l3c-strip,.l3c-blab,.l3c-bbar,.l3c-ladarc{display:none!important}
+.l3c-chev,.l3c-plus{position:absolute;font-family:L3cLG;line-height:1;opacity:0;white-space:nowrap;text-shadow:0 .06em .12em #1b0d12}
+.l3c-chev{color:#5ef08f}.l3c-chev.dn{color:#ff6a55}
+.l3c-pos{position:absolute;font-family:L3cLG;line-height:.8;display:flex;align-items:flex-end;white-space:nowrap;letter-spacing:-.04em;color:#fff6e9;text-shadow:.03em .035em 0 #1b0d12,0 .04em .16em #1b0d12c0}
+.l3c-pos .s{font-size:.4em;margin:0 0 .06em .08em;letter-spacing:0;text-transform:lowercase}
+.l3c-pos[data-p="1"]{color:#ffc53a}.l3c-pos[data-p="2"]{color:#d5e4f5}.l3c-pos[data-p="3"]{color:#f0a06a}
+/* item */
+.l3c-sph{position:absolute;border-radius:50%;background:radial-gradient(circle at 50% 38%,#4a2c30cc,#1b0d12e0 72%);box-shadow:inset 0 0 0 .22em var(--amber),0 .2em .7em #1b0d1280}
+.l3c-sph img{position:absolute;left:17%;top:17%;width:66%;height:66%;object-fit:contain;filter:drop-shadow(0 3px 3px #1b0d12a0)}
 .l3c-sph.empty{visibility:hidden}
-/* [arcade-hud r7c] end */
-.l3c-sph b{position:absolute;z-index:2;right:-6%;bottom:-6%;font-family:L3cLG;font-weight:400;color:#ffd23a;-webkit-text-stroke:.14em #2a0a3a;paint-order:stroke fill}
-.l3c-tmr{position:absolute;font-family:L3cLG;color:#ffd23a;-webkit-text-stroke:.14em #2a0a3a;paint-order:stroke fill;text-shadow:0 .08em 0 #12031c,0 0 .4em rgba(255,140,0,.45);letter-spacing:.03em;white-space:nowrap;line-height:1}
-.l3c-tmr small{font-size:.5em;color:#e0a030;margin-right:.3em;vertical-align:.25em}
-.l3c-ft{position:absolute;display:flex;align-items:baseline;gap:.15em;color:#ffc21a;white-space:nowrap;-webkit-text-stroke:.14em #2a0a3a;paint-order:stroke fill;text-shadow:0 .1em 0 #12031c,0 0 .5em rgba(255,120,0,.4);font-style:italic;line-height:1}
-.l3c-ft b{font-family:L3cLG;font-style:normal;font-weight:400;font-size:1.45em;color:#ffd23a}
-.l3c-ft .dim{color:#e0a030;font-size:.8em}
-.l3c-ft>span{display:inline-flex;align-items:baseline;gap:.12em;white-space:nowrap}
-.l3c-ft .ic{width:1.3em;height:1.3em;vertical-align:-.25em;filter:drop-shadow(0 2px 0 #12031c);object-fit:contain}
-.l3c-ft .lk{color:#c9944a}
+.l3c-sph b{position:absolute;right:-8%;bottom:-6%;padding:0 .3em;font-family:L3cLG;font-weight:400;line-height:1.25;background:var(--amber);color:var(--ink);clip-path:polygon(.25em 0,100% 0,calc(100% - .25em) 100%,0 100%)}
+.l3c-sph b:empty{display:none}
+/* time, lap, coins */
+.l3c-tmr{position:absolute;font-family:L3cLG;letter-spacing:-.01em;white-space:nowrap;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 .05em .14em #1b0d12d0,0 0 .05em #1b0d12}
+.l3c-tmr small{display:none}
+.l3c-ft{position:absolute;display:flex;align-items:center;gap:.55em;white-space:nowrap;line-height:1;padding:.28em .75em .3em;background:#1b0d12b3;clip-path:polygon(.45em 0,100% 0,calc(100% - .45em) 100%,0 100%)}
+.l3c-ft b{font-family:L3cLG;font-weight:400;font-size:1.18em}
+.l3c-ft .dim{opacity:.75;font-size:.86em}
+.l3c-ft>span{display:inline-flex;align-items:center;gap:.16em;margin:0!important}
+.l3c-ft .ic{width:1.15em;height:1.15em;object-fit:contain;margin-right:.12em}
+.l3c-ft .lk{color:#ffd9a0}
 .l3c-arc{position:absolute;overflow:visible}
-.l3c-blab{position:absolute;font-family:L3cRU;letter-spacing:.14em;white-space:nowrap;text-align:center;-webkit-text-stroke:.12em #2a0a3a;paint-order:stroke fill;text-shadow:0 .1em 0 #12031c}
-.l3c-bbar{position:absolute;height:5px;transform:skewX(-24deg);background:#2a0a3a;box-shadow:0 0 0 2px #2a0a3a,0 2px 0 #12031c;overflow:hidden}
-.l3c-bbar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#c8102e,#ff8a00,#ffd23a)}
-.l3c-pause{position:absolute;pointer-events:auto;cursor:pointer;border:0;padding:0;clip-path:polygon(25% 0,100% 0,100% 75%,75% 100%,0 100%,0 25%);background:linear-gradient(160deg,#ffe07a,#c88400 50%,#7a3c00)}
-.l3c-pause::after{content:'❚❚';position:absolute;inset:8%;clip-path:polygon(25% 0,100% 0,100% 75%,75% 100%,0 100%,0 25%);background:radial-gradient(#5a1a8a,#2a0a4e);color:#ffc21a;display:flex;align-items:center;justify-content:center;font-size:.42em}
-.l3c-chip{position:absolute;display:flex;align-items:center;gap:.55em;padding:.42em .9em .42em .75em;clip-path:polygon(.7em 0,100% 0,calc(100% - .7em) 100%,0 100%);background:linear-gradient(180deg,#3a0f4e,#1c0630 70%,#12031c);white-space:nowrap;font-family:L3cRU;letter-spacing:.12em}
-.l3c-chip::before{content:'';position:absolute;inset:0;clip-path:inherit;padding:2px;background:linear-gradient(90deg,#ffe07a,#c88400,#ffe07a);-webkit-mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);-webkit-mask-composite:xor;mask-composite:exclude}
-.l3c-chip kbd{font-family:L3cLG;font-size:1.25em;color:#ffb000;-webkit-text-stroke:.12em #2a0a3a;paint-order:stroke fill;letter-spacing:.04em}
-.l3c-chip span{color:#e0a030;font-style:italic}
+.l3c-map{position:absolute;overflow:visible;fill:none;stroke-linejoin:round;filter:drop-shadow(0 1px 3px #1b0d1280)}
+.l3c-map .u{stroke:#1b0d12c0;stroke-width:10}
+.l3c-map .r{stroke:#fff6e9;stroke-width:4.4}
+.l3c-map .st{stroke:#1b0d12;stroke-width:2.4}
+.l3c-map .o{stroke:#1b0d12;stroke-width:1.4}
+.l3c-map .p{fill:var(--amber);stroke:#1b0d12;stroke-width:1.8}
+.l3c-pause{position:absolute;pointer-events:auto;cursor:pointer;border:0;padding:0;background:#1b0d12b3;clip-path:polygon(18% 0,100% 0,82% 100%,0 100%)}
+.l3c-pause::before,.l3c-pause::after{content:'';position:absolute;top:30%;bottom:30%;width:10%;background:#fff6e9;transform:skewX(-10deg)}
+.l3c-pause::before{left:36%}.l3c-pause::after{right:36%}
+.l3c-pause:hover{background:#1b0d12e6}
+.l3c-pause:focus-visible{outline:none;background:var(--amber)}
+/* desktop boost */
 .l3c-chipwrap{position:absolute;width:max-content}
-.l3c-chipwrap .l3c-chip{width:max-content}
-.l3c-chipwrap.ready{filter:drop-shadow(0 0 8px #ff8a00) drop-shadow(0 0 18px rgba(255,90,0,.7))}
-.l3c-chipwrap.ready .l3c-chip span{color:#ffd23a}
-.l3c-chipwrap.locked .l3c-chip kbd{color:#8a6a3a}
-.l3c-chipwrap.locked .l3c-chip span{color:#c9944a}
+.l3c-chip{display:flex;align-items:center;gap:.55em;width:max-content;padding:.45em 1.1em .5em .9em;white-space:nowrap;background:#1b0d12b3;clip-path:polygon(.5em 0,100% 0,calc(100% - .5em) 100%,0 100%)}
+.l3c-chip kbd{font-family:L3cLG;font-size:1.25em;line-height:1;color:var(--amber)}
+.l3c-chipwrap.ready .l3c-chip{background:var(--amber);color:var(--ink)}
+.l3c-chipwrap.ready .l3c-chip kbd{color:var(--ink)}
+.l3c-chipwrap.locked .l3c-chip{color:#ffd9a0}
 `;
   hideTemp.textContent += L3C_CSS;
   const l3c = el("div");
@@ -1110,12 +1078,12 @@ export function createSpikeRaceHud(
   const mkFrame = (me: boolean) => {
     const f = el("div");
     f.className = `l3c-fr ${me ? "me" : "dim"}`;
-    f.innerHTML = `<div class="l g1"></div><div class="l r1"></div><div class="l k1"></div><div class="l im">${me ? `<img src="${L3C_ASSET}face_dogelon.png" alt="" draggable="false">` : PAW_SVG}</div><div class="l gl"></div><div class="l3c-badge"><span></span></div>`;
+    f.innerHTML = `<div class="l3c-badge"><span></span></div><div class="im">${me ? `<img src="${L3C_ASSET}face_${pickedRacer().id}.png" alt="" draggable="false">` : PAW_SVG}</div>`;
     return { f, rank: f.querySelector(".l3c-badge span") as HTMLElement, badge: f.querySelector(".l3c-badge") as HTMLElement };
   };
   // ladder
   const ladArc = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  ladArc.setAttribute("class", "l3c-arc");
+  ladArc.setAttribute("class", "l3c-ladarc");
   const frAhead = mkFrame(false), frMe = mkFrame(true), frBehind = mkFrame(false);
   frMe.f.dataset.hud = "l3c-me";
   const ghosts = [mkFrame(true), mkFrame(true)];
@@ -1167,8 +1135,7 @@ export function createSpikeRaceHud(
   const ft = el("div");
   ft.className = "l3c-ft";
   ft.dataset.hud = "l3c-lapcoins";
-  const FLAG_SVG = '<svg viewBox="0 0 24 24" class="ic"><defs><pattern id="l3cchk" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#ffc21a"/><rect width="3" height="3" fill="#2a0a3a"/><rect x="3" y="3" width="3" height="3" fill="#2a0a3a"/></pattern></defs><path d="M4 2v20" stroke="#2a0a3a" stroke-width="3"/><path d="M5 3h14l-3 5 3 5H5z" fill="url(#l3cchk)" stroke="#2a0a3a" stroke-width="1.5"/></svg>';
-  ft.innerHTML = `<span data-lap>${FLAG_SVG}<b>1</b><span class="dim">/3</span></span><span data-coin style="margin-left:.6em"><img class="ic" src="/sprites/coin.png" alt=""><b>0</b><span class="dim">/5</span></span>`;
+  ft.innerHTML = `<span data-lap>Lap&nbsp;<b>1</b><span class="dim">/3</span></span><span data-coin style="margin-left:.6em"><img class="ic" src="/sprites/coin.png" alt=""><b>0</b><span class="dim">/5</span></span>`;
   const ftLap = ft.querySelector("[data-lap] b") as HTMLElement, ftLaps = ft.querySelector("[data-lap] .dim") as HTMLElement;
   const ftCoinWrap = ft.querySelector("[data-coin]") as HTMLElement;
   const ftCoin = ft.querySelector("[data-coin] b") as HTMLElement, ftCoinOf = ft.querySelector("[data-coin] .dim") as HTMLElement;
@@ -1176,21 +1143,15 @@ export function createSpikeRaceHud(
   const NS = "http://www.w3.org/2000/svg";
   const spd = document.createElementNS(NS, "svg");
   spd.setAttribute("class", "l3c-arc");
-  spd.setAttribute("viewBox", "0 0 120 80");
+  spd.setAttribute("viewBox", "0 0 120 70");
   spd.dataset.hud = "l3c-speed";
-  const tickAngles = Array.from({ length: 15 }, (_, k) => Math.PI - (Math.PI * k) / 14);
   spd.innerHTML =
-    '<defs><linearGradient id="l3cag" x1="0" x2="1"><stop offset="0" stop-color="#c8102e"/><stop offset=".55" stop-color="#ff8a00"/><stop offset="1" stop-color="#ffe066"/></linearGradient><filter id="l3cgw"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="l3cig" cx=".5" cy="1" r=".8"><stop offset="0" stop-color="rgba(255,120,0,.45)"/><stop offset="1" stop-color="rgba(255,120,0,0)"/></radialGradient></defs>' +
-    '<path d="M6 62 A54 54 0 0 1 114 62 Z" fill="url(#l3cig)"/>' +
-    '<path d="M14 62 A46 46 0 0 1 106 62" fill="none" stroke="#2a0a3a" stroke-width="13" stroke-linecap="round"/>' +
-    '<path d="M14 62 A46 46 0 0 1 106 62" fill="none" stroke="#4a1050" stroke-width="8" stroke-linecap="round"/>' +
-    '<path data-fill d="M14 62 A46 46 0 0 1 106 62" fill="none" stroke="url(#l3cag)" stroke-width="8" stroke-linecap="round" filter="url(#l3cgw)" pathLength="100" stroke-dasharray="0 100"/>' +
-    tickAngles.map((a, i) => `<line data-tick x1="${60 + 50 * Math.cos(a)}" y1="${62 - 50 * Math.sin(a)}" x2="${60 + (i % 3 === 0 ? 43 : 46) * Math.cos(a)}" y2="${62 - (i % 3 === 0 ? 43 : 46) * Math.sin(a)}" stroke="#7a3c60" stroke-width="${i % 3 === 0 ? 2 : 1.2}"/>`).join("") +
-    '<text data-num x="60" y="59" text-anchor="middle" font-family="L3cLG" font-size="30" fill="#ffd23a" stroke="#2a0a3a" stroke-width="6" paint-order="stroke">0</text>' +
-    '<text x="60" y="76" text-anchor="middle" font-family="L3cRU" font-size="12.5" fill="#ffc21a" stroke="#2a0a3a" stroke-width="3.2" paint-order="stroke" letter-spacing="2.4">KM/H</text>'; // r7 fix: KM/H 8 → 12.5 with an outline
+    '<path d="M10 62 A50 50 0 0 1 110 62" fill="none" stroke="#1b0d12b3" stroke-width="13"/>' +
+    '<path data-fill d="M10 62 A50 50 0 0 1 110 62" fill="none" stroke="#ffb52e" stroke-width="8" pathLength="100" stroke-dasharray="0 100"/>' +
+    '<text data-num x="59" y="58" text-anchor="middle" font-family="L3cLG" font-size="36" letter-spacing="-1.4" fill="#fff6e9" stroke="#1b0d12" stroke-width="5" stroke-linejoin="round" paint-order="stroke">0</text>' +
+    '<text x="58" y="71" text-anchor="middle" font-family="L3cRU" font-size="12" fill="#fff6e9" stroke="#1b0d12" stroke-width="3" stroke-linejoin="round" paint-order="stroke">km/h</text>';
   const spdFill = spd.querySelector("[data-fill]") as SVGPathElement;
   const spdNum = spd.querySelector("[data-num]") as SVGTextElement;
-  const spdTicks = Array.from(spd.querySelectorAll("[data-tick]")) as SVGLineElement[];
   const blab = el("div");
   blab.className = "l3c-blab";
   blab.dataset.hud = "l3c-boost";
@@ -1209,7 +1170,7 @@ export function createSpikeRaceHud(
   const chipWrap = el("div");
   chipWrap.className = "l3c-chipwrap";
   chipWrap.dataset.hud = "l3c-boostchip";
-  chipWrap.innerHTML = '<div class="l3c-chip"><kbd>E</kbd><span>BOOST READY</span></div>';
+  chipWrap.innerHTML = '<div class="l3c-chip"><kbd>E</kbd><span>Boost ready</span></div>';
   const chipText = chipWrap.querySelector("span") as HTMLElement;
   l3c.append(ladder, sphMain, sphNext, tmr, ft, spd, blab, bbar, pauseL3c, chipWrap);
 
@@ -1223,31 +1184,14 @@ export function createSpikeRaceHud(
     const sR = mobLand ? s : Math.max(1, Math.min(1.8, (1.45 * H) / 720));
     l3cS = s;
     l3cSR = sR;
-    // ladder (gen4 ladC): arc centre (-40,96)·s, R 96·s, frames at -48° / 0° / +44°
-    // [arcade-hud r7b] begin — phones: arc pulled in 8 px (top medallion was clipped by the top-left edge)
-    const lo = mobLand ? 8 : 0;
-    ladder.style.transform = lo ? `translate(${lo}px, ${lo}px)` : "";
-    // [arcade-hud r7b] end
-    const cx = -40 * s, cy = 96 * s, R = 96 * s;
-    const P = (deg: number) => [cx + R * Math.cos((deg * Math.PI) / 180), cy + R * Math.sin((deg * Math.PI) / 180)];
-    const [a0x, a0y] = P(-70), [a1x, a1y] = P(66);
-    Object.assign(ladArc.style, { left: "0", top: "0", width: px(200 * s), height: px(200 * s) });
-    ladArc.innerHTML = `<defs><linearGradient id="l3cag2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd23a"/><stop offset="1" stop-color="#c8102e"/></linearGradient></defs><path d="M${a0x} ${a0y} A${R} ${R} 0 0 1 ${a1x} ${a1y}" fill="none" stroke="#2a0a3a" stroke-width="${8 * s}"/><path d="M${a0x} ${a0y} A${R} ${R} 0 0 1 ${a1x} ${a1y}" fill="none" stroke="url(#l3cag2)" stroke-width="${3.5 * s}"/>`;
-    const put = (fr: { f: HTMLElement; badge: HTMLElement }, deg: number, d: number) => {
-      const [x, y] = P(deg);
-      Object.assign(fr.f.style, { left: px(x - d / 2), top: px(y - d / 2), width: px(d), height: px(d) });
-      fr.badge.style.fontSize = px(d * 0.26);
-    };
-    put(frAhead, -48, 38 * s);
-    put(frMe, 0, 60 * s);
-    put(frBehind, 44, 38 * s);
-    ghosts.forEach((g) => put(g, 0, 60 * s));
-    Object.assign(streak.style, { left: px(cx + R - 7 * s), top: px(cy + 30 * s), width: px(14 * s), height: px(40 * s) });
-    Object.assign(pb.style, { left: px(100 * s), top: px(40 * s), width: px(120 * s), height: px(110 * s) });
-    Object.assign(posBig.style, { left: px(124 * s), top: px(72 * s), fontSize: px(60 * s) });
-    Object.assign(chev.style, { left: px(124 * s), top: px(50 * s), fontSize: px(16 * s) });
-    Object.assign(plus.style, { left: px(144 * s), top: px(42 * s), fontSize: px(17 * s) });
-    Object.assign(strip.style, { left: px(124 * s), top: px(126 * s), fontSize: px(15 * s) });
+    const m = mobLand ? 14 : 22;
+    Object.assign(posBig.style, { left: px(m * s), top: px(10 * s), fontSize: px(64 * s) });
+    Object.assign(chev.style, { left: px((m + 74) * s), top: px(12 * s), fontSize: px(17 * s) });
+    Object.assign(plus.style, { left: px((m + 90) * s), top: px(10 * s), fontSize: px(20 * s) });
+    const rows = (mobLand ? 27 : 26) * s;
+    [frAhead, frMe, frBehind].forEach((fr, k) => {
+      Object.assign(fr.f.style, { left: px((m - k * 3) * s), top: px(70 * s + k * (rows + 2 * s)), height: px(rows), fontSize: px(rows * 0.6), paddingRight: px(rows * 0.3) });
+    });
     // spheres top-centre (gen4 right()); on phones keep clear of Mobile Controls' settings gear (read-only rect)
     const big = 66 * sR, small = 48 * sR;
     let mx = W / 2 - 64 * sR, nx = W / 2 + 10 * sR;
@@ -1270,17 +1214,23 @@ export function createSpikeRaceHud(
     // (which spans that height) 6 px left of it
     if (gear && gear.width && gear.top - cr.top < 70 * sR + (104 * sR * 80) / 120 && gear.bottom - cr.top > 70 * sR) r = Math.max(r, cr.right - gear.left + 6 + 6 * sR);
     // [arcade-hud r7b] end
-    Object.assign(tmr.style, { right: px(r), top: px(8 * sR), fontSize: px(24 * sR) });
-    Object.assign(ft.style, { right: px(r), top: px(42 * sR), fontSize: px(14 * sR) });
-    const aw = 104 * sR;
-    Object.assign(spd.style, { right: px(r - 6 * sR), top: px(70 * sR), width: px(aw), height: px((aw * 80) / 120) });
-    const arcBottom = 70 * sR + (aw * 80) / 120;
+    Object.assign(tmr.style, { right: px(r), top: px(10 * sR), fontSize: px(26 * sR) });
+    Object.assign(ft.style, { right: px(r), top: px(39 * sR), fontSize: px(14.5 * sR) });
+    const aw = (mobLand ? 86 : 118) * sR;
+    // Speed sits low: bottom left on a phone, where nothing is pressed, and over the boost key on a computer.
+    Object.assign(spd.style, mobLand
+      ? { left: px(10 * sR), bottom: px(6 * sR), width: px(aw), height: px((aw * 70) / 120) }
+      : { right: px(22 * sR), bottom: px(44 * sR), width: px(aw), height: px((aw * 70) / 120) });
+    const mapS = (mobLand ? 96 : 128) * sR;
+    const mapEl = l3c.querySelector<SVGElement>(".l3c-map");
+    if (mapEl) Object.assign(mapEl.style, { right: px(r + 2), top: px(74 * sR), width: px(mapS), height: px(mapS) });
+    const arcBottom = 74 * sR + mapS;
     Object.assign(blab.style, { right: px(r - 6 * sR), width: px(aw), top: px(arcBottom + 1 * sR), fontSize: px(8.5 * sR) });
     Object.assign(bbar.style, { right: px(r - 6 * sR + aw * 0.18), width: px(aw * 0.64), top: px(arcBottom + 14 * sR) });
     Object.assign(pauseL3c.style, { right: px(12 * sR), top: px(12 * sR), width: px(42 * sR), height: px(42 * sR), fontSize: px(42 * sR) });
     // desktop BOOST chip bottom-right (mobile: Mobile Controls own the BOOST orb there)
     chipWrap.style.display = mobLand ? "none" : "block";
-    Object.assign(chipWrap.style, { right: px(40 * (sR / 1.45)), bottom: px(30 * (sR / 1.45)), fontSize: px(11 * (sR / 1.45)) });
+    Object.assign(chipWrap.style, { right: px(40 * (sR / 1.45)), bottom: px(30 * (sR / 1.45)), fontSize: px(15 * (sR / 1.45)) });
     if (!mobLand) {
       // anchor by left from the measured content width (abs-pos shrink-to-fit collapsed to 0 here)
       const cw = (chipWrap.firstElementChild as HTMLElement | null)?.scrollWidth ?? 0;
@@ -1307,7 +1257,7 @@ export function createSpikeRaceHud(
   };
   const SUFFIX = (n: number) => ordinalSuffix(n).toUpperCase();
   // [arcade-hud r7b] begin — rival portraits in the neighbour medallions (paw when the id has no portrait)
-  const FACES = new Set(["coinbase", "cz", "dogelon", "elon", "saylor"]);
+  const FACES = new Set(RACERS.map((r) => r.id));
   const faceKey = new WeakMap<HTMLElement, string>();
   const setFaceImg = (fr: { f: HTMLElement }, id: string | null | undefined) => {
     const key = id && FACES.has(id.toLowerCase()) ? id.toLowerCase() : "";
@@ -1337,6 +1287,7 @@ export function createSpikeRaceHud(
         posN.dataset.t = String(p);
         posS.textContent = SUFFIX(p);
         posS.dataset.t = SUFFIX(p);
+        posBig.dataset.p = String(p);
         frMe.rank.textContent = String(p);
         frAhead.rank.textContent = String(p - 1);
         frBehind.rank.textContent = String(p + 1);
@@ -1392,8 +1343,7 @@ export function createSpikeRaceHud(
     const frac = Math.max(0, Math.min(1, kmh / 164));
     spdFill.setAttribute("stroke-dasharray", `${(frac * 100).toFixed(1)} 100`);
     spdNum.textContent = String(kmh);
-    const lit = Math.round(frac * 14);
-    spdTicks.forEach((ln, i) => ln.setAttribute("stroke", i <= lit ? "#ffd23a" : "#7a3c60"));
+    spdFill.setAttribute("stroke", kmh > 156 ? "#ff6a3c" : "#ffb52e");
     // boost line: LOCKED (x/gate lives in the coin readout above, so no duplicate number) / READY / CD / boosting / MT
     const lab = speedSrc?.label.textContent ?? "";
     const locked = root.hasAttribute("data-boost-locked");
@@ -1408,7 +1358,7 @@ export function createSpikeRaceHud(
     const ready = !locked && lab === "BOOST READY";
     chipWrap.classList.toggle("ready", ready);
     chipWrap.classList.toggle("locked", locked);
-    chipText.textContent = locked ? (g ? `BOOST ${have}/${g.gate} · COLLECT COINS` : "BOOST LOCKED") : ready ? "BOOST READY" : lab === "BOOST CD" ? "BOOST COOLDOWN" : lab || "BOOST";
+    chipText.textContent = locked ? (g ? `${g.gate - have} more ${g.gate - have === 1 ? "coin" : "coins"} to boost` : "Boost locked") : ready ? "Boost ready" : lab === "BOOST CD" ? "Recharging" : lab === "BOOST" ? "Boosting" : lab.startsWith("MT") ? "Turbo" : lab ? lab[0] + lab.slice(1).toLowerCase() : "Boost";
   };
   wrong.style.color = GOLD_SOFT; // no cream/white inherited text on the WRONG WAY plate
   // Pause: UI Designer's style B ([ui-designer v2] .pz-* rules in styles.css, reused as-is, not edited).
@@ -1421,9 +1371,9 @@ export function createSpikeRaceHud(
   pauseTitle.className = "pz-title";
   pauseTitle.removeAttribute("style");
   pauseTitle.textContent = "Paused";
-  pauseSub.style.color = "#c88a40";
+  Object.assign(pauseSub.style, { color: "#fff6e9", fontFamily: FONT, fontSize: "1rem", fontWeight: "500", letterSpacing: "0", textTransform: "none" });
   pauseSub.style.margin = "0.35rem 0 0.9rem";
-  pauseSub.style.textAlign = "center";
+  pauseSub.style.textAlign = "left";
   const pzBtns = Array.from(pausePlate.querySelectorAll("button"));
   pzBtns.forEach((b, i) => {
     b.removeAttribute("style");
@@ -1537,24 +1487,24 @@ export function createSpikeRaceHud(
         slam(String(e.n), GOLD_SOFT, { hold: 520, scale: 1.25 });
         break;
       case "go":
-        slam("GO!", FG, { hold: 650, scale: 1.35, glow: "rgba(255,154,58,0.9)" });
+        slam("Go!", FG, { hold: 650, scale: 1.35, glow: "rgba(255,154,58,0.9)" });
         break;
       case "lap":
-        if (e.final) slam("FINAL LAP", ORANGE, { sub: `LAP ${e.lap - 1}  ${fmtRaceTime(e.split)}`, hold: 1300, scale: 0.95 });
-        else slam(`LAP ${e.lap}`, GOLD_SOFT, { sub: `LAP ${e.lap - 1}  ${fmtRaceTime(e.split)}`, hold: 1100, scale: 0.95 });
+        if (e.final) slam("Final lap", ORANGE, { sub: `Lap ${e.lap - 1} in ${fmtRaceTime(e.split)}`, hold: 1300, scale: 0.95 });
+        else slam(`Lap ${e.lap}`, GOLD_SOFT, { sub: `Lap ${e.lap - 1} in ${fmtRaceTime(e.split)}`, hold: 1100, scale: 0.95 });
         break;
       case "finish":
-        slam("FINISH!", FG, {
+        slam("Finish!", FG, {
           sub: mode === "trial" ? fmtRaceTime(s.time) : `${e.place}${ordinalSuffix(e.place)} · ${fmtRaceTime(s.time)}`,
           hold: 2300,
           glow: "rgba(244,212,138,0.95)",
         });
         break;
       case "timeup":
-        slam("TIME UP!", ORANGE, { sub: `${s.coins} coins`, hold: 2300 });
+        slam("Time up!", ORANGE, { sub: `${s.coins} coins`, hold: 2300 });
         break;
       case "target":
-        slam("TARGET!", GOLD_SOFT, { sub: `${s.coinTarget} coins`, hold: 900, scale: 0.8 });
+        slam("Target hit!", GOLD_SOFT, { sub: `${s.coinTarget} coins`, hold: 900, scale: 0.8 });
         break;
       case "coin":
         coinNum.animate(
@@ -1588,7 +1538,7 @@ export function createSpikeRaceHud(
     /** [arcade-hud r3] Addendum G: surfaceAt zone → off-road vignette + chip. Idempotent; call every step. */
     setSurface,
     /** Pre-countdown hold (Track Mesh READY window). */
-    ready: () => slam("READY", GOLD_SOFT, { hold: 450, scale: 0.8 }),
+    ready: () => slam("Ready", GOLD_SOFT, { hold: 450, scale: 0.8 }),
     callout: (text: string) => slam(text.toUpperCase().includes("MISS") ? "Miss" : (text.split(" ")[0] || text), GOLD_SOFT, { hold: 500, scale: 0.55 }),
     setPaused: (on: boolean) => {
       pause.style.display = on ? "grid" : "none";

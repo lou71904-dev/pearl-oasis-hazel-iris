@@ -24,8 +24,8 @@ export function loadGhost(theme: string): Saved | null {
 
 /** Best lap a clean run sets on each track, in seconds. The daily goal is built from it. */
 const PAR: Record<string, number> = {
-  station: 41.5, io: 44, europa: 45.5, tranquility: 41.5, valles: 45.5, saturn: 48, hyperlane: 49.2,
-  horizon: 48.6, starbridge: 48.5, ceres: 47, comet: 45, vesta: 42,
+  station: 50, io: 51, europa: 52.5, tranquility: 46, valles: 55, saturn: 59.5, hyperlane: 60,
+  horizon: 58.5, starbridge: 58.5, ceres: 54.5, comet: 54, vesta: 47.5,
 };
 
 export function dailyChallenge(now = new Date()): { theme: string; goal: number; day: string } {
@@ -96,7 +96,7 @@ export function createGhost(o: { scene: THREE.Scene; ship: THREE.Object3D; conta
   chip.setAttribute("data-ghost", "");
   Object.assign(chip.style, {
     position: "absolute", top: "22vh", left: "50%", transform: "translateX(-50%)", zIndex: "6", pointerEvents: "none", display: "none",
-    font: "700 18px 'Trebuchet MS', system-ui, sans-serif", fontVariantNumeric: "tabular-nums", padding: "4px 12px", borderRadius: "8px", background: "#000a", color: "#fff", textAlign: "center",
+    font: "700 18px Kanit, system-ui, sans-serif", fontVariantNumeric: "tabular-nums", padding: "4px 12px", borderRadius: "0", background: "#000a", color: "#fff", textAlign: "center",
   } as Partial<CSSStyleDeclaration>);
   o.container.append(chip);
 
