@@ -874,8 +874,8 @@ export function measureShip(root: THREE.Object3D) {
 export const GLB_RIVAL_IDS = ["elon", "saylor", "vitalik", "cz", "coinbase", "kraken", "robinhood", "cryptocom"] as const;
 export type GlbShipId = "dogelon" | (typeof GLB_RIVAL_IDS)[number];
 export const GLB_SHIP_NAMES: Readonly<Record<GlbShipId, string>> = {
-  dogelon: "DOGELON", elon: "ELON", saylor: "SAYLOR", vitalik: "VITALIK", cz: "CZ",
-  coinbase: "COINBASE", kraken: "KRAKEN", robinhood: "ROBINHOOD", cryptocom: "CRYPTO.COM",
+  dogelon: "ROCKET", elon: "STEEL", saylor: "VAULT", vitalik: "CRYSTAL", cz: "STINGER",
+  coinbase: "BUBBLE", kraken: "DEEP", robinhood: "ARROW", cryptocom: "ADMIRAL",
 };
 /** thrusterL/R (model space, −Z nose) + mouth radius; bounds [minX,maxX,minY,maxY,minZ,maxZ] measured from the GLB vertices. */
 export const GLB_SHIP_SPECS: Readonly<Record<GlbShipId, { thrusterL: V3; thrusterR: V3; mouthR: number; bounds: readonly number[]; extra?: Readonly<Record<string, V3>> }>> = { // [qa-r3] extra = rockets2 extraThrusters (GLB empties)

@@ -836,7 +836,7 @@ export function createRally(e, t): RallyHandle {
         }),
         X({
           id: `elon`,
-          name: `Elon`,
+          name: `Steel`,
           sprite: `elon`,
           isPlayer: !1,
           color: `#c9a227`,
@@ -849,7 +849,7 @@ export function createRally(e, t): RallyHandle {
         }),
         X({
           id: `saylor`,
-          name: `Saylor`,
+          name: `Vault`,
           sprite: `saylor`,
           isPlayer: !1,
           color: `#e07a28`,
@@ -862,7 +862,7 @@ export function createRally(e, t): RallyHandle {
         }),
         X({
           id: `vitalik`,
-          name: `Vitalik`,
+          name: `Crystal`,
           sprite: `vitalik`,
           isPlayer: !1,
           color: `#7b6cff`,
@@ -875,7 +875,7 @@ export function createRally(e, t): RallyHandle {
         }),
         X({
           id: `cz`,
-          name: `CZ`,
+          name: `Stinger`,
           sprite: `cz`,
           isPlayer: !1,
           color: `#f5c518`,
@@ -888,7 +888,7 @@ export function createRally(e, t): RallyHandle {
         }),
         X({
           id: `armstrong`,
-          name: `Armstrong`,
+          name: `Bubble`,
           sprite: `armstrong`,
           isPlayer: !1,
           color: `#2f6bff`,
@@ -901,7 +901,7 @@ export function createRally(e, t): RallyHandle {
         }),
         X({
           id: `kraken`,
-          name: `Kraken`,
+          name: `Deep`,
           sprite: `kraken`,
           isPlayer: !1,
           color: `#6b3fa0`,
@@ -914,7 +914,7 @@ export function createRally(e, t): RallyHandle {
         }),
         X({
           id: `robinhood`,
-          name: `Robinhood`,
+          name: `Arrow`,
           sprite: `robinhood`,
           isPlayer: !1,
           color: `#1faa4a`,
@@ -927,7 +927,7 @@ export function createRally(e, t): RallyHandle {
         }),
         X({
           id: `crypto`,
-          name: `Crypto.com`,
+          name: `Admiral`,
           sprite: `crypto`,
           isPlayer: !1,
           color: `#1a6dff`,
@@ -1144,14 +1144,14 @@ export function createRally(e, t): RallyHandle {
     return (
       {
         dogelon: `Dogelon`,
-        elon: `Elon`,
-        saylor: `Saylor`,
-        vitalik: `Vitalik`,
-        cz: `CZ`,
-        armstrong: `Armstrong`,
-        kraken: `Kraken`,
-        robinhood: `Robinhood`,
-        crypto: `Crypto.com`,
+        elon: `Steel`,
+        saylor: `Vault`,
+        vitalik: `Crystal`,
+        cz: `Stinger`,
+        armstrong: `Bubble`,
+        kraken: `Deep`,
+        robinhood: `Arrow`,
+        crypto: `Admiral`,
       }[e.sprite] || `Rival`
     );
   }

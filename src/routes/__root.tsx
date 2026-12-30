@@ -14,7 +14,7 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" },
       { title: APP_NAME },
-      { name: "description", content: "Mario Kart–style Mode-7 rocket racing. Dogelon vs Elon, ETH, and BTC on a space highway. Vibecon 2026." },
+      { name: "description", content: "Rocket racing across twelve worlds. Nine animal pilots, one finish line." },
       { name: "apple-mobile-web-app-title", content: APP_NAME },
       { name: "theme-color", content: "#07080d" },
       { name: "twitter:card", content: "summary_large_image" },

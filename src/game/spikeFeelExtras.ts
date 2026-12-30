@@ -306,9 +306,9 @@ export const FREE_DRIVE_KNOBS = {
   YAW_ZERO_V: 3,
   YAW_PEAK: 1.7,
   YAW_PEAK_V: 16,
-  /** At top speed the grip line is about a 50 m radius. Anything tighter wants a drift or the brakes. */
-  YAW_TOP: 1.04,
-  YAW_TOP_V: 52,
+  /** At top speed the grip line is about a 40 m radius. Anything tighter wants a drift or the brakes. */
+  YAW_TOP: 1.06,
+  YAW_TOP_V: 42,
   /** Above YAW_TOP_V (boost): yaw × (YAW_TOP_V / v)^YAW_FAST_EXP. */
   YAW_FAST_EXP: 0.35,
   /** How fast the ship's travel follows its nose. Lower than about 20 reads as sliding, above all on a phone. */
@@ -328,19 +328,26 @@ export const FREE_DRIVE_KNOBS = {
   DRIFT_YAW_FULL_V: 16,
   /** G2 drift steering range: u = steer·driftDir ∈ [−1,1] → h = (u+1)/2 (0 = steer-out soft, 1 = steer-in hard).
    * Slip angle and path radius lerp soft → hard; travel turns at |v|/R, nose sits slip inside travel. */
-  DRIFT_SLIP_SOFT_DEG: 22,
+  /** How fast the drift itself turns (rad/s): steer out, hands off, steer in. Out is nearly straight, so you can hold any
+   * line round a corner; in is tighter than plain steering, which is the reason to drift. */
+  DRIFT_TURN_OUT: 0.2,
+  DRIFT_TURN_MID: 0.8,
+  DRIFT_TURN_IN: 1.55,
+  /** Drift turn follows the stick with this lag (s). */
+  DRIFT_TURN_EASE_S: 0.06,
+  DRIFT_SLIP_SOFT_DEG: 15,
   /** Neutral (h = 0.5) slip; the lerp is soft→MID on h 0..0.5 and MID→hard on 0.5..1. */
-  DRIFT_SLIP_MID_DEG: 30,
-  DRIFT_SLIP_HARD_DEG: 38,
+  DRIFT_SLIP_MID_DEG: 22,
+  DRIFT_SLIP_HARD_DEG: 30,
   DRIFT_R_SOFT_M: 34,
   DRIFT_R_HARD_M: 18,
   /** Slip settles toward its target at this rate (1/s) (entry / steer changes). */
-  DRIFT_SLIP_RATE: 3.5,
+  DRIFT_SLIP_RATE: 7,
   /** Hard zone starts at h ≥ this; charge ×(1 + DRIFT_HARD_CHARGE_BONUS·ramp) on top of plain dt (neutral h = 0.5 → ×1 exactly). */
   DRIFT_HARD_FROM: 0.75,
   DRIFT_HARD_CHARGE_BONUS: 0.5,
   /** G4 acceleration (no boost): a(v) = ACCEL_A0·√(1 − v/top). 0→42 m/s in ≈ 2·42/A0 s. */
-  ACCEL_A0: 46,
+  ACCEL_A0: 34,
   ACCEL_FLOOR: 4,
   /** Tiny speed loss while the nose and the path disagree. Kept small so a held turn does not hook tighter as you slow. */
   SCRUB: 0.08,
@@ -376,16 +383,16 @@ export const FREE_DRIVE_KNOBS = {
   LAND_PITCH_S: 0.05,
   /** G1 drift hop: Shift press on the ground → HOP_S hop of HOP_H; steer ×HOP_STEER_MUL in the hop; the drift direction is
    * the first steer during the hop or ≤ HOP_COMMIT_S after touchdown; charge starts on touchdown. */
-  HOP_S: 0.22,
-  HOP_H: 0.16,
-  HOP_STEER_MUL: 0.55,
-  HOP_COMMIT_S: 0.1,
+  HOP_S: 0.24,
+  HOP_H: 0.36,
+  HOP_STEER_MUL: 0.8,
+  HOP_COMMIT_S: 0.18,
   /** Banks add a little grip. A big multiplier made the same hold turn harder mid-corner. */
   BANK_GRIP: 0.35,
   /** Chase cam looks along the nose. Drift adds a small lean toward the slide so the cam does not swing. */
   CAM_VEL_BLEND: 0,
-  CAM_SPEED_FOV: 10, // the view opens with speed, so going fast looks fast
-  CAM_BOOST_FOV_KICK: 7,
+  CAM_SPEED_FOV: 6, // the view opens with speed, so going fast looks fast
+  CAM_BOOST_FOV_KICK: 5,
   CAM_FOV_RATE_UP: 4, // was 6; softer kick-in
   CAM_FOV_RATE_DOWN: 2.5,
   CAM_GROUND_MARGIN: 1.0,
@@ -411,7 +418,7 @@ export const FREE_DRIVE_KNOBS = {
   PROJECT_MAX_DT: 0.02,
   /** The camera trails the nose a little, so you see the ship turn into the corner. */
   CAM_YAW_FOLLOW: 12,
-  CAM_DRIFT_VEL_BLEND: 0.55,
+  CAM_DRIFT_VEL_BLEND: 0.85,
   /** Camera tilt per rad/s of turn. */
   CAM_ROLL: 0.05,
   /** Camera kept this far inside the wall line (m). */

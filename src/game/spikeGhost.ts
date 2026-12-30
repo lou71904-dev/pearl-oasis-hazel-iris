@@ -6,7 +6,7 @@ import * as THREE from "three";
 import type { LapTracker } from "./spikeTrack";
 
 /** Raise this when the roads change, so ghosts of old layouts are dropped. */
-const LAYOUT = 3;
+const LAYOUT = 4;
 const EVERY = 0.1;
 /** Numbers per sample: x, y, z in cm, heading in mrad, lap position in 1/10000. */
 const N = 5;

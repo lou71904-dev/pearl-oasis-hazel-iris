@@ -73,11 +73,14 @@ export function createSpikeTouchControls(opts: {
 .stc-row{display:flex;gap:.4rem;align-items:center;padding:.35rem 0;border-bottom:1px solid rgba(90,200,255,.14)}
 .stc-hint{position:absolute;left:50%;bottom:max(.75rem,env(safe-area-inset-bottom));transform:translateX(-50%);font:700 12px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,210,144,.7);-webkit-text-stroke:2px #2a0f3d;paint-order:stroke fill;text-shadow:0 1px 0 #12031c, 0 0 10px rgba(0,0,0,.65);pointer-events:none;white-space:nowrap}
 @media (pointer: coarse){.stc-hint{display:none}}
-.stc-boost{position:absolute;z-index:6;right:max(.7rem,env(safe-area-inset-right));bottom:max(.7rem,env(safe-area-inset-bottom));width:64px;height:64px;border-radius:50%;pointer-events:auto;display:none;place-items:center;padding:0;border:2px solid #c88400;background:radial-gradient(circle at 50% 42%, #3a1458, #140820 72%);color:#8a7048;box-shadow:0 0 0 3px #2a0a3a, 0 8px 16px rgba(0,0,0,.45)}
+.stc-boost{position:absolute;z-index:6;right:calc(max(.9rem,env(safe-area-inset-right)) + 112px);bottom:max(.9rem,env(safe-area-inset-bottom));width:64px;height:64px;border-radius:50%;pointer-events:auto;display:none;place-items:center;padding:0;border:2px solid #c88400;background:radial-gradient(circle at 50% 42%, #3a1458, #140820 72%);color:#8a7048;box-shadow:0 0 0 3px #2a0a3a, 0 8px 16px rgba(0,0,0,.45)}
 .stc-boost svg{width:34px;height:34px;display:block;margin:6px auto 0}
 .stc-boost span{display:block;margin-top:-2px;font:700 8px/1 system-ui,sans-serif;letter-spacing:.08em}
 .stc-boost.is-ready{color:#ffd23a;border-color:#ffd23a;box-shadow:0 0 0 3px #2a0a3a, 0 0 16px rgba(255,160,40,.55)}
 .stc-boost.is-on{display:grid}
+.stc-drift{position:absolute;z-index:6;right:max(.9rem,env(safe-area-inset-right));bottom:max(.9rem,env(safe-area-inset-bottom));width:104px;height:104px;border-radius:50%;pointer-events:auto;display:none;place-items:center;padding:0;border:4px solid var(--tier,#ffffffcc);background:radial-gradient(circle at 50% 38%, #ff8a3c, #d2321c 75%);color:#fff;font:400 23px/1 L3cLG,system-ui,sans-serif;text-shadow:0 2px 0 #0006;box-shadow:0 0 0 3px #2a0a3a, 0 0 var(--glow,0px) var(--tier,#fff0), 0 8px 18px rgba(0,0,0,.5);touch-action:none;-webkit-tap-highlight-color:transparent}
+.stc-drift.is-on{display:grid}
+.stc-drift.is-down{transform:scale(.92);filter:brightness(1.2)}
 .stc-rotate{position:fixed;inset:0;z-index:2147483000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:radial-gradient(ellipse at 50% 40%, rgba(80,30,120,.55), transparent 55%), linear-gradient(180deg,#140820 0%,#070812 70%);color:#f6ecd4;text-align:center;pointer-events:auto;touch-action:none}
 .stc-rotate.is-on{display:flex}
 .stc-rot-kicker{margin:0;font:700 12px/1 system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#e0a030}
@@ -125,6 +128,33 @@ export function createSpikeTouchControls(opts: {
     opts.onBoost?.();
   });
   root.append(orb);
+  // Hop and drift in one button, for the thumb that is not steering. Hold it through the corner, let go for the turbo.
+  const drift = document.createElement("button");
+  drift.type = "button";
+  drift.className = "stc-drift";
+  drift.dataset.ctl = "drift";
+  drift.setAttribute("aria-label", "Hop and drift");
+  drift.textContent = "Drift";
+  let driftId = -1;
+  const setDrift = (down: boolean) => {
+    keys.drift = down;
+    drift.classList.toggle("is-down", down);
+    if (down) buzz(12);
+  };
+  drift.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    driftId = e.pointerId;
+    try { drift.setPointerCapture(e.pointerId); } catch { /* already gone */ }
+    opts.onFirstInput?.();
+    setDrift(true);
+  });
+  for (const name of ["pointerup", "pointercancel", "lostpointercapture"] as const) drift.addEventListener(name, (e) => {
+    if (e.pointerId !== driftId) return;
+    driftId = -1;
+    setDrift(false);
+  });
+  root.append(drift);
   container.appendChild(root);
   const rotate = document.createElement("div");
   rotate.className = "stc-rotate";
@@ -326,25 +356,14 @@ export function createSpikeTouchControls(opts: {
     paintWash();
   };
 
+  // One tap, one item, straight away. Hopping has its own button.
   const noteTap = () => {
-    if (!isPhone()) return;
-    const now = performance.now();
-    if (pendingTap && now - pendingTap < 240) {
-      window.clearTimeout(tapTimer);
-      pendingTap = 0;
-      opts.onHop?.();
-      return;
-    }
-    pendingTap = now;
-    tapTimer = window.setTimeout(() => {
-      pendingTap = 0;
-      opts.onItem();
-    }, 230);
+    if (isPhone()) opts.onItem();
   };
   const kindAt = (x: number, y: number): "skip" | "item" | "steer" => {
     for (const el of document.elementsFromPoint(x, y)) {
       if (!(el instanceof Element)) continue;
-      if (el.closest(".spike-boot,.pz-screen,.stc-gear,.stc-panel,.stc-boost,.l3c-sph,.l3c-pause,[data-hud='l3c-item'],[data-hud='l3c-item2'],[data-hud='item']")) return "skip";
+      if (el.closest(".spike-boot,.pz-screen,.stc-gear,.stc-panel,.stc-boost,.stc-drift,.l3c-sph,.l3c-pause,[data-hud='l3c-item'],[data-hud='l3c-item2'],[data-hud='item']")) return "skip";
       if (el.closest("button,a,input,[role='button']")) return "skip";
     }
     return "steer";
@@ -428,6 +447,7 @@ export function createSpikeTouchControls(opts: {
   const FADED = 0.28;
   let raf = 0;
   let lastFade = "";
+  let lastTier = 0;
   const tick = () => {
     raf = requestAnimationFrame(tick);
     const now = performance.now();
@@ -439,6 +459,14 @@ export function createSpikeTouchControls(opts: {
     const ready = !!opts.boostReady?.();
     orb.classList.toggle("is-on", isPhone() && !counting);
     orb.classList.toggle("is-ready", isPhone() && !counting && ready);
+    drift.classList.toggle("is-on", isPhone());
+    const tier = opts.driftLook?.() ?? 0;
+    if (tier !== lastTier) {
+      if (tier > 1 && tier > lastTier) buzz(tier * 9);
+      lastTier = tier;
+      drift.style.setProperty("--tier", ["#ffffffcc", "#4db8ff", "#ff9d2e", "#ff5fd2"][tier]!);
+      drift.style.setProperty("--glow", ["0px", "12px", "22px", "34px"][tier]!);
+    }
     stepAxis(dt);
     const idle = steerPts.size === 0 && now - lastTouch > IDLE_MS && !panel.classList.contains("is-on");
     const keep = !!opts.isCountdownFinal?.();
@@ -462,7 +490,7 @@ export function createSpikeTouchControls(opts: {
     keys.left = false;
     keys.right = false;
     keys.brake = false;
-    keys.drift = false;
+    setDrift(false);
     keys.accel = false;
     opts.setDriftPad?.(false);
     opts.setFingerDown?.(false);

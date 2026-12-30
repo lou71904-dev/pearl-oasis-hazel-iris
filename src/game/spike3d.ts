@@ -214,7 +214,7 @@ const SHIP_URL = "/sprites/ship-dogelon.png";
 const PLAYER_SHIP_DEFAULT = { rocket: "/glb/ship-dogelon-rocket.glb?v=built2", v3: "/glb/ship-dogelon-rocket-v3.glb?v=1", old: "/glb/ship-dogelon-rocket-old.glb?v=1", bikeA: "/glb/ship-dogelon.glb?v=r2", png: SHIP_URL } as const; // [drive-feel meshy] r3 = Meshy hero; v3/old hangar picks
 
 /** Drive Feel v1 on Pass A tick (world units along curve). Pace: 38 → 42 m/s. */
-const MAX_SPEED = 52;
+const MAX_SPEED = 42;
 const ACCEL = 24;
 const BRAKE = 38;
 const REVERSE_MAX = 8;
@@ -3219,6 +3219,13 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     for (const part of gateParts) part.visible = show;
   };
   let turnOutT = 0;
+  /** Drift turn rate now, the nose's swing back after a drift, and mid-air tricks. */
+  let driftTurn = 0;
+  let noseSwing = 0;
+  const TRICK_S = 0.5;
+  let trickT = 0;
+  let trickDir = 1;
+  let trickReady = false;
   let shakeBy: (power: number) => void = () => {};
   const cineAt = new THREE.Vector3();
   let cineOn = true;
@@ -3627,8 +3634,6 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
         if (down) ensureSfx();
         return true;
       case "Space":
-        if (down) hopPulse = true;
-        return true;
       case "ShiftLeft":
       case "ShiftRight":
         keys.drift = down;
@@ -4093,8 +4098,15 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       const KH = FREE_DRIVE_KNOBS;
       const driftPressed = keys.drift && !fd.prevDriftKey;
       fd.prevDriftKey = keys.drift;
+      // Hop button off a ramp: a trick in the air, and a turbo when you land it.
+      if (driftPressed && fd.airborne && !trickReady && fd.airT < 0.6 && fd.hopT < 0) {
+        trickReady = true;
+        trickT = TRICK_S;
+        trickDir = steerInput > 0.1 ? -1 : 1;
+        Sfx.sfxDriftTier(1);
+      }
       if (fd.hopT >= 0) {
-        if (fd.hopDir === 0 && steerInput !== 0) fd.hopDir = Math.sign(steerInput);
+        if (fd.hopDir === 0 && Math.abs(steerInput) > 0.12) fd.hopDir = Math.sign(steerInput);
         fd.hopT += dt;
         if (fd.hopT >= KH.HOP_S) { fd.hopT = -1; fd.hopY = 0; fd.postHopT = 0; } // touchdown
         else { const u = fd.hopT / KH.HOP_S; fd.hopY = 4 * KH.HOP_H * u * (1 - u); }
@@ -4111,13 +4123,14 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
           fd.vy = Math.max(fd.vy, 5.6);
         }
         hopPulse = false;
-        if (driftPressed && !fd.airborne && fd.hopT < 0) { fd.hopT = 0; fd.hopDir = Math.sign(steerInput); fd.hopY = 0; fd.postHopT = -1; fd.hops++; }
-        if (fd.postHopT >= 0 && fd.hopDir === 0 && steerInput !== 0) fd.hopDir = Math.sign(steerInput);
+        if (driftPressed && !fd.airborne && fd.hopT < 0) { fd.hopT = 0; fd.hopDir = Math.abs(steerInput) > 0.12 ? Math.sign(steerInput) : 0; fd.hopY = 0; fd.postHopT = -1; fd.hops++; }
+        if (fd.postHopT >= 0 && fd.hopDir === 0 && Math.abs(steerInput) > 0.12) fd.hopDir = Math.sign(steerInput);
         if (fd.postHopT >= 0 && fd.hopDir !== 0 && keys.drift && Math.abs(speed) >= DRIFT_MIN_SPEED && fd.steerLockT <= 0 && fd.zone !== "deep" && !fd.airborne) {
           fd.driftActive = true;
           fd.driftDir = fd.hopDir;
           fd.postHopT = -1;
           fd.driftSlipMag = Math.max(0, -fd.driftDir * fd.slip); // G2: start from the current slide
+          driftTurn = Math.abs(yawNow);
         }
       } else if (!keys.drift || Math.abs(speed) < DRIFT_MIN_SPEED) {
         fd.driftActive = false;
@@ -4151,7 +4164,8 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     const KEEP = 0.5;
     const analogPhone = steerAxis !== null && Number.isFinite(steerAxis) && !legacyLateral && !fd.driftActive;
     // Keyboards drift with Shift. Plain steering used to charge a turbo and drag the speed down in every bend.
-    const engaged = fingerDown && analogPhone;
+    // Turbos come from drifting, on phones too. A plain turn is just a turn.
+    const engaged = false && analogPhone;
     const turning = engaged && !fd.airborne && fd.steerLockT <= 0 && Math.abs(speed) >= 12 && keys.accel;
     const onAsphalt = fd.zone === "road";
     let dirtKill = false;
@@ -4205,7 +4219,15 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     } else if (!turnCharging) {
       driftCharge = Math.max(0, driftCharge - dt * 3.5);
     }
+    if (wasDrifting && !drifting && !legacyLateral) {
+      // Coming out, the ship carries on the way it was travelling and the nose swings back to it. No sideways lurch.
+      const travel = Math.hypot(fd.vx, fd.vz) > 1 ? Math.atan2(fd.vx, fd.vz) : fd.heading;
+      noseSwing = wrapPi(noseSwing + fd.heading - travel);
+      fd.heading = travel;
+      yawNow = 0;
+    }
     wasDrifting = drifting;
+    noseSwing *= Math.exp(-dt / 0.13);
 
     if (legacyLateral) {
       // A/B only (?spikeDebug setLegacyLateral(true)): the r2 spline rail, unchanged.
@@ -4268,11 +4290,11 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
         const h = (THREE.MathUtils.clamp(fd.steerSm * fd.driftDir, -1, 1) + 1) / 2;
         fd.driftHard = h;
         const slipT = THREE.MathUtils.degToRad(h <= 0.5 ? THREE.MathUtils.lerp(K.DRIFT_SLIP_SOFT_DEG, K.DRIFT_SLIP_MID_DEG, h * 2) : THREE.MathUtils.lerp(K.DRIFT_SLIP_MID_DEG, K.DRIFT_SLIP_HARD_DEG, (h - 0.5) * 2));
-        const pace = Math.max(1, Math.abs(speed) / 36);
-        const R = THREE.MathUtils.lerp(K.DRIFT_R_SOFT_M, K.DRIFT_R_HARD_M, h) * pace;
+        const wantTurn = h < 0.5 ? THREE.MathUtils.lerp(K.DRIFT_TURN_OUT, K.DRIFT_TURN_MID, h * 2) : THREE.MathUtils.lerp(K.DRIFT_TURN_MID, K.DRIFT_TURN_IN, h * 2 - 1);
+        driftTurn += (wantTurn - driftTurn) * (1 - Math.exp(-dt / K.DRIFT_TURN_EASE_S));
         const vM = Math.hypot(fd.vx, fd.vz);
         let psiV = vM > 0.5 ? Math.atan2(fd.vx, fd.vz) : fd.heading;
-        psiV = wrapPi(psiV - fd.driftDir * (Math.abs(speed) / R) * dt);
+        psiV = wrapPi(psiV - fd.driftDir * driftTurn * dt);
         fd.driftSlipMag += (slipT - fd.driftSlipMag) * (1 - Math.exp(-K.DRIFT_SLIP_RATE * dt));
         const prevH = fd.heading;
         fd.heading = wrapPi(psiV - fd.driftDir * fd.driftSlipMag);
@@ -4638,6 +4660,10 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
             fd.vy = 0;
             fd.airborne = false;
             fd.sinceLand = 0;
+            if (trickReady) {
+              trickReady = false;
+              if (fd.airT > 0.25) startBoost(0.8, 1.2, "TRICK");
+            }
             // kicker landing with Shift held → drift can start like a hop touchdown (direction = current steer)
             if (keys.drift && !fd.driftActive) { fd.postHopT = 0; fd.hopDir = Math.sign(steerInput); }
           }
@@ -4813,7 +4839,9 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       } else if (fd.sinceLand < KP.LAND_PITCH_S) {
         fd.pitchVis += (pitchSurf - fd.pitchVis) * (1 - Math.exp(-KP.LAND_PITCH_RATE * dt));
       } else fd.pitchVis = pitchSurf;
-      shipGroup.rotation.set(fd.pitchVis, fd.heading, bank, "YXZ");
+      if (trickT > 0) trickT = Math.max(0, trickT - dt);
+      const spin = trickT > 0 ? trickDir * Math.PI * 2 * (1 - trickT / TRICK_S) ** 0.8 : 0;
+      shipGroup.rotation.set(fd.pitchVis, fd.heading + noseSwing, bank + spin, "YXZ");
       shipGroup.userData.bank = bank;
     }
 
