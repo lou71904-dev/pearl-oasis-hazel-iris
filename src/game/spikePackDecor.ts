@@ -194,7 +194,8 @@ export function buildPackDecor(
   };
 
   const stationBarrier = theme === "station" ? makeStationBarrierMaterial() : null;
-  loader.load(`${base}/barrier_segment_4m.glb`, (gltf) => {
+  // Other worlds paint their own wall now. The station's hull pieces still need these.
+  if (theme === "station") loader.load(`${base}/barrier_segment_4m.glb`, (gltf) => {
     if (dead) return;
     const src = gltf.scene;
     const step = 12;

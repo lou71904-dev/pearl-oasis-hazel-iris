@@ -7,7 +7,7 @@ export type HangarHandle = {
   dispose: () => void;
 };
 
-const URL = (id: string) => `/glb/ship-${id}.glb?v=built2`;
+const URL = (id: string) => `/glb/ship-${id}.glb?v=rocket1`;
 
 export function startHangar(container: HTMLElement, shipId: string, onError?: (id: string) => void): HangarHandle {
   const scene = new THREE.Scene();

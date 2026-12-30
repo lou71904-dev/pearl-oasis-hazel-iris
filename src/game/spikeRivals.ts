@@ -36,7 +36,7 @@ import { surfaceAtOf, newSurfaceSample, frameAtOf, newTrackFrame } from "./spike
 /** All tunables in one place (see docs/drive-feel-rivals-v1.md + artifacts/drive-feel/grok-r1/NOTES.md). */
 export const RIVAL_KNOBS = {
   // --- grid / start (every slot is BEHIND the line; slot 0 is the pole car) ---
-  GRID_GAP_M: 3.4, // metres between grid rows, behind the pole slot
+  GRID_GAP_M: 5.6, // metres between grid rows, behind the pole slot
   GRID_LATERAL: 0.62, // UNUSED since r1 (grid = gridLateral(): 3 width-derived columns, or ±GRID_COLUMN_FRAC·2.03 fallback); kept for knob compatibility
   /** Pole-car centre behind the line. The painted stripe is 4 m deep, so 1.4 m left the nose on it. */
   GRID_POLE_M: 4.8,
@@ -109,14 +109,14 @@ export const RIVAL_KNOBS = {
   SHIP_WIDTH_M: 2 * CONTACT_HALF_LAT, // Rocket Ships R2: shared contact box width 2.336 (was 1.0)
   SHIP_LENGTH_M: 2 * CONTACT_HALF_LONG, // Rocket Ships R2: 2.358 (was 2.15)
   // --- lanes / separation (r1 task 7): personal lane around the line, ≥ ~1 ship width gap ---
-  LANE_FRAC_MAX: 0.66, // 3 personal lanes at −this / 0 / +this × local usable width (≥ 2 ship widths apart on 3.0+ roads)
+  LANE_FRAC_MAX: 0.78, // 3 personal lanes at −this / 0 / +this × local usable width (≥ 2 ship widths apart on 3.0+ roads)
   LANE_JITTER_FRAC: 0.06, // per-rival offset inside its lane (× usable width)
   SEP_LAT_M: CONTACT_SEP_LAT_M, // Rocket Ships R2: 2.436 = shared width + 0.1 (was 2.1). hard separation: centre-to-centre lateral floor when longitudinally overlapping
   SEP_RATE: 2.6, // m/s max lateral separation correction
   FOLLOW_GAP_M: 2 * CONTACT_HALF_LONG + 1.0, // Rocket Ships R2: 3.358 (was 3.15). nose-to-tail target when stuck behind = ship length + 1 width
   FOLLOW_GAIN: 1.6, // (m/s) per metre of gap error
   LANE_WEIGHT_STRAIGHT: 1.0,
-  LANE_WEIGHT_BEND: 0.35, // × (1 − 0.5·precision): precise rivals tighten onto the line in bends
+  LANE_WEIGHT_BEND: 0.62, // × (1 − 0.5·precision): precise rivals tighten onto the line in bends
   GRID_COLUMN_FRAC: 0.305, // fallback (no width data): 2 columns at ±this × 2.03 = ±0.62 (v1 grid)
   GRID_COLUMNS_WIDE: [1, -1, 0] as readonly number[], // r1 task 12: 3 staggered columns (slot i → column [i % 3]), same order as the lanes
   GRID_WIDE_FRAC: 0.5, // wide columns at ±this × local half-width (start zone 7.7 → ±3.85 m; ≤ 0.55·hw)
@@ -177,8 +177,9 @@ const PERSONAS: readonly RivalPersona[] = ["aggressive", "steady", "risky", "blo
 
 /** Centre of grid slot `slot` behind the start line (m). Slot 0 is the pole car. */
 export function gridBackM(slot: number): number {
-  const row = Math.floor(Math.max(0, slot) / 2);
-  const stag = slot % 2 === 1 ? RIVAL_KNOBS.GRID_GAP_M * 0.45 : 0;
+  // Three across, each a little behind the one inside it.
+  const row = Math.floor(Math.max(0, slot) / 3);
+  const stag = (slot % 3) * RIVAL_KNOBS.GRID_GAP_M * 0.3;
   return RIVAL_KNOBS.GRID_POLE_M + row * RIVAL_KNOBS.GRID_GAP_M + stag;
 }
 
@@ -199,10 +200,10 @@ export function gridSlot(
   const t = (((-backM / L) % 1) + 1) % 1;
   const h = halfAt(t);
   const room = Math.max(0.4, h - 1.6);
-  const col = centered ? 0 : slot % 2 === 0 ? -1 : 1;
+  const col = centered ? 0 : [0, -1, 1][slot % 3]!;
   // Keep columns at least a contact-box apart when the start is wide enough.
   const minLat = CONTACT_SEP_LAT_M / 2 + 0.15;
-  return { t, lateral: col * Math.min(Math.max(0.34 * h, minLat), room), backM };
+  return { t, lateral: col * Math.min(Math.max(0.44 * h, minLat), room), backM };
 }
 
 /** Fisher–Yates shuffle of 0..count-1. */
@@ -809,7 +810,7 @@ export function createRivalField(
       kickVel: 0,
       laneBias: (rng() * 2 - 1) * K.LANE_BIAS_FRAC * 0.25, // small personal jitter (× local usable width)
       // Evenly spread personal lanes, interleaved so grid neighbours start on different sides.
-      laneFrac: n > 1 ? [1, -1, 0][i % 3]! * K.LANE_FRAC_MAX + ((i / Math.max(1, n - 1)) * 2 - 1) * K.LANE_JITTER_FRAC : 0,
+      laneFrac: n > 1 ? [1, -1, 0, 0.5, -0.5][i % 5]! * K.LANE_FRAC_MAX + ((i / Math.max(1, n - 1)) * 2 - 1) * K.LANE_JITTER_FRAC : 0,
       leanRoll: 0,
       leanYaw: 0,
       poseYaw: 0, // Rocket Ships

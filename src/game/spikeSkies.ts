@@ -31,6 +31,8 @@ export type SkySpec = {
     rings?: boolean;
   };
   sunSize: number;
+  /** Heaped clouds: sunlit and shaded colour, and how much of the sky they fill. */
+  clouds?: { lit: RGB; shade: RGB; amount: number };
 };
 
 const v3 = (c: RGB | Dir) => new THREE.Vector3(...c);
@@ -39,6 +41,8 @@ const FRAG = /* glsl */ `
 varying vec3 vDir;
 uniform vec3 uTop, uHorizon, uFloor, uSunDir, uSunCol, uNebA, uNebB, uAurLo, uAurHi;
 uniform vec3 uPDir, uPa, uPb, uPc, uPAir;
+uniform vec3 uCloudA, uCloudB;
+uniform float uCloud;
 uniform float uAir, uNeb, uGal, uAur, uPSize, uSunSize;
 uniform int uKind;
 uniform bool uRings;
@@ -152,6 +156,8 @@ void main() {
         }
         float fres = pow(r, 6.0);
         skin = mix(skin, uPAir * lit * 1.4, fres * 0.7);
+        // By day the night side is lost in the sky, as our own Moon's is.
+        skin += col * (1.0 - lit) * clamp(uAir * 1.7, 0.0, 1.0);
         col = mix(col, skin, 1.0 - smoothstep(0.994, 1.0, r));
       } else {
         float glow = exp(-(r - 1.0) * 26.0);
@@ -172,6 +178,23 @@ void main() {
           col = mix(col, mix(uPb, uPa, n3(vec3(hr * 14.0, 4.0, 4.0))) * (0.04 + 0.9 * sh), a * 0.9);
         }
       }
+    }
+  }
+  if (uCloud > 0.0 && up > 0.0) {
+    // Layers of heaped cloud, thicker toward the horizon, lit from the sun's side.
+    for (int i = 0; i < 2; i++) {
+      float k = float(i);
+      float lift = up + 0.10 + k * 0.07;
+      vec3 q = vec3(d.x / lift, k * 7.0 + 2.0, d.z / lift) * (0.62 + k * 0.5);
+      vec3 toSun = vec3(uSunDir.x, 0.0, uSunDir.z) * 0.10;
+      float shape = fbm(q + vec3(fbm(q * 1.7) * 0.5));
+      float ahead = fbm(q + toSun + vec3(fbm((q + toSun) * 1.7) * 0.5));
+      float cut = mix(0.68, 0.42, uCloud);
+      float body = smoothstep(cut, cut + 0.10, shape);
+      float light = clamp(0.55 + (shape - ahead) * 5.0 + (0.62 - shape) * 1.2, 0.0, 1.0);
+      vec3 tint = mix(uCloudB, uCloudA, light) * (1.0 + pow(s, 6.0) * 0.8);
+      float show = smoothstep(0.0, 0.09, up) * (1.0 - smoothstep(0.45, 0.85, up));
+      col = mix(col, tint, body * show * (0.92 - k * 0.25));
     }
   }
   // Air glow sits in front of everything far away.
@@ -198,6 +221,7 @@ export function buildSky(renderer: THREE.WebGLRenderer, spec: SkySpec, sunDir: T
       uPDir: { value: v3(p?.dir ?? [0, 1, 0]).normalize() }, uPSize: { value: p?.size ?? 0 },
       uPa: { value: v3(p?.a ?? [0, 0, 0]) }, uPb: { value: v3(p?.b ?? [0, 0, 0]) }, uPc: { value: v3(p?.c ?? [0, 0, 0]) }, uPAir: { value: v3(p?.air ?? [0, 0, 0]) },
       uKind: { value: p?.kind === "earth" ? 1 : p?.kind === "hole" ? 2 : 0 }, uRings: { value: !!p?.rings },
+      uCloudA: { value: v3(spec.clouds?.lit ?? [0, 0, 0]) }, uCloudB: { value: v3(spec.clouds?.shade ?? [0, 0, 0]) }, uCloud: { value: spec.clouds?.amount ?? 0 },
       uAir: { value: spec.air }, uGal: { value: spec.galaxy ?? 0 }, uSunSize: { value: spec.sunSize },
     },
     vertexShader: "varying vec3 vDir; void main() { vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",

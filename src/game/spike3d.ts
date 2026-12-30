@@ -50,7 +50,7 @@ import { coinTargetFor, createSpikeRace, type SpikeRace } from "./spikeRace"; //
 import { createSpikeRaceHud, type SpikeRaceHud } from "./spikeHud"; // Arcade HUD final: race chrome
 import { createSpikeTouchControls } from "./spikeTouchControls"; // [mobile-thumb r3c]
 import { createSpikeItems, onItemSlot, isShielded } from "./spikeItems"; // Item Juice: bursts, spin-out, roulette + items
-import { buildPlayerShip, disposeSpikeShips, PLAYER_HARDPOINTS, RIVAL_MOUNT_Y, GLB_RIVAL_IDS, GLB_SHIP_NAMES, GLB_SHIP_SPECS, glbShipUrl, mountRivalGlb, takeGlbEmpties, attachRiderGlb, type GlbShipId } from "./spikeShips"; // [meshy-riders] attachRiderGlb // Rocket Ships: 3D player + rival models; [drive-feel glb] GLB roster
+import { buildPlayerShip, disposeSpikeShips, PLAYER_HARDPOINTS, RIVAL_MOUNT_Y, GLB_RIVAL_IDS, GLB_SHIP_NAMES, GLB_SHIP_SPECS, glbShipUrl, mountRivalGlb, takeGlbEmpties, attachRiderGlb, shipLift, type GlbShipId } from "./spikeShips"; // [meshy-riders] attachRiderGlb // Rocket Ships: 3D player + rival models; [drive-feel glb] GLB roster
 /** Rocket Ships: true = 3D ship models (spikeShips.ts); false = legacy procedural hull + PNG rival billboards. */
 const SPIKE_SHIPS_3D = true; // Rocket Ships
 /** Rocket Ships: spikeRivals boost-glow sprite. false = hidden (Exhaust FX instanced plumes replace it); true = restore it behind the 3D stern. */
@@ -213,7 +213,7 @@ const RACER_IDS = GLB_RIVAL_IDS;
 /** Player = live /sprites/ship-dogelon.png ONLY (Unity likeness lock). */
 const SHIP_URL = "/sprites/ship-dogelon.png";
 /** Hangar Dogelon files. A failed GLB is a load error, not a billboard. */
-const PLAYER_SHIP_DEFAULT = { rocket: "/glb/ship-dogelon-rocket.glb?v=built2", v3: "/glb/ship-dogelon-rocket-v3.glb?v=1", old: "/glb/ship-dogelon-rocket-old.glb?v=1", bikeA: "/glb/ship-dogelon.glb?v=r2", png: SHIP_URL } as const; // [drive-feel meshy] r3 = Meshy hero; v3/old hangar picks
+const PLAYER_SHIP_DEFAULT = { rocket: "/glb/ship-dogelon-rocket.glb?v=rocket1", v3: "/glb/ship-dogelon-rocket-v3.glb?v=1", old: "/glb/ship-dogelon-rocket-old.glb?v=1", bikeA: "/glb/ship-dogelon.glb?v=r2", png: SHIP_URL } as const; // [drive-feel meshy] r3 = Meshy hero; v3/old hangar picks
 
 /** Drive Feel v1 on Pass A tick (world units along curve). Pace: 38 → 42 m/s. */
 const MAX_SPEED = 42;
@@ -1262,7 +1262,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
         dfBike.size = box.getSize(new THREE.Vector3()).toArray().map((v) => +v.toFixed(3));
         // All Meshy hulls are authored nose −Z, same as the player (shipGroup local −Z = forward). No extra yaw.
         // Hero belly sits at −0.42 under HULL_Y 0.55. A deeper belly gets the same road clearance.
-        if (box.min.y < -0.48) hullRoot.position.y = HULL_Y + (-0.42 - box.min.y);
+        hullRoot.position.y = HULL_Y + shipLift(box.min.y);
         // Model space: nose −Z, up +Y, origin = hull centre. [drive-feel meshy] Meshy hero belly −0.42 → HULL_Y 0.55 leaves 0.13 m.
         const em = takeGlbEmpties(root);
         if (playerGlbId) {
@@ -3868,6 +3868,18 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     // DEV-ONLY QA hook (?spikeDebug): jump to just before the next start line.
     (window as unknown as { __spikeDebug?: object }).__spikeDebug = {
       curve: trackCurve,
+      info: () => ({ calls: renderer.info.render.calls, tris: renderer.info.render.triangles, geos: renderer.info.memory.geometries, tex: renderer.info.memory.textures }),
+      weights: () => {
+        const out: Record<string, number> = {};
+        scene.traverseVisible((o) => {
+          const m = o as THREE.InstancedMesh;
+          if (!(m as THREE.Mesh).isMesh) return;
+          const g = m.geometry, n = ((g.index?.count ?? g.getAttribute("position")?.count ?? 0) / 3) * (m.isInstancedMesh ? m.count : 1);
+          const k = (m.name || m.parent?.name || m.parent?.parent?.name || "?").replace(/[-_ ]?\d+.*$/, "");
+          out[k] = (out[k] ?? 0) + n;
+        });
+        return Object.entries(out).sort((a, b) => b[1] - a[1]).slice(0, 26).map(([k, n]) => `${k}:${Math.round(n / 1000)}k`).join(" ");
+      },
       snap: () => race.snap(),
       trackLength,
       packProbe: () => packMech.probe(),

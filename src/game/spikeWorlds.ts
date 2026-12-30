@@ -18,10 +18,15 @@ import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPa
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
 import { groundFieldFor } from "./spikeGround";
+import { BORROWED } from "./spikeRacerBoards";
+import { ROAD_TEX_DEFAULT_SIZES } from "./buildKenneyTrack";
+import { BARRIER_ALONG_M } from "./spikeBarrierArt";
+import { buildScenery, type Scenery } from "./spikeScenery";
+import { ART, ART_HEAD, ART_SURFACE, type ArtLook } from "./spikeArt";
 import { buildSky, type SkySpec } from "./spikeSkies";
 import { buildCity, CITY_FRAG_HEAD, CITY_SURFACE, CITY_VERT, CITY_VERT_HEAD, type CityStyle, type Keepout } from "./spikeCity";
 
-type Kind = "sand" | "verge" | "cliff" | "rock" | "road" | "built" | "trim" | "ship" | "city";
+type Kind = "sand" | "verge" | "cliff" | "rock" | "road" | "curb" | "wall" | "prop" | "leaf" | "built" | "trim" | "ship" | "city";
 type LitMaterial = THREE.MeshLambertMaterial | THREE.MeshPhongMaterial | THREE.MeshStandardMaterial;
 
 export type WorldLook = {
@@ -475,107 +480,7 @@ float marsMacro(vec2 p) {
 }`;
 
 /** Runs after the base colour is known. gN = true surface normal in world space. */
-const SURFACE: Record<Kind, string> = {
-  sand: /* glsl */ `
-    vec4 dt = marsPlan(vMarsW.xz, 0.16);
-    vec4 fine = texture2D(uDetail, vMarsW.xz * 0.62);
-    float far = distance(vMarsW, cameraPosition);
-    float near = 1.0 - smoothstep(12.0, 70.0, far);
-    float macro = marsMacro(vMarsW.xz);
-    float drift = smoothstep(0.42, 0.62, macro);
-    // Wind ripples, only where loose material has collected.
-    float warp = macro * 26.0 + dt.b * 2.2;
-    float phase = (vMarsW.x * 0.72 + vMarsW.z * 0.69) * 4.4 + warp;
-    float rip = sin(phase) * drift * (1.0 - smoothstep(18.0, 55.0, far)) * uRipple;
-    vec3 col = mix(uLo, uHi, drift);
-    col *= 0.72 + 0.56 * dt.b;
-    col = mix(col, uStone, dt.a * 0.6 * (1.0 - drift * 0.7));
-    col *= 1.0 + rip * 0.07;
-    float steep = 1.0 - smoothstep(0.72, 0.93, gN.y);
-    col = mix(col, uRock * 1.4, steep * 0.8);
-    vec2 sl = (dt.rg - 0.5) * 1.5 * (1.0 - drift * 0.45) + (fine.rg - 0.5) * 0.8 * near;
-    sl += vec2(0.72, 0.69) * cos(phase) * 0.16 * abs(rip);
-    marsRough = mix(uGroundRough, 0.95, dt.a * 0.6 + drift * 0.25);
-    if (uCrater > 0.0) {
-      vec2 c1 = texture2D(uCells, vMarsW.xz / 150.0).ba - 0.498;
-      vec2 c2 = texture2D(uCells, mat2(0.6, 0.8, -0.8, 0.6) * vMarsW.xz / 46.0).ba - 0.498;
-      sl += (c1 * 2.2 + c2 * 1.7) * uCrater;
-      col *= 1.0 + (c1.x + c2.y) * 0.5 * uCrater;
-    }
-    if (uCrack > 0.0) {
-      vec3 ck = marsCracks(vMarsW.xz + (dt.rg - 0.5) * 3.0);
-      col = mix(col, uCrackCol, ck.x * uCrack * 0.85);
-      col *= 0.9 + 0.2 * ck.z;
-      float live = smoothstep(0.42, 0.58, texture2D(uDetail, vMarsW.xz * 0.0047 + 0.4).b);
-      totalEmissiveRadiance += uGlow * ck.y * ck.y * live * (0.45 + fine.b);
-    }
-    if (uPlate > 0.0) {
-      // Plates climb steep banks along the wall instead of smearing down it.
-      vec2 at = gN.y > 0.6 ? vMarsW.xz : vec2(abs(gN.x) > abs(gN.z) ? vMarsW.z : vMarsW.x, vMarsW.y);
-      vec3 pl = marsPlates(at, uPlate);
-      vec3 sub = marsPlates(at + pl.y * 7.0, uPlate * 0.25);
-      col = mix(uLo, uHi, pl.y * 0.7 + fine.b * 0.3) * (0.8 + 0.4 * dt.b);
-      col *= (1.0 - pl.x * 0.75) * (1.0 - sub.x * 0.35 * step(0.5, pl.y));
-      sl = (fine.rg - 0.5) * 0.12;
-      marsRough = clamp(uGroundRough + (pl.y - 0.5) * 0.3 + (dt.b - 0.5) * 0.35, 0.12, 1.0);
-      totalEmissiveRadiance += uGlow * pl.x * step(0.86, pl.y);
-    }
-    diffuseColor.rgb = col;
-    marsBump = vec3(sl.x, 0.0, sl.y);`,
-  verge: /* glsl */ `
-    vec4 dt = marsPlan(vMarsW.xz, 0.22);
-    vec4 fine = texture2D(uDetail, vMarsW.xz * 0.8);
-    float macro = marsMacro(vMarsW.xz);
-    vec3 col = mix(mix(uLo, uHi, 0.4), mix(uLo, uHi, 0.88), smoothstep(0.4, 0.65, macro));
-    col *= 0.7 + 0.6 * dt.b;
-    col = mix(col, uStone * 0.85, dt.a * 0.7);
-    vec2 sl = (dt.rg - 0.5) * 1.6 + (fine.rg - 0.5) * 0.9;
-    marsRough = max(uGroundRough, 0.5);
-    if (uPlate > 0.0) {
-      vec3 pl = marsPlates(vMarsW.xz, uPlate * 0.5);
-      col = mix(uLo, uHi, 0.4 + pl.y * 0.6) * (0.8 + 0.4 * fine.b) * (1.0 - pl.x * 0.7);
-      sl = (fine.rg - 0.5) * 0.3;
-    }
-    diffuseColor.rgb = col;
-    marsBump = vec3(sl.x, 0.0, sl.y);`,
-  cliff: /* glsl */ `
-    vec4 dt = marsTri(vMarsW, gN, 0.021);
-    vec4 fine = marsTri(vMarsW, gN, 0.13);
-    // Layers: warped world height through the noise tile gives uneven thickness.
-    float y = vMarsW.y + (dt.b - 0.5) * 9.0;
-    float band = texture2D(uDetail, vec2(0.37, y * 0.0125)).b * 0.65 + texture2D(uDetail, vec2(0.71, y * 0.052)).b * 0.35;
-    vec3 rock = mix(uRock, uRockHi, smoothstep(0.32, 0.68, band));
-    rock *= 0.6 + 0.8 * fine.b;
-    float flat_ = smoothstep(0.7, 0.92, gN.y + (fine.b - 0.5) * 0.22);
-    diffuseColor.rgb = mix(rock, mix(uLo, uHi, 0.8) * (0.8 + 0.4 * dt.b), flat_);
-    vec2 sl = (dt.rg - 0.5) * 1.2 + (fine.rg - 0.5) * 1.1;
-    marsBump = vec3(sl.x, sl.y * 0.7, -sl.x) * (1.0 - flat_ * 0.6);`,
-  rock: /* glsl */ `
-    vec4 dt = marsTri(vMarsW, gN, 0.33);
-    vec3 col = mix(uRock * 0.75, mix(uRock, uRockHi, 0.45), dt.b);
-    float dust = smoothstep(0.55, 0.95, gN.y + (dt.b - 0.5) * 0.5);
-    diffuseColor.rgb = mix(col, mix(uLo, uHi, 0.65), dust * 0.85);
-    marsBump = vec3(dt.r - 0.5, dt.g - 0.5, 0.5 - dt.r) * 1.3;`,
-  road: /* glsl */ `
-    vec4 dt = marsPlan(vMarsW.xz, 0.45);
-    vec4 fine = texture2D(uDetail, vMarsW.xz * 1.9);
-    float macro = marsMacro(vMarsW.xz * 2.3);
-    // Fused surface with dust blown across it in streaks.
-    vec3 col = uRoad * (0.62 + 0.75 * fine.b);
-    col = mix(col, uRoad * 1.9, fine.a * 0.35);
-    float streak = texture2D(uDetail, vec2(vMarsW.x * 0.012 + vMarsW.z * 0.09, vMarsW.z * 0.011 - vMarsW.x * 0.05)).b;
-    float dust = smoothstep(0.46, 0.74, macro * 0.55 + streak * 0.45 + (dt.b - 0.5) * 0.35);
-    vec2 sl = (dt.rg - 0.5) * 0.35 + (fine.rg - 0.5) * 0.55;
-    float wear = uRoadRough + (dt.b - 0.5) * 0.3;
-    if (uRoadPlate > 0.0) {
-      vec3 pl = marsPlates(vMarsW.xz, 5.0);
-      col *= (1.0 - pl.x * 0.7 * uRoadPlate) * mix(1.0, 0.78 + 0.44 * pl.y, uRoadPlate);
-      wear += (pl.y - 0.5) * 0.18 * uRoadPlate;
-      sl *= 0.45;
-    }
-    diffuseColor.rgb = mix(col, uDust * 0.9, dust * uRoadDust);
-    marsRough = mix(clamp(wear, 0.1, 1.0), 0.98, dust * min(1.0, uRoadDust * 1.6));
-    marsBump = vec3(sl.x, 0.0, sl.y) * mix(0.35, 1.0, uRoadRough);`,
+const SURFACE: Record<Exclude<Kind, keyof typeof ART_SURFACE>, string> = {
   built: /* glsl */ `
     vec4 dt = marsTri(vMarsW, gN, 0.09);
     vec4 fine = marsTri(vMarsW, gN, 0.7);
@@ -615,7 +520,9 @@ const SURFACE: Record<Kind, string> = {
 };
 
 const col = (c: RGB) => ({ value: new THREE.Vector3(...c) });
-const sharedUniforms = (w: World, sun: THREE.Vector3, detail: THREE.Texture, cells: THREE.Texture) => ({
+const sharedUniforms = (w: World, art: ArtLook, sun: THREE.Vector3, detail: THREE.Texture, cells: THREE.Texture, ground: THREE.Texture) => ({
+  uGround: { value: ground }, uGM: { value: art.groundM }, uLine: col(art.line), uCurbA: col(art.curbA), uCurbB: col(art.curbB),
+  uWallA: col(art.wallA), uWallB: col(art.wallB), uWallGlow: { value: art.wallGlow }, uRainbow: { value: art.rainbow },
   uDetail: { value: detail }, uCells: { value: cells },
   uSunDir: { value: sun }, uHaze: col(w.haze), uHazeSun: col(w.hazeSun), uHazeD: { value: w.hazeDensity },
   uLo: col(w.lo), uHi: col(w.hi), uStone: col(w.stone), uRock: col(w.rock), uRockHi: col(w.rockHi), uDust: col(w.dust),
@@ -627,23 +534,26 @@ const sharedUniforms = (w: World, sun: THREE.Vector3, detail: THREE.Texture, cel
   uRoadRough: { value: w.roadRough }, uRoadPlate: { value: w.roadPlates }, uEdgeGlow: { value: w.edgeGlow },
 });
 
+/** These carry a place on the road at every point, so lines and stripes can be painted exactly. */
+const PAINTED = new Set<Kind>(["road", "curb", "wall"]);
+
 const patch = (mat: LitMaterial, kind: Kind, uniforms: Record<string, THREE.IUniform>) => {
   mat.userData.mars = kind;
   mat.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
     shader.vertexShader = shader.vertexShader
-      .replace("#include <common>", `#include <common>\nvarying vec3 vMarsW;${kind === "city" ? CITY_VERT_HEAD : ""}`)
+      .replace("#include <common>", `#include <common>\nvarying vec3 vMarsW;${kind === "city" ? CITY_VERT_HEAD : ""}${PAINTED.has(kind) ? "attribute vec3 aRoad; varying vec3 vRoad;" : ""}`)
       .replace("#include <project_vertex>", `#include <project_vertex>
         vec4 marsP = vec4(transformed, 1.0);
         #ifdef USE_INSTANCING
           marsP = instanceMatrix * marsP;
         #endif
-        vMarsW = (modelMatrix * marsP).xyz;${kind === "city" ? CITY_VERT : ""}`);
+        vMarsW = (modelMatrix * marsP).xyz;${PAINTED.has(kind) ? "vRoad = aRoad;" : ""}${kind === "city" ? CITY_VERT : ""}`);
     shader.fragmentShader = shader.fragmentShader
-      .replace("#include <common>", `#include <common>\n${FRAG_HEAD}${kind === "city" ? CITY_FRAG_HEAD : kind === "built" ? "uniform vec3 uCMetal, uCCool, uCStripA;" : ""}`)
+      .replace("#include <common>", `#include <common>\n${FRAG_HEAD}${kind === "city" ? CITY_FRAG_HEAD : kind === "built" ? "uniform vec3 uCMetal, uCCool, uCStripA;" : ""}${ART_HEAD}${PAINTED.has(kind) ? "varying vec3 vRoad;" : ""}`)
       .replace("#include <color_fragment>", `#include <color_fragment>
         vec3 gN = normalize(cross(dFdx(vMarsW), dFdy(vMarsW)));
-        { ${SURFACE[kind]} }`)
+        { ${{ ...SURFACE, ...ART_SURFACE }[kind]} }`)
       .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\nif (marsRough >= 0.0) roughnessFactor = marsRough;")
       .replace("#include <metalnessmap_fragment>", "#include <metalnessmap_fragment>\nif (marsMetal >= 0.0) metalnessFactor = marsMetal;")
       .replace("#include <normal_fragment_maps>", "#include <normal_fragment_maps>\nnormal = normalize(normal + (viewMatrix * vec4(marsBump, 0.0)).xyz);")
@@ -795,8 +705,8 @@ const makeRelief = (w: World, cx: number, cz: number, inner: number, phone: bool
   return geo;
 };
 
-const makeRockGeo = (seed: number) => {
-  const geo = new THREE.IcosahedronGeometry(1, 2);
+const makeRockGeo = (seed: number, detail = 2) => {
+  const geo = new THREE.IcosahedronGeometry(1, detail);
   const p = geo.getAttribute("position") as THREE.BufferAttribute;
   const v = new THREE.Vector3();
   for (let i = 0; i < p.count; i++) {
@@ -815,24 +725,25 @@ const makeRockGeo = (seed: number) => {
 /* ---------- final grade ---------- */
 
 const GradeShader = {
-  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 } },
+  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uSat: { value: 1 } },
   vertexShader: "varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
   fragmentShader: /* glsl */ `
     varying vec2 vUv;
     uniform sampler2D tDiffuse;
-    uniform float uTime;
+    uniform float uTime, uSat;
     void main() {
       vec4 c = texture2D(tDiffuse, vUv);
       vec2 p = vUv - 0.5;
-      c.rgb = mix(c.rgb, c.rgb * c.rgb * (3.0 - 2.0 * c.rgb), 0.18);
-      c.rgb *= 1.0 - dot(p, p) * 0.5;
+      c.rgb = mix(vec3(dot(c.rgb, vec3(0.2126, 0.7152, 0.0722))), c.rgb, uSat);
+      c.rgb = mix(c.rgb, c.rgb * c.rgb * (3.0 - 2.0 * c.rgb), 0.1);
+      c.rgb *= 1.0 - dot(p, p) * 0.28;
       float g = fract(sin(dot(gl_FragCoord.xy + fract(uTime) * 61.0, vec2(12.9898, 78.233))) * 43758.5453);
-      c.rgb += (g - 0.5) * 0.018;
+      c.rgb += (g - 0.5) * 0.007;
       gl_FragColor = c;
     }`,
 };
 
-export function createWorldLook(w: World, o: {
+export function createWorldLook(plain: World, o: {
   scene: THREE.Scene;
   camera: THREE.PerspectiveCamera;
   renderer: THREE.WebGLRenderer;
@@ -871,9 +782,18 @@ export function createWorldLook(w: World, o: {
     scene.add(obj);
   };
 
+  const art = ART[o.theme] ?? ART.valles!;
+  const w: World = { ...plain, ...art.world };
   const sunDir = new THREE.Vector3(...w.sun).normalize();
   const sunColor = new THREE.Color(...w.sunColor);
-  const uniforms = sharedUniforms(w, sunDir, own(makeDetail(phone ? 256 : 512)), own(makeCells(phone ? 256 : 512)));
+  let groundReady: () => void = () => {};
+  const groundLoaded = new Promise<void>((r) => (groundReady = r));
+  const groundTex = own(new THREE.TextureLoader().load(`/spike/gnd/${art.ground}${phone ? "-lite" : ""}.webp`, () => groundReady(), undefined, () => groundReady()));
+  groundTex.wrapS = groundTex.wrapT = THREE.RepeatWrapping;
+  groundTex.anisotropy = phone ? 4 : 8;
+  // The alpha channel is data here, so it must not darken the rest.
+  groundTex.premultiplyAlpha = false;
+  const uniforms = sharedUniforms(w, art, sunDir, own(makeDetail(phone ? 256 : 512)), own(makeCells(phone ? 256 : 512)), groundTex);
   // Powder needs no highlights, so it gets the cheap material. Ice and metal decks do.
   const shiny = w.groundRough < 0.8;
   const surface = (kind: Kind) => own(patch(
@@ -888,15 +808,20 @@ export function createWorldLook(w: World, o: {
   }
 
   let life: Life | null = null;
+  let scenery: Scenery | null = null;
   let composer: EffectComposer | null = null;
   let grade: ShaderPass | null = null;
   let time = 0;
   let lastTick = 0;
   let disposed = false;
 
+  const pawSpots: { x: number; z: number; r: number }[] = [];
   const landmarks: Promise<Keepout[]> = fetch(o.landmarksUrl)
-    .then((r) => (r.ok ? (r.json() as Promise<{ props: { position: [number, number, number]; footprintRadiusM?: number }[] }>) : { props: [] }))
-    .then((j) => j.props.map((p) => ({ x: p.position[0], z: p.position[2], r: Math.max(5, p.footprintRadiusM ?? 5) + 4 })))
+    .then((r) => (r.ok ? (r.json() as Promise<{ props: { file: string; position: [number, number, number]; footprintRadiusM?: number }[] }>) : { props: [] }))
+    .then((j) => {
+      for (const p of j.props) if (BORROWED.test(p.file) && /monument|starship|lion/.test(p.file)) pawSpots.push({ x: p.position[0], z: p.position[2], r: Math.max(5, p.footprintRadiusM ?? 5) });
+      return j.props.filter((p) => !BORROWED.test(p.file)).map((p) => ({ x: p.position[0], z: p.position[2], r: Math.max(5, p.footprintRadiusM ?? 5) + 4 }));
+    })
     .catch(() => []);
 
   /* --- lights and air --- */
@@ -1013,7 +938,7 @@ export function createWorldLook(w: World, o: {
       const mesh = scene.getObjectByName(name) as THREE.Mesh | undefined;
       if (!mesh) return;
       const was = mesh.material as THREE.Material;
-      const mat = kind === "road"
+      const mat = kind === "road" || kind === "curb" || kind === "wall"
         ? own(patch(new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0 }), kind, uniforms))
         : surface(kind);
       mat.polygonOffset = was.polygonOffset;
@@ -1024,7 +949,29 @@ export function createWorldLook(w: World, o: {
     };
     set("spikeOffroadGround", "sand");
     set("spikeOffroadBand", "verge");
+    const mark = (name: string, at: (u: number, v: number) => [number, number, number]) => {
+      const mesh = scene.getObjectByName(name) as THREE.Mesh | undefined;
+      const uv = mesh?.geometry.getAttribute("uv") as THREE.BufferAttribute | undefined;
+      if (!mesh || !uv) return;
+      const out = new Float32Array(uv.count * 3);
+      for (let i = 0; i < uv.count; i++) out.set(at(uv.getX(i), uv.getY(i)), i * 3);
+      mesh.geometry.setAttribute("aRoad", new THREE.BufferAttribute(out, 3));
+    };
+    const { surface: S, curb: C } = ROAD_TEX_DEFAULT_SIZES;
+    mark("roadSurface", (u, v) => [v * S.across, u * S.along, Math.abs(v) * S.across]);
+    mark("roadCurbs", (u, v) => [v, u * C.along, 0]);
     set("roadSurface", "road");
+    set("roadCurbs", "curb");
+    const dashes = scene.getObjectByName("roadCenter");
+    if (dashes) dashes.visible = false; // painted by the road itself now
+    scene.traverse((obj) => {
+      const mesh = obj as THREE.Mesh;
+      if (!mesh.isMesh || !mesh.geometry.userData.spikeBarrier) return;
+      if (!mesh.name) mesh.name = "raceWall";
+      mark(mesh.name, (u, v) => [v, u * BARRIER_ALONG_M, 0]);
+      set(mesh.name, "wall");
+      if (high) mesh.castShadow = true;
+    });
     // Raised branch roads are a bare ribbon. Give them the road surface and solid rock down to the ground.
     const branches: THREE.Mesh[] = [];
     scene.traverse((obj) => {
@@ -1044,6 +991,13 @@ export function createWorldLook(w: World, o: {
       mesh.material = mat;
       mesh.receiveShadow = high;
       const top = mesh.geometry.getAttribute("position") as THREE.BufferAttribute;
+      const place = new Float32Array(top.count * 3);
+      for (let i = 0, run = 0; i + 1 < top.count; i += 2) {
+        if (i > 0) run += Math.hypot(top.getX(i) - top.getX(i - 2), top.getZ(i) - top.getZ(i - 2));
+        const half = Math.hypot(top.getX(i) - top.getX(i + 1), top.getZ(i) - top.getZ(i + 1)) / 2;
+        place.set([-half, run, half, half, run, half], i * 3);
+      }
+      mesh.geometry.setAttribute("aRoad", new THREE.BufferAttribute(place, 3));
       const pos: number[] = [];
       const idx: number[] = [];
       for (const edge of [0, 1]) {
@@ -1083,7 +1037,7 @@ export function createWorldLook(w: World, o: {
     let n = 1;
     const rnd = () => hash(n++, 17.3);
     for (let g = 0; g < kinds; g++) {
-      const mesh = new THREE.InstancedMesh(own(makeRockGeo(3.1 + g * 7.7)), rockMat, Math.floor(total / kinds));
+      const mesh = new THREE.InstancedMesh(own(makeRockGeo(3.1 + g * 7.7, phone ? 1 : 2)), rockMat, Math.floor(total / kinds));
       mesh.name = "marsRocks";
       let placed = 0;
       for (let tries = 0; tries < mesh.count * 6 && placed < mesh.count; tries++) {
@@ -1267,6 +1221,7 @@ export function createWorldLook(w: World, o: {
     composer.addPass(new UnrealBloomPass(new THREE.Vector2(size.x / 2, size.y / 2), w.bloom, 0.65, 1.0));
     composer.addPass(new OutputPass());
     grade = new ShaderPass(GradeShader);
+    grade.uniforms.uSat!.value = art.saturation;
     composer.addPass(grade);
   };
   const dropPost = () => {
@@ -1301,11 +1256,11 @@ export function createWorldLook(w: World, o: {
     fire: (i, run) => life?.fire(i, run),
     apply: async () => {
       const keepouts = await landmarks;
+      await groundLoaded;
       if (disposed) return;
       setLights();
       dressGround();
       swapTree(scene.getObjectByName("packDecor"), "built");
-      for (const name of ["roadCurbs", "roadCenter"]) swapTree(scene.getObjectByName(name), "trim");
       swapTree(o.ship, "ship");
       for (const r of o.rivals) swapTree(r, "ship");
       // Coins and item boxes light themselves. With real light on them too, they need less of it.
@@ -1345,6 +1300,20 @@ export function createWorldLook(w: World, o: {
         sample((((m / roadLen) % 1) + 1) % 1, spot);
         for (const side of [-1, 1]) keepouts.push({ x: spot.x + spot.nx * side * (spot.hw + 16), z: spot.z + spot.nz * side * (spot.hw + 16), r: 11 });
       }
+      // Jumps, forks and the start need clear air above the road.
+      const gaps = (pack as unknown as { meta?: { gaps?: { tRamp0?: number; tLandEnd?: number; tEaseEnd?: number }[]; kickers?: { tRamp0?: number; tLandEnd?: number; tEaseEnd?: number }[] } } | undefined)?.meta;
+      const jumps = [...(gaps?.gaps ?? []), ...(gaps?.kickers ?? [])].filter(Boolean).map((g) => [Number(g.tRamp0 ?? 0) - 0.02, Number(g.tLandEnd ?? g.tEaseEnd ?? 0) + 0.02] as const);
+      const probe = { x: 0, y: 0, z: 0, nx: 0, nz: 0, hw: 0 };
+      scenery = own(buildScenery({
+        add, own, sample, length: roadLen, keepouts, center: o.center, radius: o.radius, art, theme: o.theme, haze: w.haze as RGB, phone, high, pawSpots,
+        groundAt: (x, z) => groundFieldFor(o.curve).heightAtQuick(x, z),
+        finish: (m, kind) => patch(m, kind, uniforms),
+        busy: (t) => {
+          if (t < 0.06 || t > 0.94 || jumps.some(([a, b]) => t > a && t < b)) return true;
+          sample(t, probe);
+          return forks.some((f) => Math.hypot(f.x - probe.x, f.z - probe.z) < f.r + probe.hw + 4);
+        },
+      }));
       const cityMaterial = patch(glassAndSteel, "city", uniforms);
       const built = own(buildCity(w.city, {
         curve: o.curve,
@@ -1395,6 +1364,7 @@ export function createWorldLook(w: World, o: {
       airMat.uniforms.uPx!.value = puffMat.uniforms.uPx!.value = size.y;
       stepPuffs(dt);
       life?.update(dt, size.y);
+      scenery?.update(dt);
       if (o.sun.castShadow) followShadow();
       if (!composer) {
         renderer.render(scene, camera);

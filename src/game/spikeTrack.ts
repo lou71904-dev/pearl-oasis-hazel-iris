@@ -1965,7 +1965,7 @@ export function createSpikeTrack(opts: SpikeTrackOptions): SpikeTrack {
   const buildBarriers = (th: SpikeThemeId) => {
     const key = barrierKey(th);
     const station = key === "station";
-    const geo = g(buildBarrierStrip(curve, th));
+    const geo = g(buildBarrierStrip(curve, th, matchMedia("(pointer: coarse)").matches ? { stepM: 2 } : {}));
     const manager = new THREE.LoadingManager();
     const mat = m(station ? makeStationBarrierMaterial(new THREE.TextureLoader(manager)) : makeBarrierMaterial(th, new THREE.TextureLoader(manager)));
     manager.onError = () => {

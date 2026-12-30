@@ -17,7 +17,7 @@ export const RACERS: Racer[] = [
   { id: "saylor", name: "Vault", line: "Heavy, stubborn and hard to pass.", color: "#ff8a3d", speed: 4, accel: 1, handling: 3, drift: 4 },
   { id: "vitalik", name: "Crystal", line: "Turns on a coin.", color: "#c79bff", speed: 2, accel: 3, handling: 5, drift: 2 },
   { id: "cz", name: "Stinger", line: "First off the line, every time.", color: "#ffd02e", speed: 3, accel: 5, handling: 2, drift: 2 },
-  { id: "dogelon", name: "Rocket", line: "Good at everything. Start here.", color: "#ff5a45", speed: 3, accel: 3, handling: 3, drift: 3 },
+  { id: "dogelon", name: "Dogelon", line: "Good at everything. Start here.", color: "#ff5a45", speed: 3, accel: 3, handling: 3, drift: 3 },
   { id: "coinbase", name: "Bubble", line: "Light, friendly and quick to recover.", color: "#4d8dff", speed: 2, accel: 4, handling: 4, drift: 2 },
   { id: "kraken", name: "Deep", line: "Lives for a long drift.", color: "#a35cff", speed: 3, accel: 2, handling: 2, drift: 5 },
   { id: "robinhood", name: "Arrow", line: "Sharp through the tight stuff.", color: "#6fdc4a", speed: 3, accel: 2, handling: 4, drift: 3 },

@@ -874,23 +874,23 @@ export function measureShip(root: THREE.Object3D) {
 export const GLB_RIVAL_IDS = ["elon", "saylor", "vitalik", "cz", "coinbase", "kraken", "robinhood", "cryptocom"] as const;
 export type GlbShipId = "dogelon" | (typeof GLB_RIVAL_IDS)[number];
 export const GLB_SHIP_NAMES: Readonly<Record<GlbShipId, string>> = {
-  dogelon: "ROCKET", elon: "STEEL", saylor: "VAULT", vitalik: "CRYSTAL", cz: "STINGER",
+  dogelon: "DOGELON", elon: "STEEL", saylor: "VAULT", vitalik: "CRYSTAL", cz: "STINGER",
   coinbase: "BUBBLE", kraken: "DEEP", robinhood: "ARROW", cryptocom: "ADMIRAL",
 };
-/** thrusterL/R (model space, −Z nose) + mouth radius; bounds [minX,maxX,minY,maxY,minZ,maxZ] measured from the GLB vertices. */
-export const GLB_SHIP_SPECS: Readonly<Record<GlbShipId, { thrusterL: V3; thrusterR: V3; mouthR: number; bounds: readonly number[]; extra?: Readonly<Record<string, V3>> }>> = { // [qa-r3] extra = rockets2 extraThrusters (GLB empties)
-  dogelon: { thrusterL: [-0.17, -0.1, 0.93], thrusterR: [0.17, -0.1, 0.93], mouthR: 0.12, bounds: [-0.5, 0.5, -0.35, 0.36, -1.03, 1.03] },
-  elon: { thrusterL: [-0.148, -0.17, 1.002], thrusterR: [0.148, -0.17, 1.002], mouthR: 0.1, bounds: [-0.464, 0.465, -0.351, 0.331, -1.061, 1.002], extra: { thrusterL2: [-0.164, -0.01, 1.0], thrusterR2: [0.164, -0.01, 1.001] } }, // [drive-feel meshy-rivals]
-  saylor: { thrusterL: [-0.227, 0.0, 1.003], thrusterR: [0.227, 0.0, 1.002], mouthR: 0.1, bounds: [-0.574, 0.572, -0.35, 0.563, -1.063, 1.003], extra: { thrusterC: [0, 0.0, 1.001], thrusterL2: [-0.175, 0.22, 1.002], thrusterR2: [0.175, 0.22, 1.003] } }, // [drive-feel meshy-rivals]
-  vitalik: { thrusterL: [-0.06, -0.03, 0.88], thrusterR: [0.06, -0.03, 0.88], mouthR: 0.1, bounds: [-0.402, 0.403, -0.35, 0.555, -1.061, 1.002] }, // [drive-feel meshy-rivals]
-  cz: { thrusterL: [-0.318, -0.164, 0.915], thrusterR: [0.318, -0.164, 0.909], mouthR: 0.1, bounds: [-0.709, 0.709, -0.35, 0.218, -1.065, 1.003], extra: { thrusterL2: [-0.193, -0.089, 1.002], thrusterR2: [0.193, -0.089, 1.003], thrusterL3: [-0.193, -0.225, 0.997], thrusterR3: [0.193, -0.225, 0.996] } }, // [drive-feel meshy-rivals]
-  coinbase: { thrusterL: [-0.222, 0.177, 0.938], thrusterR: [0.222, 0.177, 0.938], mouthR: 0.1, bounds: [-0.728, 0.72, -0.352, 0.725, -1.063, 1.003], extra: { thrusterL2: [-0.54, -0.066, 0.725], thrusterR2: [0.54, -0.066, 0.725] } }, // [drive-feel meshy-rivals]
-  kraken: { thrusterL: [-0.16, 0.0, 0.827], thrusterR: [0.16, 0.0, 0.824], mouthR: 0.1, bounds: [-0.563, 0.56, -0.351, 0.636, -1.062, 1.002], extra: { thrusterL2: [-0.1, 0.14, 0.834], thrusterR2: [0.1, 0.14, 0.832], thrusterC: [0, -0.145, 0.835] } }, // [drive-feel meshy-rivals]
-  robinhood: { thrusterL: [-0.18, -0.1, 1.002], thrusterR: [0.18, -0.1, 1.002], mouthR: 0.1, bounds: [-0.455, 0.456, -0.353, 0.284, -1.061, 1.002], extra: { thrusterC: [0, -0.1, 0.86] } }, // [drive-feel meshy-rivals]
-  cryptocom: { thrusterL: [-0.16, 0.025, 0.867], thrusterR: [0.16, 0.025, 0.867], mouthR: 0.1, bounds: [-0.6, 0.601, -0.353, 0.362, -1.064, 1.002], extra: { thrusterL2: [-0.4, -0.1, 0.861], thrusterR2: [0.4, -0.1, 0.861] } }, // [drive-feel meshy-rivals]
+/** Written from tools/pilots/rockets.py: engine positions (nose at −Z), flame size, and the space each rocket fills. */
+export const GLB_SHIP_SPECS: Readonly<Record<GlbShipId, { thrusterL: V3; thrusterR: V3; mouthR: number; bounds: readonly number[]; extra?: Readonly<Record<string, V3>> }>> = {
+  dogelon: { thrusterL: [-0.08, -0.02, 1.09], thrusterR: [0.08, -0.02, 1.09], mouthR: 0.14, bounds: [-0.627, 0.627, -0.439, 0.684, -1.261, 1.11] },
+  elon: { thrusterL: [-0.165, 0.075, 1.05], thrusterR: [0.165, 0.075, 1.05], mouthR: 0.135, bounds: [-0.618, 0.616, -0.411, 0.67, -1.12, 1.06], extra: { thrusterL2: [0, -0.19, 1.05] } },
+  saylor: { thrusterL: [-0.185, 0.07, 1.04], thrusterR: [0.185, 0.07, 1.04], mouthR: 0.14, bounds: [-0.593, 0.593, -0.483, 0.687, -1.108, 1.049], extra: { thrusterL2: [0, -0.2, 1.02] } },
+  vitalik: { thrusterL: [-0.07, -0.02, 1.03], thrusterR: [0.07, -0.02, 1.03], mouthR: 0.14, bounds: [-0.663, 0.662, -0.472, 0.658, -1.158, 1.05] },
+  cz: { thrusterL: [-0.4, -0.13, 0.95], thrusterR: [0.4, -0.13, 0.95], mouthR: 0.125, bounds: [-0.632, 0.632, -0.375, 0.619, -1.561, 1.121], extra: { thrusterL2: [0, -0.02, 1.11] } },
+  coinbase: { thrusterL: [-0.12, -0.03, 0.99], thrusterR: [0.12, -0.03, 0.99], mouthR: 0.11, bounds: [-0.562, 0.562, -0.592, 0.698, -0.9, 1] },
+  kraken: { thrusterL: [-0.075, -0.02, 1.09], thrusterR: [0.075, -0.02, 1.09], mouthR: 0.14, bounds: [-0.581, 0.581, -0.635, 0.683, -1.065, 1.138] },
+  robinhood: { thrusterL: [-0.07, -0.02, 1.13], thrusterR: [0.07, -0.02, 1.13], mouthR: 0.14, bounds: [-0.498, 0.498, -0.441, 0.666, -1.413, 1.141] },
+  cryptocom: { thrusterL: [-0.115, 0.085, 1.07], thrusterR: [0.115, 0.085, 1.07], mouthR: 0.1, bounds: [-0.7, 0.7, -0.387, 0.686, -1.24, 1.079], extra: { thrusterL2: [-0.115, -0.125, 1.07], thrusterR2: [0.115, -0.125, 1.07] } },
 };
-/** Ships are built by tools/ships. The lite ones have about a third of the detail, for rivals on a phone. */
-export const glbShipUrl = (id: string, lite = false) => `/glb/ship-${id}${lite ? "-lite" : ""}.glb?v=built2`;
+/** Ships are built by tools/pilots/rockets.py. The lite ones have about a third of the detail, for rivals on a phone. */
+export const glbShipUrl = (id: string, lite = false) => `/glb/ship-${id}${lite ? "-lite" : ""}.glb?v=rocket1`;
 
 /** Renames a loaded GLB's own thrusterL/R empties (so plume scans only see our hardpoint Groups) and returns them in model space. */
 export function takeGlbEmpties(root: THREE.Object3D): { thrusterL?: number[]; thrusterR?: number[]; thrusterL2?: number[]; thrusterR2?: number[] } {
@@ -909,6 +909,9 @@ export function takeGlbEmpties(root: THREE.Object3D): { thrusterL?: number[]; th
   return out;
 }
 
+/** How far a ship rides above its hull centre, so the lowest fin never touches the road. */
+export const shipLift = (minY: number) => Math.max(0, -0.42 - minY);
+
 /**
  * GLB rival: "rivalMount" (yaw π, y = RIVAL_MOUNT_Y) > "rivalVisual" with thrusterL/R hardpoint Groups added
  * synchronously (Exhaust FX's rival plume scan picks them up); the mesh arrives async. onFail → the race load error.
@@ -918,7 +921,7 @@ export function mountRivalGlb(group: THREE.Object3D, id: GlbShipId, loader: { lo
   const mount = new THREE.Group();
   mount.name = "rivalMount";
   mount.rotation.y = Math.PI; // rival group lookAt points +Z along travel; ship art is −Z-forward
-  mount.position.y = RIVAL_MOUNT_Y;
+  mount.position.y = RIVAL_MOUNT_Y + shipLift(spec.bounds[2]!);
   const visual = new THREE.Group();
   visual.name = "rivalVisual";
   visual.userData.shipId = id;
@@ -959,8 +962,9 @@ export const RIDERS_ON: boolean = (() => {
     return window.localStorage.getItem("drr-riders") !== "0";
   } catch { return true; }
 })();
-/** Pilots are built by tools/riders from their front, side and back pictures. */
-export const riderGlbUrl = (id: string, lite = false) => `/glb/rider-${id}${lite ? "-lite" : ""}.glb?v=1`;
+/** Pilots are modelled by tools/pilots/make.py. */
+/** The red rocket is flown by Dogelon himself. Model by generaledwin, used with his permission. */
+export const riderGlbUrl = (id: string, lite = false) => `/glb/rider-${id === "dogelon" ? "hero" : id}${lite ? "-lite" : ""}.glb?v=2`;
 export function attachRiderGlb(root: THREE.Object3D, id: string, _loader: unknown, rival = false): Promise<void> {
   if (!RIDERS_ON) return Promise.resolve();
   root.updateMatrixWorld(true);

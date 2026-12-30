@@ -29,6 +29,8 @@ const BOARD_OF: Partial<Record<PackThemeId | "highway" | "olympus" | "belt", str
   belt: "belt",
 };
 
+/** Props that carry a real company's logo, product or token. They stay out. A gold paw stands in for the big ones. */
+export const BORROWED = /logo-monument|x-monument|bitcoin-monument|shield-monument|feather-monument|coin-in-lava|card-billboard|floating-metal-cards|shield-crest-arch|lion-crest|coin-monument-in-ice|ice-encased-coins|forged-coin-stacks|hash-glyph|eth-octahedron|smart-contract|starship|falcon|starlink|dragon-capsule|mechazilla|raptor|orbital-roadster|gold-coin-fountain/;
 export const boardLandmarksUrl = (theme: string) => `/boards/${BOARD_OF[theme as keyof typeof BOARD_OF] ?? "none"}/placements.json`;
 /** These three still use the old city packs. Every other track builds its city in spikeCity.ts. */
 const OLD_CITY = new Set(["highway", "olympus", "belt"]);
@@ -1329,7 +1331,7 @@ export function loadRacerBoard(
     .catch(() => null);
   Promise.all([propsP, cityP]).then(([board, city]) => {
     if (gone()) return;
-    const props = board?.props ?? [];
+    const props = (board?.props ?? []).filter((p) => !BORROWED.test(p.file));
     const chunks = city?.chunks ?? [];
     if (!board || !city || props.length + chunks.length === 0) {
       fail("City pack did not load");

@@ -3,7 +3,7 @@
  *
  * The packs are 10 m points joined by straight lines, mostly flat, and 24 m wide, so every lap could
  * be driven flat out. This rounds the road off, adds rolling ground, steeper banking, S-bends in the
- * long straights, a tighter road and boost pads on corner exits. Everything pinned to the lap (jumps,
+ * long straights, room for nine ships side by side, and boost pads on corner exits. Everything pinned to the lap (jumps,
  * checkpoints, hazards, traffic, branches) is moved with it.
  */
 type V3 = [number, number, number];
@@ -31,18 +31,18 @@ type Shape = {
 
 const SHAPES: Record<string, Shape> = {
   // The station's decks and walls are modelled in place, so its road keeps its line.
-  station: { swell: 0, bends: 0, width: 1, bank: 1.15, pads: 5 },
-  io: { swell: 5, bends: 74, width: 0.84, bank: 1.25, pads: 4 },
-  europa: { swell: 8, bends: 80, width: 0.86, bank: 1.3, pads: 4 },
-  tranquility: { swell: 8, bends: 74, width: 0.84, bank: 1.35, pads: 0 },
-  valles: { swell: 10, bends: 70, width: 0.82, bank: 2, pads: 5 },
-  saturn: { swell: 11, bends: 70, width: 0.8, bank: 1.4, pads: 5 },
-  hyperlane: { swell: 9, roll: 520, bends: 86, width: 0.86, bank: 1.8, pads: 5 },
-  horizon: { swell: 9, bends: 70, width: 0.82, bank: 1.3, pads: 4 },
-  starbridge: { swell: 13, roll: 460, bends: 72, width: 0.8, bank: 1.9, pads: 5 },
-  ceres: { swell: 10, bends: 68, width: 0.82, bank: 1.5, pads: 5 },
-  comet: { swell: 11, bends: 58, width: 0.8, bank: 2.2, pads: 5 },
-  vesta: { swell: 9, bends: 70, width: 0.82, bank: 1.3, pads: 5 },
+  station: { swell: 0, bends: 0, width: 1.2, bank: 1.15, pads: 5 },
+  io: { swell: 5, bends: 74, width: 1.26, bank: 1.25, pads: 4 },
+  europa: { swell: 8, bends: 80, width: 1.32, bank: 1.3, pads: 4 },
+  tranquility: { swell: 8, bends: 74, width: 1.24, bank: 1.35, pads: 0 },
+  valles: { swell: 10, bends: 70, width: 1.32, bank: 2, pads: 5 },
+  saturn: { swell: 11, bends: 70, width: 1.32, bank: 1.4, pads: 5 },
+  hyperlane: { swell: 9, roll: 520, bends: 86, width: 1.36, bank: 1.8, pads: 5 },
+  horizon: { swell: 9, bends: 70, width: 1.3, bank: 1.3, pads: 4 },
+  starbridge: { swell: 13, roll: 460, bends: 72, width: 1.32, bank: 1.9, pads: 5 },
+  ceres: { swell: 10, bends: 68, width: 1.3, bank: 1.5, pads: 5 },
+  comet: { swell: 11, bends: 58, width: 1.28, bank: 2.2, pads: 5 },
+  vesta: { swell: 9, bends: 70, width: 1.3, bank: 1.3, pads: 5 },
 };
 
 const T_KEYS = new Set(["t", "t0", "t1", "tRamp0", "tLip", "tGap0", "tGap1", "tLand", "tLandEnd", "tEaseEnd", "tDropEnd", "respawnT", "fromT", "toT", "upperT", "lowerT"]);
@@ -258,11 +258,7 @@ export function reshapePack<T>(id: string, source: T): T {
   });
   pack.points = road.map((r) => r.p);
   pack.banks = soft;
-  pack.widths = road.map((r) => {
-    const start = Math.max(smooth(oldLen - r.old, 90, 40), 1 - smooth(r.old, 60, 150));
-    const keep = Math.max(forkAt(r.old), start);
-    return r.w * (shape.width + (1 - shape.width) * keep);
-  });
+  pack.widths = road.map((r) => r.w * (shape.width + (1.12 - shape.width) * forkAt(r.old)));
   pack.meta.lapM = len;
   delete pack.meta.pointT;
 
@@ -281,7 +277,7 @@ export function reshapePack<T>(id: string, source: T): T {
     spots.sort((a, b) => b.score - a.score);
     const chosen: typeof spots = [];
     for (const p of spots) if (chosen.length < shape.pads && chosen.every((c) => Math.abs(c.s - p.s) > 170)) chosen.push(p);
-    pack.boostPads = chosen.map((p, i) => ({ id: `${id}-exit${i}`, kind: "exit", t: p.s / len, t1: (p.s + 7) / len, lat: -p.side * 3.2, lenM: 7, widthM: 5.4 }));
+    pack.boostPads = chosen.map((p, i) => ({ id: `${id}-exit${i}`, kind: "exit", t: p.s / len, t1: (p.s + 7) / len, lat: -p.side * 4.4, lenM: 7, widthM: 7 }));
   }
   cache.set(id, pack);
   return pack as unknown as T;

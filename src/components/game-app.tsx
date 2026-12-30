@@ -18,56 +18,56 @@ const _jsxFileName = "/workspace/src/components/game-app.tsx";
 const SHIPS = [
 	{
 		id: "dogelon",
-		name: "Rocket",
-		src: "/sprites/menu/ship-dogelon.png?v=2",
+		name: "Dogelon",
+		src: "/sprites/menu/ship-dogelon.png?v=4",
 		color: "#e24b3a"
 	},
 	{
 		id: "elon",
 		name: "Steel",
-		src: "/sprites/menu/ship-elon.png?v=2",
+		src: "/sprites/menu/ship-elon.png?v=4",
 		color: "#c9a227"
 	},
 	{
 		id: "saylor",
 		name: "Vault",
-		src: "/sprites/menu/ship-saylor.png?v=2",
+		src: "/sprites/menu/ship-saylor.png?v=4",
 		color: "#e07a28"
 	},
 	{
 		id: "vitalik",
 		name: "Crystal",
-		src: "/sprites/menu/ship-vitalik.png?v=2",
+		src: "/sprites/menu/ship-vitalik.png?v=4",
 		color: "#7b6cff"
 	},
 	{
 		id: "cz",
 		name: "Stinger",
-		src: "/sprites/menu/ship-cz.png?v=2",
+		src: "/sprites/menu/ship-cz.png?v=4",
 		color: "#f0b90b"
 	},
 	{
 		id: "coinbase",
 		name: "Bubble",
-		src: "/sprites/menu/ship-coinbase.png?v=2",
+		src: "/sprites/menu/ship-coinbase.png?v=4",
 		color: "#1652f0"
 	},
 	{
 		id: "kraken",
 		name: "Deep",
-		src: "/sprites/menu/ship-kraken.png?v=2",
+		src: "/sprites/menu/ship-kraken.png?v=4",
 		color: "#7132f5"
 	},
 	{
 		id: "robinhood",
 		name: "Arrow",
-		src: "/sprites/menu/ship-robinhood.png?v=2",
+		src: "/sprites/menu/ship-robinhood.png?v=4",
 		color: "#00c805"
 	},
 	{
 		id: "cryptocom",
 		name: "Admiral",
-		src: "/sprites/menu/ship-cryptocom.png?v=2",
+		src: "/sprites/menu/ship-cryptocom.png?v=4",
 		color: "#1199fa"
 	}
 ];
