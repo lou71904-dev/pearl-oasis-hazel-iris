@@ -85,7 +85,7 @@ const CSS = `
 @container gx (max-aspect-ratio:1/1){
  .ol::after{background:#160a30c0}
  .on-find{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.ol .on-make{flex:none;min-height:17cqh}.on-make b{font-size:9cqw}
- .on-left{padding:0 6px}.on-join>span{line-height:1.1}.on-join input{flex:1;width:auto}
+ .on-left{padding:0 6px}.on-join>span{line-height:1.1}.on-join input{flex:1;width:auto;font-size:21px;letter-spacing:.1em;padding:0}
  .on-lob{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
  .on-head{flex-wrap:wrap;gap:8px 12px}.on-code{gap:8px}.on-code b{font-size:9cqw}.on-code>span{display:none}
  .on-seats{grid-template:repeat(4,minmax(0,1fr))/repeat(2,minmax(0,1fr))}
