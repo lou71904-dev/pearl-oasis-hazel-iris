@@ -147,12 +147,14 @@ function ladder(G: Ground, x: number, y: number, z: number, res: number, step: n
   }
 }
 function dunes(G: Ground, x: number, y: number, z: number, step: number) {
-  if (!G.dunes || step >= 40) return 0;
+  // Ridges 74 m apart need several points each. Any coarser and they turn into a crawling pattern, so they fade out first.
+  const fade = Math.min(1, (13 - step) / 7);
+  if (!G.dunes || fade <= 0) return 0;
   // The pattern hangs on the world, not on how finely we look, so every level of detail agrees where a dune is.
   const s = G.seed + 60, w = noise(x / 900, y / 900, z / 900, s) * 3.2, patch = Math.max(0, noise(x / 2600, y / 2600, z / 2600, s + 1) + G.dunes - 0.45);
   if (patch <= 0) return 0;
   const ph = (x * 0.6 + z * 0.35 + y * 0.72) / 74 + w, f = ph - Math.floor(ph);
-  return Math.min(1, patch * 3) * 4.2 * (f < 0.72 ? f / 0.72 : (1 - f) / 0.28);
+  return fade * Math.min(1, patch * 3) * 4.2 * (f < 0.72 ? f / 0.72 : (1 - f) / 0.28);
 }
 /**
  * Heights and colour variation for a whole square of ground, `T` steps a side with one spare all round.

@@ -26,13 +26,15 @@ const wrap = (l: number) => ((((l + 180) % 360) + 360) % 360) - 180;
 type Mode = "look" | "fly" | "drive";
 export type ExplorerOptions = { host: HTMLElement; base: string; world?: string; spot?: string; /** open on the list of worlds */ pick?: boolean; onClose: () => void; onStars: () => void; sound?: () => boolean };
 
+/** Smoothing edges is cheap on a strong graphics chip and slow on a small one, so ask which this is. */
+const strongGpu = () => { try { const g = document.createElement("canvas").getContext("webgl2", { powerPreference: "high-performance" }), x = g?.getExtension("WEBGL_debug_renderer_info"), n = g && x ? String(g.getParameter(x.UNMASKED_RENDERER_WEBGL)) : ""; g?.getExtension("WEBGL_lose_context")?.loseContext(); return /nvidia|geforce|rtx|gtx|quadro|radeon (rx|pro)|\barc\b|apple/i.test(n) && !/llvmpipe|swiftshader/i.test(n); } catch { return false; } };
 export function openExplorer(o: ExplorerOptions) {
   const root = el("div", "xp desk-app"), board = el("div", "xp-board"), canvas = el("canvas"), marks = el("div", "xp-marks"), desk = el("div", "desk xp-desk");
   root.append(board, desk);
   board.append(canvas, marks);
   o.host.append(root);
   const phone = matchMedia("(pointer: coarse)").matches || innerWidth < 760;
-  const R = new THREE.WebGLRenderer({ canvas, antialias: !phone && devicePixelRatio < 1.5, powerPreference: "high-performance" });
+  const R = new THREE.WebGLRenderer({ canvas, antialias: strongGpu(), powerPreference: "high-performance" });
   R.autoClear = false;
   R.outputColorSpace = THREE.SRGBColorSpace;
   const camera = new THREE.PerspectiveCamera(46, 1, 0.1, 100), nextCam = new THREE.PerspectiveCamera(46, 1, 1, 1e6), skyCam = new THREE.PerspectiveCamera(46, 1, 0.01, 20);
@@ -109,10 +111,10 @@ export function openExplorer(o: ExplorerOptions) {
     const age = performance.now() - h.from;
     if (age > 8000) waitGo.hidden = false;
     if (h.files) { if (age > 45000) reveal(); return; }
-    const left = globe.left + globe.leftPics * 0.5; h.most = Math.max(h.most, left, 1);
+    const left = globe.left + globe.leftPics * 0.5 + globe.leftRound * 0.25; h.most = Math.max(h.most, left, 1);
     showPart(h.base + (1 - h.base) * 0.98 * (1 - left / h.most));
     // The ground first. Photos get a little longer, but a slow photo service never keeps you out.
-    h.quiet = globe.left === 0 && (globe.leftPics === 0 || age > 7000) ? h.quiet + 1 : 0;
+    h.quiet = globe.left === 0 && (globe.leftPics === 0 || age > 7000) && (globe.leftRound < 12 || age > 9000) ? h.quiet + 1 : 0;
     if (h.quiet > 3 || age > 45000) reveal();
   };
 
@@ -239,18 +241,23 @@ export function openExplorer(o: ExplorerOptions) {
     const mid = r.pts[r.pts.length >> 1]!; flyTo(mid[0], mid[1], clamp(r.straight * 1.5, w.R * 0.004, w.R * 3.2), 38);
     panelOf = ""; sheet("route");
   };
+  /** Where the line was last laid close to the ground, and how fine that ground was. */
+  let laid: { d: D3; z: number } | null = null;
   const buildLine = () => {
     if (line) { line.removeFromParent(); line.geometry.dispose(); (line.material as THREE.Material).dispose(); line = null; }
     if (!route) return;
     const pts: number[] = [], P = route.r.pts, tot = angle(route.a, route.b) || 1e-9;
     let c: D3 | null = null, run = 0;
     for (let i = 0; i < P.length; i++) {
-      const a = P[i]!, b = P[Math.min(i + 1, P.length - 1)]!, A = dirOf(...a), B = dirOf(...b), n = i === P.length - 1 ? 1 : 3;
-      for (let k = 0; k < n; k++) {
-        const t = k / n, d: D3 = [A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t, A[2] + (B[2] - A[2]) * t], l = Math.hypot(...d); d[0] /= l; d[1] /= l; d[2] /= l;
-        const ll = toLL(d), f = clamp((run + angle(a, ll)) / tot, 0, 1), h = globe.height(ll[0], ll[1], 60) + lineLift + (route.how.hop ? Math.sin(f * Math.PI) * tot * w.R * 0.24 : 0), r = w.R + h;
+      const a = P[i]!, b = P[Math.min(i + 1, P.length - 1)]!, A = dirOf(...a), B = dirOf(...b), len = angle(a, b) * w.R;
+      let t = 0;
+      do {
+        const d: D3 = [A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t, A[2] + (B[2] - A[2]) * t], l = Math.hypot(...d); d[0] /= l; d[1] /= l; d[2] /= l;
+        const ll = toLL(d), f = clamp((run + angle(a, ll)) / tot, 0, 1), off = laid && !route.how.hop ? angle(ll, toLL(laid.d)) * w.R : 1e9, h = (off < 5000 ? globe.surface(ll[0], ll[1]) + 0.35 + Math.max(0, off - 400) * 0.0012 : globe.height(ll[0], ll[1], 60) + lineLift) + (route.how.hop ? Math.sin(f * Math.PI) * tot * w.R * 0.24 : 0), r = w.R + h;
         c ??= [d[0] * r, d[1] * r, d[2] * r]; pts.push(d[0] * r - c[0], d[1] * r - c[1], d[2] * r - c[2]);
-      }
+        // Close to you it follows every bump. Far off, a few points are plenty.
+        t += off < 1200 ? 6 / Math.max(len, 6) : off < 5000 ? 40 / Math.max(len, 40) : 0.334;
+      } while (t < 0.999 && i < P.length - 1);
       run += angle(a, b);
     }
     lineC = c!;
@@ -526,7 +533,7 @@ export function openExplorer(o: ExplorerOptions) {
     if (!globe) return;
     // Slow device: draw fewer pixels rather than fewer frames.
 if (!held) slow += dt > 0.055 ? 4 : dt > 0.03 ? 1.5 : dt < 0.02 ? -0.6 : 0;
-    if (slow > 50) { slow = 0; if (ratio > 0.62) { ratio *= 0.82; size(); } else if (globe.ease < 1.6) globe.ease += 0.2; } slow = Math.max(-60, slow);
+    if (slow > 50) { slow = 0; if (ratio > 0.8) { ratio = Math.max(0.75, ratio * 0.8); size(); } else if (globe.ease < 1.6) globe.ease += 0.2; } slow = Math.max(-60, slow);
     frame(dt);
   };
   /** The camera for a view hung off a point on the ground. */
@@ -559,7 +566,7 @@ if (!held) slow += dt > 0.055 ? 4 : dt > 0.03 ? 1.5 : dt < 0.02 ? -0.6 : 0;
       stepCraft(held ? 0 : dt);
       swoop = Math.max(0, swoop - dt / 2.4); const ch = craft.camHead, cp = craft.camPitch + 0.25 * swoop, back = (mode === "drive" ? 9.2 : 11.5) * (innerWidth < innerHeight ? 1.25 : 1) * (1 + 5 * swoop * swoop * (3 - 2 * swoop)), d = craft.dir, F = fwd(d, ch), P = at(d, (mode === "drive" ? craft.sit ?? craft.alt : craft.alt) + (mode === "drive" ? 1.7 : 1.4)), c = Math.cos(cp), s = Math.sin(cp);
       cam = [P[0] - F[0] * back * c + d[0] * back * s, P[1] - F[1] * back * c + d[1] * back * s, P[2] - F[2] * back * c + d[2] * back * s];
-      const l = Math.hypot(...cam), cd: D3 = [cam[0] / l, cam[1] / l, cam[2] / l], cg = globe.surface(...toLL(cd)) + 1.1;
+      const l = Math.hypot(...cam), cd: D3 = [cam[0] / l, cam[1] / l, cam[2] / l], cg = globe.surface(...toLL(cd)) + 1.6;
       // Rise over any ridge between you and the craft, so the ground never hides it.
       let lift = Math.max(0, cg - (l - w.R)); for (const t of [0.35, 0.6, 0.82]) { const q: D3 = [P[0] + (cam[0] - P[0]) * t, P[1] + (cam[1] - P[1]) * t, P[2] + (cam[2] - P[2]) * t], m = Math.hypot(...q); lift = Math.max(lift, (globe.surface(...toLL(q)) + 0.45 - (m - w.R)) / t); }
       camLift = lift > camLift ? camLift + (lift - camLift) * Math.min(1, dt * 12) : camLift + (lift - camLift) * Math.min(1, dt * 3); const k = 1 + Math.max(camLift, cg - (l - w.R)) / l; cam = [cam[0] * k, cam[1] * k, cam[2] * k];
@@ -568,7 +575,7 @@ if (!held) slow += dt > 0.055 ? 4 : dt > 0.03 ? 1.5 : dt < 0.02 ? -0.6 : 0;
     lastCam = cam;
     const cl = Math.hypot(...cam), cu: D3 = [cam[0] / cl, cam[1] / cl, cam[2] / cl], cll = toLL(cu), ground = w.kind === "rock" || cl - w.R < w.R * 0.3 ? globe.height(cll[0], cll[1], Math.max(0.5, (cl - w.R) * 0.003)) : 0, agl = Math.max(0.5, cl - w.R - ground); lastAlt = agl;
     camera.position.set(0, 0, 0); camera.up.set(...up); camera.lookAt(look[0] - cam[0], look[1] - cam[1], look[2] - cam[2]);
-    const flying = mode === "fly" && agl > 60; camera.near = mode !== "look" && !flying ? 0.35 : clamp(agl * 0.12, 0.4, w.R * 0.2);
+    const flying = mode === "fly" && agl > 60; camera.near = mode !== "look" && !flying ? 1 : clamp(agl * 0.12, 0.4, w.R * 0.2);
     const hz = Math.sqrt(Math.max(0, cl * cl - (w.R + Math.min(0, w.span[0])) ** 2)); camera.far = Math.max(hz + Math.sqrt(2 * w.R * Math.max(w.span[1], 2000) * globe.ex) * 1.5, w.ring ? cl + w.ring.r1 : 0, 4000) * 1.05; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
     skyCam.quaternion.copy(camera.quaternion); skyCam.updateProjectionMatrix(); skyCam.updateMatrixWorld();
     // Light: a chosen time of day where you are, or the real one.
@@ -585,7 +592,8 @@ if (!held) slow += dt > 0.055 ? 4 : dt > 0.03 ? 1.5 : dt < 0.02 ? -0.6 : 0;
     watchLoad();
     if (cloudM && w.clouds) { const k = clamp((agl - w.clouds.see * 0.35) / (w.clouds.see * 0.65), 0, 1); cloudM.visible = clouds && k > 0; (cloudM.material as THREE.ShaderMaterial).uniforms.o!.value = k; cloudM.position.set(-cam[0], -cam[1], -cam[2]); }
     if (rings) rings.position.set(-cam[0], -cam[1], -cam[2]);
-    if (route) { const need = Math.max(3, agl * (agl > 5e4 ? 0.012 : 0.004)); if (!line || need > lineLift * 2 || need < lineLift / 2.2) { lineLift = need; buildLine(); } if (line) { line.position.set(lineC[0] - cam[0], lineC[1] - cam[1], lineC[2] - cam[2]); const lm = line.material as LineMaterial; lm.resolution.set(canvas.width / ratio, canvas.height / ratio); lm.depthTest = agl > 5e4 || (mode !== "look" && agl < 80); } }
+    if (route) { const need = Math.max(3, agl * (agl > 5e4 ? 0.012 : 0.004)); const low = mode === "drive", z = low ? globe.fine(...toLL(craft.dir)) : 0, stale = low ? !laid || laid.z !== z || Math.hypot(...laid.d.map((v, i) => v - craft.dir[i]!)) * w.R > 250 : !!laid; if (stale) laid = low ? { d: [...craft.dir] as D3, z } : null;
+      if (!line || stale || need > lineLift * 2 || need < lineLift / 2.2) { lineLift = need; buildLine(); } if (line) { line.position.set(lineC[0] - cam[0], lineC[1] - cam[1], lineC[2] - cam[2]); const lm = line.material as LineMaterial; lm.resolution.set(canvas.width / ratio, canvas.height / ratio); lm.depthTest = agl > 5e4 || (mode !== "look" && agl < 80); } }
     scatter(cam);
     shade.visible = mode === "drive" && !!rover;
     if (rover) { rover.root.visible = mode === "drive"; if (mode === "drive") { settle(cam, dt); cast(cam, Math.max(0, craft.sit! - craft.ground - 0.3), clamp(el0 * 4, 0, 1)); const n = el0 < 0.06 ? 60 : 0; rover.lamps.forEach((l) => { l.intensity = n; }); } }

@@ -39,7 +39,7 @@ export const AIR = /* glsl */ `
 const TONE = /* glsl */ `vec3 tone(vec3 c){ c *= 0.92; c = (c * (2.51 * c + 0.03)) / (c * (2.43 * c + 0.59) + 0.14); return pow(clamp(c, 0.0, 1.0), vec3(1.0 / 2.2)); }`;
 export const airUniforms = () => ({ uSun: { value: new THREE.Vector3(0, 0, 1) }, uCamUp: { value: new THREE.Vector3(0, 1, 0) }, uBeta: { value: new THREE.Vector3() }, uAirCol: { value: new THREE.Vector3() }, uRk: { value: 1 }, uAltk: { value: 1 }, uHk: { value: 0 }, uMie: { value: 0 } });
 
-type Node = { key: string; z: number; x: number; y: number; c: D3; r: number; size: number; mesh: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial> | null; asked: boolean; seen: number; kids: Node[] | null; lo: number; hi: number; /** the last time the ground under it changed */ since: number };
+type Node = { key: string; z: number; x: number; y: number; c: D3; r: number; size: number; mesh: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial> | null; asked: boolean; seen: number; kids: Node[] | null; lo: number; hi: number; /** the last time the ground under it changed */ since: number; /** last frame it was the level of detail in use here, on screen or not */ cut: number; /** drawn as finer squares right now */ split: boolean };
 type Pic = { tries?: number; tex: THREE.Texture | null; /** waiting, loading, here, or not there */ state: 0 | 1 | 2 | 3; seen: number; p: number };
 
 const VERT = /* glsl */ `
@@ -84,11 +84,11 @@ if (uHasTile > 0.0) {
       vec3 c = mix(vec3(1.0, .22, .02), vec3(1.0, .86, .42), clamp(dot(alb, vec3(.4)) * 1.15 + (a - .5) * .35 + (b - .5) * .3 + var * .25, 0., 1.));
       float mu = max(dot(up, V), 0.0); gl_FragColor = vec4(tone(c * c * (.18 + 1.15 * mu)), 1.0); return;
     }
-    if (uKind < 0.5 && uSoil > 0.5 && dist < 1600.0) {
-      vec2 gp = flat2(vQ); float k = 1.0 - smoothstep(500.0, 1600.0, dist), k2 = 1.0 - smoothstep(25.0, 90.0, dist);
+    if (uKind < 0.5 && uSoil > 0.5 && dist < 600.0) {
+      vec2 gp = flat2(vQ); float k = 1.0 - smoothstep(150.0, 600.0, dist), kb = 1.0 - smoothstep(50.0, 200.0, dist), k2 = 1.0 - smoothstep(25.0, 90.0, dist);
       vec4 a = texture2D(uGrit, gp / 32.0), b = texture2D(uGrit, gp.yx / 8.0), c = k2 > 0.0 ? texture2D(uGrit, gp / 2.0) : vec4(.5);
-      vec3 q = lean(a) * .5 * k + lean(b.grba) * .8 * k + lean(c) * 1.5 * k2; q -= N * dot(q, N);
-      N = normalize(N + q); alb *= 1.0 + ((a.b - .5) * .55 + (b.b - .5) * .6) * k + (c.b - .5) * 1.0 * k2;
+      vec3 q = lean(a) * .5 * k + lean(b.grba) * .8 * kb + lean(c) * 1.5 * k2; q -= N * dot(q, N);
+      N = normalize(N + q); alb *= 1.0 + (a.b - .5) * .55 * k + (b.b - .5) * .6 * kb + (c.b - .5) * 1.0 * k2;
     }
     if (uKind < 0.5) {
       // Closer in than any photo reaches: grain, bare rock on the steep bits, dust in the hollows.
@@ -245,7 +245,7 @@ export class Globe {
   /** The big files a world opens with. */
   static files(w: World, base: string) { return [`${w.id}-s.webp`, w.s && `${w.id}-hs.webp`, `${w.map ?? w.id}.webp`, w.h && `${w.id}-h.webp`].filter((x): x is string => !!x).map((x) => base + x); }
   /** What the view in front of you still lacks: squares of ground, and photos. */
-  left = 1; leftPics = 0;
+  left = 1; leftPics = 0; /** the same for the ground behind you */ leftRound = 0;
   /** Above 1, draws coarser ground. For machines that cannot keep up. */
   ease = 1;
   /** Height above the average surface, kept up to date by update(). */
@@ -283,12 +283,13 @@ export class Globe {
   }
   height(lon: number, lat: number, step = 0.5) { return heightAt(this.ground, lon, lat, step) * this.ex; }
   /** How finely the ground here is drawn right now. */
-  fine(lon: number, lat: number) { let n: Node | undefined = this.roots[lon < 0 ? 0 : 1], z = 0; while (n) { if (n.mesh?.visible) z = n.z; if (!n.kids) break; const d: number = 180 / 2 ** (n.z + 1), i: number = Math.floor((lon + 180) / d) - n.x * 2, j: number = Math.floor((90 - lat) / d) - n.y * 2; n = n.kids[(i > 0 ? 1 : 0) + (j > 0 ? 2 : 0)]; } return z; }
+  fine(lon: number, lat: number) { let n: Node | undefined = this.roots[lon < 0 ? 0 : 1], z = 0; while (n) { if (n.mesh && this.frame - n.cut < 2) z = n.z; if (!n.kids) break; const d: number = 180 / 2 ** (n.z + 1), i: number = Math.floor((lon + 180) / d) - n.x * 2, j: number = Math.floor((90 - lat) / d) - n.y * 2; n = n.kids[(i > 0 ? 1 : 0) + (j > 0 ? 2 : 0)]; } return z; }
   /** The height of the ground exactly as it is drawn right now, so wheels and rocks sit on what you see. */
   surface(lon: number, lat: number): number {
     let n: Node | undefined = this.roots[lon < 0 ? 0 : 1], best: Node | null = null;
     while (n) {
-      if (n.mesh?.visible) best = n;
+      // The level in use here, whether or not the camera happens to face it. Otherwise turning round would move the ground.
+      if (n.mesh && this.frame - n.cut < 2) best = n;
       if (!n.kids) break;
       const d: number = 180 / 2 ** (n.z + 1), i: number = Math.floor((lon + 180) / d) - n.x * 2, j: number = Math.floor((90 - lat) / d) - n.y * 2;
       n = n.kids[(i > 0 ? 1 : 0) + (j > 0 ? 2 : 0)];
@@ -306,7 +307,7 @@ export class Globe {
     const key = `${z}/${x}/${y}`, old = this.nodes.get(key);
     if (old) return old;
     const d = 180 / 2 ** z, u = dirOf(-180 + (x + 0.5) * d, 90 - (y + 0.5) * d), R = this.w.R, size = d * RAD * R;
-    const n: Node = { key, z, x, y, c: [u[0] * R, u[1] * R, u[2] * R], r: size * 0.72, size, mesh: null, asked: false, seen: 0, kids: null, lo: 0, hi: 0, since: this.gen };
+    const n: Node = { key, z, x, y, c: [u[0] * R, u[1] * R, u[2] * R], r: size * 0.72, size, mesh: null, asked: false, seen: 0, kids: null, lo: 0, hi: 0, since: this.gen, cut: -9, split: false };
     this.guess(n);
     this.nodes.set(key, n);
     return n;
@@ -343,7 +344,7 @@ export class Globe {
   private drop(n: Node) { const m = n.mesh; if (!m) return; m.removeFromParent(); m.geometry.deleteAttribute("uv"); m.geometry.setIndex(null); m.geometry.dispose(); (m.material.uniforms.uSlope!.value as THREE.Texture).dispose(); m.material.dispose(); n.mesh = null; }
 
   /** Real pictures from NASA's public map service, square for square with the ground. */
-  private picture(n: Node, p: number, show: boolean) {
+  private picture(n: Node, p: number, show: boolean, view = true) {
     const L = this.w.live, u = show ? n.mesh!.material.uniforms : null;
     if (!L || !this.live || this.look || this.tiles.bad >= 8) { if (u) u.uHasTile!.value = 0; return; }
     const get = (z: number) => { const s = 2 ** (n.z - z), key = `${z}/${Math.floor(n.y / s)}/${Math.floor(n.x / s)}`; let q = this.pics.get(key); if (!q) this.pics.set(key, (q = { tex: null, state: 0, seen: 0, p: 0 })); return q; };
@@ -352,16 +353,17 @@ export class Globe {
     for (; z >= 2; z--) {
       const q = get(z);
       if (q.state === 3) continue;
-      if (top < 0) { top = z; want(q, p); if (show && q.state < 2) this.leftPics++; }
+      if (top < 0) { top = z; want(q, p); if (show && view && q.state < 2) this.leftPics++; }
       if (q.tex) { use = q; q.seen = this.frame; if (u) {
+        const d = n.mesh!.userData, on = this.frame - (d.shown ?? -9) < 3;
         if (u.uTile!.value !== q.tex) {
-          const d = n.mesh!.userData, f = 1 / 2 ** (n.z - z);
-          if (d.photo) { u.uWas!.value = u.uTile!.value; u.uWasR!.value.copy(u.uTileR!.value); u.uNew!.value = 0; }
-          // A square that is new on screen starts with the photo its parent already had, so nothing blinks.
-          else u.uHasTile!.value = this.frame - (d.born ?? 0) < 3 ? 1 : 0;
+          const f = 1 / 2 ** (n.z - z);
+          // Fade only what you are already looking at. Ground that is just coming into view arrives finished.
+          if (d.photo && on) { u.uWas!.value = u.uTile!.value; u.uWasR!.value.copy(u.uTileR!.value); u.uNew!.value = 0; } else u.uNew!.value = 1;
           d.photo = true; u.uTile!.value = q.tex; u.uTileR!.value.set((n.x * f) % 1, 1 - ((n.y * f) % 1) - f, f, f);
         }
-        u.uNew!.value = Math.min(1, u.uNew!.value + 0.06);
+        if (!on) { u.uNew!.value = 1; u.uHasTile!.value = 1; }
+        u.uNew!.value = Math.min(1, u.uNew!.value + 0.05);
         if (u.uNew!.value >= 1) u.uWas!.value = this.white;
       } break; }
     }
@@ -412,8 +414,10 @@ export class Globe {
     for (const c of this.scene.children) if (c.userData.c) c.visible = false;
     this.want.length = 0;
     // On the way somewhere the ground rushes by, so its fine detail can wait for where you will stop.
-    this.left = 0;
-    this.scan(cam, camera, (this.phone ? 0.52 : 0.42) * this.ease * (next ? 1.7 : 1), sees, 1, true);
+    this.left = this.leftRound = 0;
+    // Near the ground you can turn on the spot, so all of it is kept ready, not just the part ahead.
+    const around = this.w.kind === "rock" && Math.hypot(...cam) - R < R * 0.12;
+    this.scan(cam, camera, (this.phone ? 0.52 : 0.42) * this.ease * (next ? 1.7 : 1), sees, 1, true, around && !next);
     if (next) { const l = Math.hypot(...next.cam); this.scan(next.cam, next.camera, this.phone ? 0.52 : 0.42, Math.sqrt(Math.max(0, l * l - low * low)) + Math.sqrt(Math.max(0, (R + this.w.span[1] * this.ex) ** 2 - low * low)), 2, false); }
     this.want.sort((a, b) => b.p - a.p);
     this.pump();
@@ -422,14 +426,15 @@ export class Globe {
     if (this.frame % 90 === 0) this.tidy();
   }
   private over(c: D3) { const l = Math.hypot(...c); return l - this.w.R - heightAt(this.ground, Math.atan2(c[0], c[2]) / RAD, Math.asin(c[1] / l) / RAD, 200); }
-  private scan(cam: D3, camera: THREE.PerspectiveCamera, K: number, sees: number, rush: number, show: boolean) {
+  private scan(cam: D3, camera: THREE.PerspectiveCamera, K: number, sees: number, rush: number, show: boolean, around = false) {
     this.frustum.setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
-    const rel = (n: Node): D3 => [n.c[0] - cam[0], n.c[1] - cam[1], n.c[2] - cam[2]], list: [Node, number][] = [];
-    const seen = (n: Node) => {
+    const rel = (n: Node): D3 => [n.c[0] - cam[0], n.c[1] - cam[1], n.c[2] - cam[2]], list: [Node, number, boolean][] = [];
+    /** 0 over the horizon, 1 there but out of view, 2 in view. */
+    const seen = (n: Node): 0 | 1 | 2 => {
       const c = rel(n), r = n.r + Math.max(Math.abs(n.lo), Math.abs(n.hi)) * (this.ex - 1), l = Math.hypot(...c);
-      if (l - r > sees) return false;
+      if (l - r > sees) return 0;
       this.sphere.center.set(...c); this.sphere.radius = r * 1.02;
-      return this.frustum.intersectsSphere(this.sphere);
+      return this.frustum.intersectsSphere(this.sphere) ? 2 : 1;
     };
     // Wide squares first: they fill the view while the fine ones are made.
     const ask = (n: Node, p: number) => { if (!n.asked) this.want.push({ n, p: Math.min(p, 40) * rush * 1.5 ** -n.z }); };
@@ -437,42 +442,49 @@ export class Globe {
     // Standing on the ground you see distant land nearly edge-on, where extra detail would be lost.
     const low = Math.hypot(...cam) - this.w.R < this.w.span[1] + 3000 && this.w.kind === "rock" && this.over(cam) < 3000;
     /** True when this square can be shown, by itself or by the finer ones inside it. */
-    const visit = (n: Node): boolean => {
+    const visit = (n: Node, view: boolean): boolean => {
       n.seen = this.frame;
-      const c = rel(n), near = Math.max(Math.hypot(...c) - n.size * 0.52, n.size * 0.02), p = n.size / near, deeper = p > (low ? K * Math.min(1.6, Math.max(1, 0.55 + near / 700)) : K) && n.z < this.maxZ;
+      const c = rel(n), near = Math.max(Math.hypot(...c) - n.size * 0.52, n.size * 0.02), p = n.size / near, edge = (low ? K * Math.min(1.6, Math.max(1, 0.55 + near / 700)) : K) * (n.split ? 0.86 : 1), deeper = p > edge && n.z < this.maxZ, rank = view ? 1 : 0.06;
+      // A little give between splitting and joining, so a square on the line does not flip back and forth.
+      if (show) n.split = deeper;
       // Only every other level is built on the way down. That halves the wait for the finest one.
-      if ((!deeper || n.z < 3 || n.z % 2 === 0) && missing(n)) ask(n, p * (n.mesh ? 1 : 4));
-      if (show && !deeper && missing(n)) this.left++;
+      if ((!deeper || n.z < 3 || n.z % 2 === 0) && missing(n)) ask(n, p * (n.mesh ? 1 : 4) * rank);
+      if (show && !deeper && missing(n)) { if (view) this.left++; else this.leftRound++; }
       if (deeper) {
         n.kids ??= [0, 1, 2, 3].map((i) => this.node(n.z + 1, n.x * 2 + (i & 1), n.y * 2 + (i >> 1)));
         const from = list.length; let ok = true;
         for (const k of n.kids) {
           k.seen = this.frame;
-          if (seen(k)) { if (!visit(k)) ok = false; } else if (missing(k) && (k.z % 2 === 0 || k.size / near < K * 2)) ask(k, Math.min(p, 8) * 0.012);
+          const v = seen(k);
+          // Ground behind you is kept ready too, but only what you can see decides what is drawn.
+          if (v === 2 || (v && around)) { if (!visit(k, view && v === 2) && (v === 2 || !view)) ok = false; } else if (missing(k) && (k.z % 2 === 0 || k.size / near < K * 2)) ask(k, Math.min(p, 8) * 0.012);
         }
         if (ok) return true;
         list.length = from;
       }
       // Send for the photos of where you are heading now, not when you get there.
       if (!show && !deeper) this.picture(n, p * 3, false);
-      if (n.mesh) { list.push([n, p]); return true; }
-      if (!deeper && n.kids?.every((k) => k.mesh)) { for (const k of n.kids) if (seen(k)) { k.seen = this.frame; list.push([k, p]); } return true; }
+      if (n.mesh) { list.push([n, p, view]); return true; }
+      if (!deeper && n.kids?.every((k) => k.mesh)) { for (const k of n.kids) { const v = seen(k); if (v === 2 || (v && around)) { k.seen = this.frame; list.push([k, p, view && v === 2]); } } return true; }
       return false;
     };
-    for (const r of this.roots) visit(r);
+    for (const r of this.roots) visit(r, true);
     if (show) this.leftPics = 0;
-    if (show) for (const [n, p] of list) {
+    if (show) for (const [n, p, view] of list) {
       const m = n.mesh!, c = m.userData.c as D3;
-      m.visible = true; n.seen = this.frame;
+      n.seen = n.cut = this.frame;
+      if (!view) { this.picture(n, p * 0.05, true, false); continue; }
+      m.visible = true;
       m.matrix.makeTranslation(c[0] - cam[0], c[1] - cam[1], c[2] - cam[2]);
       m.matrixWorldNeedsUpdate = true;
       this.picture(n, p, true);
+      m.userData.shown = this.frame;
     }
   }
   private tidy() {
-    const keep = this.phone ? 260 : 480, l = [...this.nodes.values()].filter((n) => n.mesh && n.z > 2);
+    const keep = this.phone ? 480 : 850, l = [...this.nodes.values()].filter((n) => n.mesh && n.z > 2);
     if (l.length > keep) { l.sort((a, b) => a.seen - b.seen); for (const n of l.slice(0, l.length - keep)) { if (this.frame - n.seen < 60) break; this.drop(n); n.asked = false; } }
-    const p = [...this.pics].filter(([, v]) => v.tex), max = this.phone ? 90 : 200;
+    const p = [...this.pics].filter(([, v]) => v.tex), max = this.phone ? 160 : 320;
     if (p.length > max) { p.sort((a, b) => a[1].seen - b[1].seen); for (const [k, v] of p.slice(0, p.length - max)) if (this.frame - v.seen > 60) { v.tex!.dispose(); this.pics.delete(k); } }
   }
   dispose() { this.stop.abort();
