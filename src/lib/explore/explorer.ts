@@ -5,6 +5,7 @@ import { Line2 } from "three/examples/jsm/lines/Line2.js";
 import { LineGeometry } from "three/examples/jsm/lines/LineGeometry.js";
 import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
 import { type D3, dirOf, Globe } from "./globe";
+import { Rocks } from "./rocks";
 import { gather } from "./files";
 import { type Craft, makeRocket, makeRover } from "./kit";
 import { angle, bearing, type How, type LonLat, type Route, toLL } from "./route";
@@ -56,7 +57,7 @@ export function openExplorer(o: ExplorerOptions) {
   let route: { r: Route; a: LonLat; b: LonLat; an: string; bn: string; how: How } | null = null;
   let line: Line2 | null = null, lineC: D3 = [0, 0, 0], lineLift = 0, ride = -1;
   let cloudM: THREE.Mesh | null = null, rings: THREE.Mesh | null = null;
-  let rocks: THREE.InstancedMesh | null = null, rockCell = "";
+  let rocks: Rocks | null = null, free: D3 | null = null;
   let fly: { t: number; dur: number; a: typeof view; b: typeof view; hump: number; done?: () => void; to: Mode } | null = null;
 
   const enu = (d: D3) => { const c = Math.hypot(d[0], d[2]) || 1e-9, e: D3 = [d[2] / c, 0, -d[0] / c], n: D3 = [0, 0, 0]; n[0] = d[1] * e[2] - d[2] * e[1]; n[1] = d[2] * e[0] - d[0] * e[2]; n[2] = d[0] * e[1] - d[1] * e[0]; return { e, n, u: d }; };
@@ -105,17 +106,17 @@ export function openExplorer(o: ExplorerOptions) {
   };
   const reveal = () => { const h = held; if (!h) return; held = null; showPart(1); wait.classList.remove("on"); h.done(); };
   waitGo.addEventListener("click", reveal);
-  /** Called every frame while covered: lift the cover once the ground and its photos are all there. */
+  /** Called every frame while covered: lift the cover once all the ground is there. */
   const watchLoad = () => {
     const h = held; if (!h) return;
     const age = performance.now() - h.from;
-    if (age > 8000) waitGo.hidden = false;
-    if (h.files) { if (age > 45000) reveal(); return; }
-    const left = globe.left + globe.leftPics * 0.5 + globe.leftRound * 0.25; h.most = Math.max(h.most, left, 1);
+    if (age > 25000) waitGo.hidden = false;
+    if (h.files) { if (age > 90000) reveal(); return; }
+    const left = globe.left; h.most = Math.max(h.most, left, 1);
     showPart(h.base + (1 - h.base) * 0.98 * (1 - left / h.most));
-    // The ground first. Photos get a little longer, but a slow photo service never keeps you out.
-    h.quiet = globe.left === 0 && (globe.leftPics === 0 || age > 7000) && (globe.leftRound < 12 || age > 9000) ? h.quiet + 1 : 0;
-    if (h.quiet > 3 || age > 45000) reveal();
+    // Only ever lifted on ground that is whole, all the way round.
+    h.quiet = left === 0 ? h.quiet + 1 : 0;
+    if (h.quiet > 3 || age > 90000) reveal();
   };
 
   let noteT = 0;
@@ -174,11 +175,10 @@ export function openExplorer(o: ExplorerOptions) {
     } else if (k === "views") {
       panel.append(el("h2", "", "Views"));
       const row = (t: string, opts: [string, boolean, () => void][]) => { const d = el("div", "xp-row"); d.append(el("span", "", t)); const g = el("div"); for (const [n, on, fn] of opts) { const b = deskKey(n, "white small", () => { fn(); panelOf = ""; sheet("views"); }); b.classList.toggle("lit", on); b.setAttribute("aria-pressed", String(on)); g.append(b); } d.append(g); panel.append(d); };
-      row("Map", [["Photo", globe.look === 0, () => { globe.look = 0; }], ["Heights", globe.look === 1, () => { globe.look = 1; }]]);
+      row("Map", [["World", globe.look === 0, () => { globe.look = 0; }], ["Heights", globe.look === 1, () => { globe.look = 1; }]]);
       if (w.kind === "rock") row("Relief", ([1, 2, 5] as const).map((n) => [n === 1 ? "True" : `${n} times`, globe.ex === n, () => { globe.ex = n; buildLine(); }]));
       row("Names", [["Show", names, () => { names = true; }], ["Hide", !names, () => { names = false; }]]);
       row("Grid", [["Show", globe.gridOn, () => { globe.gridOn = true; }], ["Hide", !globe.gridOn, () => { globe.gridOn = false; }]]);
-      if (w.live) row("NASA photos", [["Live", globe.live, () => { globe.live = true; }], ["Off", !globe.live, () => { globe.live = false; }]]);
       if (w.clouds) row("Clouds", [["Show", clouds, () => { clouds = true; }], ["Hide", !clouds, () => { clouds = false; }]]);
       panel.append(el("p", "small", w.src === "measured" ? `The shape of ${w.name} is measured from orbit. Ground smaller than ${dist(w.id === "moon" ? 14000 : w.id === "earth" ? 14000 : 7400)} is modelled, except at famous places, where the measurements are much finer.` : w.src === "relief" ? `The shape of ${w.name} is worked out from relief maps, so heights are close but not exact. Small detail is modelled.` : w.kind === "rock" ? `The picture of ${w.name} is real. Nobody has measured all its heights, so the hills here are modelled.` : "The colours are real. The cloud shapes are modelled."));
     } else routeSheet();
@@ -269,6 +269,8 @@ export function openExplorer(o: ExplorerOptions) {
   /* ------------------------------------------------------------------ modes */
   /** The closest thing with a name, for telling you where you are going. */
   const nearest = (lon: number, lat: number) => { let b = "", d = 0.09; for (const s of w.spots) { const a = angle([s.lon, s.lat], [lon, lat]); if (a < d) { d = a; b = s.name; } } for (const p of places) { const a = angle([p[3], p[2]], [lon, lat]); if (a < d * 0.6) { d = a; b = p[0]; } } return b || `${deg(lat, "N", "S")}, ${deg(lon, "E", "W")}`; };
+  /** Worth more when the planet these moons circle hangs over the horizon this way. */
+  const above = (d: D3, head: number) => { if (!w.hang) return 0; const { e, n } = enu(d), el = Math.asin(clamp(d[2], -1, 1)); if (el < 0.02 || el > 0.62) return 0; return Math.max(0, Math.cos(Math.atan2(e[2], n[2]) - head * RAD)) ** 8 * 1.5; };
   /** A good place to set down near a point: level ground, facing the best view rather than the nearest wall. */
   const pad = (lon: number, lat: number) => {
     const o0 = dirOf(lon, lat), H = (d: D3, st: number) => globe.height(...toLL(d), st), reach = Math.min(9000, w.R * 0.02);
@@ -279,11 +281,21 @@ export function openExplorer(o: ExplorerOptions) {
       let view = -1e9, head = 0;
       if (slope < 0.75 || k === 0) for (let a = 0; a < 360; a += 24) {
         let wall = 0, lo = 0, hi = -1; for (const m of [80, 250, 800, 2500, 7000, 18000]) { const e = (H(slide(d, a, m).d, Math.max(4, m / 60)) - h - 2) / m - m / (2 * w.R); if (m < 1500) wall = Math.max(wall, e); else hi = Math.max(hi, e); lo = Math.min(lo, e); }
-        const v = Math.min(0.3, Math.max(0, hi)) * 2.2 + Math.min(0.25, -lo) * 1.2 - Math.max(0, wall - 0.05) * 6; if (v > view) { view = v; head = a; }
+        const v = above(d, a) + Math.min(0.3, Math.max(0, hi)) * 2.2 + Math.min(0.25, -lo) * 1.2 - Math.max(0, wall - 0.05) * 6; if (v > view) { view = v; head = a; }
       }
-      const s = view - slope * 2.4 - rr / reach * 0.12; if (s > best.s) best = { d, s, head };
+      const s = view - slope * 2.4 - rr / reach * 0.12 - (globe.sea(...toLL(d)) ? 20 : 0); if (s > best.s) best = { d, s, head };
     }
     const [lo, la] = toLL(best.d); return { lon: lo, lat: la, head: best.head };
+  };
+  /** The nearest beach, facing the water. */
+  const shore = (lon: number, lat: number) => {
+    const o0 = dirOf(lon, lat), wetAt = (d: D3) => globe.sea(...toLL(d)), here0 = wetAt(o0);
+    for (let r = 1500; r < 900_000; r *= 1.18) for (let k = 0; k < 20; k++) {
+      const a = k * 18 + r % 17; if (wetAt(slide(o0, a, r).d) === here0) continue;
+      let lo = r / 1.18, hi = r; for (let i = 0; i < 14; i++) { const m = (lo + hi) / 2; if (wetAt(slide(o0, a, m).d) === here0) lo = m; else hi = m; }
+      const s = slide(o0, a, here0 ? hi + 70 : lo - 70), [x, y] = toLL(s.d); if (globe.sea(x, y)) continue; return { lon: x, lat: y, head: here0 ? s.head + 180 : s.head };
+    }
+    return null;
   };
   let swoop = 0;
   const land = (lon: number, lat: number, head?: number, as?: Mode, name?: string) => {
@@ -295,13 +307,13 @@ export function openExplorer(o: ExplorerOptions) {
     cover("Landing", `Building the ground at ${name ?? nearest(lon, lat)}`, 0.15, wrapUp);
     void Promise.all([globe.near(o.base, lon, lat), Promise.race([globe.sharp, new Promise((r) => setTimeout(r, 12000))]), to === "drive" ? getRover() : null]).catch(() => {}).then(() => {
       if (g !== gen || dead || !held) return;
-      const p = head === undefined ? pad(lon, lat) : { lon, lat, head };
+      const p = head !== undefined ? { lon, lat, head } : (globe.ground.sea && (globe.sea(lon, lat) || (w.id === "titan" && Math.abs(lat) > 58)) && shore(lon, lat)) || pad(lon, lat);
       Object.assign(view, { lon: p.lon, lat: p.lat, head: p.head, range: 420, tilt: 72 });
-      setMode(to, true); held.files = false; held.from = performance.now() - Math.min(6000, performance.now() - held.from);
+      setMode(to, true); if (rocks) rocks.free = dirOf(p.lon, p.lat); free = dirOf(p.lon, p.lat); held.files = false; held.from = performance.now() - Math.min(6000, performance.now() - held.from);
     });
   };
   /** High up the horizon drops away, so the camera tips down to keep the world in view. */
-  const restPitch = () => (mode === "fly" ? clamp(0.2 + Math.acos(w.R / (w.R + Math.max(0, craft.alt))) * 0.8, 0.2, 1.1) : 0.22);
+  const restPitch = () => (mode === "fly" ? clamp(0.2 + Math.acos(w.R / (w.R + Math.max(0, craft.alt))) * 0.8, 0.2, 1.1) : 0.15);
   const setMode = (m: Mode, quiet = false) => {
     if (m === "drive" && w.kind !== "rock") { say(`${w.name} has no ground to drive on. Fly instead.`); m = "fly"; }
     if (m === mode && !quiet) return;
@@ -328,11 +340,11 @@ export function openExplorer(o: ExplorerOptions) {
     cover(n.name, n.fact, 0.75, () => {});
     if (globe) { globe.dispose(); }
     if (line) { line.geometry.dispose(); line = null; }
-    route = null; plan.a = plan.b = null; ride = -1; card.hidden = true; panel.hidden = true; panelOf = ""; rockCell = ""; rocks = null; mode = "look"; fly = null;
+    route = null; plan.a = plan.b = null; ride = -1; card.hidden = true; panel.hidden = true; panelOf = ""; rocks?.dispose(); rocks = null; mode = "look"; fly = null;
     w = n; places = []; marks.replaceChildren(); labels.clear();
     globe = new Globe(w, phone, R.capabilities.getMaxAnisotropy());
     const au = Math.hypot(...helio(w.sun, julian(Date.now()))) || 1;
-    sky = new Sky(w, o.base, globe.air, w.id === "sun" ? 1 : au);
+    sky = new Sky(w, o.base, globe.air, w.id === "sun" ? 1 : au, globe.how, globe.skyTex);
     globe.scene.add(sky.veil);
     cloudM = rings = null; extras.clear(); globe.scene.add(extras);
     if (w.clouds) { const c = w.clouds, m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.FrontSide, uniforms: { m: { value: null }, s: globe.air.uSun!, o: { value: 1 }, t: { value: new THREE.Vector3(...(c.col ?? [1, 1, 1])) }, full: { value: c.col ? 1 : 0 } }, vertexShader: "varying vec2 u; varying vec3 n; void main(){ u = uv; n = normal; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }", fragmentShader: "uniform sampler2D m; uniform vec3 s, t; uniform float o, full; varying vec2 u; varying vec3 n; void main(){ vec3 c = texture2D(m, u).rgb; float l = smoothstep(-.12, .7, dot(normalize(n), s)); float a = mix(smoothstep(.12, .85, c.r), 1., full); gl_FragColor = vec4(mix(vec3(1.), c, full) * t * (l * 1.02 + .015), a * o); }" });
@@ -342,7 +354,7 @@ export function openExplorer(o: ExplorerOptions) {
       new THREE.TextureLoader().load(o.base + k.file, (t) => { m.uniforms.m!.value = t; }); rings = new THREE.Mesh(ringGeo(k.r0, k.r1).rotateX(-Math.PI / 2), m); rings.renderOrder = 45; rings.frustumCulled = false; extras.add(rings); }
     const first = w.spots.find((s) => s.name === spot);
     Object.assign(view, { lon: (first?.lon ?? w.spots[0]?.lon ?? 0) - 42, lat: 12, range: w.R * (w.ring ? 6.4 : 3.5) * (innerWidth < innerHeight ? 1.7 : 1), head: 0, tilt: 0 });
-    credit.textContent = w.live?.credit ?? "";
+    credit.textContent = "";
     paint();
     void fetch(`${o.base}${w.id}-names.json`).then((r) => (r.ok ? r.json() : [])).then((p) => { if (g === gen) places = p; }).catch(() => {});
     let failed = false;
@@ -430,6 +442,7 @@ export function openExplorer(o: ExplorerOptions) {
       craft.head += a.x * dt * 78 * clamp(craft.v / 7, -1, 1) * (1 / (1 + Math.abs(craft.v) / 40)) * grip;
       // Compare where we were and where we are on the same ground, so ground that sharpens under the wheels never throws the rover.
       const was = G(craft.dir), s = slide(craft.dir, craft.head, craft.v * dt); craft.dir = s.d; craft.head = s.head;
+      const bump = rocks?.hit(craft.dir, craft.alt - was); if (bump) { craft.dir = bump; craft.v *= Math.max(0, 1 - dt * 7); }
       const g = G(craft.dir); craft.ground = g;
       if (craft.up) { craft.vy -= Math.max(w.g, 2.4) * (keysDown.has("Space") ? 1 : 1.7) * dt; craft.alt += craft.vy * dt; if (craft.alt <= g) { craft.alt = g; craft.up = false; craft.vy = 0; } }
       else { const rise = (g - was) / Math.max(dt, 1e-3); if (a.jump) { craft.vy = Math.min(5, 2 + Math.sqrt(w.g * 5)); craft.up = true; craft.alt = g + 0.05; } else if (rise < craft.vy - w.g * dt * 3 - 2.4 && craft.v > 9) { craft.up = true; } else { craft.vy = clamp(rise, -14, 14); craft.alt = g; } }
@@ -480,24 +493,10 @@ export function openExplorer(o: ExplorerOptions) {
     q.needsUpdate = true; shade.position.set(g0[0] - cam[0], g0[1] - cam[1], g0[2] - cam[2]);
     if (shade.parent !== globe.scene) globe.scene.add(shade);
   };
-  const scatter = (cam: D3) => {
-    const near = w.kind === "rock" && globe.ex === 1 && lastAlt < 160;
-    if (rocks) rocks.visible = near;
-    if (!near) return;
-    const d: D3 = mode === "look" ? dirOf(view.lon, view.lat) : craft.dir, ll = toLL(d), q = (22 / w.R) / RAD, cx = Math.round(ll[0] / (q / Math.max(0.05, Math.cos(ll[1] * RAD)))), cy = Math.round(ll[1] / q), key = `${cx},${cy},${globe.fine(...ll)}`;
-    if (!rocks) { const g = new THREE.IcosahedronGeometry(1, 1), p = g.attributes.position!; const v = new THREE.Vector3(); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const k = 0.76 + 0.34 * Math.abs(Math.sin(v.x * 5.1 + v.y * 3.7) * Math.cos(v.z * 4.3 + v.x * 2.2)); p.setXYZ(i, v.x * k, v.y * k * 0.72, v.z * k); } g.computeVertexNormals();
-      const c = (w.id === "earth" ? new THREE.Color(0.5, 0.45, 0.38) : new THREE.Color(w.tone[0] / 255, w.tone[1] / 255, w.tone[2] / 255)).convertSRGBToLinear().multiplyScalar(0.62); rocks = new THREE.InstancedMesh(g, new THREE.MeshStandardMaterial({ color: c, roughness: 0.95, flatShading: true, envMapIntensity: 0.15 }), 520); rocks.frustumCulled = false; globe.scene.add(rocks); }
-    if (key !== rockCell) {
-      rockCell = key; const c0 = at(d, 0), rnd = (a: number, b: number, k: number) => { const s = Math.sin(a * 127.1 + b * 311.7 + k * 74.7) * 43758.5453; return s - Math.floor(s); };
-      let n = 0; const m = new THREE.Matrix4(), qn = new THREE.Quaternion(), e = new THREE.Euler();
-      for (let i = -8; i <= 8 && n < 520; i++) for (let j = -8; j <= 8 && n < 520; j++) for (let k = 0; k < 2 && n < 520; k++) {
-        const a = cx + i, b = cy + j, u = rnd(a, b, k); if (u > (Math.hypot(i, j) < 4 ? 0.95 : 0.7)) continue;
-        const la = (b + rnd(a, b, k + 5) - 0.5) * q, lo = (a + rnd(a, b, k + 9) - 0.5) * (q / Math.max(0.05, Math.cos(la * RAD))), s = 0.09 + 1.5 * rnd(a, b, k + 13) ** 7 + 0.3 * rnd(a, b, k + 17) ** 2, dr = dirOf(lo, la), p = at(dr, globe.surface(lo, la) - s * 0.18);
-        m.compose(new THREE.Vector3(p[0] - c0[0], p[1] - c0[1], p[2] - c0[2]), qn.setFromEuler(e.set(u * 6, rnd(a, b, k + 3) * 6, rnd(a, b, k + 4) * 6)), new THREE.Vector3(s, s, s)); rocks.setMatrixAt(n++, m);
-      }
-      rocks.count = n; rocks.instanceMatrix.needsUpdate = true; rocks.userData.c = null; rocks.userData.at = c0;
-    }
-    const c0 = rocks.userData.at as D3; rocks.position.set(c0[0] - cam[0], c0[1] - cam[1], c0[2] - cam[2]);
+  const scatter = (cam: D3, day: number) => {
+    const near = w.kind === "rock" && globe.ex === 1 && lastAlt < 260;
+    if (near) if (!rocks) { rocks = new Rocks(globe, phone); rocks.free = free; }
+    rocks?.update(mode === "look" ? dirOf(view.lon, view.lat) : craft.dir, cam, near, globe.crag, day);
   };
 
   /* ------------------------------------------------------------------ names on the map */
@@ -523,6 +522,7 @@ export function openExplorer(o: ExplorerOptions) {
   };
 
   /* ------------------------------------------------------------------ every frame */
+  let seen: D3 | null = null; const roam: [number, number] = [0, 0];
   let camLift = 0, last = performance.now(), lastAlt = 1e7, raf = 0, uiT = 0, slow = 0, ratio = Math.min(devicePixelRatio || 1, 1.5);
   const size = () => { const W0 = board.clientWidth, H0 = board.clientHeight; R.setPixelRatio(ratio); R.setSize(W0, H0, false); camera.aspect = skyCam.aspect = W0 / Math.max(1, H0); camera.fov = skyCam.fov = W0 < H0 ? 58 : 46; };
   const ro = new ResizeObserver(size); ro.observe(board); size();
@@ -532,7 +532,7 @@ export function openExplorer(o: ExplorerOptions) {
     const dt = Math.min(0.06, (now - last) / 1000); last = now;
     if (!globe) return;
     // Slow device: draw fewer pixels rather than fewer frames.
-if (!held) slow += dt > 0.055 ? 4 : dt > 0.03 ? 1.5 : dt < 0.02 ? -0.6 : 0;
+if (!held && !(window as unknown as { __full?: number }).__full) slow += dt > 0.055 ? 4 : dt > 0.03 ? 1.5 : dt < 0.02 ? -0.6 : 0;
     if (slow > 50) { slow = 0; if (ratio > 0.8) { ratio = Math.max(0.75, ratio * 0.8); size(); } else if (globe.ease < 1.6) globe.ease += 0.2; } slow = Math.max(-60, slow);
     frame(dt);
   };
@@ -583,18 +583,18 @@ if (!held) slow += dt > 0.055 ? 4 : dt > 0.03 ? 1.5 : dt < 0.02 ? -0.6 : 0;
     if (realTime) sunTo.set(...sunDir(w, jd)); else { const d = dirOf(...ll), b = enu(d), a = ((hour - 12) / 12) * Math.PI, c = Math.cos(a), s = -Math.sin(a), t = 0.28; sunTo.set(d[0] * c + b.e[0] * s + b.n[0] * t, d[1] * c + b.e[1] * s + b.n[1] * t, d[2] * c + b.e[2] * s + b.n[2] * t).normalize(); }
     if (sun.distanceTo(sunTo) > 1.99) sun.x += 0.01; sun.lerp(sunTo, Math.min(1, dt * 3)).normalize();
     const el0 = sun.x * cu[0] + sun.y * cu[1] + sun.z * cu[2], A = globe.air; A.uSun!.value = sun; (A.uCamUp!.value as THREE.Vector3).set(...cu); A.uAltk!.value = Math.max(0, (cl - w.R) / 1000); A.uRk!.value = w.R / 1000;
-    if (w.air) { A.uHk!.value = w.air.h; const thick = w.id === "mars" ? 0.2 + 0.4 * clamp(agl / 6e5, 0, 1) + 1.9 * Math.exp(-agl / 1600) : 1; (A.uBeta!.value as THREE.Vector3).set(...w.air.tau).multiplyScalar(thick / w.air.h); }
+    if (w.air) { A.uHk!.value = w.air.h; const thick = w.id === "mars" ? 0.2 + 0.12 * clamp(agl / 6e5, 0, 1) + 1.9 * Math.exp(-agl / 1600) : w.id === "titan" || w.id === "venus" ? 0.22 + 0.78 * Math.exp(-agl / 25000) : w.id === "earth" ? 1 - 0.5 * clamp(agl / 1.5e5, 0, 1) : 1; (A.uBeta!.value as THREE.Vector3).set(...w.air.tau).multiplyScalar(thick / w.air.h); }
     const inAir = w.air ? Math.exp(-(cl - w.R) / (w.air.h * 2200)) * clamp(w.air.tau[1] * 6, 0, 1) : 0, day = clamp(el0 * 4 + 0.4, 0, 1) * inAir;
-    sky.update(camera, sun, jd, w.kind === "star" ? 0 : 1, day);
+    { const f = enu(cu); if (seen) { const m = [cu[0] - seen[0], cu[1] - seen[1], cu[2] - seen[2]], k = w.R / 1000; roam[0] += (m[0]! * f.e[0] + m[1]! * f.e[1] + m[2]! * f.e[2]) * k; roam[1] += (m[0]! * f.n[0] + m[1]! * f.n[1] + m[2]! * f.n[2]) * k; } seen = cu; sky.update(camera, sun, jd, w.kind === "star" ? 0 : 1, day, dt, f.e, f.n, roam); }
     lights.key.position.copy(sun).multiplyScalar(100); lights.key.intensity = 3.1 * clamp(el0 * 6 + 0.5, 0, 1); lights.hemi.position.set(...cu); lights.hemi.intensity = 0.25 + 1.1 * day; if (w.air) lights.hemi.color.setRGB(...w.air.col); else lights.hemi.color.set(0xb8c4dd);
     globe.scene.environmentIntensity = 0.12 + 0.3 * clamp(el0 + 0.3, 0, 1);
-    globe.update(cam, camera, dt, ahead());
+    globe.snap = !!held; globe.update(cam, camera, dt, ahead());
     watchLoad();
     if (cloudM && w.clouds) { const k = clamp((agl - w.clouds.see * 0.35) / (w.clouds.see * 0.65), 0, 1); cloudM.visible = clouds && k > 0; (cloudM.material as THREE.ShaderMaterial).uniforms.o!.value = k; cloudM.position.set(-cam[0], -cam[1], -cam[2]); }
     if (rings) rings.position.set(-cam[0], -cam[1], -cam[2]);
     if (route) { const need = Math.max(3, agl * (agl > 5e4 ? 0.012 : 0.004)); const low = mode === "drive", z = low ? globe.fine(...toLL(craft.dir)) : 0, stale = low ? !laid || laid.z !== z || Math.hypot(...laid.d.map((v, i) => v - craft.dir[i]!)) * w.R > 250 : !!laid; if (stale) laid = low ? { d: [...craft.dir] as D3, z } : null;
       if (!line || stale || need > lineLift * 2 || need < lineLift / 2.2) { lineLift = need; buildLine(); } if (line) { line.position.set(lineC[0] - cam[0], lineC[1] - cam[1], lineC[2] - cam[2]); const lm = line.material as LineMaterial; lm.resolution.set(canvas.width / ratio, canvas.height / ratio); lm.depthTest = agl > 5e4 || (mode !== "look" && agl < 80); } }
-    scatter(cam);
+    scatter(cam, clamp(el0 * 8 + 0.4, 0, 1));
     shade.visible = mode === "drive" && !!rover;
     if (rover) { rover.root.visible = mode === "drive"; if (mode === "drive") { settle(cam, dt); cast(cam, Math.max(0, craft.sit! - craft.ground - 0.3), clamp(el0 * 4, 0, 1)); const n = el0 < 0.06 ? 60 : 0; rover.lamps.forEach((l) => { l.intensity = n; }); } }
     if (rocket) { rocket.root.visible = mode === "fly"; if (mode === "fly") { place(rocket.root, craft.dir, craft.alt, craft.head, craft.pitch, craft.roll, cam); const p = 0.5 + 0.5 * axis().y + (axis().boost ? 0.9 : 0); rocket.flames.forEach((f) => f.scale.set(1, 1, 0.45 + p * 0.8 + Math.random() * 0.25)); } }
@@ -611,7 +611,7 @@ if (!held) slow += dt > 0.055 ? 4 : dt > 0.03 ? 1.5 : dt < 0.02 ? -0.6 : 0;
       rd.lat.v.textContent = deg(ll[1], "N", "S"); rd.lon.v.textContent = deg(ll[0], "E", "W"); rd.el.v.textContent = w.kind === "rock" ? `${Math.round(gh).toLocaleString("en")} m` : "none"; rd.alt.v.textContent = dist(mode === "drive" ? (craft.up ? Math.max(0, craft.alt - craft.ground) : 0) : agl); const v = mode === "look" ? 0 : Math.abs(craft.v) * 3.6; rd.spd.v.textContent = v > 36000 ? `${Math.round(v / 3600).toLocaleString("en")} km/s` : `${Math.round(v).toLocaleString("en")} km/h`; rd.hdg.v.textContent = `${String(Math.round((((mode === "look" ? view.head : craft.head) % 360) + 360) % 360) % 360).padStart(3, "0")}°`;
       if (realTime) paint();
       root.classList.toggle("busy", globe.busy > 6);
-      credit.hidden = !globe.tiles.got || !globe.live;
+      credit.hidden = true;
     }
   };
   if (import.meta.env.DEV || import.meta.env.VITE_DBG) (window as unknown as { __xp?: object }).__xp = { view, craft, get rover() { return rover; }, get cam() { return lastCam; }, get globe() { return globe; }, flyTo, land, go, setMode, showSpot, frame, plan, solve, startRide, hand, get route() { return route; }, get w() { return w; }, setHour: (h: number) => { hour = h; realTime = false; paint(); } };
@@ -621,7 +621,7 @@ if (!held) slow += dt > 0.055 ? 4 : dt > 0.03 ? 1.5 : dt < 0.02 ? -0.6 : 0;
   raf = requestAnimationFrame(tick);
   return {
     go,
-    close: () => { dead = true; cancelAnimationFrame(raf); removeEventListener("keydown", onKey, true); removeEventListener("keyup", onKey, true); ro.disconnect(); globe?.dispose(); env.dispose(); pm.dispose(); R.dispose(); root.remove(); },
+    close: () => { dead = true; cancelAnimationFrame(raf); removeEventListener("keydown", onKey, true); removeEventListener("keyup", onKey, true); ro.disconnect(); globe?.dispose(); env.dispose(); pm.dispose(); rocks?.dispose(); R.dispose(); root.remove(); },
   };
 }
 

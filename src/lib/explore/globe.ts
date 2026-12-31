@@ -1,8 +1,14 @@
-/** A whole world you can fall into: a quadtree of ground squares that sharpen as you come close, drawn around the camera so nothing shakes. */
+/**
+ * A whole world you can fall into. The ground is one unbroken sheet: square rings nested round you, each twice as wide and half as fine as the one inside it.
+ * The widest ring always wraps the planet, so there is ground everywhere from the first moment, and turning your head never needs anything new.
+ * Nothing is streamed: shapes and surface are worked out here, with the world's map only as a guide for colour.
+ */
 import * as THREE from "three";
+import { BAKE } from "./bake";
 import { drop, grab } from "./files";
-import type { ChunkMsg } from "./terrain.worker";
-import { type Grid, type Ground, heightAt, lay, unpack } from "./height";
+import { type Look, lookOf } from "./looks";
+import type { RingMsg } from "./terrain.worker";
+import { type Grid, type Ground, heightAt, lay, unpack, wet } from "./height";
 import type { World } from "./worlds";
 import type { How, LonLat, Route } from "./route";
 
@@ -39,101 +45,105 @@ export const AIR = /* glsl */ `
 const TONE = /* glsl */ `vec3 tone(vec3 c){ c *= 0.92; c = (c * (2.51 * c + 0.03)) / (c * (2.43 * c + 0.59) + 0.14); return pow(clamp(c, 0.0, 1.0), vec3(1.0 / 2.2)); }`;
 export const airUniforms = () => ({ uSun: { value: new THREE.Vector3(0, 0, 1) }, uCamUp: { value: new THREE.Vector3(0, 1, 0) }, uBeta: { value: new THREE.Vector3() }, uAirCol: { value: new THREE.Vector3() }, uRk: { value: 1 }, uAltk: { value: 1 }, uHk: { value: 0 }, uMie: { value: 0 } });
 
-type Node = { key: string; z: number; x: number; y: number; c: D3; r: number; size: number; mesh: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial> | null; asked: boolean; seen: number; kids: Node[] | null; lo: number; hi: number; /** the last time the ground under it changed */ since: number; /** last frame it was the level of detail in use here, on screen or not */ cut: number; /** drawn as finer squares right now */ split: boolean };
-type Pic = { tries?: number; tex: THREE.Texture | null; /** waiting, loading, here, or not there */ state: 0 | 1 | 2 | 3; seen: number; p: number };
 
+/** Where a ring starts and finishes melting into the next one, as a share of its half width. */
+const MELT0 = 0.6, MELT1 = 0.87, RIM0 = 0.9, RIM1 = 0.97, PERIOD = 16384;
 const VERT = /* glsl */ `
-  attribute vec4 pos4, up4; uniform float uEx; uniform vec4 uRect; varying vec3 vP, vUp, vQ; varying vec2 vUv, vG; varying float vH; uniform vec3 uOff;
+  attribute vec4 pos4, to4; uniform float uEx, uExt, uFade, uTop, uTN; uniform vec3 uOrg; uniform vec2 uRel, uTile0; uniform vec4 uCo;
+  varying vec3 vP, vUp; varying vec2 vS, vSC, vT; varying float vH, vK;
   void main(){
-    vec3 p = pos4.xyz + up4.xyz * pos4.w * (uEx - 1.0); vUp = up4.xyz; vQ = uOff + pos4.xyz; vUv = uv; vG = uRect.xy + uv * uRect.zw; vH = pos4.w;
-    vec4 w = modelMatrix * vec4(p, 1.0); vP = w.xyz; gl_Position = projectionMatrix * viewMatrix * w;
+    vec2 rel = uRel + (uv - 0.5) * uExt; float c = max(abs(rel.x), abs(rel.y)) / (uExt * 0.5), e = max(abs(uv.x - 0.5), abs(uv.y - 0.5)) * 2.0;
+    float k = max(max(smoothstep(${MELT0}, ${MELT1}, c), smoothstep(${RIM0}, ${RIM1}, e)), 1.0 - uFade) * (1.0 - uTop);
+    vec4 q = mix(pos4, to4, k); vUp = normalize(uOrg + q.xyz); vH = q.w; vK = k;
+    vS = (uv * uTN + 0.5) / (uTN + 1.0); vSC = (uv * uCo.x + uCo.yz) * uTN / (uTN + 1.0) + 0.5 / (uTN + 1.0); vT = uTile0 + uv * uExt;
+    vec4 w = modelMatrix * vec4(q.xyz + vUp * q.w * (uEx - 1.0), 1.0); vP = w.xyz; gl_Position = projectionMatrix * viewMatrix * w;
   }`;
 const FRAG = /* glsl */ `
   precision highp float;
-  uniform sampler2D uMap, uTile, uSlope, uNight; uniform vec4 uTileR; uniform sampler2D uWas; uniform vec4 uWasR; uniform float uNew; uniform float uHasTile, uEx, uLook, uLo, uHi, uClose, uTime, uKind, uGrid, uBright; uniform vec3 uDust, uRock;
-  varying vec3 vP, vUp, vQ; varying vec2 vUv, vG; varying float vH; uniform float uSoil, uGain;
+  uniform sampler2D uMap, uSlope, uCoarse, uNight, uSoil, uCrag; uniform vec3 uAE, uAU, uNear, uRockC, uSeaC, uSkyC; uniform float uEx, uLook, uLo, uHi, uTime, uKind, uGrid, uGain, uPaint, uStrata, uRipple, uFlat, uRough, uVivid;
+  varying vec3 vP, vUp; varying vec2 vS, vSC, vT; varying float vH, vK;
   ${AIR}
-  // Soil grain: one gravel picture that repeats within 64 m, so it lines up from one square to the next.
-  uniform sampler2D uGrit;
-  // Laid flat on whichever axis the land here faces most.
-  uniform float uAxis;
-  vec2 flat2(vec3 p){ return uAxis < .5 ? p.zy : uAxis < 1.5 ? p.xz : p.xy; }
-  vec3 lean(vec4 g){ vec2 q = g.rg - .5; return uAxis < .5 ? vec3(0., q.y, q.x) : uAxis < 1.5 ? vec3(q.x, 0., q.y) : vec3(q.x, q.y, 0.); }
   ${TONE}
   vec3 ramp(float t){ t = clamp(t, 0.0, 1.0);
     vec3 a = vec3(.09,.12,.36), b = vec3(.10,.42,.62), c = vec3(.30,.62,.42), d = vec3(.88,.78,.38), e = vec3(.80,.38,.18), f = vec3(.97,.94,.92);
     return t < .2 ? mix(a,b,t*5.) : t < .4 ? mix(b,c,(t-.2)*5.) : t < .6 ? mix(c,d,(t-.4)*5.) : t < .8 ? mix(d,e,(t-.6)*5.) : mix(e,f,(t-.8)*5.); }
-  float hsh(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-  float ns(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(hsh(i), hsh(i+vec2(1,0)), f.x), mix(hsh(i+vec2(0,1)), hsh(i+vec2(1,1)), f.x), f.y); }
+  // Two sizes of the same picture, chosen by how far away the ground is, so there is always something to see and never a blur.
+  float s0, s1, sf;
+  vec4 two(sampler2D t, vec2 p, vec2 a, vec2 b){ return mix(textureGrad(t, p / s0, a / s0, b / s0), textureGrad(t, p.yx / s1 + .37, a.yx / s1, b.yx / s1).grba, sf); }
   void main(){
-    vec3 up = normalize(vUp), E = normalize(cross(vec3(0.0, 1.0, 0.0), up) + 1e-7), Nn = cross(up, E), V = normalize(-vP);
-    vec4 s = texture2D(uSlope, (vec2(vUv.x, 1.0 - vUv.y) * 128.0 + 0.5) / 129.0); vec3 n = vec3((s.rg - 0.5) * 2.0, 0.0); n.z = sqrt(max(0.02, 1.0 - dot(n.xy, n.xy))); n.xy *= uEx; n = normalize(n);
-    if (uKind > 0.5) n = normalize(vec3(n.xy * uClose * uClose, n.z));
-    vec3 N = normalize(E * n.x + Nn * n.y + up * n.z);
-    vec2 g = vG; g.x = g.x - floor(g.x);
-    // Longitude wraps, so tell the sampler the true step or it draws a seam.
-    vec2 g1 = dFdx(vG), g2 = dFdy(vG); vec3 alb = uHasTile < 1.0 ? pow(textureGrad(uMap, g, g1, g2).rgb, vec3(2.2)) * uGain : vec3(0.0);
-if (uHasTile > 0.0) {
-      vec3 ph = texture2D(uTile, uTileR.xy + vUv * uTileR.zw).rgb;
-      if (uNew < 1.0) ph = mix(texture2D(uWas, uWasR.xy + vUv * uWasR.zw).rgb, ph, uNew);
-      alb = mix(alb, pow(ph, vec3(2.2)) * uBright, uHasTile);
-    }
-    float var = (s.b - 0.5) * 2.0, steep = 1.0 - n.z, dist = length(vP);
+    vec3 up = normalize(vUp), V = normalize(-vP), E = normalize(uAE - (dot(uAE, up) / (1.0 + dot(uAU, up))) * (uAU + up)), Nn = cross(up, E);
+    vec4 s = mix(texture2D(uSlope, vS), texture2D(uCoarse, vSC), vK); vec3 n = vec3((s.rg - 0.5) * 2.0, 0.0); n.z = sqrt(max(0.02, 1.0 - dot(n.xy, n.xy))); n.xy *= uEx; n = normalize(n);
+    float dist = length(vP), var = (s.b - 0.5) * 2.0, steep = 1.0 - n.z, day = smoothstep(-0.10, 0.12, dot(up, uSun));
+    // The sheet is made of flat pieces that dip under the true curve. Take that out before working out the haze, or it shows as a grid.
+    float haze = dist - (1.0 - length(vUp)) * uRk * 1000.0 / max(dot(up, V), 0.15);
+    // Where this is on the world's map. Longitude wraps, so the sampler is told the true step.
+    vec2 g = vec2(atan(up.x, up.z) * 0.15915494 + 0.5, asin(clamp(up.y, -1.0, 1.0)) * 0.31830989 + 0.5), g1 = dFdx(g), g2 = dFdy(g); g1.x -= floor(g1.x + .5); g2.x -= floor(g2.x + .5);
+    vec3 map = pow(textureGrad(uMap, g, g1, g2).rgb, vec3(2.2)) * uGain; { float l0 = dot(map, vec3(.3, .55, .15)); map = max(mix(vec3(l0), map, 1.0 + uVivid), 0.0) * mix(1.0, clamp(l0 / .22, .35, 1.6), uVivid); } vec3 alb = map;
+    float x = clamp(log2(max(dist * (uKind > .5 ? .03 : 1.0), 1.0) * .17) * .5, 0.0, 5.999), i0 = floor(x); sf = smoothstep(.15, .85, x - i0); s0 = 2.0 * exp2(2.0 * i0); s1 = s0 * 4.0;
+    vec2 t1 = dFdx(vT), t2 = dFdy(vT);
     if (uKind > 1.5) {   // the Sun
-      float a = ns(vG * vec2(900., 450.) + uTime * .05), b = ns(vG * vec2(260., 130.) - uTime * .02);
-      vec3 c = mix(vec3(1.0, .22, .02), vec3(1.0, .86, .42), clamp(dot(alb, vec3(.4)) * 1.15 + (a - .5) * .35 + (b - .5) * .3 + var * .25, 0., 1.));
-      float mu = max(dot(up, V), 0.0); gl_FragColor = vec4(tone(c * c * (.18 + 1.15 * mu)), 1.0); return;
+      vec4 a = two(uSoil, vT / 64. + uTime * .002, t1 / 64., t2 / 64.), b = texture2D(uSoil, g * vec2(60., 30.) + uTime * .004), d = texture2D(uSoil, g * vec2(18., 9.) - uTime * .002);
+      vec3 c = mix(vec3(1.0, .20, .015), vec3(1.0, .84, .40), clamp(dot(alb, vec3(.4)) * 1.1 + (b.b - .5) * .7 + (d.a - .5) * .5 + var * .25, 0., 1.));
+      float mu = max(dot(up, V), 0.0); gl_FragColor = vec4(tone(c * c * (.18 + 1.2 * mu)), 1.0); return;
     }
-    if (uKind < 0.5 && uSoil > 0.5 && dist < 600.0) {
-      vec2 gp = flat2(vQ); float k = 1.0 - smoothstep(150.0, 600.0, dist), kb = 1.0 - smoothstep(50.0, 200.0, dist), k2 = 1.0 - smoothstep(25.0, 90.0, dist);
-      vec4 a = texture2D(uGrit, gp / 32.0), b = texture2D(uGrit, gp.yx / 8.0), c = k2 > 0.0 ? texture2D(uGrit, gp / 2.0) : vec4(.5);
-      vec3 q = lean(a) * .5 * k + lean(b.grba) * .8 * kb + lean(c) * 1.5 * k2; q -= N * dot(q, N);
-      N = normalize(N + q); alb *= 1.0 + (a.b - .5) * .55 * k + (b.b - .5) * .6 * kb + (c.b - .5) * 1.0 * k2;
+    if (uKind > 0.5) {   // cloud tops
+      float cl = clamp(1.0 - dist / (uRk * 900.0), 0.0, 1.0); vec4 a = two(uSoil, vT / 64., t1 / 64., t2 / 64.), b = texture2D(uSoil, g * vec2(26., 40.)), d2 = texture2D(uSoil, g.yx * vec2(90., 60.) + .3);
+      n = normalize(vec3(n.xy * cl + ((b.rg - .5) * .5 + (d2.rg - .5) * .3 + (a.rg - .5) * 2.4) * .5 * cl, n.z)); vec3 N = normalize(E * n.x + Nn * n.y + up * n.z);
+      alb *= 1.0 + ((b.b - .5) * .35 + (d2.b - .5) * .2) * cl + var * .16 * cl + (a.b - .5) * .85 * cl;
+      // Tall tops in the light, and warm shadow far down between them.
+      float top = smoothstep(-.8, 1.0, vH / (uRk * 4.2)); alb *= mix(vec3(1.0), mix(vec3(.50, .36, .30), vec3(1.22), top), cl); { float q = dot(alb, vec3(.3, .55, .15)); alb = mix(vec3(q), alb, 1.0 - .15 * cl); }
+      float lit = smoothstep(-0.35, 1.0, dot(N, uSun)) * 1.05 * smoothstep(-0.03, 0.05, dot(up, uSun) + 0.02);
+      vec3 c = alb * (exp(-uBeta * uHk * 0.7 / max(dot(up, uSun) + 0.12, 0.05)) * lit * 1.35 + uAirCol * (uBeta * uHk) * 0.3 * day + .012);
+      if (uLook > 0.5) c = pow(ramp((vH - uLo) / (uHi - uLo)), vec3(2.2)) * lit * 1.6;
+      vec4 a0 = air(-V, (haze + vH / max(dot(up, V), 0.2)) * 0.001, dist < 60000.0 ? 3 : 6); gl_FragColor = vec4(tone(c * (1.0 - a0.a) + a0.rgb), 1.0); return;
     }
-    if (uKind < 0.5) {
-      // Closer in than any photo reaches: grain, bare rock on the steep bits, dust in the hollows.
-      alb *= 1.0 + var * mix(0.10, 0.34, uClose);
-      alb = mix(alb, alb * uRock, smoothstep(0.12, 0.42, steep) * 0.75 * uClose);
-      alb = mix(alb, alb * uDust, smoothstep(0.72, 0.95, s.a) * 0.35 * uClose);
-    } else alb *= 1.0 + var * 0.2 * uClose * uClose;
-    if (uLook > 0.5) alb = pow(ramp((vH - uLo) / (uHi - uLo)), vec3(2.2)) * (0.85 + var * .1);
-    float nl = dot(N, uSun), nv = max(dot(N, V), 0.05), day = smoothstep(-0.10, 0.12, dot(up, uSun)), lit;
+    float close = 1.0 - smoothstep(4.0e4, 5.0e5, dist), detail = 1.0 - smoothstep(2.2e4, 1.1e5, dist), dry = smoothstep(.02, .20, s.a);
+    // Colour: the map from far away, the real stuff underfoot as you come down to it.
+    float lm = dot(map, vec3(.3, .55, .15)), ln = dot(uNear, vec3(.3, .55, .15)); vec3 near = uNear * mix(1.0, clamp(lm / max(ln, .01), .55, 1.7), .55);
+    alb = mix(map, near, uPaint * close); alb *= 1.0 + var * mix(0.16, 0.30, close);
+    vec4 so = detail > 0.0 ? two(uSoil, vT, t1, t2) : vec4(.5); vec2 lean = (so.rg - .5) * 2.0 * detail; float tn = (so.b - .5) * detail;
+    // Bare rock wherever it is too steep for dust to lie.
+    float rk = smoothstep(.055, .20, steep + (so.a - .5) * .07 * detail + var * .015) * (.45 + .55 * close) * uRough;
+    vec3 soil = alb * (1.0 + tn * 1.35);
+    if (rk > 0.003) {
+      vec3 rc = mix(alb * .72, uRockC * clamp(lm / max(ln, .01), .6, 1.5), .35 + .4 * close); vec2 w = n.xy * n.xy + 1e-4; w /= w.x + w.y;
+      vec2 c1 = vec2(vT.y, vH), d1 = vec2(t1.y, dFdx(vH)), e1 = vec2(t2.y, dFdy(vH)), c2 = vec2(vT.x, vH), d2 = vec2(t1.x, d1.y), e2 = vec2(t2.x, e1.y);
+      vec4 cr = detail > 0.0 ? two(uCrag, c1, d1, e1) * w.x + two(uCrag, c2, d2, e2) * w.y : vec4(.5);
+      // Layers laid down over ages, one on top of the other.
+      float hh = vH + var * 6.0 + (cr.a - .5) * 3.0, band = texture2D(uCrag, vec2(.31, hh / 260.0)).b - .5 + (texture2D(uCrag, vec2(.67, hh / 47.0)).b - .5) * .8 * (1.0 - smoothstep(3000., 14000., dist)) + (texture2D(uCrag, vec2(.11, hh / 9.0)).b - .5) * .6 * (1.0 - smoothstep(250., 1500., dist));
+      rc *= 1.0 + uStrata * band * 1.1; rc *= 1.0 + (cr.b - .5) * 1.3 * detail;
+      soil = mix(soil, rc, rk); lean = mix(lean, (cr.rg - .5) * 2.4 * detail, rk);
+    }
+    alb = soil / (1.0 + .95 * soil);
+    // Wind ripples in loose sand.
+    if (uRipple > 0.0 && dist < 260.0) { vec4 wv = texture2D(uSoil, vT / 128.0); float ph = dot(vT, vec2(.83, .56)) / .72 + wv.a * 9.0 + var * 2.0, fw = fwidth(ph), m = uRipple * (1.0 - rk) * smoothstep(.42, .62, texture2D(uSoil, vT.yx / 512.0).a) * (1.0 - smoothstep(.12, .45, fw)); float q = ph * 6.2831853; lean += vec2(.83, .56) * (cos(q) + .4 * cos(2.0 * q + .8)) * .20 * m; alb *= 1.0 + sin(q) * .07 * m; }
+    // Dust pools in the hollows.
+    alb *= mix(1.0, 1.10, smoothstep(0.80, 0.95, s.a) * close);
+    n = normalize(vec3(n.xy / n.z + lean * 1.25 * mix(1.0, uFlat, smoothstep(2e3, 4e4, dist)), 1.0));
+    vec3 N = normalize(E * n.x + Nn * n.y + up * n.z);
+    if (uLook > 0.5) alb = pow(ramp((vH - uLo) / (uHi - uLo)), vec3(2.2)) * (0.85 + var * .1 + tn * .4);
+    float nl = dot(N, uSun), nv = max(dot(N, V), 0.05), lit;
     // Dusty ground throws light straight back, so a full Moon looks flat and bright to its edge.
-    if (uKind > 0.5) lit = smoothstep(-0.35, 1.0, nl) * 1.05; else lit = mix(max(nl, 0.0), 1.9 * max(nl, 0.0) / (max(nl, 0.0) + nv + 0.12), 0.45);
-    lit *= smoothstep(-0.03, 0.05, dot(up, uSun) + 0.02);
-    float shade = mix(1.0, clamp(s.a * 1.15, 0.45, 1.12), uKind > 0.5 ? 0.35 * uClose * uClose : 0.75);
+    lit = mix(max(nl, 0.0), 1.9 * max(nl, 0.0) / (max(nl, 0.0) + nv + 0.12), 0.45) * smoothstep(-0.03, 0.05, dot(up, uSun) + 0.02);
+    float shade = mix(1.0, clamp(s.a * 1.15, 0.45, 1.12), 0.75) * (1.0 + (so.a - .5) * .35 * detail);
     vec3 sky = uHk > 0.0 ? uAirCol * (uBeta * uHk) * 0.55 * day : vec3(0.0);
     vec3 sunC = uHk > 0.0 ? exp(-uBeta * uHk * 0.7 / max(dot(up, uSun) + 0.12, 0.05)) : vec3(1.0);
-    vec3 c = alb * shade * (sunC * lit * 1.75 + sky * (0.42 + 0.5 * dot(N, up)) + vec3(0.016, 0.020, 0.032) + (uHk > 0.0 ? uAirCol * 0.045 * day : vec3(0.0)));
+    vec3 fill = sky * (0.42 + 0.5 * dot(N, up)) + (uHk > 0.0 ? uAirCol * 0.045 * day + vec3(0.016, 0.020, 0.032) : vec3(0.030, 0.034, 0.046) * (.4 + .6 * dot(N, up)) + vec3(.030) * day);
+    vec3 c = alb * shade * (sunC * lit * 1.75 + fill);
     #ifdef CITY
       c += pow(texture2D(uNight, g).rgb, vec3(1.6)) * vec3(1.0, .82, .5) * (1.0 - day) * 1.6;
-      float water = smoothstep(1.0, -40.0, vH) * (1.0 - uLook); vec3 H2 = normalize(uSun + V); c = mix(c, c * .75 + vec3(1.0, .93, .8) * pow(max(dot(up, H2), 0.0), 160.0) * 1.6 * day, water);
     #endif
-    if (uGrid > 0.5) { vec2 gl = abs(fract(vG * vec2(36., 18.) + .5) - .5) / fwidth(vG * vec2(36., 18.)); c = mix(c, vec3(1.0, .72, .3), (1.0 - min(min(gl.x, gl.y), 1.0)) * .35); }
-    // On a gas giant the haze belongs to the planet, not to each cloud top.
-    vec4 a = air(-V, (uKind > 0.5 ? dist + vH / max(dot(up, V), 0.2) : dist) * 0.001, dist < 3000.0 ? 1 : dist < 60000.0 ? 3 : 6);
-    c = c * (1.0 - a.a) + a.rgb;
-    gl_FragColor = vec4(tone(c), 1.0);
+    if (dry < 1.0 && uLook < 0.5) {   // sea
+      vec4 a = two(uSoil, vT + uTime * vec2(.35, .2), t1, t2), b = texture2D(uSoil, vT / 61.0 - uTime * .006); vec2 wv = ((a.rg - .5) * .30 + (b.rg - .5) * .16) * detail;
+      vec3 W = normalize(E * wv.x + Nn * wv.y + up), H2 = normalize(uSun + V); float fr = .03 + .97 * pow(1.0 - max(dot(W, V), 0.0), 5.0);
+      vec3 sc = mix(uSeaC, map, .35 * (1.0 - close)) * (sunC * max(dot(W, uSun), 0.0) * 1.6 + sky * .8 + .02) + uSkyC * day * fr + sunC * pow(max(dot(W, H2), 0.0), 220.0) * 2.4 * day;
+      c = mix(sc, c, dry);
+    }
+    if (uGrid > 0.5) { vec2 gl = abs(fract(g * vec2(36., 18.) + .5) - .5) / max(abs(g1) + abs(g2), 1e-9) / vec2(36., 18.); c = mix(c, vec3(1.0, .72, .3), (1.0 - min(min(gl.x, gl.y), 1.0)) * .35); }
+    vec4 a = air(-V, max(haze, 0.0) * 0.001, dist < 3000.0 ? 1 : dist < 60000.0 ? 3 : 6);
+    gl_FragColor = vec4(tone(c * (1.0 - a.a) + a.rgb), 1.0);
   }`;
 
-let gritTex: THREE.Texture | null = null;
-/** Sand, grains and pebbles on a tile that repeats. Red and green lean the light, blue is light and dark. */
-const gritPicture = () => {
-  if (gritTex) return gritTex;
-  const S = 256, H = new Float32Array(S * S), tone = new Float32Array(S * S);
-  let q = 7; const rnd = () => ((q = (q * 16807) % 2147483647) / 2147483647);
-  for (const [n, a] of [[4, 0.5], [8, 0.42], [16, 0.32], [32, 0.24], [64, 0.2], [128, 0.16]] as const) {
-    const g = Float32Array.from({ length: n * n }, rnd), k = n / S;
-    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const u = x * k, v = y * k, i = Math.floor(u), j = Math.floor(v); let f = u - i, t = v - j; f = f * f * (3 - 2 * f); t = t * t * (3 - 2 * t); const at = (p: number, o: number) => g[(o % n) * n + (p % n)]!, w = (at(i, j) * (1 - f) + at(i + 1, j) * f) * (1 - t) + (at(i, j + 1) * (1 - f) + at(i + 1, j + 1) * f) * t - 0.5; H[y * S + x]! += (w * a * 26) / Math.sqrt(n); tone[y * S + x]! += w * a; }
-  }
-  for (let i = 0; i < 420; i++) {
-    const cx = rnd() * S, cy = rnd() * S, r = 1.3 + 5.5 * rnd() ** 5, dark = (rnd() - 0.6) * 0.5, e = 0.7 + rnd() * 0.6, R = Math.ceil(r * 1.5);
-    for (let y = -R; y <= R; y++) for (let x = -R; x <= R; x++) { const d = Math.hypot(x * e, y / e) / r; if (d >= 1) continue; const p = ((Math.floor(cy + y) + S) % S) * S + ((Math.floor(cx + x) + S) % S), b = Math.sqrt(1 - d * d); H[p]! += b * r * 0.55; tone[p]! += dark * Math.min(1, b * 2); }
-  }
-  const o = new Uint8Array(S * S * 4), c = (v: number) => Math.max(0, Math.min(255, Math.round(v)));
-  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const p = y * S + x, h = (a: number, b: number) => H[((b + S) % S) * S + ((a + S) % S)]!; o[p * 4] = c(127.5 - (h(x + 1, y) - h(x - 1, y)) * 46); o[p * 4 + 1] = c(127.5 - (h(x, y + 1) - h(x, y - 1)) * 46); o[p * 4 + 2] = c(127.5 + tone[p]! * 150); o[p * 4 + 3] = 255; }
-  const t = new THREE.DataTexture(o, S, S); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 2; t.needsUpdate = true; return (gritTex = t);
-};
 const blank = (r: number, g: number, b: number) => { const t = new THREE.DataTexture(new Uint8Array([r, g, b, 255]), 1, 1); t.needsUpdate = true; return t; };
 /** Load a picture without stopping the screen while it opens. */
 export const picture = async (url: string, signal?: AbortSignal): Promise<THREE.Texture> => {
@@ -154,102 +164,89 @@ const pixels = async (url: string) => {
   return g.getImageData(0, 0, c.width, c.height).data;
 };
 
+type Mat = THREE.ShaderMaterial;
+/** One ring of the sheet. */
+type Ring = { L: number; cell: number; cx: number; cy: number; o: D3; mesh: THREE.Mesh<THREE.BufferGeometry, Mat>; index: Uint16Array; tex: THREE.DataTexture; has: boolean; ask: [number, number] | null; fade: number; drawn: boolean; hole: string };
+/** A full set of rings laid out round one anchor point. */
+type Sheet = { id: number; gen: number; U: D3; E: D3; N: D3; rings: Ring[] };
+const lin = (c: readonly number[]) => new THREE.Vector3(...(c.map((v) => (v / 255) ** 2.2) as D3));
+const smooth = (a: number, b: number, v: number) => { const t = v <= a ? 0 : v >= b ? 1 : (v - a) / (b - a); return t * t * (3 - 2 * t); };
+
 export class Globe {
   readonly scene = new THREE.Scene();
   readonly ground: Ground;
   readonly air = airUniforms();
-  /** Look: 0 photo, 1 heights. */
-  look = 0; ex = 1; gridOn = false; live = true;
-  /** How many live pictures have arrived, and whether the service gave up. */
-  tiles = { got: 0, bad: 0 };
+  readonly how: Look;
+  /** Look: 0 as it is, 1 heights. */
+  look = 0; ex = 1; gridOn = false;
   busy = 0;
-  private roots: Node[];
-  private nodes = new Map<string, Node>();
-  private pics = new Map<string, Pic>();
-  private workers: Worker[] = [];
-  private load: number[] = [];
-  private gen = 1;
-  private frame = 0;
-  private map: THREE.Texture;
-  private night: THREE.Texture | null = null;
-  private index: THREE.BufferAttribute;
-  private uvA: THREE.BufferAttribute;
-  private mat: THREE.ShaderMaterial;
-  private white = blank(255, 255, 255);
-  private frustum = new THREE.Frustum();
-  private want: { n: Node; p: number }[] = [];
-  private routeCb = new Map<number, (r: Route) => void>();
-  private maxZ: number;
-  private picQ = 0;
-  private sphere = new THREE.Sphere();
-  dead = false;
-
-  constructor(readonly w: World, readonly phone: boolean, private maxAniso: number) {
-    this.ground = { R: w.R, rough: w.rough, craters: w.craters, dunes: w.dunes ?? 0, clouds: w.kind === "gas" || w.kind === "star", seed: w.id.length * 97 + w.id.charCodeAt(0), grids: [] };
-    if (w.kind === "star") this.ground.clouds = true;
-    this.maxZ = Math.max(4, Math.round(Math.log2((Math.PI * w.R) / (w.kind === "rock" ? 30 : 6000))));
-    this.map = blank(...(w.tone as [number, number, number]));
-    const N = 32, S = N + 1, idx: number[] = [], uv: number[] = [];
-    for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) uv.push(i / N, 1 - j / N);
-    for (let i = 0; i < S; i++) uv.push(i / N, 1);
-    for (let i = 0; i < S; i++) uv.push(i / N, 0);
-    for (let i = 0; i < S; i++) uv.push(0, 1 - i / N);
-    for (let i = 0; i < S; i++) uv.push(1, 1 - i / N);
-    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const a = j * S + i, b = a + S; idx.push(a, b, a + 1, a + 1, b, b + 1); }
-    const B = S * S;
-    for (let i = 0; i < N; i++) {
-      idx.push(i, i + 1, B + i, i + 1, B + i + 1, B + i);
-      const a = N * S + i, b = B + S + i; idx.push(a, b, a + 1, a + 1, b, b + 1);
-      const c = i * S, d = B + 2 * S + i; idx.push(c, d, c + S, c + S, d, d + 1);
-      const e = i * S + N, f = B + 3 * S + i; idx.push(e, e + S, f, e + S, f + 1, f);
-    }
-    this.index = new THREE.BufferAttribute(new Uint16Array(idx), 1);
-    this.uvA = new THREE.BufferAttribute(new Float32Array(uv), 2);
-    this.mat = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, side: THREE.DoubleSide, defines: w.id === "earth" ? { CITY: 1 } : {} });
-    const a = w.air;
-    if (a) { this.air.uHk.value = a.h; this.air.uBeta.value.set(...a.tau).divideScalar(a.h); this.air.uAirCol.value.set(...a.col); this.air.uMie.value = a.mie; }
-    this.air.uRk.value = w.R / 1000;
-    this.shared = { uGrit: { value: gritPicture() }, uMap: { value: this.map }, uNight: { value: this.white }, uEx: { value: 1 }, uLook: { value: 0 }, uLo: { value: w.span[0] }, uHi: { value: w.span[1] }, uTime: { value: 0 }, uKind: { value: w.kind === "star" ? 2 : w.kind === "gas" ? 1 : 0 }, uGrid: { value: 0 }, uGain: { value: w.gain ?? 1 }, uBright: { value: (w.live?.bright ?? 1) * (w.gain ?? 1) }, uDust: { value: new THREE.Vector3(...(w.dust ?? [1.12, 1.1, 1.06])) }, uRock: { value: new THREE.Vector3(...(w.rock ?? [0.7, 0.68, 0.7])) }, ...this.air };
-    this.roots = [this.node(0, 0, 0), this.node(0, 1, 0)];
-    const n = Math.min(phone ? 4 : 6, Math.max(2, (navigator.hardwareConcurrency || 4) - 2));
-    for (let i = 0; i < n; i++) {
-      const k = new Worker(new URL("./terrain.worker.ts", import.meta.url), { type: "module" });
-      k.onmessage = (e) => { if (this.dead) return; if (e.data.t === "loaded") { this.fileCb.get(e.data.id)?.(e.data.data); this.fileCb.delete(e.data.id); } else if (e.data.t === "route") { this.routeCb.get(e.data.id)?.(e.data.route); this.routeCb.delete(e.data.id); } else { this.load[i]!--; this.take(e.data); this.pump(); } };
-      k.postMessage({ t: "world", ground: this.ground });
-      this.workers.push(k);
-      this.load.push(0);
-    }
-  }
-  private shared: Record<string, THREE.IUniform>;
-
-  /** Colour first, then heights. Resolves when the world is ready to look at. */
-  async start(base: string) {
-    const w = this.w, big = !this.phone && w.big, tex = (u: string) => picture(base + u, this.stop.signal).then((t) => { t.wrapS = THREE.RepeatWrapping; t.anisotropy = Math.min(8, this.maxAniso); t.generateMipmaps = true; return t; });
-    const wear = (t: THREE.Texture) => { if (this.dead) return t.dispose(); const o = this.map; this.shared.uMap!.value = this.map = t; o.dispose(); };
-    const whole = (g: NonNullable<World["h"]>, u: string) => this.addGrid(base + u, { ...g, lon: -180, lat: 90, d: 360 / g.w, wrap: true, ppd: g.w / 360 });
-    await Promise.all([tex(`${w.id}-s.webp`).then(wear), w.s ? whole(w.s, `${w.id}-hs.webp`) : null]);
-    this.sharp = Promise.all([tex(`${w.map ?? w.id}.webp`).then(wear), w.h ? whole(w.h, `${w.id}-h.webp`) : null]).then(() => {}, () => {});
-    void (async () => {
-      const wait = () => new Promise((r) => setTimeout(r, 250));
-      await this.sharp;
-      if (this.dead) return;
-      if (w.id === "earth" && !this.dead) this.shared.uNight!.value = this.night = await tex("earth-night.webp");
-      if (!big) return;
-      // The biggest picture only when you are close enough to see it, and NASA's own are not coming in.
-      while (!this.dead && (this.alt > w.R * 0.5 || (this.live && this.tiles.got > 0) || (!!w.live && this.live && this.tiles.bad < 8))) await wait();
-      if (!this.dead) wear(await tex(`${w.id}-8k.webp`));
-    })().catch(() => {});
-  }
-  /** Done when the full colour map and the full heights are in. */
-  sharp: Promise<void> = Promise.resolve();
-  /** The big files a world opens with. */
-  static files(w: World, base: string) { return [`${w.id}-s.webp`, w.s && `${w.id}-hs.webp`, `${w.map ?? w.id}.webp`, w.h && `${w.id}-h.webp`].filter((x): x is string => !!x).map((x) => base + x); }
-  /** What the view in front of you still lacks: squares of ground, and photos. */
-  left = 1; leftPics = 0; /** the same for the ground behind you */ leftRound = 0;
+  /** Set while the view is covered: rings appear finished instead of melting in. */
+  snap = false;
+  /** How many rings the view still lacks. */
+  left = 1;
   /** Above 1, draws coarser ground. For machines that cannot keep up. */
   ease = 1;
   /** Height above the average surface, kept up to date by update(). */
   alt = 1e12;
+  /** Pictures of cloud, for the sky. */
+  readonly skyTex: THREE.DataTexture; /** broken rock, for boulders */ readonly crag: THREE.DataTexture;
+  private workers: Worker[] = []; private load: number[] = [];
+  private gen = 1; private ids = 0;
+  private map: THREE.Texture; private night: THREE.Texture | null = null;
+  private white = blank(255, 255, 255);
+  private shared: Record<string, THREE.IUniform>;
+  private routeCb = new Map<number, (r: Route) => void>();
+  private cur: Sheet; private next: Sheet | null = null; private spare: Ring[] = [];
+  private uvA: THREE.BufferAttribute; private M: number; private Q: number; private c0: number; private top: number;
+  private cu = 0; private cv = 0; private was: D3 | null = null; private v = 0; private low = 0;
+  private bakes = 0; private baked: () => void = () => {}; private ready: Promise<void>;
+  dead = false;
+
+  constructor(readonly w: World, readonly phone: boolean, private maxAniso: number) {
+    const gas = w.kind !== "rock", how = (this.how = lookOf(w.id, gas)), cores = navigator.hardwareConcurrency || 4, small = phone || cores <= 4;
+    this.ground = { R: w.R, rough: w.rough, craters: w.craters, dunes: w.dunes ?? 0, clouds: gas, seed: w.id.length * 97 + w.id.charCodeAt(0), land: how.land, sea: how.sea, grids: [] };
+    this.M = small ? 128 : 160; this.Q = phone ? 2 : 3; this.c0 = w.kind === "rock" ? 0.5 : w.kind === "gas" ? 150 : 4000;
+    this.top = Math.ceil(Math.log2((2.3 * w.R) / ((this.M / 2) * this.c0)));
+    this.map = blank(...(w.tone as [number, number, number]));
+    const n = this.M + 1, uv = new Float32Array(n * n * 2); for (let j = 0, k = 0; j < n; j++) for (let i = 0; i < n; i++) { uv[k++] = i / this.M; uv[k++] = j / this.M; }
+    this.uvA = new THREE.BufferAttribute(uv, 2);
+    const a = w.air;
+    if (a) { this.air.uHk.value = a.h; this.air.uBeta.value.set(...a.tau).divideScalar(a.h); this.air.uAirCol.value.set(...a.col); this.air.uMie.value = a.mie; }
+    this.air.uRk.value = w.R / 1000;
+    const baked = () => { const t = new THREE.DataTexture(new Uint8Array([128, 128, 128, 128]), 1, 1); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true; return t; };
+    const pics = { soil: baked(), crag: baked(), sky: baked() }; pics.soil.anisotropy = Math.min(phone ? 2 : 8, maxAniso); pics.crag.anisotropy = 2; this.skyTex = pics.sky; this.crag = pics.crag;
+    this.shared = { uSoil: { value: pics.soil }, uCrag: { value: pics.crag }, uMap: { value: this.map }, uNight: { value: this.white }, uEx: { value: 1 }, uLook: { value: 0 }, uLo: { value: w.span[0] }, uHi: { value: w.span[1] }, uTime: { value: 0 }, uKind: { value: w.kind === "star" ? 2 : w.kind === "gas" ? 1 : 0 }, uGrid: { value: 0 }, uGain: { value: w.gain ?? 1 }, uNear: { value: lin(how.near) }, uRockC: { value: lin(how.crag) }, uSeaC: { value: lin(how.seaCol ?? [20, 30, 50]) }, uSkyC: { value: lin(w.id === "titan" ? [214, 142, 62] : [150, 188, 224]) }, uPaint: { value: how.paint }, uStrata: { value: how.strata ?? 0.12 }, uRipple: { value: how.ripple ?? 0 }, uFlat: { value: 0.8 }, uVivid: { value: w.kind === "gas" ? (w.id === "saturn" ? 0.35 : 1.15) : w.kind === "star" ? 0 : how.vivid ?? 0.35 }, uRough: { value: 1 }, ...this.air };
+    const k = Math.min(phone ? 4 : 6, Math.max(2, cores - 2));
+    this.ready = new Promise((ok) => { this.baked = ok; }); this.bakes = 3;
+    for (let i = 0; i < k; i++) {
+      const wk = new Worker(new URL("./terrain.worker.ts", import.meta.url), { type: "module" });
+      wk.onmessage = (e) => {
+        if (this.dead) return; const m = e.data;
+        if (m.t === "loaded") { this.fileCb.get(m.id)?.(m.data); this.fileCb.delete(m.id); }
+        else if (m.t === "route") { this.routeCb.get(m.id)?.(m.route); this.routeCb.delete(m.id); }
+        else if (m.t === "baked") { const t = pics[m.what as "soil"], im = { data: m.data as Uint8Array, width: BAKE, height: BAKE }; t.dispose(); t.image = im as unknown as typeof t.image; t.needsUpdate = true; if (!--this.bakes) this.baked(); }
+        else { this.load[i]!--; this.take(m); }
+      };
+      wk.onerror = () => { this.load[i] = 0; };
+      wk.postMessage({ t: "world", ground: this.ground });
+      this.workers.push(wk); this.load.push(0);
+    }
+    (["soil", "crag", "sky"] as const).forEach((what, i) => this.workers[i % k]!.postMessage({ t: "bake", what, soil: how.soil }));
+    this.cur = this.sheet([0, 0, 1]);
+  }
+
+  /** Colour first, then heights. Resolves when the world is ready to look at. */
+  async start(base: string) {
+    const w = this.w, tex = (u: string) => picture(base + u, this.stop.signal).then((t) => { t.wrapS = THREE.RepeatWrapping; t.anisotropy = Math.min(8, this.maxAniso); t.generateMipmaps = true; return t; });
+    const wear = (t: THREE.Texture) => { if (this.dead) return t.dispose(); const o = this.map; this.shared.uMap!.value = this.map = t; o.dispose(); };
+    const whole = (g: NonNullable<World["h"]>, u: string) => this.addGrid(base + u, { ...g, lon: -180, lat: 90, d: 360 / g.w, wrap: true, ppd: g.w / 360 });
+    await Promise.all([tex(`${w.id}-s.webp`).then(wear), w.s ? whole(w.s, `${w.id}-hs.webp`) : null]);
+    this.sharp = Promise.all([tex(`${w.map ?? w.id}.webp`).then(wear), w.h ? whole(w.h, `${w.id}-h.webp`) : null, w.id === "earth" ? tex("earth-night.webp").then((t) => { if (!this.dead) this.shared.uNight!.value = this.night = t; }) : null, this.ready]).then(() => {}, () => {});
+  }
+  /** Done when the full colour map and the full heights are in. */
+  sharp: Promise<void> = Promise.resolve();
+  /** The files a world opens with. After these, nothing more is ever downloaded for its ground except the close-ups of famous places. */
+  static files(w: World, base: string) { return [`${w.id}-s.webp`, w.s && `${w.id}-hs.webp`, `${w.map ?? w.id}.webp`, w.h && `${w.id}-h.webp`, w.id === "earth" && "earth-night.webp"].filter((x): x is string => !!x).map((x) => base + x); }
   private fileCb = new Map<number, (d: Uint16Array | null) => void>(); private fileId = 0; private stop = new AbortController();
   private file(url: string, w: number, h: number): Promise<Uint16Array> {
     if (typeof OffscreenCanvas === "undefined" || typeof createImageBitmap === "undefined") return pixels(url).then((p) => unpack(p, w, h));
@@ -263,235 +260,155 @@ export class Globe {
       if (this.sites.has(s.id) || lon < s.lon - 0.5 || lon > s.lon + dw + 0.5 || lat > s.lat + 0.5 || lat < s.lat - dh - 0.5) return;
       this.sites.add(s.id);
       await this.addGrid(`${base}sites/${this.w.id}-${s.id}.webp`, { ...s, d: 1 / s.ppd, wrap: false }).catch(() => this.sites.delete(s.id));
-      this.redo(s.lon, s.lat, dw, dh);
     }));
   }
+  /** Better heights have come in. The whole sheet is made again out of sight and swapped in one go. */
   private async addGrid(url: string, g: Omit<Grid, "data">) {
     const grid: Grid = { min: g.min, q: g.q, w: g.w, h: g.h, lon: g.lon, lat: g.lat, d: g.d, wrap: g.wrap, ppd: g.ppd, data: await this.file(url, g.w, g.h) };
     if (this.dead) return;
     lay(this.ground, grid);
     for (const k of this.workers) k.postMessage({ t: "grid", grid });
-    if (grid.wrap) this.redo(-180, 90, 360, 180);
-  }
-  /** Ground changed here: remake every square that touches it, keeping the old one up until the new one lands. */
-  private redo(lon: number, lat: number, dw: number, dh: number) {
     this.gen++;
-    for (const n of this.nodes.values()) {
-      const d = 180 / 2 ** n.z, a = -180 + n.x * d, b = 90 - n.y * d;
-      if (a < lon + dw && a + d > lon && b > lat - dh && b - d < lat) { n.asked = false; n.since = this.gen; if (n.mesh) n.mesh.userData.old = true; else this.guess(n); }
-    }
   }
   height(lon: number, lat: number, step = 0.5) { return heightAt(this.ground, lon, lat, step) * this.ex; }
-  /** How finely the ground here is drawn right now. */
-  fine(lon: number, lat: number) { let n: Node | undefined = this.roots[lon < 0 ? 0 : 1], z = 0; while (n) { if (n.mesh && this.frame - n.cut < 2) z = n.z; if (!n.kids) break; const d: number = 180 / 2 ** (n.z + 1), i: number = Math.floor((lon + 180) / d) - n.x * 2, j: number = Math.floor((90 - lat) / d) - n.y * 2; n = n.kids[(i > 0 ? 1 : 0) + (j > 0 ? 2 : 0)]; } return z; }
-  /** The height of the ground exactly as it is drawn right now, so wheels and rocks sit on what you see. */
-  surface(lon: number, lat: number): number {
-    let n: Node | undefined = this.roots[lon < 0 ? 0 : 1], best: Node | null = null;
-    while (n) {
-      // The level in use here, whether or not the camera happens to face it. Otherwise turning round would move the ground.
-      if (n.mesh && this.frame - n.cut < 2) best = n;
-      if (!n.kids) break;
-      const d: number = 180 / 2 ** (n.z + 1), i: number = Math.floor((lon + 180) / d) - n.x * 2, j: number = Math.floor((90 - lat) / d) - n.y * 2;
-      n = n.kids[(i > 0 ? 1 : 0) + (j > 0 ? 2 : 0)];
-    }
-    if (!best) return this.height(lon, lat);
-    const d = 180 / 2 ** best.z, S = 33, p = (best.mesh!.geometry.attributes.pos4 as THREE.BufferAttribute).array, c = best.mesh!.userData.c as D3;
-    const x = Math.min(31.9999, Math.max(0, ((lon + 180) / d - best.x) * 32)), y = Math.min(31.9999, Math.max(0, ((90 - lat) / d - best.y) * 32)), i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, A = (j * S + i) * 4, B = A + S * 4, w = u + v <= 1;
-    // The same two triangles the screen draws.
-    const at = (k: number) => (w ? p[A + k]! * (1 - u - v) + p[A + 4 + k]! * u + p[B + k]! * v : p[B + 4 + k]! * (u + v - 1) + p[A + 4 + k]! * (1 - v) + p[B + k]! * (1 - u));
-    return Math.hypot(at(0) + c[0], at(1) + c[1], at(2) + c[2]) - this.w.R + at(3) * (this.ex - 1);
-  }
+  /** True where there is sea instead of land. */
+  sea(lon: number, lat: number) { if (!this.ground.sea) return false; heightAt(this.ground, lon, lat, 60); return wet.v > 0; }
   route(a: LonLat, b: LonLat, how: How) { const id = Math.random(); return new Promise<Route>((res) => { this.routeCb.set(id, res); this.workers[0]!.postMessage({ t: "route", id, a, b, how }); }); }
 
-  private node(z: number, x: number, y: number): Node {
-    const key = `${z}/${x}/${y}`, old = this.nodes.get(key);
-    if (old) return old;
-    const d = 180 / 2 ** z, u = dirOf(-180 + (x + 0.5) * d, 90 - (y + 0.5) * d), R = this.w.R, size = d * RAD * R;
-    const n: Node = { key, z, x, y, c: [u[0] * R, u[1] * R, u[2] * R], r: size * 0.72, size, mesh: null, asked: false, seen: 0, kids: null, lo: 0, hi: 0, since: this.gen, cut: -9, split: false };
-    this.guess(n);
-    this.nodes.set(key, n);
-    return n;
+  /* ------------------------------------------------------------------ the sheet */
+  private sheet(U: D3): Sheet {
+    const c = Math.hypot(U[0], U[2]), E: D3 = c > 1e-6 ? [U[2] / c, 0, -U[0] / c] : [1, 0, 0], N: D3 = [U[1] * E[2] - U[2] * E[1], U[2] * E[0] - U[0] * E[2], U[0] * E[1] - U[1] * E[0]];
+    return { id: ++this.ids, gen: this.gen, U, E, N, rings: Array.from({ length: this.top + 1 }, (_, L) => this.ring(L)) };
   }
-  /** Roughly where a square will be before it is built, so we can tell whether you will see it. */
-  private guess(n: Node) {
-    const d = 180 / 2 ** n.z, lon = -180 + (n.x + 0.5) * d, lat = 90 - (n.y + 0.5) * d, u = dirOf(lon, lat), h = n.z > 3 ? heightAt(this.ground, lon, lat, n.size / 4) : 0, r = this.w.R + h;
-    n.c = [u[0] * r, u[1] * r, u[2] * r]; n.r = n.size * 0.86; n.lo = n.hi = h;
+  private ring(L: number): Ring {
+    const old = this.spare.pop(), cell = this.c0 * 2 ** L, n = this.M + 1, T = this.M * this.Q;
+    if (old) { Object.assign(old, { L, cell, has: false, ask: null, fade: 0, drawn: false, hole: "?" }); old.mesh.renderOrder = L; old.mesh.visible = false; return old; }
+    const g = new THREE.BufferGeometry(), index = new Uint16Array(this.M * this.M * 6);
+    for (const k of ["pos4", "to4"]) { const a = new THREE.BufferAttribute(new Float32Array(n * n * 4), 4); a.setUsage(THREE.DynamicDrawUsage); g.setAttribute(k, a); }
+    g.setAttribute("uv", this.uvA); g.setIndex(new THREE.BufferAttribute(index, 1)); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e12);
+    const tex = new THREE.DataTexture(new Uint8Array((T + 1) * (T + 1) * 4), T + 1, T + 1); tex.magFilter = THREE.LinearFilter; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.generateMipmaps = true; tex.anisotropy = Math.min(this.phone ? 2 : 4, this.maxAniso);
+    const mat = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, side: THREE.DoubleSide, defines: this.w.id === "earth" ? { CITY: 1 } : {} });
+    mat.uniforms = { ...this.shared, uSlope: { value: tex }, uCoarse: { value: tex }, uAE: { value: new THREE.Vector3() }, uAU: { value: new THREE.Vector3() }, uOrg: { value: new THREE.Vector3() }, uExt: { value: 1 }, uFade: { value: 1 }, uTop: { value: 0 }, uTN: { value: T }, uRel: { value: new THREE.Vector2() }, uTile0: { value: new THREE.Vector2() }, uCo: { value: new THREE.Vector4() } };
+    const mesh = new THREE.Mesh(g, mat); mesh.frustumCulled = false; mesh.matrixAutoUpdate = false; mesh.visible = false; mesh.renderOrder = L; this.scene.add(mesh);
+    return { L, cell, cx: 0, cy: 0, o: [0, 0, 0], mesh, index, tex, has: false, ask: null, fade: 0, drawn: false, hole: "?" };
   }
-  private take(m: ChunkMsg) {
-    const n = this.nodes.get(m.key);
-    if (!n) return;
-    const g = new THREE.BufferGeometry();
-    g.setAttribute("pos4", new THREE.BufferAttribute(new Float32Array(m.pos), 4));
-    g.setAttribute("up4", new THREE.BufferAttribute(new Float32Array(m.up), 4));
-    g.setAttribute("uv", this.uvA);
-    g.setIndex(this.index);
-    const t = new THREE.DataTexture(new Uint8Array(m.tex), 129, 129);
-    // The picture includes both edges, so neighbours agree along the seam.
-    t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = this.phone ? 1 : 2; t.flipY = false;
-    t.offset.set(0, 0);
-    t.needsUpdate = true;
-    const d = 180 / 2 ** n.z, mat = this.mat.clone();
-    mat.uniforms = { ...this.shared, uSlope: { value: t }, uTile: { value: this.white }, uTileR: { value: new THREE.Vector4(0, 0, 1, 1) }, uHasTile: { value: 0 }, uWas: { value: this.white }, uWasR: { value: new THREE.Vector4(0, 0, 1, 1) }, uNew: { value: 1 }, uOff: { value: new THREE.Vector3(...m.c.map((v) => ((v % 64) + 64) % 64)) }, uAxis: { value: ((q) => (q[0]! > q[1]! && q[0]! > q[2]! ? 0 : q[1]! > q[2]! ? 1 : 2))(m.c.map(Math.abs)) }, uSoil: { value: d * RAD * this.w.R < 5000 ? 1 : 0 }, uClose: { value: Math.min(1, Math.max(0, (n.z - 5) / 5)) }, uRect: { value: new THREE.Vector4((n.x * d) / 360, 1 - ((n.y + 1) * d) / 180, d / 360, d / 180) } };
-    const mesh = new THREE.Mesh(g, mat);
-    mesh.frustumCulled = false; mesh.matrixAutoUpdate = false; mesh.visible = false;
-    mesh.userData.c = m.c; mesh.userData.born = this.frame;
-    if (n.mesh) this.drop(n);
-    n.mesh = mesh; n.c = m.c; n.r = m.r; n.lo = m.lo; n.hi = m.hi;
-    // Built from heights that have since been replaced: fine to show for now, but it must be made again.
-    if (m.gen < n.since) mesh.userData.old = true;
-    this.scene.add(mesh);
+  private shelve(s: Sheet) { for (const r of s.rings) { r.mesh.visible = false; r.has = false; this.spare.push(r); } }
+  private take(m: RingMsg) {
+    const s = this.cur.id === m.f ? this.cur : this.next?.id === m.f ? this.next : null; if (!s || s.gen !== m.gen) return;
+    const r = s.rings[m.L]!, g = r.mesh.geometry, u = r.mesh.material.uniforms, ext = this.M * r.cell;
+    for (const [k, v] of [["pos4", m.pos], ["to4", m.to]] as const) { const a = g.attributes[k] as THREE.BufferAttribute; a.array = v; a.needsUpdate = true; }
+    r.tex.image.data = m.tex; r.tex.needsUpdate = true;
+    r.cx = m.cx; r.cy = m.cy; r.o = m.o; r.has = true; r.ask = null;
+    (u.uAE!.value as THREE.Vector3).set(...s.E); (u.uAU!.value as THREE.Vector3).set(...s.U); (u.uOrg!.value as THREE.Vector3).set(...m.o); u.uExt!.value = ext; u.uTop!.value = r.L === this.top ? 1 : 0;
+    const per = this.w.kind === "rock" ? PERIOD : PERIOD * 64, w = (v: number) => ((v % per) + per) % per; (u.uTile0!.value as THREE.Vector2).set(w((m.cx - this.M / 2) * r.cell), w((m.cy - this.M / 2) * r.cell));
   }
-  private drop(n: Node) { const m = n.mesh; if (!m) return; m.removeFromParent(); m.geometry.deleteAttribute("uv"); m.geometry.setIndex(null); m.geometry.dispose(); (m.material.uniforms.uSlope!.value as THREE.Texture).dispose(); m.material.dispose(); n.mesh = null; }
-
-  /** Real pictures from NASA's public map service, square for square with the ground. */
-  private picture(n: Node, p: number, show: boolean, view = true) {
-    const L = this.w.live, u = show ? n.mesh!.material.uniforms : null;
-    if (!L || !this.live || this.look || this.tiles.bad >= 8) { if (u) u.uHasTile!.value = 0; return; }
-    const get = (z: number) => { const s = 2 ** (n.z - z), key = `${z}/${Math.floor(n.y / s)}/${Math.floor(n.x / s)}`; let q = this.pics.get(key); if (!q) this.pics.set(key, (q = { tex: null, state: 0, seen: 0, p: 0 })); return q; };
-    const want = (q: Pic, k: number) => { q.seen = this.frame; if (!q.state) q.p = Math.max(q.p, k); };
-    let z = Math.min(n.z, L.z), use: Pic | null = null, top = -1;
-    for (; z >= 2; z--) {
-      const q = get(z);
-      if (q.state === 3) continue;
-      if (top < 0) { top = z; want(q, p); if (show && view && q.state < 2) this.leftPics++; }
-      if (q.tex) { use = q; q.seen = this.frame; if (u) {
-        const d = n.mesh!.userData, on = this.frame - (d.shown ?? -9) < 3;
-        if (u.uTile!.value !== q.tex) {
-          const f = 1 / 2 ** (n.z - z);
-          // Fade only what you are already looking at. Ground that is just coming into view arrives finished.
-          if (d.photo && on) { u.uWas!.value = u.uTile!.value; u.uWasR!.value.copy(u.uTileR!.value); u.uNew!.value = 0; } else u.uNew!.value = 1;
-          d.photo = true; u.uTile!.value = q.tex; u.uTileR!.value.set((n.x * f) % 1, 1 - ((n.y * f) % 1) - f, f, f);
-        }
-        if (!on) { u.uNew!.value = 1; u.uHasTile!.value = 1; }
-        u.uNew!.value = Math.min(1, u.uNew!.value + 0.05);
-        if (u.uNew!.value >= 1) u.uWas!.value = this.white;
-      } break; }
+  /** Place on the flat sheet, metres east and north of the anchor. */
+  private flat(s: Sheet, d: D3): [number, number] {
+    const c = d[0] * s.U[0] + d[1] * s.U[1] + d[2] * s.U[2], e = d[0] * s.E[0] + d[1] * s.E[1] + d[2] * s.E[2], n = d[0] * s.N[0] + d[1] * s.N[1] + d[2] * s.N[2], l = Math.hypot(e, n), k = l > 1e-12 ? (Math.atan2(l, c) * this.w.R) / l : this.w.R;
+    return [e * k, n * k];
+  }
+  /** Leave out the part a finer ring covers. The two overlap by one square, where they are the same surface. */
+  private cut(r: Ring, inner: Ring | null) {
+    const M = this.M, n = M + 1, x0 = inner ? inner.cx / 2 - r.cx + M / 4 + 1 : 0, y0 = inner ? inner.cy / 2 - r.cy + M / 4 + 1 : 0, w = M / 2 - 2, key = inner ? `${x0},${y0}` : "";
+    if (key === r.hole) return; r.hole = key;
+    const o = r.index; let k = 0;
+    for (let j = 0; j < M; j++) { const row = inner && j >= y0 && j < y0 + w; for (let i = 0; i < M; i++) { if (row && i === x0) { i += w - 1; continue; } const a = j * n + i, b = a + n; o[k++] = a; o[k++] = b; o[k++] = a + 1; o[k++] = a + 1; o[k++] = b; o[k++] = b + 1; } }
+    r.mesh.geometry.index!.needsUpdate = true; r.mesh.geometry.setDrawRange(0, k);
+  }
+  /** The finest ring worth drawing from this height, this fast. */
+  private finest(agl: number, speed: number) {
+    const want = Math.log2(Math.max(1e-6, (agl * 0.0125 * this.ease * (this.phone ? 1.25 : 1)) / this.c0)); let L = Math.ceil(want - 0.15);
+    // Small give, so hovering on the line does not flip back and forth.
+    if (L !== this.low && Math.abs(want - this.low + 0.5) < 0.62) L = this.low;
+    if (speed > 0) L = Math.max(L, Math.ceil(Math.log2((speed * 0.45) / ((this.M / 2) * this.c0))));
+    return Math.max(0, Math.min(this.top - 1, L));
+  }
+  private wants: { s: Sheet; r: Ring; c: [number, number]; p: number }[] = [];
+  /** Which rings of a sheet are missing or have been outrun. */
+  private lack(s: Sheet, u: number, v: number, from: number, p: number, only = false) {
+    let left = 0;
+    for (let L = this.top; L >= from; L--) {
+      const r = s.rings[L]!, x = u / r.cell, y = v / r.cell, off = Math.max(Math.abs(x - r.cx), Math.abs(y - r.cy));
+      if (r.has && off < 11) continue;
+      if (only && r.has && off < this.M * 0.3) continue;
+      if (!r.has || off > this.M * 0.3) left++;
+      const c: [number, number] = [Math.round(x / 16) * 16, Math.round(y / 16) * 16];
+      if (r.ask) continue;
+      // Wide rings first when there is nothing at all, because the finer ones need them round the edge.
+      this.wants.push({ s, r, c, p: p + (r.has ? 50 - L : 100 + L) });
     }
-    // Nothing here yet: one wide picture covers this square and dozens round it, so that comes first.
-    if (!use && top > 4) want(get(Math.max(2, top - 3)), p * 30);
-    if (u) u.uHasTile!.value = use ? Math.min(1, u.uHasTile!.value + 0.06) : 0;
+    return left;
   }
-  /** Hand waiting squares to whichever builder is free. Runs every frame and again each time one is finished, so a slow screen never starves them. */
   private pump() {
-    while (this.want.length) {
-      let k = 0;
-      for (let i = 1; i < this.load.length; i++) if (this.load[i]! < this.load[k]!) k = i;
-      if (this.load[k]! >= 3) return;
-      const { n } = this.want.shift()!;
-      if (n.asked) continue;
-      n.asked = true; this.load[k]!++;
-      this.workers[k]!.postMessage({ t: "chunk", key: n.key, gen: this.gen, z: n.z, x: n.x, y: n.y });
+    this.wants.sort((a, b) => b.p - a.p);
+    for (const q of this.wants) {
+      const k = q.r.L % this.workers.length; if (this.load[k]! >= 2 || q.r.ask) continue;
+      q.r.ask = q.c; this.load[k]!++;
+      this.workers[k]!.postMessage({ t: "ring", f: q.s.id, gen: q.s.gen, L: q.r.L, cx: q.c[0], cy: q.c[1], cell: q.r.cell, M: this.M, Q: this.Q, U: q.s.U, E: q.s.E, N: q.s.N });
     }
-  }
-  private queue: [string, Pic][] = [];
-  private more() { const max = this.phone ? 10 : 16; while (this.picQ < max && this.queue.length) { const [k, q] = this.queue.shift()!; if (!q.state) this.fetchPic(k, q); } }
-  /** Send for the pictures that matter most right now. */
-  private order() {
-    this.queue = this.tiles.bad < 8 ? [...this.pics].filter(([, q]) => !q.state && q.p > 0).sort((a, b) => b[1].p - a[1].p) : [];
-    this.more();
-    for (const [k, q] of this.pics) if (!q.state) { if (q.seen < this.frame) this.pics.delete(k); else q.p = 0; }
-  }
-  private fetchPic(key: string, p: Pic) {
-    this.picQ++; p.state = 1;
-    const im = new Image();
-    im.crossOrigin = "anonymous";
-    im.src = this.w.live!.url.replace("{k}", key);
-    // Open it off to the side, so its arrival never stalls the picture.
-    im.decode().then(() => { this.picQ--; if (this.dead) return; this.more(); const t = new THREE.Texture(im); t.anisotropy = this.phone ? 2 : 4; t.needsUpdate = true; p.tex = t; p.state = 2; this.tiles.got++; this.tiles.bad = 0; }, () => { this.picQ--;
-      // Their server is often just busy. Ask twice more before giving up on a photo.
-      p.tries = (p.tries ?? 0) + 1; if (p.tries < 3) { p.state = 1; setTimeout(() => { if (p.state === 1) p.state = 0; }, 900 * p.tries); if (!this.dead) this.more(); return; }
-      p.state = 3; if (!this.tiles.got) this.tiles.bad++; if (!this.dead) this.more(); });
   }
 
-  /**
-   * Draw what this camera sees. `next` is where the camera is heading: its ground is built on the way, so it is there when you arrive.
-   */
-  update(cam: D3, camera: THREE.PerspectiveCamera, dt: number, next?: { cam: D3; camera: THREE.PerspectiveCamera } | null) {
-    this.frame++; this.alt = Math.hypot(...cam) - this.w.R;
-    const R = this.w.R, d = Math.hypot(...cam), low = R + Math.min(0, this.w.span[0]) * this.ex, sees = Math.sqrt(Math.max(0, d * d - low * low)) + Math.sqrt(Math.max(0, (R + this.w.span[1] * this.ex) ** 2 - low * low));
-    this.shared.uEx!.value = this.ex; this.shared.uLook!.value = this.look; this.shared.uGrid!.value = this.gridOn ? 1 : 0; (this.shared.uTime!.value as number) += dt;
-    this.shared.uTime!.value = (this.shared.uTime!.value as number);
-    for (const c of this.scene.children) if (c.userData.c) c.visible = false;
-    this.want.length = 0;
-    // On the way somewhere the ground rushes by, so its fine detail can wait for where you will stop.
-    this.left = this.leftRound = 0;
-    // Near the ground you can turn on the spot, so all of it is kept ready, not just the part ahead.
-    const around = this.w.kind === "rock" && Math.hypot(...cam) - R < R * 0.12;
-    this.scan(cam, camera, (this.phone ? 0.52 : 0.42) * this.ease * (next ? 1.7 : 1), sees, 1, true, around && !next);
-    if (next) { const l = Math.hypot(...next.cam); this.scan(next.cam, next.camera, this.phone ? 0.52 : 0.42, Math.sqrt(Math.max(0, l * l - low * low)) + Math.sqrt(Math.max(0, (R + this.w.span[1] * this.ex) ** 2 - low * low)), 2, false); }
-    this.want.sort((a, b) => b.p - a.p);
-    this.pump();
-    this.busy = this.want.length + this.load.reduce((a, b) => a + b, 0);
-    this.order();
-    if (this.frame % 90 === 0) this.tidy();
+  /** Draw what this camera sees. `next` is where the camera is heading: its ground is built on the way. */
+  update(cam: D3, _camera: THREE.PerspectiveCamera, dt: number, next?: { cam: D3 } | null) {
+    const R = this.w.R, l = Math.hypot(...cam), d: D3 = [cam[0] / l, cam[1] / l, cam[2] / l], over = (e: D3, len: number) => Math.max(1.2, len - R - (len - R < R * 0.4 ? heightAt(this.ground, Math.atan2(e[0], e[2]) / RAD, Math.asin(e[1]) / RAD, 20) * this.ex : 0));
+    this.alt = l - R; this.shared.uEx!.value = this.ex; this.shared.uLook!.value = this.look; this.shared.uGrid!.value = this.gridOn ? 1 : 0; this.shared.uTime!.value = ((this.shared.uTime!.value as number) + dt) % 8000;
+    const go = this.was ? (Math.hypot(d[0] - this.was[0], d[1] - this.was[1], d[2] - this.was[2]) * R) / Math.max(dt, 0.004) : 0; this.was = d; this.v = this.snap ? 0 : Math.max(go, this.v * 0.9 + go * 0.1);
+    const agl = over(d, l), low = this.finest(agl, this.v); if (this.v < 1 || low > this.low) this.low = low; else this.low = Math.min(this.low, low);
+    let nd: D3 | null = null, nlow = 0;
+    if (next) { const m = Math.hypot(...next.cam); nd = [next.cam[0] / m, next.cam[1] / m, next.cam[2] / m]; const keep = this.low; nlow = this.finest(over(nd, m), 0); this.low = keep; }
+    const ang = (a: D3, b: D3) => Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])));
+    // Far from the anchor, or with better heights to hand, lay a fresh sheet. The old one stays until the new one is whole.
+    if (this.next && this.next.gen !== this.gen) { this.shelve(this.next); this.next = null; }
+    if (!this.next && (this.cur.gen !== this.gen || ang(d, this.cur.U) > 0.6 || (nd && ang(nd, this.cur.U) > 0.9 && ang(nd, d) < 1.3))) this.next = this.sheet(nd && ang(nd, d) < 1.3 ? nd : d);
+    this.wants.length = 0; let left = 0;
+    if (this.next) { const p = this.flat(this.next, d); left = this.lack(this.next, ...p, this.low, 1000, true); if (!left) { this.shelve(this.cur); this.cur = this.next; this.next = null; for (const r of this.cur.rings) r.fade = 1; } }
+    const [u, v] = this.flat(this.cur, d); this.cu = u; this.cv = v;
+    const here = this.lack(this.cur, u, v, this.low, 500); if (!this.next) left = here;
+    // Get ahead: where this flight will end, or one step closer to the ground.
+    const nw = this.next ?? this.cur; if (nd && ang(nd, nw.U) < 1.2 && nlow < this.low) { const [a, b] = this.flat(nw, nd); for (let L = this.low - 1; L >= nlow; L--) { const r = nw.rings[L]!, x = a / r.cell, y = b / r.cell; if ((!r.has || Math.max(Math.abs(x - r.cx), Math.abs(y - r.cy)) > 9) && !r.ask) this.wants.push({ s: nw, r, c: [Math.round(x / 16) * 16, Math.round(y / 16) * 16], p: L }); } }
+    else if (!nd && this.low > 0 && !left) this.lack(this.cur, u, v, this.low - 1, 0);
+    this.pump(); this.left = left; this.busy = this.wants.length + this.load.reduce((a, b) => a + b, 0);
+    this.draw(cam, dt);
   }
-  private over(c: D3) { const l = Math.hypot(...c); return l - this.w.R - heightAt(this.ground, Math.atan2(c[0], c[2]) / RAD, Math.asin(c[1] / l) / RAD, 200); }
-  private scan(cam: D3, camera: THREE.PerspectiveCamera, K: number, sees: number, rush: number, show: boolean, around = false) {
-    this.frustum.setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
-    const rel = (n: Node): D3 => [n.c[0] - cam[0], n.c[1] - cam[1], n.c[2] - cam[2]], list: [Node, number, boolean][] = [];
-    /** 0 over the horizon, 1 there but out of view, 2 in view. */
-    const seen = (n: Node): 0 | 1 | 2 => {
-      const c = rel(n), r = n.r + Math.max(Math.abs(n.lo), Math.abs(n.hi)) * (this.ex - 1), l = Math.hypot(...c);
-      if (l - r > sees) return 0;
-      this.sphere.center.set(...c); this.sphere.radius = r * 1.02;
-      return this.frustum.intersectsSphere(this.sphere) ? 2 : 1;
-    };
-    // Wide squares first: they fill the view while the fine ones are made.
-    const ask = (n: Node, p: number) => { if (!n.asked) this.want.push({ n, p: Math.min(p, 40) * rush * 1.5 ** -n.z }); };
-    const missing = (n: Node) => !n.mesh || !!n.mesh.userData.old;
-    // Standing on the ground you see distant land nearly edge-on, where extra detail would be lost.
-    const low = Math.hypot(...cam) - this.w.R < this.w.span[1] + 3000 && this.w.kind === "rock" && this.over(cam) < 3000;
-    /** True when this square can be shown, by itself or by the finer ones inside it. */
-    const visit = (n: Node, view: boolean): boolean => {
-      n.seen = this.frame;
-      const c = rel(n), near = Math.max(Math.hypot(...c) - n.size * 0.52, n.size * 0.02), p = n.size / near, edge = (low ? K * Math.min(1.6, Math.max(1, 0.55 + near / 700)) : K) * (n.split ? 0.86 : 1), deeper = p > edge && n.z < this.maxZ, rank = view ? 1 : 0.06;
-      // A little give between splitting and joining, so a square on the line does not flip back and forth.
-      if (show) n.split = deeper;
-      // Only every other level is built on the way down. That halves the wait for the finest one.
-      if ((!deeper || n.z < 3 || n.z % 2 === 0) && missing(n)) ask(n, p * (n.mesh ? 1 : 4) * rank);
-      if (show && !deeper && missing(n)) { if (view) this.left++; else this.leftRound++; }
-      if (deeper) {
-        n.kids ??= [0, 1, 2, 3].map((i) => this.node(n.z + 1, n.x * 2 + (i & 1), n.y * 2 + (i >> 1)));
-        const from = list.length; let ok = true;
-        for (const k of n.kids) {
-          k.seen = this.frame;
-          const v = seen(k);
-          // Ground behind you is kept ready too, but only what you can see decides what is drawn.
-          if (v === 2 || (v && around)) { if (!visit(k, view && v === 2) && (v === 2 || !view)) ok = false; } else if (missing(k) && (k.z % 2 === 0 || k.size / near < K * 2)) ask(k, Math.min(p, 8) * 0.012);
-        }
-        if (ok) return true;
-        list.length = from;
-      }
-      // Send for the photos of where you are heading now, not when you get there.
-      if (!show && !deeper) this.picture(n, p * 3, false);
-      if (n.mesh) { list.push([n, p, view]); return true; }
-      if (!deeper && n.kids?.every((k) => k.mesh)) { for (const k of n.kids) { const v = seen(k); if (v === 2 || (v && around)) { k.seen = this.frame; list.push([k, p, view && v === 2]); } } return true; }
-      return false;
-    };
-    for (const r of this.roots) visit(r, true);
-    if (show) this.leftPics = 0;
-    if (show) for (const [n, p, view] of list) {
-      const m = n.mesh!, c = m.userData.c as D3;
-      n.seen = n.cut = this.frame;
-      if (!view) { this.picture(n, p * 0.05, true, false); continue; }
-      m.visible = true;
-      m.matrix.makeTranslation(c[0] - cam[0], c[1] - cam[1], c[2] - cam[2]);
-      m.matrixWorldNeedsUpdate = true;
-      this.picture(n, p, true);
-      m.userData.shown = this.frame;
+  private draw(cam: D3, dt: number) {
+    const s = this.cur, M = this.M, R = this.w.R, l = Math.hypot(...cam), b = Math.min(R - 1, R + Math.min(0, this.w.span[0]) * this.ex);
+    // How far you could possibly see: to the horizon, and the peaks beyond it.
+    const sees = Math.acos(Math.min(1, b / l)) * R + Math.acos(Math.min(1, b / (R + Math.max(this.w.span[1], 1000) * this.ex))) * R;
+    let up: Ring | null = null, whole = true;
+    for (let L = this.top; L >= 0; L--) {
+      const r = s.rings[L]!, u = r.mesh.material.uniforms, inside = !up || Math.max(Math.abs(r.cx / 2 - up.cx), Math.abs(r.cy / 2 - up.cy)) + M / 4 <= M * 0.46, near = Math.max(Math.abs(this.cu / r.cell - r.cx), Math.abs(this.cv / r.cell - r.cy)) < M * 0.4;
+      if (whole && r.has && inside && (near || !up)) {
+        const to = L >= this.low ? 1 : 0; r.fade = this.snap || !up ? to : to > r.fade ? Math.min(1, r.fade + dt / 0.55) : Math.max(0, r.fade - dt / 0.35); r.drawn = r.fade > 0 || !up;
+      } else { r.fade = 0; r.drawn = false; }
+      if (!r.drawn) { whole = false; r.mesh.visible = false; if (up) { this.cut(up, null); up = null; } for (let k = L - 1; k >= 0; k--) { const q = s.rings[k]!; q.drawn = false; q.fade = 0; q.mesh.visible = false; } break; }
+      if (up) this.cut(up, r);
+      const e = M * r.cell; r.mesh.visible = !(L > 0 && r.cell * M * 0.25 * 0.8 > sees && s.rings[L - 1]!.has && L > this.low);
+      u.uFade!.value = r.fade; (u.uRel!.value as THREE.Vector2).set(r.cx * r.cell - this.cu, r.cy * r.cell - this.cv);
+      if (up) { u.uCoarse!.value = up.tex; (u.uCo!.value as THREE.Vector4).set(0.5, (r.cx / 2 - up.cx) / M + 0.25, (r.cy / 2 - up.cy) / M + 0.25, e); }
+      r.mesh.matrix.makeTranslation(r.o[0] - cam[0], r.o[1] - cam[1], r.o[2] - cam[2]); r.mesh.matrixWorldNeedsUpdate = true;
+      up = r;
     }
+    if (up) this.cut(up, null);
   }
-  private tidy() {
-    const keep = this.phone ? 480 : 850, l = [...this.nodes.values()].filter((n) => n.mesh && n.z > 2);
-    if (l.length > keep) { l.sort((a, b) => a.seen - b.seen); for (const n of l.slice(0, l.length - keep)) { if (this.frame - n.seen < 60) break; this.drop(n); n.asked = false; } }
-    const p = [...this.pics].filter(([, v]) => v.tex), max = this.phone ? 160 : 320;
-    if (p.length > max) { p.sort((a, b) => a[1].seen - b[1].seen); for (const [k, v] of p.slice(0, p.length - max)) if (this.frame - v.seen > 60) { v.tex!.dispose(); this.pics.delete(k); } }
+  private under(u: number, v: number): Ring | null { for (const r of this.cur.rings) if (r.drawn && Math.max(Math.abs(u / r.cell - r.cx), Math.abs(v / r.cell - r.cy)) < this.M / 2 - 1) return r; return null; }
+  /** How finely the ground here is drawn right now. */
+  fine(lon: number, lat: number) { const r = this.under(...this.flat(this.cur, dirOf(lon, lat))); return r ? (r.fade >= 1 ? 40 - r.L : 39 - r.L) + this.cur.id * 100 : 0; }
+  /** The height of the ground exactly as it is drawn right now, so wheels and rocks sit on what you see. */
+  surface(lon: number, lat: number): number {
+    const [u, v] = this.flat(this.cur, dirOf(lon, lat)), r = this.under(u, v); if (!r) return this.height(lon, lat);
+    const M = this.M, n = M + 1, x = u / r.cell - r.cx + M / 2, y = v / r.cell - r.cy + M / 2, i = Math.floor(x), j = Math.floor(y), a = x - i, b = y - j, P = r.mesh.geometry.attributes.pos4!.array, T = r.mesh.geometry.attributes.to4!.array;
+    const o = [0, 0, 0, 0], add = (ii: number, jj: number, w: number) => {
+      const c = Math.max(Math.abs((ii - M / 2 + r.cx) * r.cell - this.cu), Math.abs((jj - M / 2 + r.cy) * r.cell - this.cv)) / ((M / 2) * r.cell), e = Math.max(Math.abs(ii / M - 0.5), Math.abs(jj / M - 0.5)) * 2;
+      const k = r.L === this.top ? 0 : Math.max(smooth(MELT0, MELT1, c), smooth(RIM0, RIM1, e), 1 - r.fade), q = (jj * n + ii) * 4; for (let z = 0; z < 4; z++) o[z]! += (P[q + z]! * (1 - k) + T[q + z]! * k) * w;
+    };
+    // The same two triangles the screen draws.
+    if (a + b <= 1) { add(i, j, 1 - a - b); add(i + 1, j, a); add(i, j + 1, b); } else { add(i + 1, j + 1, a + b - 1); add(i + 1, j, 1 - b); add(i, j + 1, 1 - a); }
+    return Math.hypot(o[0]! + r.o[0], o[1]! + r.o[1], o[2]! + r.o[2]) - this.w.R + o[3]! * (this.ex - 1);
   }
-  dispose() { this.stop.abort();
-    this.dead = true;
+  dispose() {
+    this.stop.abort(); this.dead = true;
     for (const k of this.workers) k.terminate();
-    for (const n of this.nodes.values()) this.drop(n);
-    for (const p of this.pics.values()) p.tex?.dispose();
-    this.map.dispose(); this.night?.dispose(); this.white.dispose();
+    for (const r of [...this.cur.rings, ...(this.next?.rings ?? []), ...this.spare]) { r.mesh.removeFromParent(); r.mesh.geometry.dispose(); r.tex.dispose(); r.mesh.material.dispose(); }
+    this.map.dispose(); this.night?.dispose(); this.white.dispose(); this.skyTex.dispose(); (this.shared.uSoil!.value as THREE.Texture).dispose(); (this.shared.uCrag!.value as THREE.Texture).dispose();
   }
 }

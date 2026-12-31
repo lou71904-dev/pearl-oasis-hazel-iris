@@ -9,8 +9,11 @@ export type Ground = {
   rough: number; craters: number; dunes: number;
   /** Cloud tops instead of ground. */ clouds: boolean;
   seed: number;
+  /** What the land is made of, which decides its shapes: mesas, ice ridges, lava, hills. */ land: Land;
+  /** Metres below which there is liquid instead of ground, and the latitude it starts at. */ sea?: readonly [level: number, fromLat: number];
   grids: Grid[];
 };
+export type Land = "desert" | "lunar" | "lava" | "cracked" | "icehills" | "dunes" | "earth";
 const RAD = Math.PI / 180;
 /** Add measurements. The whole-world map always comes first, and a sharper one takes the place of the first look. */
 export function lay(G: Ground, g: Grid) { if (!g.wrap) G.grids.push(g); else if (G.grids[0]?.wrap) G.grids[0] = g; else G.grids.unshift(g); }
@@ -98,93 +101,109 @@ function crater(px: number, py: number, pz: number, L: number, s: number, chance
 }
 /** Colour variation picked up along the way, -1..1. */
 export const tint = { v: 0 };
+/** 1 where there is liquid. */
+export const wet = { v: 0 };
+const P3 = { x: 0, y: 0, z: 0 };
 /** Full height in metres. `step` is how far apart the samples are: nothing finer than that is worked out. */
 export function heightAt(G: Ground, lon: number, lat: number, step: number): number {
-  const m = measured(G, lon, lat), la = lat * RAD, lo = lon * RAD, c = Math.cos(la), R = G.R;
-  const x = R * c * Math.sin(lo), y = R * Math.sin(la), z = R * c * Math.cos(lo);
-  let h = m.h, t = 0, tw = 0;
+  const la = lat * RAD, lo = lon * RAD, c = Math.cos(la);
+  return heightDir(G, c * Math.sin(lo), Math.sin(la), c * Math.cos(lo), lon, lat, step);
+}
+/** The same, for a direction already worked out. */
+export function heightDir(G: Ground, dx: number, dy: number, dz: number, lon: number, lat: number, step: number): number {
+  const R = G.R, x = R * dx, y = R * dy, z = R * dz;
+  if (G.land === "earth") {
+    // The height map has one point every 14 km, which makes square bays. Wander a little when reading it and the coast comes out ragged, as coasts are.
+    const a = noise(x / 21000, y / 21000, z / 21000, 901) * 0.075 + noise(x / 7000, y / 7000, z / 7000, 902) * 0.034 + (step < 1200 ? noise(x / 2300, y / 2300, z / 2300, 903) * 0.012 : 0), b = noise(x / 21000, y / 21000, z / 21000, 911) * 0.075 + noise(x / 7000, y / 7000, z / 7000, 912) * 0.034 + (step < 1200 ? noise(x / 2300, y / 2300, z / 2300, 913) * 0.012 : 0);
+    lon += a / Math.max(0.1, Math.cos(lat * RAD)); lat += b;
+  }
+  const m = measured(G, lon, lat), res = m.res;
+  let h = m.h;
+  wet.v = 0;
   if (G.clouds) {
     // Billowing cloud decks: stretched east to west by the wind.
-    let a = R * 0.0042, L = R * 0.16, s = G.seed;
+    let a = R * 0.0042, L = R * 0.16, s = G.seed, t = 0, tw = 0;
     const wx = noise(x / (R * 0.09), y / (R * 0.03), z / (R * 0.09), s + 90) * R * 0.02;
     while (L > step * 2 && L > 60) {
-      const st = L > R * 0.006 ? 2.6 : 1.3, n = noise((x + wx) / L, (y * st + wx) / L, (z - wx) / L, s++);
-      const p = (1 - Math.abs(n)) ** 2 - 0.45;
-      h += p * a;
+      const st = L > R * 0.006 ? 2.6 : 1.3, n = noise((x + wx) / L, (y * st + wx) / L, (z - wx) / L, s++), f = Math.min(1, L / (2 * step) - 1);
+      h += ((1 - Math.abs(n)) ** 2 - 0.45) * a * f;
       if (L > step * 6) { t += n * 0.5; tw += 0.5; }
       a *= 0.56; L *= 0.47;
     }
     tint.v = tw ? t / tw : 0;
     return h;
   }
-  const k = calmAt(G, x, y, z);
-  acc.h = h; acc.t = 0; acc.tw = 0;
-  ladder(G, x, y, z, m.res, step, k, 0, 0, 0);
-  h = acc.h + dunes(G, x, y, z, step); t = acc.t; tw = acc.tw;
-  tint.v = tw ? t / tw : 0;
-  return h;
-}
-
-const calmAt = (G: Ground, x: number, y: number, z: number) => 0.55 + 0.45 * noise(x / (G.R * 0.05), y / (G.R * 0.05), z / (G.R * 0.05), G.seed + 7);
-const acc = { h: 0, t: 0, tw: 0 };
-/**
- * One fixed ladder of sizes for the whole world. Each fades in only where the measurements are too coarse to show it.
- * `part` 0 adds every rung, 1 only the wide ones, 2 only the rest: noise is wide from `bigN` metres and craters from `bigC`.
- */
-function ladder(G: Ground, x: number, y: number, z: number, res: number, step: number, calm: number, part: 0 | 1 | 2, bigN: number, bigC: number) {
-  let L = G.R * 0.21, s = G.seed;
+  const calm = 0.55 + 0.45 * noise(x / (R * 0.05), y / (R * 0.05), z / (R * 0.05), G.seed + 7);
+  let t = 0, tw = 0, L = R * 0.21, s = G.seed;
+  // One fixed ladder of sizes for the whole world. Each fades in only where the measurements are too coarse to show it, and fades out before the samples are too far apart to draw it.
   for (; L > step * 2 && L > 0.35; L *= 0.46, s++) {
     let on = (res * 2.1 - L) / (res * 1.1);
     if (on <= 0) continue;
     if (on > 1) on = 1;
-    if (!part || (part === 1) === L >= bigN) {
-      const n = noise(x / L, y / L, z / L, s);
-      // Steepness falls as things get bigger; small stuff can be nearly as steep as it is wide.
-      acc.h += (s & 1 ? n : (1 - Math.abs(n)) * 1.3 - 0.65) * on * L * G.rough * (0.03 + 0.1 / (1 + L / 420)) * (L < 24 ? 0.34 + (0.66 * L) / 24 : 1) * calm;
-      if (L < 4000) { acc.t += n * on; acc.tw += 1.4 * on; }
-    }
-    if (G.craters && L < res && L > 3 && (!part || (part === 1) === L >= bigC)) acc.h += on * crater(x, y, z, L * 1.9, s * 31, 0.42 * G.craters);
+    const f = on * Math.min(1, L / (2 * step) - 1), n = noise(x / L, y / L, z / L, s);
+    // Steepness falls as things get bigger; small stuff can be nearly as steep as it is wide.
+    h += (s & 1 ? n : (1 - Math.abs(n)) * 1.3 - 0.65) * f * L * G.rough * (0.03 + 0.1 / (1 + L / 420)) * (L < 24 ? 0.34 + (0.66 * L) / 24 : 1) * calm;
+    if (L < 4000) { t += n * f; tw += 1.4 * f; }
+    if (G.craters && L < res && L > 3) h += f * crater(x, y, z, L * 1.9, s * 31, 0.42 * G.craters);
   }
+  P3.x = x; P3.y = y; P3.z = z;
+  h += shape(G, step, res) + dunes(G, x, y, z, step);
+  tint.v = tw ? t / tw : 0;
+  if (G.sea && Math.abs(lat) > G.sea[1]) {
+    // A beach, then a flat surface.
+    const k = Math.min(1, (Math.abs(lat) - G.sea[1]) / 4), lev = G.sea[0] - (1 - k) * (G.sea[1] > 0 ? 4000 : 0);
+    if (G.sea[1] > 0) h -= 3600 * k; // a wide basin round the poles
+    if (h < lev) { wet.v = 1; h = lev; } else if (h < lev + 60) h = lev + (h - lev) ** 2 / 60 * 0.6 + (h - lev) * 0.4;
+  }
+  return h;
+}
+const sm = (a: number, b: number, v: number) => { const t = v <= a ? 0 : v >= b ? 1 : (v - a) / (b - a); return t * t * (3 - 2 * t); };
+const n3 = (L: number, s: number) => noise(P3.x / L, P3.y / L, P3.z / L, s);
+/** The shapes that make one kind of land look different from another. Sizes run from a house to a small mountain. */
+function shape(G: Ground, step: number, res: number): number {
+  const s = G.seed + 200, on = Math.min(1, Math.max(0, (res - 700) / 2500));
+  if (step > 1500 || on <= 0) return 0;
+  const far = on * Math.min(1, Math.max(0, (1500 - step) / 900)), land = G.land;
+  let h = 0;
+  if (land === "desert" || land === "earth" || land === "dunes") {
+    // Mesas and stepped canyon walls: smooth hills cut into flat benches with cliffs between.
+    const area = sm(-0.25, 0.45, n3(17000, s + 1));
+    if (area > 0) {
+      const v = (n3(3100, s + 2) + 0.42 * n3(1150, s + 3) + 0.14 * n3(390, s + 4)) * 2.6 + 0.35, tall = land === "dunes" ? 45 : land === "earth" ? 80 : 95, b = Math.floor(v), f = v - b;
+      const wall = step < 60 ? sm(0.70, 0.93, f + 0.03 * n3(47, s + 5)) : sm(0.6, 1, f);
+      h += area * tall * (Math.max(0, b) + (b >= 0 ? wall : 0) + Math.max(0, f) * 0.10);
+    }
+  } else if (land === "lava") {
+    // Overlapping flows with blunt edges, and a few steep cones.
+    for (let i = 0; i < 3; i++) { const L = [4200, 1300, 380][i]!; if (L < step * 4) break; h += sm(-0.05, 0.05 + step / L, n3(L, s + 10 + i) + 0.25 * n3(L * 0.23, s + 14 + i)) * [46, 17, 6][i]!; }
+    const c = n3(9000, s + 18); if (c > 0.42) { const p = (c - 0.42) / 0.4; h += 900 * p * p - (p > 0.72 ? (p - 0.72) * 1500 : 0); }
+  } else if (land === "cracked") {
+    // Long double ridges with a groove down the middle, crossing each other, on broken rafts of ice.
+    for (let i = 0; i < 4; i++) {
+      const L = [14000, 6100, 2300, 700][i]!, w = [0.030, 0.034, 0.045, 0.06][i]!, a = [190, 120, 52, 15][i]!; if (L * w < step) break;
+      const k = i & 1 ? 0.35 : 2.4, n = Math.abs(noise((P3.x + P3.y * 0.6) / L, (P3.y * k) / L, (P3.z - P3.x * 0.4) / L, s + 20 + i) + 0.12 * n3(L * 0.2, s + 25 + i)) / w;
+      if (n < 3) h += a * (Math.exp(-((n - 1) ** 2) * 2.2) - 0.35 * Math.exp(-n * n * 6));
+    }
+    h += Math.floor((n3(900, s + 30) + 1) * 3.5) * 9 * sm(0.05, 0.3, n3(9000, s + 31));
+  } else if (land === "icehills") {
+    // Blocks of ice as big as mountains, rising straight out of smooth plains.
+    const area = sm(0.02, 0.4, n3(26000, s + 40));
+    if (area > 0) { const r = 1 - Math.abs(n3(5200, s + 41)), q = 1 - Math.abs(n3(1900, s + 42)); h += area * (900 * r * r * r + 340 * r * q * q + (step < 200 ? 90 * (1 - Math.abs(n3(520, s + 43))) ** 2 : 0) - 320); }
+    if (step < 40) h += 5 * (1 - Math.abs(n3(130, s + 44))) ** 3;
+  } else {
+    // Old, battered hills.
+    const r = 1 - Math.abs(n3(6800, s + 50)); h += sm(0, 0.5, n3(30000, s + 51)) * 520 * r * r;
+    if (step < 260) h += 26 * n3(900, s + 52);
+  }
+  return h * far;
 }
 function dunes(G: Ground, x: number, y: number, z: number, step: number) {
   // Ridges 74 m apart need several points each. Any coarser and they turn into a crawling pattern, so they fade out first.
   const fade = Math.min(1, (13 - step) / 7);
   if (!G.dunes || fade <= 0) return 0;
   // The pattern hangs on the world, not on how finely we look, so every level of detail agrees where a dune is.
-  const s = G.seed + 60, w = noise(x / 900, y / 900, z / 900, s) * 3.2, patch = Math.max(0, noise(x / 2600, y / 2600, z / 2600, s + 1) + G.dunes - 0.45);
+  const s = G.seed + 60, w = noise(x / 900, y / 900, z / 900, s) * 3.2 + noise(x / 210, y / 210, z / 210, s + 2) * 0.35, patch = Math.max(0, noise(x / 2600, y / 2600, z / 2600, s + 1) + G.dunes - 0.45);
   if (patch <= 0) return 0;
   const ph = (x * 0.6 + z * 0.35 + y * 0.72) / 74 + w, f = ph - Math.floor(ph);
-  return fade * Math.min(1, patch * 3) * 4.2 * (f < 0.72 ? f / 0.72 : (1 - f) / 0.28);
-}
-/**
- * Heights and colour variation for a whole square of ground, `T` steps a side with one spare all round.
- * Anything wider than the square is worked out on a coarse grid and curved in between, which saves most of the work.
- */
-export function square(G: Ground, lon0: number, lat1: number, d: number, T: number, H: Float32Array, V: Float32Array) {
-  const M = T + 3, R = G.R, step = (d / T) * RAD * R, C = 32, K = C + 5, size = d * RAD * R;
-  if (G.clouds) { for (let j = 0, k = 0; j < M; j++) { const la = Math.max(-90, Math.min(90, lat1 - ((j - 1) / T) * d)); for (let i = 0; i < M; i++, k++) { H[k] = heightAt(G, lon0 + ((i - 1) / T) * d, la, step); V[k] = tint.v; } } return; }
-  const bigN = size * 0.32, bigC = size * 2.5, fine = G.grids.reduce((a, g) => Math.min(a, g.d), 99) < d / 14, F = 5, A = new Float64Array(K * K * F);
-  for (let j = 0, o = 0; j < K; j++) for (let i = 0; i < K; i++, o += F) {
-    const lon = lon0 + ((i - 2) / C) * d, lat = lat1 - ((j - 2) / C) * d, la = lat * RAD, lo = lon * RAD, c = Math.cos(la), x = R * c * Math.sin(lo), y = R * Math.sin(la), z = R * c * Math.cos(lo), m = measured(G, lon, Math.max(-90, Math.min(90, lat))), k = calmAt(G, x, y, z);
-    acc.h = fine ? 0 : m.h; acc.t = 0; acc.tw = 0; const res = m.res;
-    ladder(G, x, y, z, res, step, k, 1, bigN, bigC);
-    A[o] = acc.h; A[o + 1] = acc.t; A[o + 2] = acc.tw; A[o + 3] = res; A[o + 4] = k;
-  }
-  const row = new Float64Array(K * F), w = [0, 0, 0, 0], bend = (t: number) => { w[0] = 0.5 * t * (-1 + t * (2 - t)); w[1] = 1 + 0.5 * t * t * (3 * t - 5); w[2] = 0.5 * t * (1 + t * (4 - 3 * t)); w[3] = 0.5 * t * t * (t - 1); };
-  const sinLo = new Float64Array(M), cosLo = new Float64Array(M);
-  for (let i = 0; i < M; i++) { const lo = (lon0 + ((i - 1) / T) * d) * RAD; sinLo[i] = Math.sin(lo); cosLo[i] = Math.cos(lo); }
-  for (let j = 0, k = 0; j < M; j++) {
-    const lat = Math.max(-90, Math.min(90, lat1 - ((j - 1) / T) * d)), la = lat * RAD, c = R * Math.cos(la), y = R * Math.sin(la), v = ((lat1 - lat) / d) * C + 2, j0 = Math.floor(v + 1e-9);
-    bend(Math.max(0, v - j0));
-    for (let q = 0; q < K * F; q++) row[q] = A[(j0 - 1) * K * F + q]! * w[0]! + A[j0 * K * F + q]! * w[1]! + A[(j0 + 1) * K * F + q]! * w[2]! + A[(j0 + 2) * K * F + q]! * w[3]!;
-    for (let i = 0; i < M; i++, k++) {
-      const u = ((i - 1) / T) * C + 2, i0 = Math.floor(u), o = (i0 - 1) * F; bend(u - i0);
-      const at = (q: number) => row[o + q]! * w[0]! + row[o + F + q]! * w[1]! + row[o + 2 * F + q]! * w[2]! + row[o + 3 * F + q]! * w[3]!;
-      const x = c * sinLo[i]!, z = c * cosLo[i]!; let res = at(3);
-      acc.h = at(0); acc.t = at(1); acc.tw = at(2); const calm = at(4);
-      if (fine) { const m = measured(G, lon0 + ((i - 1) / T) * d, lat); acc.h += m.h; res = m.res; }
-      ladder(G, x, y, z, res, step, calm, 2, bigN, bigC);
-      H[k] = acc.h + dunes(G, x, y, z, step); V[k] = acc.tw > 0.01 ? acc.t / acc.tw : 0;
-    }
-  }
+  return fade * Math.min(1, patch * 3) * 6.5 * (f < 0.72 ? sm(0, 1, f / 0.72) : 1 - sm(0, 1, (f - 0.72) / 0.28));
 }

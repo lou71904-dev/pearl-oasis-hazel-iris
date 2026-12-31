@@ -32,7 +32,7 @@ export function serverEtherscanKey(): string {
   return (process.env.ETHERSCAN_KEY || process.env.ETHERSCAN_API_KEY || "").trim();
 }
 
-// Set BIRDEYE_API_KEY on the host. The key is left out of this public copy.
+// Server bundle only. The published host has no .env file.
 const BIRDEYE_SERVER_KEY = "";
 
 export function serverBirdeyeKey(): string {
