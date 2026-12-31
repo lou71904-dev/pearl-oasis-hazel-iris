@@ -1,4 +1,5 @@
 import { feat } from "../garage";
+import { kv, mark } from "../save";
 /** The look every screen outside the race shares: colours, buttons, plates, outlined type. Sizes follow the screen's own box. */
 export const KIT_CSS = `
 .gx{position:absolute;inset:0;overflow:hidden;container:gx/size;color:#fff6e0;font:500 16px/1.3 Kanit,system-ui,sans-serif;--ink:#160a30;--gold:#ffc21e;--org:#ff7a14;--red:#e8321a;--sky:#2f8bff;--cream:#fff6e0;--plate:#1a0d3ae0;--px:max(clamp(14px,3cqw,54px),env(safe-area-inset-left),env(safe-area-inset-right));--pt:max(clamp(10px,3cqh,30px),env(safe-area-inset-top));--pb:max(clamp(10px,3.2cqh,30px),env(safe-area-inset-bottom));user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;background:#160a30}
@@ -67,12 +68,13 @@ export const wipe = (root: HTMLElement, swap: () => void) => {
 /** Best finish in each cup, 1 to 3. */
 const KEY = "drr-cups";
 export const cupWins = (): Record<string, number> => {
-  try { return JSON.parse(localStorage.getItem(KEY) ?? "{}") as Record<string, number>; } catch { return {}; }
+  try { return JSON.parse(kv.get(KEY) ?? "{}") as Record<string, number>; } catch { return {}; }
 };
 export const saveCup = (id: string, place: number) => {
   if (place === 1) feat("cup", 1, id);
   const w = cupWins();
   if (place > 3 || (w[id] ?? 9) <= place) return;
   w[id] = place;
-  try { localStorage.setItem(KEY, JSON.stringify(w)); } catch { /* private window */ }
+  kv.set(KEY, JSON.stringify(w));
+  mark(true);
 };

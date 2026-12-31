@@ -8,14 +8,18 @@ import { MAPS } from "./maps";
 import { CUPS, pickedRacer, pickRacer, RACERS, racerOf, TRACK_LIST, type Racer } from "./roster";
 import { flyOwn, freshCount, MISSIONS, isDone, progressOf, rankOpen, raceBuild, type Reward } from "../garage";
 import { GARAGE_CSS, mountGarage, mountMissions } from "./garage";
+import { mountProgress, PROGRESS_CSS, saveLine } from "./progress";
+import { type CupRun, cupRun, onLoaded, onStatus, startSaves } from "../save";
 import { mountFrontScene } from "./scene";
 import { FRONT_CSS } from "./style";
 import { button, cupWins, el, faceArt, KIT_CSS, pic, trackArt, wipe } from "./kit";
 
 export type FrontMode = "race" | "gp" | "trial" | "coins";
-export type FrontPick = { mode: FrontMode; theme: string; cup: string; ai: string; racer: string };
+export type FrontPick = { mode: FrontMode; theme: string; cup: string; ai: string; racer: string; /** Carry on with this Grand Prix instead of starting one. */ resume?: CupRun };
 export type FrontOptions = {
-  screen?: "title" | "hub" | "racer" | "track" | "garage" | "missions";
+  screen?: "title" | "hub" | "racer" | "track" | "garage" | "missions" | "progress";
+  /** A save code from a link: opens the progress page and loads it. */
+  code?: string | null;
   modes: FrontMode[];
   pick?: Partial<FrontPick>;
   ai: string;
@@ -44,7 +48,7 @@ export function mountFrontMenu(host: HTMLElement, o: FrontOptions): { dispose: (
   const lite = matchMedia("(pointer: coarse)").matches;
   const root = el("div", "gx fm");
   const style = el("style");
-  style.textContent = KIT_CSS + FRONT_CSS + GARAGE_CSS;
+  style.textContent = KIT_CSS + FRONT_CSS + GARAGE_CSS + PROGRESS_CSS;
   const stage = el("div", "fm-stage");
   const photo = el("div", "fm-photo");
   // Real race footage plays behind the title.
@@ -95,7 +99,8 @@ export function mountFrontMenu(host: HTMLElement, o: FrontOptions): { dispose: (
   idWords.append(idName, idSub);
   id.append(idFace, idWords);
   id.setAttribute("aria-label", "Change racer");
-  hubTop.append(small, id);
+  const prog = button("fm-prog", "", () => { Sfx.sfxItemGet(); show("progress"); });
+  hubTop.append(small, prog, id);
   const tiles = el("div", "fm-tiles");
   tiles.dataset.n = String(o.modes.length + (o.onOnline ? 1 : 0));
   const tileB = o.modes.map((m, i) => {
@@ -145,8 +150,17 @@ export function mountFrontMenu(host: HTMLElement, o: FrontOptions): { dispose: (
     pick.theme = dailyChallenge().theme;
     o.onRace({ ...pick });
   });
-  const hubLow = el("footer", "fm-low");
-  hubLow.append(daily, links);
+  const carry = button("fm-daily go-on", "", () => {
+    const r = cupRun();
+    if (!r) return paintHub();
+    pickRacer(r.racer);
+    o.onRacer?.(r.racer);
+    Object.assign(pick, { mode: "gp", cup: r.cup, ai: r.ai, racer: r.racer });
+    o.onRace({ ...pick, resume: r });
+  });
+  const hubLow = el("footer", "fm-low"), chips = el("div", "fm-chips");
+  chips.append(carry, daily);
+  hubLow.append(chips, links);
   const shop = el("div", "fm-shop");
   const shopTile = (name: string, a: string, b: string, to: Screen) => {
     const t = button("", "", () => { Sfx.sfxItemGet(); show(to); }), sub = el("span");
@@ -171,6 +185,11 @@ export function mountFrontMenu(host: HTMLElement, o: FrontOptions): { dispose: (
     // The one that is closest to done.
     const next = MISSIONS.filter((m) => !isDone(m.id) && rankOpen(m.rank)).sort((a, b) => progressOf(b) / b.goal - progressOf(a) / a.goal || a.rank - b.rank)[0];
     missionT.sub.textContent = next ? next.text : "All done. Legend!";
+    const run = cupRun(), rc = run && CUPS.find((c) => c.id === run.cup);
+    carry.hidden = !rc || !o.modes.includes("gp");
+    if (run && rc) carry.replaceChildren(el("b", "", `Carry on the ${rc.name}`), el("span", "", `Race ${run.round + 1} of 3, ${run.points.me ?? 0} points so far`));
+    const sv = saveLine();
+    prog.replaceChildren(el("b", "", "My progress"), el("small", sv.nudge ? "nudge" : "", sv.text));
     const d = dailyChallenge(), st = dailyState();
     daily.replaceChildren(el("b", "", st.done ? `Daily done, streak ${st.streak}` : "Daily challenge"), el("span", "", st.done ? "Back tomorrow with a new track" : `${track(d.theme).name}, lap under ${d.goal.toFixed(1)} s`));
     daily.hidden = !o.modes.includes("trial");
@@ -370,7 +389,16 @@ export function mountFrontMenu(host: HTMLElement, o: FrontOptions): { dispose: (
   const garage = mountGarage({ racer: () => racer, scene, back: () => show(shopBack) });
   const missions = mountMissions({ back: () => show("hub"), toGarage: (r) => { want = r; shopBack = "missions"; show("garage"); } });
   let want: Reward | undefined;
-  root.append(title, hub, racerS, trackS, garage.root, missions.root);
+  const progress = mountProgress({ back: () => show("hub"), changed: () => paintHub() });
+  root.append(title, hub, racerS, trackS, garage.root, missions.root, progress.root);
+  // Progress may arrive from another device while the menu is up.
+  const offs = [onStatus(() => { if (screen === "hub") paintHub(); }), onLoaded(() => window.setTimeout(() => {
+    if (!root.isConnected) return;
+    racer = pickedRacer(); pick.racer = racer.id;
+    if (screen === "hub") setRacer(racer);
+    else if (screen === "missions") missions.open();
+    progress.refresh();
+  }))];
   const aim = () => {
     const tall = root.clientHeight > root.clientWidth;
     if (screen === "hub") scene?.aim(tall ? 0 : 0.27, tall ? -0.27 : -0.05);
@@ -386,6 +414,7 @@ export function mountFrontMenu(host: HTMLElement, o: FrontOptions): { dispose: (
     trackS.inert = s !== "track";
     garage.root.inert = s !== "garage";
     missions.root.inert = s !== "missions";
+    progress.root.inert = s !== "progress";
     window.clearInterval(cycle);
     if (s === "track") paintTrack(true);
     if (s === "hub") paintHub();
@@ -394,6 +423,7 @@ export function mountFrontMenu(host: HTMLElement, o: FrontOptions): { dispose: (
     scene?.view(s === "track" || s === "title" ? "rest" : s === "garage" ? "garage" : "racer", racer.id);
     if (s === "garage") { garage.open(want); want = undefined; } else scene?.build(raceBuild(), racer.id);
     if (s === "missions") missions.open();
+    if (s === "progress") { progress.open(code ?? undefined); code = null; } else progress.close();
     if (s === "hub") shopBack = "hub";
     aim();
   };
@@ -410,8 +440,10 @@ export function mountFrontMenu(host: HTMLElement, o: FrontOptions): { dispose: (
   };
   const ro = new ResizeObserver(aim);
   ro.observe(root);
+  let code = o.code;
   setRacer(racer);
   put(screen);
+  void startSaves();
 
   const step = (d: number) => {
     if (screen === "hub") {
@@ -454,6 +486,8 @@ export function mountFrontMenu(host: HTMLElement, o: FrontOptions): { dispose: (
     dispose: () => {
       window.removeEventListener("keydown", onKey, true);
       window.clearInterval(cycle);
+      offs.forEach((f) => f());
+      progress.dispose();
       window.clearTimeout(leaving);
       ro.disconnect();
       film.pause();

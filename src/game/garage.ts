@@ -2,6 +2,7 @@
  * The garage: every rocket part, what it does on the road, the missions that unlock it, and the save.
  * No 3D here, so menus, the race and online play can all use it.
  */
+import { beforeCopy, kv, mark, onLoaded } from "./save";
 import type { Racer } from "./front/roster";
 
 export type Slot = "hull" | "engine" | "wings" | "nose" | "topper" | "power";
@@ -184,17 +185,21 @@ let save: Save | null = null;
 const S = (): Save => {
   if (save) return save;
   let raw: Partial<Save> = {};
-  try { raw = JSON.parse(localStorage.getItem(KEY) ?? "{}") as Partial<Save>; } catch { /* private window */ }
+  try { raw = JSON.parse(kv.get(KEY) ?? "{}") as Partial<Save>; } catch { /* private window */ }
   const build = { ...STARTER };
   for (const k of KEYS) { const v = raw.build?.[k]; if (typeof v === "string" && okKey(k, v)) build[k] = v; }
   return (save = { build, own: raw.own === true, done: raw.done ?? {}, at: raw.at ?? {}, fresh: Array.isArray(raw.fresh) ? raw.fresh : [] });
 };
 let queued = 0;
 const keep = (now = false) => {
-  const write = () => { queued = 0; try { localStorage.setItem(KEY, JSON.stringify(S())); } catch { /* private window */ } };
+  const write = () => { queued = 0; kv.set(KEY, JSON.stringify(S())); };
   if (now) { window.clearTimeout(queued); write(); } else queued ||= window.setTimeout(write, 1500);
+  mark(now);
 };
-if (typeof window !== "undefined") window.addEventListener("pagehide", () => { if (queued) keep(true); });
+const flush = () => { if (queued) { window.clearTimeout(queued); queued = 0; kv.set(KEY, JSON.stringify(S())); } };
+if (typeof window !== "undefined") { window.addEventListener("pagehide", flush); document.addEventListener("visibilitychange", flush); }
+beforeCopy(flush);
+onLoaded(() => { window.clearTimeout(queued); queued = 0; save = null; });
 
 export const myBuild = (): Build => ({ ...S().build });
 export const setBuild = (b: Partial<Build>) => { Object.assign(S().build, b); keep(true); };

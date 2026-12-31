@@ -7,6 +7,7 @@ import { CUPS, pickedRacer, racerOf } from "@/game/front/roster";
 import { mountLoading, type LoadingHandle } from "@/game/front/loading";
 import { mountResults, resultId } from "@/game/front/results";
 import { saveCup } from "@/game/front/kit";
+import { keepCupRun } from "@/game/save";
 import { mountOnline } from "@/game/front/online";
 import { claudeConnector, type Connector } from "@/game/online/link";
 import { webConnector } from "./connect";
@@ -43,20 +44,23 @@ let menu: { dispose: () => void } | null = null;
 const cup = () => CUPS.find((c) => c.id === pick.cup)!;
 const track = () => TRACKS.find((t) => t[0] === (pick.mode === "gp" ? cup().tracks[round] : pick.theme))!;
 
-const openMenu = (screen: "title" | "hub" | "track") => {
+let saveCode: string | null = new URLSearchParams(location.hash.slice(1)).get("save");
+if (saveCode) history.replaceState(null, "", location.pathname + location.search);
+const openMenu = (screen: "title" | "hub" | "track" | "progress") => {
   stop();
   Sfx.stopEngine();
   menu?.dispose();
   show("menu");
   menu = mountFrontMenu($("menu"), {
-    screen, pick, ai: pick.ai, modes: ["gp", "race", "trial"],
+    screen, code: saveCode, pick, ai: pick.ai, modes: ["gp", "race", "trial"],
     onAi: (ai) => { pick.ai = ai; },
     onOnline: net ? () => openOnline() : undefined,
     links: [{ label: "How to play", onClick: () => show("how") }],
     onRace: (p) => {
-      pick = p;
-      round = 0;
-      points = {};
+      const { resume, ...rest } = p;
+      pick = rest;
+      round = resume?.round ?? 0;
+      points = resume ? Object.fromEntries(Object.entries(resume.points).map(([k, v]) => [k === "me" ? resume.racer : k, v])) : {};
       void start();
     },
   });
@@ -142,6 +146,7 @@ const launch = (mine: number, t: (typeof TRACKS)[number]) => {
         points[id] = (points[id] ?? 0) + won;
         return { id, name: racerOf(id).name, me: x.isPlayer, place: x.place, time: x.time, finished: x.finished, won, total: points[id]! };
       });
+      if (gp) { const me = pickedRacer().id; keepCupRun(last ? null : { racer: me, cup: cup().id, round: round + 1, ai: pick.ai, points: Object.fromEntries(Object.entries(points).map(([k, v]) => [k === me ? "me" : k, v])) }); }
       const showBoard = () => {
         board = mountResults(document.body, {
           mode: pick.mode, theme: t[0], rows, time: r.time, best: r.bestLap, laps: r.lapSplits, final: last,
@@ -169,7 +174,8 @@ const invited = new URLSearchParams(location.search).get("race");
 if (invited && net && /^[a-z]{4}$/i.test(invited)) {
   history.replaceState(null, "", location.pathname);
   openOnline(invited);
-} else openMenu("title");
+} else openMenu(saveCode ? "progress" : "title");
+saveCode = null;
 // Online needs the page's live room. Without it the menu simply has no online tile.
 void claude?.use("room").then((r) => {
   if (!r) return;

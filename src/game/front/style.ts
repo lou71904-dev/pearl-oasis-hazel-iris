@@ -65,6 +65,8 @@ export const FRONT_CSS = `
 .fm .fm-tile:focus-visible{outline:none}.fm-tile:focus-visible .fm-tile-bg{box-shadow:0 0 0 5px #fff}
 .fm-tile:active{transform:scale(.98)}
 .fm-low{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fm-chips{display:flex;gap:clamp(8px,1.4cqw,22px)}
+.fm .go-on::before{background:linear-gradient(180deg,#ff9a1f,#d6461f)}
 .fm-links{display:flex;flex-wrap:wrap;gap:8px 12px}
 .fm .fm-daily{position:relative;isolation:isolate;text-align:left;min-height:46px;padding:4px 24px 4px 18px;line-height:1.12}
 .fm-daily::before{content:'';position:absolute;inset:0;z-index:-1;border:3px solid var(--ink);border-radius:11px;transform:skewX(-10deg);background:linear-gradient(180deg,#19c2b4,#0a7a8a);box-shadow:inset 0 2px 0 #ffffff60}
@@ -147,7 +149,7 @@ export const FRONT_CSS = `
  .fm-tile.main{grid-row:auto;grid-column:span 2}
  .fm-tile.main>img{left:auto;right:4%;bottom:6%;margin:0;height:104%;max-width:48%}
  .fm-tile-words b{font-size:6cqw}.fm-tile.main .fm-tile-words b{font-size:10cqw}.fm-tile-words span{font-size:3.5cqw}
- .fm-mark{height:18cqw}.fm-low{flex-direction:column;align-items:stretch}.fm-links{justify-content:center}
+ .fm-chips>*{flex:1 1 0;min-width:0;padding:4px 12px!important}.fm-chips span{font-size:3.1cqw}.fm-chips b{font-size:3.7cqw}.fm-mark{height:18cqw}.fm-low{flex-direction:column;align-items:stretch}.fm-links{justify-content:center}
  .fm-name,.fm-track.gp .fm-name{font-size:14cqw}
  .fm-card{margin:12px 0 auto;max-width:none}
  .fm-racer{background:linear-gradient(180deg,#160a30d0,#160a3000 50%),linear-gradient(0deg,#160a30f0,#160a3000 40%)}

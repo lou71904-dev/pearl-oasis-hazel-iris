@@ -1,6 +1,8 @@
 /** The board after a race. Finishing order first, then the cup table with everyone sliding to their new place. */
 import * as Sfx from "../audio";
 import { formatRaceTime } from "../spikeTrack";
+import { saveLine } from "./progress";
+import { onStatus } from "../save";
 import { flyOwn, movedMissions, partOf, progressOf, type Reward, rewardName, setBuild, setFlyOwn, seen, takeNews } from "../garage";
 import { GARAGE_CSS, progressBar, rewardArt } from "./garage";
 import { button, el, faceArt, KIT_CSS, nth, pic, shipArt, trackArt } from "./kit";
@@ -34,6 +36,7 @@ const CSS = `
 .rs-card b{font-weight:900;font-style:italic;font-size:clamp(16px,5cqh,26px);line-height:1.05}
 .rs-card span{margin-top:3px;font-weight:600;font-size:clamp(12px,3.4cqh,16px);line-height:1.15}
 .rs-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.rs-kept{align-self:center;font-weight:600;font-size:clamp(12px,3.3cqh,16px);color:#d9ccff;text-shadow:0 1px 0 var(--ink)}
 .rs-side{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;gap:clamp(4px,1.4cqh,10px)}
 .rs-title{display:flex;align-items:baseline;justify-content:space-between;font-weight:900;font-style:italic;font-size:clamp(17px,5.4cqh,30px);line-height:1;text-shadow:0 2px 0 var(--ink)}
 .rs-title small{font-weight:600;font-style:normal;font-size:.62em;color:#cdbcf2}
@@ -106,6 +109,11 @@ export function mountResults(host: HTMLElement, o: ResultsOptions): { update: (r
   } else art.append(pic(flyOwn() ? faceArt(my.id) : shipArt(my.id)));
   const acts = el("div", "rs-acts");
   o.acts.forEach((a, i) => acts.append(button(i ? "gx-flat" : "gx-go", a.label, a.onClick)));
+  // Said quietly, so nobody wonders whether that race counted.
+  const kept = el("p", "rs-kept"), sayKept = () => { const l = saveLine(); kept.textContent = l.text === "Nothing to save yet" ? "" : l.text; };
+  sayKept();
+  const offKept = onStatus(sayKept);
+  acts.append(kept);
   left.append(head, art, acts);
   const title = el("div", "rs-title"), list = el("ol", "rs-list");
   side.append(title, list);
@@ -181,6 +189,6 @@ export function mountResults(host: HTMLElement, o: ResultsOptions): { update: (r
   window.addEventListener("keydown", onKey);
   return {
     update: (r) => { rows = r; if (o.mode !== "trial" && !o.final) paint(); },
-    dispose: () => { timers.forEach((x) => window.clearTimeout(x)); window.removeEventListener("keydown", onKey); root.remove(); },
+    dispose: () => { timers.forEach((x) => window.clearTimeout(x)); window.removeEventListener("keydown", onKey); offKept(); root.remove(); },
   };
 }

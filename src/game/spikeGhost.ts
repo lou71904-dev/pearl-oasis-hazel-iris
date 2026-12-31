@@ -3,6 +3,7 @@
  * and one challenge a day that is the same for everyone.
  */
 import { feat } from "./garage";
+import { type Daily, kv, mark, mergeDaily, okDaily } from "./save";
 import * as THREE from "three";
 import type { LapTracker } from "./spikeTrack";
 
@@ -16,7 +17,7 @@ const keyFor = (theme: string) => `drr-ghost3d-${LAYOUT}-${theme}`;
 
 export function loadGhost(theme: string): Saved | null {
   try {
-    const s = JSON.parse(localStorage.getItem(keyFor(theme)) ?? "null") as Saved | null;
+    const s = JSON.parse(kv.get(keyFor(theme)) ?? "null") as Saved | null;
     return s && s.lap > 5 && Array.isArray(s.d) && s.d.length > N * 20 && s.d.every(Number.isFinite) ? s : null;
   } catch {
     return null;
@@ -39,25 +40,27 @@ export function dailyChallenge(now = new Date()): { theme: string; goal: number;
   return { theme, goal: Math.round(PAR[theme]! * ease * 10) / 10, day };
 }
 const DAILY = "drr-daily";
-export function dailyState(): { done: boolean; streak: number } {
+export type DailyState = { done: boolean; streak: number; best: number; total: number; log: string[] };
+export function dailyState(): DailyState {
+  const none = { done: false, streak: 0, best: 0, total: 0, log: [] };
   try {
-    const s = JSON.parse(localStorage.getItem(DAILY) ?? "null") as { day: string; streak: number } | null;
-    if (!s) return { done: false, streak: 0 };
+    const s = okDaily(JSON.parse(kv.get(DAILY) ?? "null"));
+    if (!s) return none;
     const yesterday = new Date();
     yesterday.setDate(yesterday.getDate() - 1);
     const today = dailyChallenge().day;
-    return { done: s.day === today, streak: s.day === today || s.day === dailyChallenge(yesterday).day ? s.streak : 0 };
+    return { best: s.best, total: s.total, log: s.log, done: s.day === today, streak: s.day === today || s.day === dailyChallenge(yesterday).day ? s.streak : 0 };
   } catch {
-    return { done: false, streak: 0 };
+    return none;
   }
 }
 const winDaily = () => {
   const s = dailyState();
   if (s.done) return;
-  try {
-    localStorage.setItem(DAILY, JSON.stringify({ day: dailyChallenge().day, streak: s.streak + 1 }));
-    feat("daily");
-  } catch { /* private mode */ }
+  const day = dailyChallenge().day, streak = s.streak + 1, now: Daily = { day, streak, best: Math.max(s.best, streak), total: s.total + 1, log: [...s.log, day].slice(-400) };
+  kv.set(DAILY, JSON.stringify(mergeDaily(null, now)));
+  mark(true);
+  feat("daily");
 };
 
 export function createGhost(o: { scene: THREE.Scene; ship: THREE.Object3D; container: HTMLElement; theme: string; lap: LapTracker }) {
@@ -115,9 +118,8 @@ export function createGhost(o: { scene: THREE.Scene; ship: THREE.Object3D; conta
     if (rec.length > N * 20 && (!best || e.lapTime < best.lap)) {
       const first = !best;
       best = { lap: e.lapTime, d: rec };
-      try {
-        localStorage.setItem(keyFor(o.theme), JSON.stringify(best));
-      } catch { /* storage full or private */ }
+      kv.set(keyFor(o.theme), JSON.stringify(best));
+      mark(true);
       say(first ? "Lap saved. Your ghost races you now" : `New best lap, ${e.lapTime.toFixed(2)} s`);
     }
     if (daily && e.lapTime <= goal.goal && !dailyState().done) {

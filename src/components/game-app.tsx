@@ -14,7 +14,11 @@ import { pickedRacer, racerOf } from "@/game/front/roster";
 import { mountLoading } from "@/game/front/loading";
 import { mountResults, resultId } from "@/game/front/results";
 import { saveCup } from "@/game/front/kit";
+import { keepCupRun } from "@/game/save";
 import { speedClass } from "@/game/spikeClass";
+/** A link can carry a save code. It is read once and taken out of the address at once. */
+const SAVE_LINK = typeof window === "undefined" ? null : new URLSearchParams(window.location.hash.slice(1)).get("save");
+if (SAVE_LINK) window.history.replaceState(null, "", window.location.pathname + window.location.search);
 /** Each speed class has its own Grand Prix board. */
 const boardMode = (mode) => mode === "gp" && speedClass() !== "rally" ? `gp-${speedClass()}` : mode;
 import { ITEM_LABEL, TRACKS } from "@/game/types";
@@ -249,13 +253,13 @@ function OnlinePlay({ name, code, onExit }) {
 		<div ref={race} tabIndex={-1} className="absolute inset-0 outline-none" />
 	</div>;
 }
-function FrontScreens({ blocked, screen, pick, ai, links, onAi, onRacer, onRace, onOnline }) {
+function FrontScreens({ blocked, screen, code, pick, ai, links, onAi, onRacer, onRace, onOnline }) {
 	const host = useRef(null);
 	const live = useRef({});
 	live.current = { links, onAi, onRacer, onRace, onOnline };
 	useEffect(() => {
 		const m = mountFrontMenu(host.current, {
-			screen, ai, pick,
+			screen, ai, pick, code,
 			modes: ["gp", "trial", "coins"],
 			onAi: (v) => live.current.onAi(v),
 			onRacer: (v) => live.current.onRacer(v),
@@ -465,7 +469,8 @@ export function GameApp() {
 	const [peerPicks, setPeerPicks] = useState({});
 	const [guestStats, setGuestStats] = useState(loadGuestStats);
 	const [menuOpen, setMenuOpen] = useState(false);
-	const [frontScreen, setFrontScreen] = useState("title");
+	const saveCode = useRef(SAVE_LINK);
+	const [frontScreen, setFrontScreen] = useState(SAVE_LINK ? "progress" : "title");
 	const frontPick = useRef({});
 	const [spikeRun, setSpikeRun] = useState(null);
 	const spike3d = spikeRun !== null;
@@ -671,10 +676,12 @@ export function GameApp() {
 	};
 	const curAi = () => ui.difficulty === "easy" || ui.difficulty === "hard" ? ui.difficulty : "normal";
 	const spikePlayer = () => showName(guestName(racerName) || SHIPS.find((s) => s.id === shipId)?.name, "Dogelon");
-	const startSpike = (mode, round = 1, only = null, cupId = spikeCupId, ai = curAi()) => {
+	const startSpike = (mode, round = 1, only = null, cupId = spikeCupId, ai = curAi(), resume = null) => {
 		const cup = SPIKE_CUPS.find((c) => c.id === cupId) ?? SPIKE_CUPS[0];
 		const theme = mode === "gp" ? cup.tracks[Math.max(0, Math.min(cup.tracks.length - 1, round - 1))] : only ?? spikeTheme;
 		if (mode === "gp" && round === 1) spikeCup.current = {};
+		// Carrying on with a Grand Prix that was saved.
+		if (resume) spikeCup.current = Object.fromEntries(Object.entries(resume.points).map(([k, pts]) => { const me = k === "me", id = me ? "player" : k; return [id, { id, name: me ? spikePlayer() : racerOf(k).name, pts, isPlayer: me }]; }));
 		saveGuestName(racerName);
 		Sfx.stopBed();
 		setSpikeFinish(null);
@@ -742,6 +749,7 @@ export function GameApp() {
 			racePts: {},
 			cup: Object.values(spikeCup.current)
 		};
+		if (r.mode === "gp") keepCupRun(run.round >= 3 ? null : { racer: pickedRacer().id, cup: run.cupId, round: run.round, ai: run.ai, points: Object.fromEntries(cup.map((c) => [c.isPlayer ? "me" : resultId(c.id, false), c.pts])) });
 		setSpikeFinish({
 			...r,
 			racers: r.racers.map((x) => ({ ...x })),
@@ -1167,13 +1175,15 @@ export function GameApp() {
 				ai={curAi()}
 				onAi={setAi}
 				onRacer={setShipId}
-				onRace={(p) => {
+				code={saveCode.current}
+				onRace={({ resume, ...p }) => {
+					saveCode.current = null;
 					frontPick.current = p;
 					setFrontScreen("track");
 					gameRef.current?.setPlayMode(p.mode);
 					setSpikeCupId(p.cup);
 					setSpikeTheme(p.theme);
-					startSpike(p.mode, 1, p.theme, p.cup, p.ai);
+					startSpike(p.mode, resume ? resume.round + 1 : 1, p.theme, p.cup, p.ai, resume);
 				}}
 				links={[
 					{ label: "How to play", onClick: () => gameRef.current?.showHowTo() },
