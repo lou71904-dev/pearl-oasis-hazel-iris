@@ -39,11 +39,9 @@ function chunk(key: string, gen: number, z: number, x: number, y: number): Chunk
   }
   return { key, gen, pos: pos.buffer, up: up.buffer, tex: tex.buffer, c: [cx, cy, cz], r: Math.sqrt(far), lo, hi };
 }
-/** Fetch and open a height file here, so the screen never stops for it. */
-async function load(url: string, w: number, h: number) {
-  const r = await fetch(url);
-  if (!r.ok) throw new Error(url);
-  const b = await createImageBitmap(await r.blob(), { premultiplyAlpha: "none", colorSpaceConversion: "none" }), c = new OffscreenCanvas(w, h).getContext("2d", { willReadFrequently: true })!;
+/** Open a height file here, so the screen never stops for it. */
+async function load(file: Blob, w: number, h: number) {
+  const b = await createImageBitmap(file, { premultiplyAlpha: "none", colorSpaceConversion: "none" }), c = new OffscreenCanvas(w, h).getContext("2d", { willReadFrequently: true })!;
   c.drawImage(b, 0, 0); b.close();
   return unpack(c.getImageData(0, 0, w, h).data, w, h);
 }
@@ -51,7 +49,7 @@ self.onmessage = (e: MessageEvent) => {
   const m = e.data;
   if (m.t === "world") G = m.ground;
   else if (m.t === "grid" && G) lay(G, m.grid);
-  else if (m.t === "load") void load(m.url, m.w, m.h).then((d) => (self as unknown as Worker).postMessage({ t: "loaded", id: m.id, data: d }, [d.buffer]), () => (self as unknown as Worker).postMessage({ t: "loaded", id: m.id, data: null }));
+  else if (m.t === "load") void load(m.blob, m.w, m.h).then((d) => (self as unknown as Worker).postMessage({ t: "loaded", id: m.id, data: d }, [d.buffer]), () => (self as unknown as Worker).postMessage({ t: "loaded", id: m.id, data: null }));
   else if (m.t === "chunk" && G) { const c = chunk(m.key, m.gen, m.z, m.x, m.y); (self as unknown as Worker).postMessage({ t: "chunk", ...c }, [c.pos, c.up, c.tex]); }
   else if (m.t === "route" && G) { const g = G; (self as unknown as Worker).postMessage({ t: "route", id: m.id, route: findRoute(g.R, (lo, la) => measured(g, lo, la).h, m.a, m.b, m.how) }); }
 };

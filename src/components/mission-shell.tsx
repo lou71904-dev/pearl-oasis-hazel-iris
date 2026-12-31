@@ -2,6 +2,7 @@ import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { WORLDS as WORLD_PLACES } from "@/lib/explore/worlds";
 import { AlertPrefs, type Page, Television } from "./launch-tv";
 import pup from "../desk-parts/dogelon.webp";
+import { Boot } from "./boot";
 import "../desk.css";
 import "../lib/explore/explore.css";
 import "../mission.css";
@@ -70,9 +71,7 @@ export function MissionShell() {
     try { if (!localStorage.getItem(TIP)) setTip(true); } catch { /* private mode */ }
     let gone = false;
     if (!deepLink()) mission().then((m) => { if (gone) return; m.startMission(); if (!open.current) m.setMissionPaused(false); m.setUniverseScale(0); }).catch((e) => console.error("Mission Control failed to load", e));
-    // Get Mars ready quietly, so pressing Explore feels instant.
-    const early = setTimeout(() => { void import("@/lib/explore/explorer"); for (const f of ["mars-s.webp", "mars-hs.webp"]) void fetch(WORLDS + f).catch(() => {}); }, 3500);
-    return () => { gone = true; clearTimeout(early); };
+    return () => { gone = true; };
   }, []);
 
   const home = useCallback(() => { turn.current++; open.current?.close(); open.current = null; busy(false); setAway(false); if (location.hash) history.replaceState(null, "", location.pathname + location.search); void mission().then((m) => { m.startMission(); m.setMissionPaused(false); }); }, []);
@@ -145,6 +144,7 @@ export function MissionShell() {
         </div>
       </div>
       <div ref={host} />
+      <Boot base={WORLDS} skip={() => !!deepLink()} />
     </>
   );
 }

@@ -5,6 +5,7 @@ import { Line2 } from "three/examples/jsm/lines/Line2.js";
 import { LineGeometry } from "three/examples/jsm/lines/LineGeometry.js";
 import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
 import { type D3, dirOf, Globe } from "./globe";
+import { gather } from "./files";
 import { type Craft, makeRocket, makeRover } from "./kit";
 import { angle, bearing, type How, type LonLat, type Route, toLL } from "./route";
 import { ringGeo, Sky } from "./sky";
@@ -31,7 +32,7 @@ export function openExplorer(o: ExplorerOptions) {
   board.append(canvas, marks);
   o.host.append(root);
   const phone = matchMedia("(pointer: coarse)").matches || innerWidth < 760;
-  const R = new THREE.WebGLRenderer({ canvas, antialias: !phone, powerPreference: "high-performance" });
+  const R = new THREE.WebGLRenderer({ canvas, antialias: !phone && devicePixelRatio < 1.5, powerPreference: "high-performance" });
   R.autoClear = false;
   R.outputColorSpace = THREE.SRGBColorSpace;
   const camera = new THREE.PerspectiveCamera(46, 1, 0.1, 100), nextCam = new THREE.PerspectiveCamera(46, 1, 1, 1e6), skyCam = new THREE.PerspectiveCamera(46, 1, 0.01, 20);
@@ -45,7 +46,7 @@ export function openExplorer(o: ExplorerOptions) {
   const craft = { dir: [0, 0, 1] as D3, alt: 0, head: 0, pitch: 0, roll: 0, v: 0, vy: 0, ground: 0, up: true, camHead: 0, camPitch: 0.24, lag: 0, spin: 0, throttle: 0.5, boost: false, sit: null as number | null };
   let rover: Craft | null = null, rocket: Craft | null = null, lastCam: D3 = [0, 0, 1];
   const sun = new THREE.Vector3(0, 0, 1), sunTo = new THREE.Vector3();
-  let hour = 8.6, realTime = false;
+  let hour = 10.4, realTime = false;
   let roverP: Promise<void> | null = null;
   const getRover = () => (roverP ??= makeRover(o.base).then((c) => { if (dead) return; rover = c; c.root.visible = false; actors.add(c.root); }).catch(() => { roverP = null; }));
   const lights = { key: new THREE.DirectionalLight(0xffffff, 3), hemi: new THREE.HemisphereLight(0xffffff, 0x442211, 0.7) };
@@ -69,7 +70,7 @@ export function openExplorer(o: ExplorerOptions) {
   const worldKey = el("button", "xp-world"), wPic = el("i"), wName = el("b"), wSub = el("span");
   worldKey.type = "button"; { const t = el("div"); t.append(wName, wSub); worldKey.append(wPic, t); }
   worldKey.addEventListener("click", () => sheet("worlds"));
-  const keys = { look: deskKey("Look", "amber", () => setMode("look")), drive: deskKey("Drive", "green", () => setMode("drive")), fly: deskKey("Fly", "blue", () => setMode("fly")), route: deskKey("Route", "red", () => sheet("route")), views: deskKey("Views", "white", () => sheet("views")) };
+  const keys = { look: deskKey("Look", "amber", () => setMode("look")), drive: deskKey("Drive", "green", () => (mode === "look" && w.kind === "rock" ? land(view.lon, view.lat) : setMode("drive"))), fly: deskKey("Fly", "blue", () => setMode("fly")), route: deskKey("Route", "red", () => sheet("route")), views: deskKey("Views", "white", () => sheet("views")) };
   const rd = { lat: read("Lat"), lon: read("Lon"), el: read("Ground"), alt: read("Height"), spd: read("Speed"), hdg: read("Heading") };
   const mWorld = el("div", "mod mod-world"), mKeys = el("div", "mod mod-keys"), mRead = el("div", "mod mod-read"), mTime = el("div", "mod mod-time");
   mWorld.append(worldKey);
@@ -84,12 +85,36 @@ export function openExplorer(o: ExplorerOptions) {
   const find = el("div", "xp-find"), box = el("input"), hits = el("ul");
   box.type = "search"; box.placeholder = "Find a place"; box.setAttribute("aria-label", "Find a place on this world"); box.autocomplete = "off"; box.spellcheck = false;
   find.append(box, hits); hits.hidden = true;
-  const card = el("section", "xp-card"), panel = el("section", "xp-sheet"), note = el("p", "xp-note"), wait = el("div", "xp-wait"), credit = el("p", "xp-credit");
+  const card = el("section", "xp-card"), panel = el("section", "xp-sheet"), note = el("p", "xp-note"), wait = el("div", "xp-wait"), waitName = el("b"), waitSay = el("span"), waitBar = el("div", "xp-bar"), waitFill = el("i"), waitGo = el("button", "", "Go now"), credit = el("p", "xp-credit");
   card.hidden = panel.hidden = true; note.setAttribute("role", "status");
   const stick = el("div", "xp-stick"), nub = el("i"), boost = el("button", "xp-boost", "Boost"), climb = el("div", "xp-climb"), upB = el("button", "", "Up"), dnB = el("button", "", "Down");
   stick.append(nub); boost.type = upB.type = dnB.type = "button"; climb.append(upB, dnB);
   board.append(back, find, card, panel, note, credit, stick, climb, boost, wait);
   desk.append(mWorld, mKeys, mRead, mTime);
+  waitBar.setAttribute("role", "progressbar"); waitBar.append(waitFill); waitGo.type = "button"; wait.append(waitName, waitSay, waitBar, waitGo);
+
+  /* ------------------------------------------------------------------ loading: nothing is shown until it is whole */
+  let held: { from: number; most: number; part: number; base: number; quiet: number; done: () => void; files: boolean } | null = null;
+  const showPart = (v: number) => { if (!held) return; held.part = Math.max(held.part, Math.min(1, v)); waitFill.style.transform = `scaleX(${held.part})`; waitBar.setAttribute("aria-valuenow", String(Math.round(held.part * 100))); };
+  /** Cover the view. `base` is how much of the bar the files take; the rest is the ground being built. */
+  const cover = (name: string, line: string, base: number, done: () => void) => {
+    waitName.textContent = name; waitSay.textContent = line; waitGo.hidden = true; waitFill.style.transform = "scaleX(0)"; wait.classList.add("on");
+    held = { from: performance.now(), most: 0, part: 0, base, quiet: 0, done, files: base > 0 };
+  };
+  const reveal = () => { const h = held; if (!h) return; held = null; showPart(1); wait.classList.remove("on"); h.done(); };
+  waitGo.addEventListener("click", reveal);
+  /** Called every frame while covered: lift the cover once the ground and its photos are all there. */
+  const watchLoad = () => {
+    const h = held; if (!h) return;
+    const age = performance.now() - h.from;
+    if (age > 8000) waitGo.hidden = false;
+    if (h.files) { if (age > 45000) reveal(); return; }
+    const left = globe.left + globe.leftPics * 0.5; h.most = Math.max(h.most, left, 1);
+    showPart(h.base + (1 - h.base) * 0.98 * (1 - left / h.most));
+    // The ground first. Photos get a little longer, but a slow photo service never keeps you out.
+    h.quiet = globe.left === 0 && (globe.leftPics === 0 || age > 7000) ? h.quiet + 1 : 0;
+    if (h.quiet > 3 || age > 45000) reveal();
+  };
 
   let noteT = 0;
   const say = (t: string, ms = 5200) => { note.textContent = t; note.classList.add("on"); clearTimeout(noteT); noteT = window.setTimeout(() => note.classList.remove("on"), ms); };
@@ -119,7 +144,7 @@ export function openExplorer(o: ExplorerOptions) {
     const x = el("button", "xp-x", "Close"); x.type = "button"; x.addEventListener("click", () => { card.hidden = true; });
     const facts = [s.kind, s.size ? dist(s.size * 1000) + " across" : "", deg(s.lat, "N", "S"), deg(s.lon, "E", "W"), w.kind === "rock" && w.src !== "made" ? `${Math.abs(Math.round(h)).toLocaleString("en")} m ${h < 0 ? "below" : "above"} average` : ""].filter(Boolean);
     const acts = el("div", "xp-acts");
-    if (w.kind === "rock") acts.append(deskKey("Land here", "green", () => { card.hidden = true; land(s.lon, s.lat); }), deskKey("Route to here", "red", () => { card.hidden = true; plan.b = { name: s.name, at: [s.lon, s.lat] }; sheet("route"); }));
+    if (w.kind === "rock") acts.append(deskKey("Land here", "green", () => { card.hidden = true; land(s.lon, s.lat, undefined, undefined, s.name); }), deskKey("Route to here", "red", () => { card.hidden = true; plan.b = { name: s.name, at: [s.lon, s.lat] }; sheet("route"); }));
     else acts.append(deskKey(w.kind === "gas" ? "Dive in" : "Fly close", "blue", () => { card.hidden = true; land(s.lon, s.lat); }));
     card.append(x, el("h2", "", s.name), el("p", "facts", facts.join(", ")), el("p", "", s.line), acts);
     card.hidden = false; panel.hidden = true; panelOf = ""; paint();
@@ -235,10 +260,38 @@ export function openExplorer(o: ExplorerOptions) {
   const startRide = () => { if (!route) return; ride = 0; const p = route.r.pts[0]!; panel.hidden = true; panelOf = ""; land(p[0], p[1], bearing(p, route.r.pts[Math.min(4, route.r.pts.length - 1)]!), route.how.hop ? "fly" : "drive"); say(`Riding to ${route.bn}. Take the stick any time to drive yourself.`); };
 
   /* ------------------------------------------------------------------ modes */
-  const land = (lon: number, lat: number, head = 0, as?: Mode) => {
+  /** The closest thing with a name, for telling you where you are going. */
+  const nearest = (lon: number, lat: number) => { let b = "", d = 0.09; for (const s of w.spots) { const a = angle([s.lon, s.lat], [lon, lat]); if (a < d) { d = a; b = s.name; } } for (const p of places) { const a = angle([p[3], p[2]], [lon, lat]); if (a < d * 0.6) { d = a; b = p[0]; } } return b || `${deg(lat, "N", "S")}, ${deg(lon, "E", "W")}`; };
+  /** A good place to set down near a point: level ground, facing the best view rather than the nearest wall. */
+  const pad = (lon: number, lat: number) => {
+    const o0 = dirOf(lon, lat), H = (d: D3, st: number) => globe.height(...toLL(d), st), reach = Math.min(9000, w.R * 0.02);
+    let best = { d: o0, s: -1e9, head: 0 };
+    for (let k = 0; k < 64; k++) {
+      const rr = k ? reach * Math.sqrt(k / 64) : 0, d = k ? slide(o0, (k * 137.508) % 360, rr).d : o0, h = H(d, 4);
+      let slope = 0; for (const [m, t] of [[25, 3], [140, 1.6]] as const) for (let a = 0; a < 360; a += 60) slope = Math.max(slope, (Math.abs(H(slide(d, a, m).d, 4) - h) / m) * t);
+      let view = -1e9, head = 0;
+      if (slope < 0.75 || k === 0) for (let a = 0; a < 360; a += 24) {
+        let wall = 0, lo = 0, hi = -1; for (const m of [80, 250, 800, 2500, 7000, 18000]) { const e = (H(slide(d, a, m).d, Math.max(4, m / 60)) - h - 2) / m - m / (2 * w.R); if (m < 1500) wall = Math.max(wall, e); else hi = Math.max(hi, e); lo = Math.min(lo, e); }
+        const v = Math.min(0.3, Math.max(0, hi)) * 2.2 + Math.min(0.25, -lo) * 1.2 - Math.max(0, wall - 0.05) * 6; if (v > view) { view = v; head = a; }
+      }
+      const s = view - slope * 2.4 - rr / reach * 0.12; if (s > best.s) best = { d, s, head };
+    }
+    const [lo, la] = toLL(best.d); return { lon: lo, lat: la, head: best.head };
+  };
+  let swoop = 0;
+  const land = (lon: number, lat: number, head?: number, as?: Mode, name?: string) => {
     const to: Mode = as ?? (w.kind === "rock" ? "drive" : "fly");
-    const near = w.kind === "rock" ? 420 : w.R * 0.02;
-    if (to === "drive") void getRover(); flyTo(lon, lat, near, 72, head, () => setMode(to), to);
+    if (w.kind !== "rock") { flyTo(lon, lat, w.R * 0.02, 72, head ?? 0, () => setMode(to), to); return; }
+    if (mode !== "look") setMode("look", true);
+    const g = gen, wrapUp = () => { swoop = 1; if (ride < 0) say(to === "drive" ? (phone ? "Left stick drives. Drag the view to look around." : "W A S D to drive, Space to jump, Shift to boost. Drag to look around.") : phone ? "Left stick steers. Up and Down change height." : "W A S D to steer, E and Q to climb and drop, Shift to boost.", 7000); };
+    fly = null; card.hidden = true;
+    cover("Landing", `Building the ground at ${name ?? nearest(lon, lat)}`, 0.15, wrapUp);
+    void Promise.all([globe.near(o.base, lon, lat), Promise.race([globe.sharp, new Promise((r) => setTimeout(r, 12000))]), to === "drive" ? getRover() : null]).catch(() => {}).then(() => {
+      if (g !== gen || dead || !held) return;
+      const p = head === undefined ? pad(lon, lat) : { lon, lat, head };
+      Object.assign(view, { lon: p.lon, lat: p.lat, head: p.head, range: 420, tilt: 72 });
+      setMode(to, true); held.files = false; held.from = performance.now() - Math.min(6000, performance.now() - held.from);
+    });
   };
   /** High up the horizon drops away, so the camera tips down to keep the world in view. */
   const restPitch = () => (mode === "fly" ? clamp(0.2 + Math.acos(w.R / (w.R + Math.max(0, craft.alt))) * 0.8, 0.2, 1.1) : 0.22);
@@ -265,7 +318,7 @@ export function openExplorer(o: ExplorerOptions) {
     const n = worldOf(id);
     if (!n) return;
     const g = ++gen;
-    wait.replaceChildren(el("b", "", n.name), el("span", "", n.fact)); wait.classList.add("on");
+    cover(n.name, n.fact, 0.75, () => {});
     if (globe) { globe.dispose(); }
     if (line) { line.geometry.dispose(); line = null; }
     route = null; plan.a = plan.b = null; ride = -1; card.hidden = true; panel.hidden = true; panelOf = ""; rockCell = ""; rocks = null; mode = "look"; fly = null;
@@ -285,12 +338,14 @@ export function openExplorer(o: ExplorerOptions) {
     credit.textContent = w.live?.credit ?? "";
     paint();
     void fetch(`${o.base}${w.id}-names.json`).then((r) => (r.ok ? r.json() : [])).then((p) => { if (g === gen) places = p; }).catch(() => {});
-    await globe.start(o.base).catch(() => say(`Some of ${n.name} did not load. Check your connection.`, 9000));
+    let failed = false;
+    const files = gather([...Globe.files(w, o.base), ...(w.clouds ? [o.base + w.clouds.file] : []), ...(w.ring ? [o.base + w.ring.file] : [])], (p) => { if (g === gen) showPart(p * 0.75); });
+    // Everything sharp before you see it. If the line is very slow, open with the small files and let the rest follow.
+    await globe.start(o.base).then(() => Promise.race([Promise.all([files, globe.sharp]), new Promise((r) => setTimeout(r, 25000))])).catch(() => { failed = true; });
     if (g !== gen || dead) return;
-    wait.classList.remove("on");
-    // Have Dogelon and his rover waiting before you ask for them.
-    if (w.kind === "rock") setTimeout(() => { if (!dead) void getRover(); }, 600);
-    if (first) showSpot(first); else { flyTo(view.lon + 42, 8, view.range * 0.8, 0); say(w.fact, 7000); }
+    if (w.kind === "rock") void getRover();
+    const opened = () => { if (first) showSpot(first); else { flyTo(view.lon + 42, 8, view.range * 0.8, 0); say(failed ? `Some of ${n.name} did not load. Check your connection.` : w.fact, 7000); } };
+    if (held) { held.done = opened; held.files = false; } else opened();
   };
 
   /* ------------------------------------------------------------------ hands on: drag, pinch, wheel, stick, keys */
@@ -424,7 +479,7 @@ export function openExplorer(o: ExplorerOptions) {
     if (!near) return;
     const d: D3 = mode === "look" ? dirOf(view.lon, view.lat) : craft.dir, ll = toLL(d), q = (22 / w.R) / RAD, cx = Math.round(ll[0] / (q / Math.max(0.05, Math.cos(ll[1] * RAD)))), cy = Math.round(ll[1] / q), key = `${cx},${cy},${globe.fine(...ll)}`;
     if (!rocks) { const g = new THREE.IcosahedronGeometry(1, 1), p = g.attributes.position!; const v = new THREE.Vector3(); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const k = 0.76 + 0.34 * Math.abs(Math.sin(v.x * 5.1 + v.y * 3.7) * Math.cos(v.z * 4.3 + v.x * 2.2)); p.setXYZ(i, v.x * k, v.y * k * 0.72, v.z * k); } g.computeVertexNormals();
-      const c = new THREE.Color(w.tone[0] / 255, w.tone[1] / 255, w.tone[2] / 255).convertSRGBToLinear().multiplyScalar(0.62); rocks = new THREE.InstancedMesh(g, new THREE.MeshStandardMaterial({ color: c, roughness: 0.95, flatShading: true, envMapIntensity: 0.15 }), 520); rocks.frustumCulled = false; globe.scene.add(rocks); }
+      const c = (w.id === "earth" ? new THREE.Color(0.5, 0.45, 0.38) : new THREE.Color(w.tone[0] / 255, w.tone[1] / 255, w.tone[2] / 255)).convertSRGBToLinear().multiplyScalar(0.62); rocks = new THREE.InstancedMesh(g, new THREE.MeshStandardMaterial({ color: c, roughness: 0.95, flatShading: true, envMapIntensity: 0.15 }), 520); rocks.frustumCulled = false; globe.scene.add(rocks); }
     if (key !== rockCell) {
       rockCell = key; const c0 = at(d, 0), rnd = (a: number, b: number, k: number) => { const s = Math.sin(a * 127.1 + b * 311.7 + k * 74.7) * 43758.5453; return s - Math.floor(s); };
       let n = 0; const m = new THREE.Matrix4(), qn = new THREE.Quaternion(), e = new THREE.Euler();
@@ -461,7 +516,7 @@ export function openExplorer(o: ExplorerOptions) {
   };
 
   /* ------------------------------------------------------------------ every frame */
-  let camLift = 0, last = performance.now(), lastAlt = 1e7, raf = 0, uiT = 0, slow = 0, ratio = Math.min(devicePixelRatio || 1, phone ? 1.6 : 1.75);
+  let camLift = 0, last = performance.now(), lastAlt = 1e7, raf = 0, uiT = 0, slow = 0, ratio = Math.min(devicePixelRatio || 1, 1.5);
   const size = () => { const W0 = board.clientWidth, H0 = board.clientHeight; R.setPixelRatio(ratio); R.setSize(W0, H0, false); camera.aspect = skyCam.aspect = W0 / Math.max(1, H0); camera.fov = skyCam.fov = W0 < H0 ? 58 : 46; };
   const ro = new ResizeObserver(size); ro.observe(board); size();
   const smooth = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
@@ -470,7 +525,8 @@ export function openExplorer(o: ExplorerOptions) {
     const dt = Math.min(0.06, (now - last) / 1000); last = now;
     if (!globe) return;
     // Slow device: draw fewer pixels rather than fewer frames.
-    slow += ((dt > 0.03 ? 1 : dt < 0.02 ? -0.6 : 0)); if (slow > 70 && ratio > 0.8) { ratio *= 0.85; slow = 0; size(); } slow = Math.max(-60, slow);
+if (!held) slow += dt > 0.055 ? 4 : dt > 0.03 ? 1.5 : dt < 0.02 ? -0.6 : 0;
+    if (slow > 50) { slow = 0; if (ratio > 0.62) { ratio *= 0.82; size(); } else if (globe.ease < 1.6) globe.ease += 0.2; } slow = Math.max(-60, slow);
     frame(dt);
   };
   /** The camera for a view hung off a point on the ground. */
@@ -500,8 +556,8 @@ export function openExplorer(o: ExplorerOptions) {
       }
       ({ cam, look, up } = pose(view));
     } else {
-      stepCraft(dt);
-      const ch = craft.camHead, cp = craft.camPitch, back = (mode === "drive" ? 9.2 : 11.5) * (innerWidth < innerHeight ? 1.25 : 1), d = craft.dir, F = fwd(d, ch), P = at(d, (mode === "drive" ? craft.sit ?? craft.alt : craft.alt) + (mode === "drive" ? 1.7 : 1.4)), c = Math.cos(cp), s = Math.sin(cp);
+      stepCraft(held ? 0 : dt);
+      swoop = Math.max(0, swoop - dt / 2.4); const ch = craft.camHead, cp = craft.camPitch + 0.25 * swoop, back = (mode === "drive" ? 9.2 : 11.5) * (innerWidth < innerHeight ? 1.25 : 1) * (1 + 5 * swoop * swoop * (3 - 2 * swoop)), d = craft.dir, F = fwd(d, ch), P = at(d, (mode === "drive" ? craft.sit ?? craft.alt : craft.alt) + (mode === "drive" ? 1.7 : 1.4)), c = Math.cos(cp), s = Math.sin(cp);
       cam = [P[0] - F[0] * back * c + d[0] * back * s, P[1] - F[1] * back * c + d[1] * back * s, P[2] - F[2] * back * c + d[2] * back * s];
       const l = Math.hypot(...cam), cd: D3 = [cam[0] / l, cam[1] / l, cam[2] / l], cg = globe.surface(...toLL(cd)) + 1.1;
       // Rise over any ridge between you and the craft, so the ground never hides it.
@@ -526,6 +582,7 @@ export function openExplorer(o: ExplorerOptions) {
     lights.key.position.copy(sun).multiplyScalar(100); lights.key.intensity = 3.1 * clamp(el0 * 6 + 0.5, 0, 1); lights.hemi.position.set(...cu); lights.hemi.intensity = 0.25 + 1.1 * day; if (w.air) lights.hemi.color.setRGB(...w.air.col); else lights.hemi.color.set(0xb8c4dd);
     globe.scene.environmentIntensity = 0.12 + 0.3 * clamp(el0 + 0.3, 0, 1);
     globe.update(cam, camera, dt, ahead());
+    watchLoad();
     if (cloudM && w.clouds) { const k = clamp((agl - w.clouds.see * 0.35) / (w.clouds.see * 0.65), 0, 1); cloudM.visible = clouds && k > 0; (cloudM.material as THREE.ShaderMaterial).uniforms.o!.value = k; cloudM.position.set(-cam[0], -cam[1], -cam[2]); }
     if (rings) rings.position.set(-cam[0], -cam[1], -cam[2]);
     if (route) { const need = Math.max(3, agl * (agl > 5e4 ? 0.012 : 0.004)); if (!line || need > lineLift * 2 || need < lineLift / 2.2) { lineLift = need; buildLine(); } if (line) { line.position.set(lineC[0] - cam[0], lineC[1] - cam[1], lineC[2] - cam[2]); const lm = line.material as LineMaterial; lm.resolution.set(canvas.width / ratio, canvas.height / ratio); lm.depthTest = agl > 5e4 || (mode !== "look" && agl < 80); } }
@@ -534,6 +591,7 @@ export function openExplorer(o: ExplorerOptions) {
     if (rover) { rover.root.visible = mode === "drive"; if (mode === "drive") { settle(cam, dt); cast(cam, Math.max(0, craft.sit! - craft.ground - 0.3), clamp(el0 * 4, 0, 1)); const n = el0 < 0.06 ? 60 : 0; rover.lamps.forEach((l) => { l.intensity = n; }); } }
     if (rocket) { rocket.root.visible = mode === "fly"; if (mode === "fly") { place(rocket.root, craft.dir, craft.alt, craft.head, craft.pitch, craft.roll, cam); const p = 0.5 + 0.5 * axis().y + (axis().boost ? 0.9 : 0); rocket.flames.forEach((f) => f.scale.set(1, 1, 0.45 + p * 0.8 + Math.random() * 0.25)); } }
     const own = rover?.root.visible ? rover.root : rocket?.root.visible ? rocket.root : null;
+    if (held) return;
     R.clear(); R.render(sky.back, skyCam); R.clearDepth();
     globe.scene.add(lights.key, lights.hemi); globe.scene.environment = env;
     if (own && !flying) globe.scene.add(own);
@@ -548,7 +606,7 @@ export function openExplorer(o: ExplorerOptions) {
       credit.hidden = !globe.tiles.got || !globe.live;
     }
   };
-  if (import.meta.env.DEV) (window as unknown as { __xp?: object }).__xp = { view, craft, get rover() { return rover; }, get cam() { return lastCam; }, get globe() { return globe; }, flyTo, land, go, setMode, showSpot, frame, plan, solve, startRide, hand, get route() { return route; }, get w() { return w; }, setHour: (h: number) => { hour = h; realTime = false; paint(); } };
+  if (import.meta.env.DEV || import.meta.env.VITE_DBG) (window as unknown as { __xp?: object }).__xp = { view, craft, get rover() { return rover; }, get cam() { return lastCam; }, get globe() { return globe; }, flyTo, land, go, setMode, showSpot, frame, plan, solve, startRide, hand, get route() { return route; }, get w() { return w; }, setHour: (h: number) => { hour = h; realTime = false; paint(); } };
   paint();
   void go(w.id, o.spot);
   if (o.pick) sheet("worlds");

@@ -1,5 +1,6 @@
 /** A whole world you can fall into: a quadtree of ground squares that sharpen as you come close, drawn around the camera so nothing shakes. */
 import * as THREE from "three";
+import { drop, grab } from "./files";
 import type { ChunkMsg } from "./terrain.worker";
 import { type Grid, type Ground, heightAt, lay, unpack } from "./height";
 import type { World } from "./worlds";
@@ -38,8 +39,8 @@ export const AIR = /* glsl */ `
 const TONE = /* glsl */ `vec3 tone(vec3 c){ c *= 0.92; c = (c * (2.51 * c + 0.03)) / (c * (2.43 * c + 0.59) + 0.14); return pow(clamp(c, 0.0, 1.0), vec3(1.0 / 2.2)); }`;
 export const airUniforms = () => ({ uSun: { value: new THREE.Vector3(0, 0, 1) }, uCamUp: { value: new THREE.Vector3(0, 1, 0) }, uBeta: { value: new THREE.Vector3() }, uAirCol: { value: new THREE.Vector3() }, uRk: { value: 1 }, uAltk: { value: 1 }, uHk: { value: 0 }, uMie: { value: 0 } });
 
-type Node = { key: string; z: number; x: number; y: number; c: D3; r: number; size: number; mesh: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial> | null; asked: boolean; seen: number; kids: Node[] | null; lo: number; hi: number };
-type Pic = { tex: THREE.Texture | null; /** waiting, loading, here, or not there */ state: 0 | 1 | 2 | 3; seen: number; p: number };
+type Node = { key: string; z: number; x: number; y: number; c: D3; r: number; size: number; mesh: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial> | null; asked: boolean; seen: number; kids: Node[] | null; lo: number; hi: number; /** the last time the ground under it changed */ since: number };
+type Pic = { tries?: number; tex: THREE.Texture | null; /** waiting, loading, here, or not there */ state: 0 | 1 | 2 | 3; seen: number; p: number };
 
 const VERT = /* glsl */ `
   attribute vec4 pos4, up4; uniform float uEx; uniform vec4 uRect; varying vec3 vP, vUp, vQ; varying vec2 vUv, vG; varying float vH; uniform vec3 uOff;
@@ -49,12 +50,15 @@ const VERT = /* glsl */ `
   }`;
 const FRAG = /* glsl */ `
   precision highp float;
-  uniform sampler2D uMap, uTile, uSlope, uNight; uniform vec4 uTileR; uniform float uHasTile, uEx, uLook, uLo, uHi, uClose, uTime, uKind, uGrid, uBright; uniform vec3 uDust, uRock;
+  uniform sampler2D uMap, uTile, uSlope, uNight; uniform vec4 uTileR; uniform sampler2D uWas; uniform vec4 uWasR; uniform float uNew; uniform float uHasTile, uEx, uLook, uLo, uHi, uClose, uTime, uKind, uGrid, uBright; uniform vec3 uDust, uRock;
   varying vec3 vP, vUp, vQ; varying vec2 vUv, vG; varying float vH; uniform float uSoil, uGain;
   ${AIR}
-  // Soil grain: noise that repeats every 64 m, so it lines up from one square to the next.
-  float h3(vec3 p, float m){ p = mod(p, m); return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
-  float n3(vec3 p, float m){ vec3 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(mix(h3(i,m),h3(i+vec3(1,0,0),m),f.x),mix(h3(i+vec3(0,1,0),m),h3(i+vec3(1,1,0),m),f.x),f.y),mix(mix(h3(i+vec3(0,0,1),m),h3(i+vec3(1,0,1),m),f.x),mix(h3(i+vec3(0,1,1),m),h3(i+vec3(1,1,1),m),f.x),f.y),f.z); }
+  // Soil grain: one gravel picture that repeats within 64 m, so it lines up from one square to the next.
+  uniform sampler2D uGrit;
+  // Laid flat on whichever axis the land here faces most.
+  uniform float uAxis;
+  vec2 flat2(vec3 p){ return uAxis < .5 ? p.zy : uAxis < 1.5 ? p.xz : p.xy; }
+  vec3 lean(vec4 g){ vec2 q = g.rg - .5; return uAxis < .5 ? vec3(0., q.y, q.x) : uAxis < 1.5 ? vec3(q.x, 0., q.y) : vec3(q.x, q.y, 0.); }
   ${TONE}
   vec3 ramp(float t){ t = clamp(t, 0.0, 1.0);
     vec3 a = vec3(.09,.12,.36), b = vec3(.10,.42,.62), c = vec3(.30,.62,.42), d = vec3(.88,.78,.38), e = vec3(.80,.38,.18), f = vec3(.97,.94,.92);
@@ -68,20 +72,23 @@ const FRAG = /* glsl */ `
     vec3 N = normalize(E * n.x + Nn * n.y + up * n.z);
     vec2 g = vG; g.x = g.x - floor(g.x);
     // Longitude wraps, so tell the sampler the true step or it draws a seam.
-    vec3 alb = pow(textureGrad(uMap, g, dFdx(vG), dFdy(vG)).rgb, vec3(2.2)) * uGain;
-    if (uHasTile > 0.5) alb = mix(alb, pow(texture2D(uTile, uTileR.xy + vUv * uTileR.zw).rgb, vec3(2.2)) * uBright, uHasTile - 0.5 > 0.0 ? 1.0 : 0.0);
+    vec2 g1 = dFdx(vG), g2 = dFdy(vG); vec3 alb = uHasTile < 1.0 ? pow(textureGrad(uMap, g, g1, g2).rgb, vec3(2.2)) * uGain : vec3(0.0);
+if (uHasTile > 0.0) {
+      vec3 ph = texture2D(uTile, uTileR.xy + vUv * uTileR.zw).rgb;
+      if (uNew < 1.0) ph = mix(texture2D(uWas, uWasR.xy + vUv * uWasR.zw).rgb, ph, uNew);
+      alb = mix(alb, pow(ph, vec3(2.2)) * uBright, uHasTile);
+    }
     float var = (s.b - 0.5) * 2.0, steep = 1.0 - n.z, dist = length(vP);
     if (uKind > 1.5) {   // the Sun
       float a = ns(vG * vec2(900., 450.) + uTime * .05), b = ns(vG * vec2(260., 130.) - uTime * .02);
       vec3 c = mix(vec3(1.0, .22, .02), vec3(1.0, .86, .42), clamp(dot(alb, vec3(.4)) * 1.15 + (a - .5) * .35 + (b - .5) * .3 + var * .25, 0., 1.));
       float mu = max(dot(up, V), 0.0); gl_FragColor = vec4(tone(c * c * (.18 + 1.15 * mu)), 1.0); return;
     }
-    if (uKind < 0.5 && uSoil > 0.5 && dist < 240.0) {
-      float px = length(fwidth(vQ)), k = 1.0 - smoothstep(60.0, 240.0, dist), k2 = 1.0 - smoothstep(.03, .1, px), k3 = 1.0 - smoothstep(.008, .025, px); k *= 1.0 - smoothstep(.12, .4, px);
-      float a = n3(vQ * 2.0, 128.0), b = k2 > 0.0 ? n3(vQ * 8.0, 512.0) : .5, c = k3 > 0.0 ? n3(vQ * 32.0, 2048.0) : .5;
-      float gr = (a - .5) * .9 * k + (b - .5) * .7 * k2 + (c - .5) * .5 * k3, bump = (a - .5) * .06 * k + (b - .5) * .02 * k2 + (c - .5) * .005 * k3;
-      vec3 q1 = dFdx(vP), q2 = dFdy(vP); float g1 = dFdx(bump), g2 = dFdy(bump); vec3 r1 = cross(q2, N), r2 = cross(N, q1); float dt = dot(q1, r1);
-      N = normalize(N * abs(dt) - sign(dt) * (g1 * r1 + g2 * r2)); alb *= 1.0 + gr * .42;
+    if (uKind < 0.5 && uSoil > 0.5 && dist < 1600.0) {
+      vec2 gp = flat2(vQ); float k = 1.0 - smoothstep(500.0, 1600.0, dist), k2 = 1.0 - smoothstep(25.0, 90.0, dist);
+      vec4 a = texture2D(uGrit, gp / 32.0), b = texture2D(uGrit, gp.yx / 8.0), c = k2 > 0.0 ? texture2D(uGrit, gp / 2.0) : vec4(.5);
+      vec3 q = lean(a) * .5 * k + lean(b.grba) * .8 * k + lean(c) * 1.5 * k2; q -= N * dot(q, N);
+      N = normalize(N + q); alb *= 1.0 + ((a.b - .5) * .55 + (b.b - .5) * .6) * k + (c.b - .5) * 1.0 * k2;
     }
     if (uKind < 0.5) {
       // Closer in than any photo reaches: grain, bare rock on the steep bits, dust in the hollows.
@@ -97,26 +104,44 @@ const FRAG = /* glsl */ `
     float shade = mix(1.0, clamp(s.a * 1.15, 0.45, 1.12), uKind > 0.5 ? 0.35 * uClose * uClose : 0.75);
     vec3 sky = uHk > 0.0 ? uAirCol * (uBeta * uHk) * 0.55 * day : vec3(0.0);
     vec3 sunC = uHk > 0.0 ? exp(-uBeta * uHk * 0.7 / max(dot(up, uSun) + 0.12, 0.05)) : vec3(1.0);
-    vec3 c = alb * shade * (sunC * lit * 1.75 + sky * (0.42 + 0.5 * dot(N, up)) + vec3(0.016, 0.020, 0.032));
+    vec3 c = alb * shade * (sunC * lit * 1.75 + sky * (0.42 + 0.5 * dot(N, up)) + vec3(0.016, 0.020, 0.032) + (uHk > 0.0 ? uAirCol * 0.045 * day : vec3(0.0)));
     #ifdef CITY
       c += pow(texture2D(uNight, g).rgb, vec3(1.6)) * vec3(1.0, .82, .5) * (1.0 - day) * 1.6;
       float water = smoothstep(1.0, -40.0, vH) * (1.0 - uLook); vec3 H2 = normalize(uSun + V); c = mix(c, c * .75 + vec3(1.0, .93, .8) * pow(max(dot(up, H2), 0.0), 160.0) * 1.6 * day, water);
     #endif
     if (uGrid > 0.5) { vec2 gl = abs(fract(vG * vec2(36., 18.) + .5) - .5) / fwidth(vG * vec2(36., 18.)); c = mix(c, vec3(1.0, .72, .3), (1.0 - min(min(gl.x, gl.y), 1.0)) * .35); }
     // On a gas giant the haze belongs to the planet, not to each cloud top.
-    vec4 a = air(-V, (uKind > 0.5 ? dist + vH / max(dot(up, V), 0.2) : dist) * 0.001, 6);
+    vec4 a = air(-V, (uKind > 0.5 ? dist + vH / max(dot(up, V), 0.2) : dist) * 0.001, dist < 3000.0 ? 1 : dist < 60000.0 ? 3 : 6);
     c = c * (1.0 - a.a) + a.rgb;
     gl_FragColor = vec4(tone(c), 1.0);
   }`;
 
+let gritTex: THREE.Texture | null = null;
+/** Sand, grains and pebbles on a tile that repeats. Red and green lean the light, blue is light and dark. */
+const gritPicture = () => {
+  if (gritTex) return gritTex;
+  const S = 256, H = new Float32Array(S * S), tone = new Float32Array(S * S);
+  let q = 7; const rnd = () => ((q = (q * 16807) % 2147483647) / 2147483647);
+  for (const [n, a] of [[4, 0.5], [8, 0.42], [16, 0.32], [32, 0.24], [64, 0.2], [128, 0.16]] as const) {
+    const g = Float32Array.from({ length: n * n }, rnd), k = n / S;
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const u = x * k, v = y * k, i = Math.floor(u), j = Math.floor(v); let f = u - i, t = v - j; f = f * f * (3 - 2 * f); t = t * t * (3 - 2 * t); const at = (p: number, o: number) => g[(o % n) * n + (p % n)]!, w = (at(i, j) * (1 - f) + at(i + 1, j) * f) * (1 - t) + (at(i, j + 1) * (1 - f) + at(i + 1, j + 1) * f) * t - 0.5; H[y * S + x]! += (w * a * 26) / Math.sqrt(n); tone[y * S + x]! += w * a; }
+  }
+  for (let i = 0; i < 420; i++) {
+    const cx = rnd() * S, cy = rnd() * S, r = 1.3 + 5.5 * rnd() ** 5, dark = (rnd() - 0.6) * 0.5, e = 0.7 + rnd() * 0.6, R = Math.ceil(r * 1.5);
+    for (let y = -R; y <= R; y++) for (let x = -R; x <= R; x++) { const d = Math.hypot(x * e, y / e) / r; if (d >= 1) continue; const p = ((Math.floor(cy + y) + S) % S) * S + ((Math.floor(cx + x) + S) % S), b = Math.sqrt(1 - d * d); H[p]! += b * r * 0.55; tone[p]! += dark * Math.min(1, b * 2); }
+  }
+  const o = new Uint8Array(S * S * 4), c = (v: number) => Math.max(0, Math.min(255, Math.round(v)));
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const p = y * S + x, h = (a: number, b: number) => H[((b + S) % S) * S + ((a + S) % S)]!; o[p * 4] = c(127.5 - (h(x + 1, y) - h(x - 1, y)) * 46); o[p * 4 + 1] = c(127.5 - (h(x, y + 1) - h(x, y - 1)) * 46); o[p * 4 + 2] = c(127.5 + tone[p]! * 150); o[p * 4 + 3] = 255; }
+  const t = new THREE.DataTexture(o, S, S); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 2; t.needsUpdate = true; return (gritTex = t);
+};
 const blank = (r: number, g: number, b: number) => { const t = new THREE.DataTexture(new Uint8Array([r, g, b, 255]), 1, 1); t.needsUpdate = true; return t; };
 /** Load a picture without stopping the screen while it opens. */
 export const picture = async (url: string, signal?: AbortSignal): Promise<THREE.Texture> => {
   if (typeof createImageBitmap === "undefined") return new THREE.TextureLoader().loadAsync(url);
-  const r = await fetch(url, { signal });
-  if (!r.ok) throw new Error(url);
-  const t = new THREE.Texture(await createImageBitmap(await r.blob(), { imageOrientation: "flipY", premultiplyAlpha: "none", colorSpaceConversion: "none" }) as unknown as HTMLImageElement);
-  t.flipY = false; t.needsUpdate = true; return t;
+  const b = await grab(url);
+  if (signal?.aborted) throw new Error("closed");
+  const t = new THREE.Texture(await createImageBitmap(b, { imageOrientation: "flipY", premultiplyAlpha: "none", colorSpaceConversion: "none" }) as unknown as HTMLImageElement);
+  drop(url); t.flipY = false; t.needsUpdate = true; return t;
 };
 const pixels = async (url: string) => {
   const im = new Image();
@@ -184,7 +209,7 @@ export class Globe {
     const a = w.air;
     if (a) { this.air.uHk.value = a.h; this.air.uBeta.value.set(...a.tau).divideScalar(a.h); this.air.uAirCol.value.set(...a.col); this.air.uMie.value = a.mie; }
     this.air.uRk.value = w.R / 1000;
-    this.shared = { uMap: { value: this.map }, uNight: { value: this.white }, uEx: { value: 1 }, uLook: { value: 0 }, uLo: { value: w.span[0] }, uHi: { value: w.span[1] }, uTime: { value: 0 }, uKind: { value: w.kind === "star" ? 2 : w.kind === "gas" ? 1 : 0 }, uGrid: { value: 0 }, uGain: { value: w.gain ?? 1 }, uBright: { value: (w.live?.bright ?? 1) * (w.gain ?? 1) }, uDust: { value: new THREE.Vector3(...(w.dust ?? [1.12, 1.1, 1.06])) }, uRock: { value: new THREE.Vector3(...(w.rock ?? [0.7, 0.68, 0.7])) }, ...this.air };
+    this.shared = { uGrit: { value: gritPicture() }, uMap: { value: this.map }, uNight: { value: this.white }, uEx: { value: 1 }, uLook: { value: 0 }, uLo: { value: w.span[0] }, uHi: { value: w.span[1] }, uTime: { value: 0 }, uKind: { value: w.kind === "star" ? 2 : w.kind === "gas" ? 1 : 0 }, uGrid: { value: 0 }, uGain: { value: w.gain ?? 1 }, uBright: { value: (w.live?.bright ?? 1) * (w.gain ?? 1) }, uDust: { value: new THREE.Vector3(...(w.dust ?? [1.12, 1.1, 1.06])) }, uRock: { value: new THREE.Vector3(...(w.rock ?? [0.7, 0.68, 0.7])) }, ...this.air };
     this.roots = [this.node(0, 0, 0), this.node(0, 1, 0)];
     const n = Math.min(phone ? 4 : 6, Math.max(2, (navigator.hardwareConcurrency || 4) - 2));
     for (let i = 0; i < n; i++) {
@@ -202,11 +227,11 @@ export class Globe {
     const w = this.w, big = !this.phone && w.big, tex = (u: string) => picture(base + u, this.stop.signal).then((t) => { t.wrapS = THREE.RepeatWrapping; t.anisotropy = Math.min(8, this.maxAniso); t.generateMipmaps = true; return t; });
     const wear = (t: THREE.Texture) => { if (this.dead) return t.dispose(); const o = this.map; this.shared.uMap!.value = this.map = t; o.dispose(); };
     const whole = (g: NonNullable<World["h"]>, u: string) => this.addGrid(base + u, { ...g, lon: -180, lat: 90, d: 360 / g.w, wrap: true, ppd: g.w / 360 });
-    // A first look in one small download, then the sharp files one at a time behind it.
     await Promise.all([tex(`${w.id}-s.webp`).then(wear), w.s ? whole(w.s, `${w.id}-hs.webp`) : null]);
+    this.sharp = Promise.all([tex(`${w.map ?? w.id}.webp`).then(wear), w.h ? whole(w.h, `${w.id}-h.webp`) : null]).then(() => {}, () => {});
     void (async () => {
       const wait = () => new Promise((r) => setTimeout(r, 250));
-      await Promise.all([tex(`${w.map ?? w.id}.webp`).then(wear), w.h ? whole(w.h, `${w.id}-h.webp`) : null]);
+      await this.sharp;
       if (this.dead) return;
       if (w.id === "earth" && !this.dead) this.shared.uNight!.value = this.night = await tex("earth-night.webp");
       if (!big) return;
@@ -215,12 +240,20 @@ export class Globe {
       if (!this.dead) wear(await tex(`${w.id}-8k.webp`));
     })().catch(() => {});
   }
+  /** Done when the full colour map and the full heights are in. */
+  sharp: Promise<void> = Promise.resolve();
+  /** The big files a world opens with. */
+  static files(w: World, base: string) { return [`${w.id}-s.webp`, w.s && `${w.id}-hs.webp`, `${w.map ?? w.id}.webp`, w.h && `${w.id}-h.webp`].filter((x): x is string => !!x).map((x) => base + x); }
+  /** What the view in front of you still lacks: squares of ground, and photos. */
+  left = 1; leftPics = 0;
+  /** Above 1, draws coarser ground. For machines that cannot keep up. */
+  ease = 1;
   /** Height above the average surface, kept up to date by update(). */
   alt = 1e12;
   private fileCb = new Map<number, (d: Uint16Array | null) => void>(); private fileId = 0; private stop = new AbortController();
   private file(url: string, w: number, h: number): Promise<Uint16Array> {
     if (typeof OffscreenCanvas === "undefined" || typeof createImageBitmap === "undefined") return pixels(url).then((p) => unpack(p, w, h));
-    const id = ++this.fileId; return new Promise((ok, no) => { this.fileCb.set(id, (d) => (d ? ok(d) : no(new Error(url)))); this.workers[id % this.workers.length]!.postMessage({ t: "load", id, url: new URL(url, location.href).href, w, h }); });
+    const id = ++this.fileId; return grab(url).then((blob) => new Promise((ok, no) => { drop(url); if (this.dead) return no(new Error("closed")); this.fileCb.set(id, (d) => (d ? ok(d) : no(new Error(url)))); this.workers[id % this.workers.length]!.postMessage({ t: "load", id, blob, w, h }); }));
   }
   private sites = new Set<string>();
   /** Bring in the close-up ground for a place, if there is one. */
@@ -245,7 +278,7 @@ export class Globe {
     this.gen++;
     for (const n of this.nodes.values()) {
       const d = 180 / 2 ** n.z, a = -180 + n.x * d, b = 90 - n.y * d;
-      if (a < lon + dw && a + d > lon && b > lat - dh && b - d < lat) { n.asked = false; if (n.mesh) n.mesh.userData.old = true; else this.guess(n); }
+      if (a < lon + dw && a + d > lon && b > lat - dh && b - d < lat) { n.asked = false; n.since = this.gen; if (n.mesh) n.mesh.userData.old = true; else this.guess(n); }
     }
   }
   height(lon: number, lat: number, step = 0.5) { return heightAt(this.ground, lon, lat, step) * this.ex; }
@@ -273,7 +306,7 @@ export class Globe {
     const key = `${z}/${x}/${y}`, old = this.nodes.get(key);
     if (old) return old;
     const d = 180 / 2 ** z, u = dirOf(-180 + (x + 0.5) * d, 90 - (y + 0.5) * d), R = this.w.R, size = d * RAD * R;
-    const n: Node = { key, z, x, y, c: [u[0] * R, u[1] * R, u[2] * R], r: size * 0.72, size, mesh: null, asked: false, seen: 0, kids: null, lo: 0, hi: 0 };
+    const n: Node = { key, z, x, y, c: [u[0] * R, u[1] * R, u[2] * R], r: size * 0.72, size, mesh: null, asked: false, seen: 0, kids: null, lo: 0, hi: 0, since: this.gen };
     this.guess(n);
     this.nodes.set(key, n);
     return n;
@@ -293,17 +326,18 @@ export class Globe {
     g.setIndex(this.index);
     const t = new THREE.DataTexture(new Uint8Array(m.tex), 129, 129);
     // The picture includes both edges, so neighbours agree along the seam.
-    t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.flipY = false;
+    t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = this.phone ? 1 : 2; t.flipY = false;
     t.offset.set(0, 0);
     t.needsUpdate = true;
     const d = 180 / 2 ** n.z, mat = this.mat.clone();
-    mat.uniforms = { ...this.shared, uSlope: { value: t }, uTile: { value: this.white }, uTileR: { value: new THREE.Vector4(0, 0, 1, 1) }, uHasTile: { value: 0 }, uOff: { value: new THREE.Vector3(...m.c.map((v) => ((v % 64) + 64) % 64)) }, uSoil: { value: d * RAD * this.w.R < 400 ? 1 : 0 }, uClose: { value: Math.min(1, Math.max(0, (n.z - 5) / 5)) }, uRect: { value: new THREE.Vector4((n.x * d) / 360, 1 - ((n.y + 1) * d) / 180, d / 360, d / 180) } };
+    mat.uniforms = { ...this.shared, uSlope: { value: t }, uTile: { value: this.white }, uTileR: { value: new THREE.Vector4(0, 0, 1, 1) }, uHasTile: { value: 0 }, uWas: { value: this.white }, uWasR: { value: new THREE.Vector4(0, 0, 1, 1) }, uNew: { value: 1 }, uOff: { value: new THREE.Vector3(...m.c.map((v) => ((v % 64) + 64) % 64)) }, uAxis: { value: ((q) => (q[0]! > q[1]! && q[0]! > q[2]! ? 0 : q[1]! > q[2]! ? 1 : 2))(m.c.map(Math.abs)) }, uSoil: { value: d * RAD * this.w.R < 5000 ? 1 : 0 }, uClose: { value: Math.min(1, Math.max(0, (n.z - 5) / 5)) }, uRect: { value: new THREE.Vector4((n.x * d) / 360, 1 - ((n.y + 1) * d) / 180, d / 360, d / 180) } };
     const mesh = new THREE.Mesh(g, mat);
     mesh.frustumCulled = false; mesh.matrixAutoUpdate = false; mesh.visible = false;
-    mesh.userData.c = m.c;
+    mesh.userData.c = m.c; mesh.userData.born = this.frame;
     if (n.mesh) this.drop(n);
     n.mesh = mesh; n.c = m.c; n.r = m.r; n.lo = m.lo; n.hi = m.hi;
-    if (m.gen !== this.gen) { n.asked = n.asked && !mesh.userData.old; }
+    // Built from heights that have since been replaced: fine to show for now, but it must be made again.
+    if (m.gen < n.since) mesh.userData.old = true;
     this.scene.add(mesh);
   }
   private drop(n: Node) { const m = n.mesh; if (!m) return; m.removeFromParent(); m.geometry.deleteAttribute("uv"); m.geometry.setIndex(null); m.geometry.dispose(); (m.material.uniforms.uSlope!.value as THREE.Texture).dispose(); m.material.dispose(); n.mesh = null; }
@@ -318,12 +352,22 @@ export class Globe {
     for (; z >= 2; z--) {
       const q = get(z);
       if (q.state === 3) continue;
-      if (top < 0) { top = z; want(q, p); }
-      if (q.tex) { use = q; q.seen = this.frame; if (u) { const f = 1 / 2 ** (n.z - z); u.uTile!.value = q.tex; u.uTileR!.value.set((n.x * f) % 1, 1 - ((n.y * f) % 1) - f, f, f); } break; }
+      if (top < 0) { top = z; want(q, p); if (show && q.state < 2) this.leftPics++; }
+      if (q.tex) { use = q; q.seen = this.frame; if (u) {
+        if (u.uTile!.value !== q.tex) {
+          const d = n.mesh!.userData, f = 1 / 2 ** (n.z - z);
+          if (d.photo) { u.uWas!.value = u.uTile!.value; u.uWasR!.value.copy(u.uTileR!.value); u.uNew!.value = 0; }
+          // A square that is new on screen starts with the photo its parent already had, so nothing blinks.
+          else u.uHasTile!.value = this.frame - (d.born ?? 0) < 3 ? 1 : 0;
+          d.photo = true; u.uTile!.value = q.tex; u.uTileR!.value.set((n.x * f) % 1, 1 - ((n.y * f) % 1) - f, f, f);
+        }
+        u.uNew!.value = Math.min(1, u.uNew!.value + 0.06);
+        if (u.uNew!.value >= 1) u.uWas!.value = this.white;
+      } break; }
     }
     // Nothing here yet: one wide picture covers this square and dozens round it, so that comes first.
     if (!use && top > 4) want(get(Math.max(2, top - 3)), p * 30);
-    if (u) u.uHasTile!.value = use ? 1 : 0;
+    if (u) u.uHasTile!.value = use ? Math.min(1, u.uHasTile!.value + 0.06) : 0;
   }
   /** Hand waiting squares to whichever builder is free. Runs every frame and again each time one is finished, so a slow screen never starves them. */
   private pump() {
@@ -351,7 +395,10 @@ export class Globe {
     im.crossOrigin = "anonymous";
     im.src = this.w.live!.url.replace("{k}", key);
     // Open it off to the side, so its arrival never stalls the picture.
-    im.decode().then(() => { this.picQ--; if (this.dead) return; this.more(); const t = new THREE.Texture(im); t.anisotropy = 4; t.needsUpdate = true; p.tex = t; p.state = 2; this.tiles.got++; this.tiles.bad = 0; }, () => { this.picQ--; p.state = 3; if (!this.tiles.got) this.tiles.bad++; if (!this.dead) this.more(); });
+    im.decode().then(() => { this.picQ--; if (this.dead) return; this.more(); const t = new THREE.Texture(im); t.anisotropy = this.phone ? 2 : 4; t.needsUpdate = true; p.tex = t; p.state = 2; this.tiles.got++; this.tiles.bad = 0; }, () => { this.picQ--;
+      // Their server is often just busy. Ask twice more before giving up on a photo.
+      p.tries = (p.tries ?? 0) + 1; if (p.tries < 3) { p.state = 1; setTimeout(() => { if (p.state === 1) p.state = 0; }, 900 * p.tries); if (!this.dead) this.more(); return; }
+      p.state = 3; if (!this.tiles.got) this.tiles.bad++; if (!this.dead) this.more(); });
   }
 
   /**
@@ -365,7 +412,8 @@ export class Globe {
     for (const c of this.scene.children) if (c.userData.c) c.visible = false;
     this.want.length = 0;
     // On the way somewhere the ground rushes by, so its fine detail can wait for where you will stop.
-    this.scan(cam, camera, (this.phone ? 0.52 : 0.42) * (next ? 1.7 : 1), sees, 1, true);
+    this.left = 0;
+    this.scan(cam, camera, (this.phone ? 0.52 : 0.42) * this.ease * (next ? 1.7 : 1), sees, 1, true);
     if (next) { const l = Math.hypot(...next.cam); this.scan(next.cam, next.camera, this.phone ? 0.52 : 0.42, Math.sqrt(Math.max(0, l * l - low * low)) + Math.sqrt(Math.max(0, (R + this.w.span[1] * this.ex) ** 2 - low * low)), 2, false); }
     this.want.sort((a, b) => b.p - a.p);
     this.pump();
@@ -394,6 +442,7 @@ export class Globe {
       const c = rel(n), near = Math.max(Math.hypot(...c) - n.size * 0.52, n.size * 0.02), p = n.size / near, deeper = p > (low ? K * Math.min(1.6, Math.max(1, 0.55 + near / 700)) : K) && n.z < this.maxZ;
       // Only every other level is built on the way down. That halves the wait for the finest one.
       if ((!deeper || n.z < 3 || n.z % 2 === 0) && missing(n)) ask(n, p * (n.mesh ? 1 : 4));
+      if (show && !deeper && missing(n)) this.left++;
       if (deeper) {
         n.kids ??= [0, 1, 2, 3].map((i) => this.node(n.z + 1, n.x * 2 + (i & 1), n.y * 2 + (i >> 1)));
         const from = list.length; let ok = true;
@@ -411,6 +460,7 @@ export class Globe {
       return false;
     };
     for (const r of this.roots) visit(r);
+    if (show) this.leftPics = 0;
     if (show) for (const [n, p] of list) {
       const m = n.mesh!, c = m.userData.c as D3;
       m.visible = true; n.seen = this.frame;
