@@ -3,6 +3,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import * as Sfx from "./audio";
 import { SPEED_CLASSES, topSpeedFor } from "./spikeClass";
 import type { RaceNet } from "./online/session";
+import { governor, type Level, LOOKS, startLevel } from "./quality";
 import type { ItemId } from "./types";
 import { buildKenneyTrack, applyKenneyRoadTexture } from "./buildKenneyTrack";
 import { surfaceAtOf, frameAtOf, newSurfaceSample, newTrackFrame, courseFor } from "./spikeCourses"; // R3 T1 surface API (Track Mesh)
@@ -309,7 +310,8 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
   const renderer = new THREE.WebGLRenderer({
     antialias: false,
     alpha: false,
-    powerPreference: "default",
+    // Laptops with two graphics chips use the weak one unless asked.
+    powerPreference: "high-performance",
   });
   renderer.debug.checkShaderErrors = import.meta.env.DEV; // sync info-log checks stall the tab for seconds on race load
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -320,6 +322,8 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     const gpuName = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL) || "") : "";
     softwareGL = /swiftshader|llvmpipe|softpipe|software|basic render/i.test(gpuName);
   }
+  const gfx = startLevel();
+  const pace = governor(gfx.lvl, gfx.fixed || isPhoneDevice(), (l: Level) => { gfx.lvl = l; look?.setLevel(l); onResize(); });
   const _bakeV = new THREE.Vector3();
   const _bakeA = new THREE.Vector3();
   const _bakeT = new THREE.Vector3();
@@ -3250,6 +3254,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
         dustPower: () => (fd.airborne ? 0 : Math.min(1.3, Math.abs(speed) / MAX_SPEED)),
         phone: isPhoneDevice(),
         softwareGL,
+        level: gfx.lvl,
         center: { x: courseCenter.x, z: courseCenter.z },
         radius: courseSpan * 0.75 + 80,
         landmarksUrl: boardLandmarksUrl(currentTheme),
@@ -3570,15 +3575,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     // looks crashed. Cap the drawing buffer; CSS still fills the view.
     // Phones render above CSS pixels (cap the long side) so the ships stay sharp.
     const phone = isPhoneDevice();
-    if (softwareGL) {
-      const cap = 1280;
-      if (Math.max(w, h) > cap) {
-        const s = cap / Math.max(w, h);
-        renderer.setSize(Math.max(1, Math.floor(w * s)), Math.max(1, Math.floor(h * s)), false);
-      } else {
-        renderer.setSize(w, h, false);
-      }
-    } else if (phone) {
+    if (phone && !softwareGL) {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       let bw = Math.max(1, Math.floor(w * dpr));
       let bh = Math.max(1, Math.floor(h * dpr));
@@ -3590,10 +3587,9 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       }
       renderer.setSize(bw, bh, false);
     } else {
-      // Desktop: supersample up to 1.5x on high-density screens, long side capped.
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      const s = Math.min(dpr, Math.max(1, 2560 / Math.max(w, h)));
-      renderer.setSize(Math.floor(w * s), Math.floor(h * s), false);
+      // Computers: as sharp as the graphics level allows. A small picture stretched to fit beats a slow one.
+      const q = LOOKS[gfx.lvl], s = Math.min(window.devicePixelRatio || 1, q.dpr, q.cap / Math.max(w, h));
+      renderer.setSize(Math.max(1, Math.floor(w * s)), Math.max(1, Math.floor(h * s)), false);
     }
     renderer.domElement.style.width = "100%";
     renderer.domElement.style.height = "100%";
@@ -5210,14 +5206,11 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
     if (spikeTrack.lap.raceState === "countdown" && spikeTrack.lap.countdownValue >= 1) countdownFrameMs.push(rawMs);
     lastTs = now;
     if (debugStepping) return;
+    if (countdownArmed && spikeTrack.lap.raceState !== "finished") pace.frame(now);
     const wall = Math.min(0.25, Math.max(0.001, rawMs / 1000));
-    const step = 1 / 60;
-    let left = wall * cine.timeScale();
-    while (left > 1e-4) {
-      const h = Math.min(step, left);
-      left -= h;
-      simStep(h, now, left <= 1e-4);
-    }
+    // Even steps of about a sixtieth. A frame that is a hair late is still one step, not two.
+    const total = wall * cine.timeScale(), n = Math.max(1, Math.ceil(total * 60 - 0.35)), h = total / n;
+    for (let i = 1; i <= n; i++) simStep(h, now, i === n);
   };
 
   if (spikeDebug) {
@@ -5763,6 +5756,7 @@ export function startSpike3d(container: HTMLElement, opts: SpikeOptions = {}): S
       if (host.__spikeRace === raceToken) host.__spikeRace = undefined;
       window.clearInterval(bootTimer);
       cancelAnimationFrame(raf);
+      pace.save();
       look?.dispose();
       cine.dispose();
       clearRiders();

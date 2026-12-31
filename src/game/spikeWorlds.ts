@@ -12,6 +12,8 @@
  */
 import * as THREE from "three";
 import { EVENTS, createLife, pickEventSites, type Life, type LifeHooks } from "./spikeLife";
+import { type Level, LOOKS } from "./quality";
+import { type Lod, lightenScene } from "./spikeLod";
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
@@ -35,6 +37,7 @@ export type WorldLook = {
   /** Call once every asset is in the scene, before the first visible frame. */
   apply: () => Promise<void>;
   render: () => void;
+  setLevel: (l: Level) => void;
   dispose: () => void;
 };
 
@@ -756,6 +759,8 @@ export function createWorldLook(plain: World, o: {
   dustPower: () => number;
   phone: boolean;
   softwareGL: boolean;
+  /** Graphics level to load with. */
+  level: Level;
   center: { x: number; z: number };
   radius: number;
   /** Landmark statues that stay. The generated city leaves room for them. */
@@ -766,11 +771,12 @@ export function createWorldLook(plain: World, o: {
   life: LifeHooks;
 }): WorldLook {
   const { scene, camera, renderer, phone } = o;
-  let forced = "";
-  try {
-    forced = new URLSearchParams(location.search).get("gfx") ?? "";
-  } catch { /* no URL to read */ }
-  const high = forced === "high" || (forced !== "low" && !phone && !o.softwareGL);
+  let level: Level = phone ? 1 : o.level;
+  /** Shadows and glow. */
+  const high = !phone && level >= 2;
+  /** The costlier paint and glass as well. */
+  const rich = !phone && level >= 3;
+  let lod: Lod | null = null;
   const owned: { dispose: () => void }[] = [];
   const own = <T extends { dispose: () => void }>(x: T) => {
     owned.push(x);
@@ -885,7 +891,7 @@ export function createWorldLook(plain: World, o: {
     if (hit) return hit;
     if (src.userData.keep) kind = "ship"; // landmark statues keep their own finish
     let out: LitMaterial = lit;
-    if (high && !isStd) {
+    if (rich && !isStd) {
       out = own(new THREE.MeshStandardMaterial({
         name: src.name,
         color: lit.color.clone(),
@@ -902,7 +908,7 @@ export function createWorldLook(plain: World, o: {
         roughness: (src.userData.rough as number | undefined) ?? (kind === "ship" ? 0.42 : 0.7),
         metalness: Math.min(0.75, (src.userData.metal as number | undefined) ?? (kind === "ship" ? 0.3 : 0.15)),
       }));
-    } else if (high && glossy && lit.map) {
+    } else if (rich && glossy && lit.map) {
       // Painted hulls get a lacquer coat over the paint.
       const coat = new THREE.MeshPhysicalMaterial();
       THREE.MeshStandardMaterial.prototype.copy.call(coat, lit as THREE.MeshStandardMaterial);
@@ -1192,7 +1198,7 @@ export function createWorldLook(plain: World, o: {
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     o.sun.castShadow = true;
     const s = o.sun.shadow;
-    s.mapSize.set(2048, 2048);
+    s.mapSize.setScalar(LOOKS[level].shadow || 1024);
     s.camera.left = s.camera.bottom = -SHADOW_SPAN;
     s.camera.right = s.camera.top = SHADOW_SPAN;
     s.camera.near = 20;
@@ -1205,20 +1211,27 @@ export function createWorldLook(plain: World, o: {
   const followShadow = () => {
     // Centre a little ahead of the camera, moved in whole texels so edges do not crawl.
     camera.getWorldDirection(shadowAt).setY(0).normalize().multiplyScalar(SHADOW_SPAN * 0.62).add(camera.position);
-    const step = (SHADOW_SPAN * 2) / 2048 * 8;
+    const step = ((SHADOW_SPAN * 2) / o.sun.shadow.mapSize.x) * 8;
     shadowAt.set(Math.round(shadowAt.x / step) * step, Math.round(shadowAt.y / step) * step, Math.round(shadowAt.z / step) * step);
     o.sun.target.position.copy(shadowAt);
     o.sun.position.copy(shadowAt).addScaledVector(sunDir, 200);
   };
   const size = new THREE.Vector2();
   const drawn = new THREE.Vector2();
+  /** The glow is soft anyway, so it is worked out on a smaller picture. */
+  const bloomPass = () => {
+    const b = new UnrealBloomPass(new THREE.Vector2(size.x / 2, size.y / 2), w.bloom, 0.65, 1.0), full = b.setSize.bind(b);
+    b.setSize = (x, y) => { const k = 2 / LOOKS[level].bloom; full(Math.max(64, Math.round(x * k)), Math.max(64, Math.round(y * k))); };
+    b.enabled = LOOKS[level].post;
+    return b;
+  };
   const setPost = () => {
     renderer.getDrawingBufferSize(size);
     drawn.copy(size);
-    const target = new THREE.WebGLRenderTarget(size.x, size.y, { type: THREE.HalfFloatType, samples: 4 });
+    const target = new THREE.WebGLRenderTarget(size.x, size.y, { type: THREE.HalfFloatType, samples: LOOKS[level].msaa });
     composer = new EffectComposer(renderer, target);
     composer.addPass(new RenderPass(scene, camera));
-    composer.addPass(new UnrealBloomPass(new THREE.Vector2(size.x / 2, size.y / 2), w.bloom, 0.65, 1.0));
+    composer.addPass(bloomPass());
     composer.addPass(new OutputPass());
     grade = new ShaderPass(GradeShader);
     grade.uniforms.uSat!.value = art.saturation;
@@ -1232,28 +1245,28 @@ export function createWorldLook(plain: World, o: {
     grade = null;
   };
 
-  // Step down on slow machines: post first, then shadows. Never back up, so it cannot flicker.
-  let slowFrames = 0;
-  let frames = 0;
-  let lastDraw = 0;
-  const watchSpeed = () => {
-    const now = performance.now();
-    const ms = now - lastDraw;
-    lastDraw = now;
-    if (!high || forced || ms > 250) return;
-    frames += 1;
-    if (ms > 24) slowFrames += 1;
-    if (frames < 120) return;
-    if (slowFrames > 70) {
-      if (composer) dropPost();
-      else if (o.sun.castShadow) o.sun.castShadow = false;
+  /** Change the level while racing. */
+  const setLevel = (l: Level) => {
+    if (l === level) return;
+    const was = LOOKS[level], now = LOOKS[l];
+    level = l;
+    if (!high) return;
+    // Turned down, never pulled out: removing shadows or the last pass would make the browser rebuild every material mid-race.
+    if (was.post !== now.post || was.msaa !== now.msaa || was.bloom !== now.bloom) { dropPost(); setPost(); }
+    o.sun.shadow.intensity = now.shadow ? 1 : 0;
+    if (now.shadow && was.shadow !== now.shadow) {
+      o.sun.shadow.map?.dispose();
+      o.sun.shadow.map = null;
+      o.sun.shadow.mapSize.setScalar(now.shadow);
     }
-    frames = 0;
-    slowFrames = 0;
+    renderer.shadowMap.autoUpdate = now.shadow > 0 && now.every === 1;
+    renderer.shadowMap.needsUpdate = now.shadow > 0;
   };
+  let shadowTurn = 0;
 
   return {
     fire: (i, run) => life?.fire(i, run),
+    setLevel,
     apply: async () => {
       const keepouts = await landmarks;
       await groundLoaded;
@@ -1276,7 +1289,7 @@ export function createWorldLook(plain: World, o: {
       }
       const pack = (o.curve as unknown as { userData?: { pack?: { branches?: { points: number[][]; widths?: number[] }[] } } }).userData?.pack;
       const glassAndSteel = own(new THREE.MeshStandardMaterial({ color: 0xffffff }));
-      if (high) glassAndSteel.defines = { ...glassAndSteel.defines, CITY_ROOMS: "" };
+      if (rich) glassAndSteel.defines = { ...glassAndSteel.defines, CITY_ROOMS: "" };
       const roadLen = o.curve.getLength();
       const at = new THREE.Vector3();
       const sample = (t: number, out: { x: number; y: number; z: number; nx: number; nz: number; hw: number }) => {
@@ -1349,7 +1362,19 @@ export function createWorldLook(plain: World, o: {
       if (high) {
         setShadows();
         setPost();
+        renderer.shadowMap.autoUpdate = LOOKS[level].every === 1;
       }
+      // Far and hidden things cost less from here on. If this cannot run, the race looks the same and just works harder.
+      try {
+        const known = new Set(["spikePickups", "kenneyTrack"]);
+        lod = await lightenScene(scene, {
+          static: scene.children.filter((c) => !known.has(c.name) && c !== o.ship && !o.rivals.includes(c)).concat(scene.getObjectByName("kenneyTrack") ?? []),
+          rivals: o.rivals,
+          spinners: level < 4 ? scene.getObjectByName("spikePickups") : null,
+          pause: () => new Promise((r) => setTimeout(r)),
+        });
+        if (disposed) { lod.dispose(); lod = null; }
+      } catch (err) { console.warn("[race] could not lighten the scene", err); }
     },
     render: () => {
       // Own clock: the race can run several fixed steps, or none, per drawn frame.
@@ -1357,7 +1382,6 @@ export function createWorldLook(plain: World, o: {
       const dt = lastTick ? Math.min(0.1, (now - lastTick) / 1000) : 0;
       lastTick = now;
       time += dt;
-      watchSpeed();
       if (marsSky) marsSky.mat.uniforms.uTime!.value = time;
       airMat.uniforms.uTime!.value = time;
       renderer.getDrawingBufferSize(size);
@@ -1365,7 +1389,12 @@ export function createWorldLook(plain: World, o: {
       stepPuffs(dt);
       life?.update(dt, size.y);
       scenery?.update(dt);
-      if (o.sun.castShadow) followShadow();
+      lod?.update(camera, LOOKS[level].far);
+      if (o.sun.castShadow) {
+        // A shadow map drawn every other frame must also stay put in between.
+        const every = LOOKS[level].every;
+        if (shadowTurn++ % every === 0) { followShadow(); if (every > 1 && LOOKS[level].shadow) renderer.shadowMap.needsUpdate = true; }
+      }
       if (!composer) {
         renderer.render(scene, camera);
         return;
@@ -1379,6 +1408,7 @@ export function createWorldLook(plain: World, o: {
     },
     dispose: () => {
       disposed = true;
+      lod?.dispose();
       dropPost();
       o.sun.shadow.map?.dispose();
       scene.environment = null;

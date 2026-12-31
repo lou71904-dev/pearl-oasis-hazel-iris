@@ -459,6 +459,8 @@ export function createLife(o: {
   });
   one.setScalar(1);
   crowd.frustumCulled = false;
+  crowd.userData.still = true;
+  crowd.name = "crowd";
   own({ dispose: () => crowd.dispose() });
   group.add(crowd);
 

@@ -1,4 +1,5 @@
 /** The prize-giving after a cup: the top three on their steps, a trophy, confetti and fireworks. */
+import { startLevel } from "../quality";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
@@ -70,7 +71,7 @@ export function mountPodium(host: HTMLElement, o: { rows: PodiumRow[]; cup: stri
   try { renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" }); } catch { /* the names still show */ }
   if (!renderer) { tags.forEach((t, i) => { t.style.left = `${50 + (STEP[i]!.x / 3.5) * 28}%`; t.style.top = "50%"; t.classList.add("on"); }); return { dispose }; }
   const gl = renderer;
-  gl.setPixelRatio(Math.min(devicePixelRatio || 1, lite ? 1.6 : 2));
+  gl.setPixelRatio(Math.min(devicePixelRatio || 1, lite ? 1.6 : [0.6, 1, 1, 1.5, 2][startLevel().lvl]!));
   gl.toneMapping = THREE.ACESFilmicToneMapping;
   gl.toneMappingExposure = 1.05;
   gl.shadowMap.enabled = true;

@@ -12,6 +12,7 @@ import { claudeConnector, type Connector } from "@/game/online/link";
 import { webConnector } from "./connect";
 import * as Sfx from "@/game/audio";
 import { mountPodium } from "@/game/front/podium";
+import { noGpu } from "@/game/quality";
 
 const $ = (id: string) => document.getElementById(id)!;
 const touch = matchMedia("(pointer: coarse)").matches;
@@ -29,6 +30,7 @@ for (const [name, how] of keys) {
 }
 const POINTS = [15, 12, 10, 9, 8, 7, 6, 5, 1];
 const show = (id: string | null) => {
+  if (id === null) document.getElementById("gpu-tip")?.remove();
   for (const p of ["menu", "how"]) $(p).hidden = p !== id;
 };
 
@@ -174,3 +176,16 @@ void claude?.use("room").then((r) => {
   net = claudeConnector(r as Parameters<typeof claudeConnector>[0]);
   if (menu && !handle && !online && !document.querySelector(".fm[data-screen=racer],.fm[data-screen=track]")) openMenu(document.querySelector(".fm[data-screen=hub]") ? "hub" : "title");
 }).catch(() => undefined);
+
+// Some browsers have graphics acceleration switched off. Then the processor draws every pixel and no setting makes it smooth, so say so.
+if (noGpu()) {
+  const tip = document.createElement("div"), ok = document.createElement("button");
+  tip.id = "gpu-tip";
+  tip.setAttribute("role", "status");
+  tip.style.cssText = "position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:60;display:flex;gap:14px;align-items:center;max-width:min(640px,calc(100% - 28px));padding:12px 16px;border:3px solid #160a30;border-radius:12px;background:#3a2290;color:#fff6e0;font:600 16px/1.35 Kanit,system-ui,sans-serif";
+  tip.append("Your browser is not using your graphics chip, so races will be slow. In its settings, search for graphics acceleration, turn it on and restart the browser.", ok);
+  ok.textContent = "OK";
+  ok.style.cssText = "flex:none;min-width:56px;min-height:44px;border:0;border-radius:9px;background:#ffb52e;color:#160a30;font:inherit;font-weight:800;cursor:pointer";
+  ok.addEventListener("click", () => tip.remove());
+  document.body.append(tip);
+}

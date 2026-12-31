@@ -1,4 +1,5 @@
 /** Title, main menu, racer and track screens. One module for the site and the test page. */
+import { type Gfx, gfxPick, setGfxPick } from "../quality";
 import * as Sfx from "../audio";
 import { dailyChallenge, dailyState, loadGhost } from "../spikeGhost";
 import { formatRaceTime } from "../spikeTrack";
@@ -134,6 +135,11 @@ export function mountFrontMenu(host: HTMLElement, o: FrontOptions): { dispose: (
   const paintSound = () => { sound.textContent = Sfx.isMuted() ? "Sound: off" : "Sound: on"; };
   paintSound();
   links.append(sound);
+  if (!lite) {
+    const names: Record<Gfx, string> = { auto: "Graphics: automatic", smooth: "Graphics: smoothest", best: "Graphics: best looking" }, turn: Gfx[] = ["auto", "smooth", "best"];
+    const gfx = button("gx-flat", names[gfxPick()], () => { const g = turn[(turn.indexOf(gfxPick()) + 1) % 3]!; setGfxPick(g); gfx.textContent = names[g]; });
+    links.append(gfx);
+  }
   const daily = button("fm-daily", "", () => {
     pick.mode = "trial";
     pick.theme = dailyChallenge().theme;

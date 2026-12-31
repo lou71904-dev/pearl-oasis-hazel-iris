@@ -836,6 +836,7 @@ export function buildScenery(o: {
       if (k === 0) o.own(geo);
       const mesh = new THREE.InstancedMesh(geo, mats[key], cars);
       mesh.frustumCulled = false;
+      mesh.userData.noLod = true;
       mesh.castShadow = o.high && key === "solid";
       mesh.name = "scenery-train";
       o.own({ dispose: () => mesh.dispose() });

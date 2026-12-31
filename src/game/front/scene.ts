@@ -2,6 +2,7 @@
  * The launch pad behind the menus: nine ships parked on Mars at sundown.
  * Mars has a blue sunset, so the light is cold around the sun and rust everywhere else.
  */
+import { startLevel } from "../quality";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { glbShipUrl, riderGlbUrl } from "../spikeShips";
@@ -98,7 +99,7 @@ export type FrontScene = {
 export function mountFrontScene(host: HTMLElement, o: { lite: boolean; first: string; onReady: () => void }): FrontScene {
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, o.lite ? 1.75 : 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, o.lite ? 1.75 : [0.6, 1, 1, 1.5, 2][startLevel().lvl]!));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.12;
   renderer.shadowMap.enabled = true;
