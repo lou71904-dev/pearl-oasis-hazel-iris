@@ -4891,10 +4891,10 @@ export function startMission() {
       scene, at: heliocentricEcliptic, toScene: sceneFromAu, day: () => simJulianDay(Date.now()), phone: LOW_Q,
       earth: { el: EL_EARTH, colour: 0, body: earth }, mars: { el: EL_MARS, colour: 0, body: mars },
       planets: [
-        { el: EL_MERCURY, colour: 0xb9a48c, body: mercury }, { el: EL_VENUS, colour: 0xf2cf8a, body: venus },
-        { el: EL_EARTH, colour: 0x5aa9ff, body: earth }, { el: EL_MARS, colour: 0xff6a3c, body: mars },
-        { el: EL_JUPITER, colour: 0xe0a878, body: jupiter }, { el: EL_SATURN, colour: 0xf0d79a, body: saturn },
-        { el: EL_URANUS, colour: 0x7fe0dc, body: uranus }, { el: EL_NEPTUNE, colour: 0x5f7dff, body: neptune },
+        { name: 'Mercury', el: EL_MERCURY, colour: 0xb9a48c, body: mercury }, { name: 'Venus', el: EL_VENUS, colour: 0xf2cf8a, body: venus },
+        { name: 'Earth', el: EL_EARTH, colour: 0x5aa9ff, body: earth }, { name: 'Mars', el: EL_MARS, colour: 0xff6a3c, body: mars },
+        { name: 'Jupiter', el: EL_JUPITER, colour: 0xe0a878, body: jupiter }, { name: 'Saturn', el: EL_SATURN, colour: 0xf0d79a, body: saturn },
+        { name: 'Uranus', el: EL_URANUS, colour: 0x7fe0dc, body: uranus }, { name: 'Neptune', el: EL_NEPTUNE, colour: 0x5f7dff, body: neptune },
       ],
     });
 
@@ -5449,6 +5449,12 @@ export function startMission() {
       muteBtn.setAttribute('aria-pressed', String(!muted));
     }
     syncMuteBtn();
+    // Orbit lines on or off, remembered. The lines are drawn further down, so this runs once they exist.
+    const orbitBtn = document.getElementById('orbitBtn');
+    const syncOrbits = (on) => { paths.shown = on; if (!orbitBtn) return; orbitBtn.classList.toggle('lit', on); orbitBtn.setAttribute('aria-pressed', String(on)); };
+    try { syncOrbits(localStorage.getItem('dogelon_orbits') !== '0'); } catch (e) { syncOrbits(true); }
+    orbitBtn?.addEventListener('click', () => { syncOrbits(!paths.shown); try { localStorage.setItem('dogelon_orbits', paths.shown ? '1' : '0'); } catch (e) {} });
+
     muteBtn?.addEventListener('click', () => {
       muted = !muted;
       try { localStorage.setItem('dogelon_muted', muted ? '1' : '0'); } catch(e) {}
@@ -7326,6 +7332,7 @@ export function startMission() {
         hoverEl.style.display = 'none';
         return;
       }
+      paths.light(hit.name);
       hoverEl.textContent = hit.name;
       hoverEl.style.display = 'block';
       hoverEl.style.left = e.clientX + 'px';

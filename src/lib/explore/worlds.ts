@@ -1,5 +1,6 @@
 /** Every world you can visit: size, spin, air, ground and the places worth seeing. */
 import { MEASURED } from "./measured";
+import { SITES } from "./sites";
 type C3 = readonly [number, number, number];
 export type Spot = { name: string; lon: number; lat: number; range: number; line: string };
 export type World = {
@@ -101,3 +102,5 @@ export function sunDir(w: World, jd: number): V3 {
   const p = helio(w.sun, jd), l = Math.hypot(...p), f = apply(skyFrame(w, jd), [-p[0] / l, -p[1] / l, -p[2] / l]);
   return f;
 }
+// Everything standing somewhere is also a place you can look up.
+for (const q of WORLDS) for (const t of SITES[q.id] ?? []) { const old = q.spots.findIndex((x) => x.name === t.name), n: Spot = { name: t.name, lon: t.lon, lat: t.lat, range: t.range ?? 1400, line: t.line }; if (old >= 0) q.spots[old] = n; else q.spots.push(n); }

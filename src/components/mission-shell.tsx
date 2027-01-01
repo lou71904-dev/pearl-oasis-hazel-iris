@@ -139,6 +139,7 @@ export function MissionShell() {
             <Key label="Burns" {...tab("burns")} />
             <Key label="Exchanges" {...tab("venues")} />
             <AlertPrefs />
+            <Key label="Orbits" id="orbitBtn" />
             <Key label="Sound" id="muteBtn" className="btn-mute" />
           </div>
         </div>

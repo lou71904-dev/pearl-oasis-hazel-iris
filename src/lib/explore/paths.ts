@@ -6,7 +6,7 @@ import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
 import { type Lane, lane, type Polar } from "./lanes";
 
 type Au = { x: number; y: number; z: number };
-type Body = { el: { a: number }; colour: number; body: THREE.Object3D };
+type Body = { name?: string; el: { a: number }; colour: number; body: THREE.Object3D };
 type Opt = { scene: THREE.Scene; at: (el: object, jd: number) => Au; toScene: (x: number, y: number, z: number) => THREE.Vector3; day: () => number; planets: Body[]; earth: Body; mars: Body; phone: boolean };
 export type Route = { curve: THREE.CatmullRomCurve3; end: THREE.Vector3; days: number; lands: Date; fast: boolean; used: number };
 const GO = 0x6fe3c0, HOME = 0xffa25e, FAST = 0xffd23f;
@@ -18,7 +18,10 @@ export function drawPaths(o: Opt) {
   const set = (l: Line2, p: number[], c?: number[]) => { l.geometry.dispose(); const g = new LineGeometry(); g.setPositions(p); if (c) g.setColors(c); l.geometry = g; l.computeLineDistances(); };
 
   // Each orbit is brightest just behind its planet and fades away around the loop, like a wake.
-  const loops = o.planets.map((b) => ({ ...b, l: line(mat({ vertexColors: true, linewidth: o.phone ? 1.6 : 2 })) }));
+  const loops = o.planets.map((b) => ({ ...b, home: b.body === o.earth.body || b.body === o.mars.body, lit: 0, l: line(mat({ vertexColors: true, opacity: 0, linewidth: o.phone ? 1.4 : 1.8 })) }));
+  // Earth and Mars stay drawn, since that is where the rockets fly. The rest wait, faint, until you point at their planet.
+  let show = true, lit = "", until = 0;
+  const where = new THREE.Vector3();
   const orbits = () => {
     const jd = o.day();
     for (const { el, colour, l } of loops) {
@@ -61,10 +64,18 @@ export function drawPaths(o: Opt) {
   let next = 0;
   return {
     route,
+    /** Light the orbit of the planet with this name for a while. */ light(name: string) { const q = loops.find((b) => (b.name && name.startsWith(b.name)) || ""); if (q) { lit = q.name!; until = performance.now() + 2600; } },
+    get shown() { return show; }, set shown(v: boolean) { show = v; },
     /** Places a click can land on. */ targets: () => [...routes.values()].filter((q) => q.skin.opacity > 0.1).map((q) => q.ghost),
     /** The distances changed, so draw everything again. */ redraw() { orbits(); for (const k of [...routes.keys()]) drop(k); },
     tick(dt: number, w: number, h: number, flying: Set<Route>, cam: THREE.Camera) {
       res.set(w, h); const now = performance.now(); if (now > next) { next = now + 6e5; orbits(); }
+      for (const q of loops) {
+        const R = (q.body.userData.radius as number) || 4, d = cam.position.distanceTo(q.body.getWorldPosition(where)) / R, on = q.name === lit && now < until;
+        // Close to any planet its own line steps aside, so nothing cuts across the view.
+        const close = THREE.MathUtils.smoothstep(d, 5, 16), want = show ? (on ? 1 : q.home ? 0.55 : 0.09) * close : 0; q.lit = THREE.MathUtils.damp(q.lit, want, on ? 9 : 3, dt);
+        const m = q.l.material as LineMaterial; m.opacity = q.lit; m.linewidth = (o.phone ? 1.3 : 1.5) + q.lit * 0.9; q.l.visible = q.lit > 0.004;
+      }
       for (const [k, q] of routes) {
         const on = flying.has(q.r); if (on) q.r.used = now; const to = on ? 1 : 0, s = q.ghost.userData.s = THREE.MathUtils.damp((q.ghost.userData.s as number) || 0, to, 2.2, dt);
         q.m.opacity = 0.62 * s; q.m.dashOffset -= dt * 2.4; q.skin.opacity = 0.42 * s; (q.ring.material as THREE.MeshBasicMaterial).opacity = (0.5 + 0.25 * Math.sin(now / 420)) * s; q.ring.quaternion.copy(cam.quaternion); q.ghost.visible = s > 0.01;

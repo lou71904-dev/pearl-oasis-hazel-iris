@@ -22,6 +22,7 @@ const lump = (shape: Look["rocks"]["shape"], detail: number, seed: number) => {
 export class Rocks {
   readonly group = new THREE.Group();
   /** Where you set down: kept clear of anything you could hit. */ free: D3 | null = null;
+  /** False where something is standing. */ keep: ((d: D3, r: number) => boolean) | null = null;
   private tiers: Tier[];
   private m = new THREE.Matrix4(); private q = new THREE.Quaternion(); private e = new THREE.Euler();
   constructor(private globe: Globe, phone: boolean) {
@@ -67,7 +68,7 @@ export class Rocks {
         const a = mid + i, r = (o: number) => rnd(a, b, o + k * 20 + t.cell); if (r(1) > t.per / Math.ceil(t.per) || i * i + j * j > t.reach * t.reach) continue;
         // They gather in patches, as they do.
         if (r(2) > 0.35 + 0.65 * rnd(Math.floor(a / 3), Math.floor(b / 3), t.cell)) continue;
-        const la = (b + r(5) - 0.5) * q, lo = ((a + r(6) - 0.5) * q) / c, s = t.lo + (t.hi - t.lo) * r(7) ** t.pow, e = dirOf(lo, la); if (this.globe.sea(lo, la)) continue; if (s > 0.12 && this.free && Math.hypot(e[0] - this.free[0], e[1] - this.free[1], e[2] - this.free[2]) * R < 4 + s * 2.5) continue; const h = R + this.globe.surface(lo, la);
+        const la = (b + r(5) - 0.5) * q, lo = ((a + r(6) - 0.5) * q) / c, s = t.lo + (t.hi - t.lo) * r(7) ** t.pow, e = dirOf(lo, la); if (this.globe.sea(lo, la)) continue; if (s > 0.12 && this.free && Math.hypot(e[0] - this.free[0], e[1] - this.free[1], e[2] - this.free[2]) * R < 4 + s * 2.5) continue; if (this.keep && !this.keep(e, s)) continue; const h = R + this.globe.surface(lo, la);
         up.set(...e); tilt.setFromUnitVectors(y, up); this.q.setFromEuler(this.e.set((r(8) - 0.5) * 0.7, r(9) * 6.28, (r(10) - 0.5) * 0.7)).premultiply(tilt);
         P.set(e[0] * (h + s * 0.12) - at[0], e[1] * (h + s * 0.12) - at[1], e[2] * (h + s * 0.12) - at[2]); Sz.set(s * (0.8 + r(11) * 0.5), s * (0.75 + r(12) * 0.5), s * (0.8 + r(13) * 0.5)); t.mesh.setMatrixAt(n, this.m.compose(P, this.q, Sz));
         P.addScaledVector(up, -s * 0.12); t.shade.setMatrixAt(n, this.m.compose(P, tilt, Sz.setScalar(s))); n++; if (s > 0.5) t.hard.push([e[0], e[1], e[2], s]);

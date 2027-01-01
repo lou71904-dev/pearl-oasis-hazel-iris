@@ -68,3 +68,4 @@
 .xp .mk.st{margin:-10px 0 0 9px;padding:2px 3px}.mk.st i{display:none}.xp .mk.con{margin:-10px 0 0 -40px;width:80px;justify-content:center;color:#8fc0f2;pointer-events:none}
 .stars .mod-read{flex:1 1 0;grid-template-columns:repeat(3,minmax(0,1fr))}.stars .mod-read .read{display:block}.stars .mod-read .read output{font-size:15px}
 @media (hover:hover) and (pointer:fine){.stars .xp-stick,.stars .xp-boost{display:none!important}}
+.xp .mk.near{font-weight:600;min-height:32px}.mk.near i{background:#6fe3c0;border-color:#0b2a22}

@@ -5,7 +5,10 @@ import { Line2 } from "three/examples/jsm/lines/Line2.js";
 import { LineGeometry } from "three/examples/jsm/lines/LineGeometry.js";
 import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
 import { type D3, dirOf, Globe } from "./globe";
+import { Dust } from "./dust";
 import { Rocks } from "./rocks";
+import { SITES, type Site } from "./sites";
+import { Structures } from "./structures";
 import { gather } from "./files";
 import { type Craft, makeRocket, makeRover } from "./kit";
 import { angle, bearing, type How, type LonLat, type Route, toLL } from "./route";
@@ -35,7 +38,7 @@ export function openExplorer(o: ExplorerOptions) {
   board.append(canvas, marks);
   o.host.append(root);
   const phone = matchMedia("(pointer: coarse)").matches || innerWidth < 760;
-  const R = new THREE.WebGLRenderer({ canvas, antialias: strongGpu(), powerPreference: "high-performance" });
+  const R = new THREE.WebGLRenderer({ canvas, antialias: strongGpu(), stencil: true, powerPreference: "high-performance" });
   R.autoClear = false;
   R.outputColorSpace = THREE.SRGBColorSpace;
   const camera = new THREE.PerspectiveCamera(46, 1, 0.1, 100), nextCam = new THREE.PerspectiveCamera(46, 1, 1, 1e6), skyCam = new THREE.PerspectiveCamera(46, 1, 0.01, 20);
@@ -57,7 +60,7 @@ export function openExplorer(o: ExplorerOptions) {
   let route: { r: Route; a: LonLat; b: LonLat; an: string; bn: string; how: How } | null = null;
   let line: Line2 | null = null, lineC: D3 = [0, 0, 0], lineLift = 0, ride = -1;
   let cloudM: THREE.Mesh | null = null, rings: THREE.Mesh | null = null;
-  let rocks: Rocks | null = null, free: D3 | null = null;
+  let built: Structures | null = null, dust: Dust | null = null, rocks: Rocks | null = null, free: D3 | null = null;
   let fly: { t: number; dur: number; a: typeof view; b: typeof view; hump: number; done?: () => void; to: Mode } | null = null;
 
   const enu = (d: D3) => { const c = Math.hypot(d[0], d[2]) || 1e-9, e: D3 = [d[2] / c, 0, -d[0] / c], n: D3 = [0, 0, 0]; n[0] = d[1] * e[2] - d[2] * e[1]; n[1] = d[2] * e[0] - d[0] * e[2]; n[2] = d[0] * e[1] - d[1] * e[0]; return { e, n, u: d }; };
@@ -147,13 +150,16 @@ export function openExplorer(o: ExplorerOptions) {
     const x = el("button", "xp-x", "Close"); x.type = "button"; x.addEventListener("click", () => { card.hidden = true; });
     const facts = [s.kind, s.size ? dist(s.size * 1000) + " across" : "", deg(s.lat, "N", "S"), deg(s.lon, "E", "W"), w.kind === "rock" && w.src !== "made" ? `${Math.abs(Math.round(h)).toLocaleString("en")} m ${h < 0 ? "below" : "above"} average` : ""].filter(Boolean);
     const acts = el("div", "xp-acts");
-    if (w.kind === "rock") acts.append(deskKey("Land here", "green", () => { card.hidden = true; land(s.lon, s.lat, undefined, undefined, s.name); }), deskKey("Route to here", "red", () => { card.hidden = true; plan.b = { name: s.name, at: [s.lon, s.lat] }; sheet("route"); }));
+    if (w.kind === "rock") acts.append(deskKey("Land here", "green", () => { card.hidden = true; const q = siteOf(s.name); if (q) visit(q); else land(s.lon, s.lat, undefined, undefined, s.name); }), deskKey("Route to here", "red", () => { card.hidden = true; plan.b = { name: s.name, at: [s.lon, s.lat] }; sheet("route"); }));
     else acts.append(deskKey(w.kind === "gas" ? "Dive in" : "Fly close", "blue", () => { card.hidden = true; land(s.lon, s.lat); }));
     card.append(x, el("h2", "", s.name), el("p", "facts", facts.join(", ")), el("p", "", s.line), acts);
     card.hidden = false; panel.hidden = true; panelOf = ""; paint();
   };
+  /** Set down beside what is standing here, looking at it. */
+  const visit = (q: Site) => { const s = slide(dirOf(q.lon, q.lat), q.stand[1], q.stand[0]), [lo, la] = toLL(s.d); land(lo, la, s.head + 180 - (q.stand[0] < 40 ? 17 : 8), undefined, q.name); };
+  const siteOf = (name: string) => SITES[w.id]?.find((q) => q.name === name);
   const placeSpot = (p: Place) => ({ name: p[0], lon: p[3], lat: p[2], range: clamp(p[4] * 2600, w.R * 0.012, w.R * 2.4), line: p[5] ? `Name: ${p[5].replace(/\.$/, "")}.` : "", kind: KIND[p[1]] ?? "Place", size: p[4] });
-  const search = (q: string) => { const s = q.trim().toLowerCase(); if (!s) return w.spots.map((x) => ({ ...x, kind: "Worth seeing" })); const a = w.spots.filter((x) => x.name.toLowerCase().includes(s)), have = new Set(a.map((x) => x.name)); return [...a.map((x) => ({ ...x, kind: "Worth seeing" })), ...places.filter((p) => !have.has(p[0]) && p[0].toLowerCase().includes(s)).sort((x, y) => +!x[0].toLowerCase().startsWith(s) - +!y[0].toLowerCase().startsWith(s) || y[4] - x[4]).slice(0, 24).map(placeSpot)]; };
+  const search = (q: string) => { const s = q.trim().toLowerCase(); if (!s) return w.spots.map((x) => ({ ...x, kind: siteOf(x.name)?.kind ?? "Worth seeing" })); const a = w.spots.filter((x) => x.name.toLowerCase().includes(s)), have = new Set(a.map((x) => x.name)); return [...a.map((x) => ({ ...x, kind: siteOf(x.name)?.kind ?? "Worth seeing" })), ...places.filter((p) => !have.has(p[0]) && p[0].toLowerCase().includes(s)).sort((x, y) => +!x[0].toLowerCase().startsWith(s) - +!y[0].toLowerCase().startsWith(s) || y[4] - x[4]).slice(0, 24).map(placeSpot)]; };
   const list = (ul: HTMLElement, q: string, pick: (s: ReturnType<typeof search>[number]) => void) => { const r = search(q); ul.replaceChildren(...(r.length ? r.map((s) => { const li = el("li"), b = el("button"); b.type = "button"; b.append(el("b", "", s.name), el("span", "", s.kind)); b.addEventListener("click", () => pick(s)); li.append(b); return li; }) : [el("li", "none", `Nothing on ${w.name} matches that.`)])); ul.hidden = false; };
   box.addEventListener("focus", () => list(hits, box.value, choose)); box.addEventListener("input", () => list(hits, box.value, choose));
   const choose = (s: ReturnType<typeof search>[number]) => { hits.hidden = true; box.value = ""; box.blur(); showSpot(s); };
@@ -298,6 +304,8 @@ export function openExplorer(o: ExplorerOptions) {
     return null;
   };
   let swoop = 0;
+  /** Looking closely at one thing: the camera circles it until you drive on. */
+  let close: { key: string; yaw: number; pitch: number; far: number; min: number; spin: number; k: number } | null = null;
   const land = (lon: number, lat: number, head?: number, as?: Mode, name?: string) => {
     const to: Mode = as ?? (w.kind === "rock" ? "drive" : "fly");
     if (w.kind !== "rock") { flyTo(lon, lat, w.R * 0.02, 72, head ?? 0, () => setMode(to), to); return; }
@@ -329,7 +337,7 @@ export function openExplorer(o: ExplorerOptions) {
       if (!quiet) say(m === "drive" ? (phone ? "Left stick drives. Drag the view to look around." : "W A S D to drive, Space to jump, Shift to boost. Drag to look around.") : phone ? "Left stick steers. Up and Down change height." : "W A S D to steer, E and Q to climb and drop, Shift to boost.");
     }
     if (m === "look") ride = -1;
-    mode = m; craft.camPitch = restPitch(); card.hidden = true; paint();
+    close = null; mode = m; craft.camPitch = restPitch(); card.hidden = true; paint();
   };
 
   /* ------------------------------------------------------------------ travel between worlds */
@@ -340,12 +348,13 @@ export function openExplorer(o: ExplorerOptions) {
     cover(n.name, n.fact, 0.75, () => {});
     if (globe) { globe.dispose(); }
     if (line) { line.geometry.dispose(); line = null; }
-    route = null; plan.a = plan.b = null; ride = -1; card.hidden = true; panel.hidden = true; panelOf = ""; rocks?.dispose(); rocks = null; mode = "look"; fly = null;
+    route = null; plan.a = plan.b = null; ride = -1; card.hidden = true; panel.hidden = true; panelOf = ""; rocks?.dispose(); rocks = null; dust?.dispose(); dust = null; built?.dispose(); built = null; mode = "look"; fly = null;
     w = n; places = []; marks.replaceChildren(); labels.clear();
     globe = new Globe(w, phone, R.capabilities.getMaxAnisotropy());
     const au = Math.hypot(...helio(w.sun, julian(Date.now()))) || 1;
     sky = new Sky(w, o.base, globe.air, w.id === "sun" ? 1 : au, globe.how, globe.skyTex);
     globe.scene.add(sky.veil);
+    built = new Structures(globe, phone); built.onMeet = (t) => say(t, 8000);
     cloudM = rings = null; extras.clear(); globe.scene.add(extras);
     if (w.clouds) { const c = w.clouds, m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.FrontSide, uniforms: { m: { value: null }, s: globe.air.uSun!, o: { value: 1 }, t: { value: new THREE.Vector3(...(c.col ?? [1, 1, 1])) }, full: { value: c.col ? 1 : 0 } }, vertexShader: "varying vec2 u; varying vec3 n; void main(){ u = uv; n = normal; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }", fragmentShader: "uniform sampler2D m; uniform vec3 s, t; uniform float o, full; varying vec2 u; varying vec3 n; void main(){ vec3 c = texture2D(m, u).rgb; float l = smoothstep(-.12, .7, dot(normalize(n), s)); float a = mix(smoothstep(.12, .85, c.r), 1., full); gl_FragColor = vec4(mix(vec3(1.), c, full) * t * (l * 1.02 + .015), a * o); }" });
       new THREE.TextureLoader().load(o.base + c.file, (t) => { t.colorSpace = THREE.NoColorSpace; t.wrapS = THREE.RepeatWrapping; m.uniforms.m!.value = t; });
@@ -377,6 +386,7 @@ export function openExplorer(o: ExplorerOptions) {
     const p = ptr.get(e.pointerId);
     if (!p) return;
     const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+    if (close) { close.yaw += dx * 0.35; close.pitch = clamp(close.pitch + dy * 0.006, -0.05, 1.45); close.spin = 0; if (ptr.size >= 2) { const [a, b] = [...ptr.values()] as [typeof p, typeof p], d = Math.hypot(a.x - b.x, a.y - b.y); if (pinch) close.far = clamp((close.far * pinch) / d, close.min, close.min * 9); pinch = d; } return; }
     if (mode !== "look") { craft.camHead -= dx * 0.28; craft.camPitch = clamp(craft.camPitch + dy * 0.005, -0.25, 1.3); craft.lag = 1.6; return; }
     if (ptr.size >= 2) {
       const [a, b] = [...ptr.values()] as [typeof p, typeof p], d = Math.hypot(a.x - b.x, a.y - b.y), an = Math.atan2(b.y - a.y, b.x - a.x);
@@ -392,7 +402,7 @@ export function openExplorer(o: ExplorerOptions) {
     if (p && e.type === "pointerup" && mode === "look" && performance.now() - p.t < 300 && Math.hypot(p.x - p.sx, p.y - p.sy) < 6) tap(e.clientX, e.clientY);
   };
   canvas.addEventListener("pointerup", lift); canvas.addEventListener("pointercancel", lift); canvas.addEventListener("contextmenu", (e) => e.preventDefault());
-  canvas.addEventListener("wheel", (e) => { e.preventDefault(); if (mode !== "look") return; grab(); view.range = clamp(view.range * Math.exp(clamp(e.deltaY, -120, 120) * 0.0022), 60, w.R * 9); }, { passive: false });
+  canvas.addEventListener("wheel", (e) => { e.preventDefault(); if (close) { close.far = clamp(close.far * Math.exp(clamp(e.deltaY, -120, 120) * 0.0022), close.min, close.min * 9); return; } if (mode !== "look") return; grab(); view.range = clamp(view.range * Math.exp(clamp(e.deltaY, -120, 120) * 0.0022), 60, w.R * 9); }, { passive: false });
   canvas.addEventListener("dblclick", (e) => { const h = hit(e.clientX, e.clientY); if (h) flyTo(h[0], h[1], view.range * 0.35, Math.max(view.tilt, 30), view.head); });
   /** Where on the ground a point on the screen is. */
   const hit = (cx: number, cy: number): LonLat | null => {
@@ -415,7 +425,7 @@ export function openExplorer(o: ExplorerOptions) {
   holdB(boost, () => { craft.boost = true; }, () => { craft.boost = false; }); holdB(upB, () => { hand.up = 1; }, () => { hand.up = 0; }); holdB(dnB, () => { hand.up = -1; }, () => { hand.up = 0; });
   const onKey = (e: KeyboardEvent) => {
     if (e.target instanceof HTMLInputElement) { if (e.key === "Escape") (e.target as HTMLInputElement).blur(); return; }
-    if (e.type === "keydown") { if (e.key === "Escape") { if (!panel.hidden) sheet(""); else if (!card.hidden) card.hidden = true; else if (mode !== "look") setMode("look"); else o.onClose(); return; } keysDown.add(e.code); if (e.code === "Space" || e.code.startsWith("Arrow")) e.preventDefault(); } else keysDown.delete(e.code);
+    if (e.type === "keydown") { if (e.key === "Escape") { if (!panel.hidden) sheet(""); else if (!card.hidden) card.hidden = true; else if (close) close = null; else if (mode !== "look") setMode("look"); else o.onClose(); return; } keysDown.add(e.code); if (e.code === "Space" || e.code.startsWith("Arrow")) e.preventDefault(); } else keysDown.delete(e.code);
     e.stopPropagation();
   };
   addEventListener("keydown", onKey, true); addEventListener("keyup", onKey, true);
@@ -423,7 +433,8 @@ export function openExplorer(o: ExplorerOptions) {
 
   /* ------------------------------------------------------------------ moving */
   const stepCraft = (dt: number) => {
-    const a = axis(), G = (d: D3) => globe.surface(...toLL(d));
+    const a = axis(); if (close && (Math.abs(a.x) > 0.3 || Math.abs(a.y) > 0.3 || a.jump)) close = null;
+    const G = (d: D3) => globe.surface(...toLL(d));
     if (ride >= 0 && route) {
       if (Math.abs(a.x) > 0.3 || Math.abs(a.y) > 0.3) { ride = -1; craft.v = Math.min(craft.v, 14); say("You have the stick."); }
       else {
@@ -442,7 +453,7 @@ export function openExplorer(o: ExplorerOptions) {
       craft.head += a.x * dt * 78 * clamp(craft.v / 7, -1, 1) * (1 / (1 + Math.abs(craft.v) / 40)) * grip;
       // Compare where we were and where we are on the same ground, so ground that sharpens under the wheels never throws the rover.
       const was = G(craft.dir), s = slide(craft.dir, craft.head, craft.v * dt); craft.dir = s.d; craft.head = s.head;
-      const bump = rocks?.hit(craft.dir, craft.alt - was); if (bump) { craft.dir = bump; craft.v *= Math.max(0, 1 - dt * 7); }
+      const bump = rocks?.hit(craft.dir, craft.alt - was) ?? built?.hit(craft.dir, craft.alt - was); if (bump) { craft.dir = bump; craft.v *= Math.max(0, 1 - dt * 7); }
       const g = G(craft.dir); craft.ground = g;
       if (craft.up) { craft.vy -= Math.max(w.g, 2.4) * (keysDown.has("Space") ? 1 : 1.7) * dt; craft.alt += craft.vy * dt; if (craft.alt <= g) { craft.alt = g; craft.up = false; craft.vy = 0; } }
       else { const rise = (g - was) / Math.max(dt, 1e-3); if (a.jump) { craft.vy = Math.min(5, 2 + Math.sqrt(w.g * 5)); craft.up = true; craft.alt = g + 0.05; } else if (rise < craft.vy - w.g * dt * 3 - 2.4 && craft.v > 9) { craft.up = true; } else { craft.vy = clamp(rise, -14, 14); craft.alt = g; } }
@@ -493,9 +504,14 @@ export function openExplorer(o: ExplorerOptions) {
     q.needsUpdate = true; shade.position.set(g0[0] - cam[0], g0[1] - cam[1], g0[2] - cam[2]);
     if (shade.parent !== globe.scene) globe.scene.add(shade);
   };
+  const inspect = (key: string) => {
+    const t = built?.find(key); if (!t) return;
+    const r = Math.max(t.item.r, (t.item.tall ?? 2) * 0.6), [lo, la] = toLL(craft.dir), [x, y] = toLL(t.d);
+    close = { key, yaw: bearing([x, y], [lo, la]), pitch: 0.3, far: r * 2.9 + 1.2, min: r * 0.9 + 0.5, spin: 1, k: 0 }; if (t.item.note) say(t.item.note, 9000);
+  };
   const scatter = (cam: D3, day: number) => {
     const near = w.kind === "rock" && globe.ex === 1 && lastAlt < 260;
-    if (near) if (!rocks) { rocks = new Rocks(globe, phone); rocks.free = free; }
+    if (near) if (!rocks) { rocks = new Rocks(globe, phone); rocks.free = free; rocks.keep = (d, r) => built?.clear(d, r) ?? true; }
     rocks?.update(mode === "look" ? dirOf(view.lon, view.lat) : craft.dir, cam, near, globe.crag, day);
   };
 
@@ -505,11 +521,11 @@ export function openExplorer(o: ExplorerOptions) {
   const drawNames = (cam: D3) => {
     const W2 = canvas.clientWidth / 2, H2 = canvas.clientHeight / 2, alt = lastAlt, keep = new Set<string>(), boxes: [number, number, number, number][] = [];
     const put = (id: string, text: string, lon: number, lat: number, cls: string, up = 0) => {
-      const d = dirOf(lon, lat), h = alt > w.R * 0.1 ? 0 : globe.height(lon, lat, 3000), p = at(d, h + up), r: D3 = [p[0] - cam[0], p[1] - cam[1], p[2] - cam[2]], l = Math.hypot(...r);
+      const d = dirOf(lon, lat), h = alt > w.R * 0.1 ? 0 : cls === "mk near" ? globe.surface(lon, lat) : globe.height(lon, lat, 3000), p = at(d, h + up), r: D3 = [p[0] - cam[0], p[1] - cam[1], p[2] - cam[2]], l = Math.hypot(...r);
       if ((r[0] * d[0] + r[1] * d[1] + r[2] * d[2]) / l > -0.035) return false;
       V.set(...r).project(camera); if (V.z > 1 || Math.abs(V.x) > 1.02 || Math.abs(V.y) > 0.96) return false;
       const x = (V.x + 1) * W2, y = (1 - V.y) * H2, ww = text.length * 7.4 + 18; for (const b of boxes) if (Math.abs(b[0] - x) < (b[2] + ww) / 2 && Math.abs(b[1] - y) < 25) return false;
-      boxes.push([x, y, ww, 24]); let e = labels.get(id); if (!e) { e = el("button", cls); (e as HTMLButtonElement).type = "button"; e.tabIndex = -1; e.append(el("i"), text); e.addEventListener("click", () => { const s = w.spots.find((q) => q.name === text); const pl = places.find((q) => q[0] === text); if (s) showSpot(s); else if (pl) showSpot(placeSpot(pl)); }); marks.append(e); labels.set(id, e); }
+      boxes.push([x, y, ww, 24]); let e = labels.get(id); if (!e) { e = el("button", cls); (e as HTMLButtonElement).type = "button"; e.tabIndex = -1; e.append(el("i"), text); e.addEventListener("click", () => { const s = w.spots.find((q) => q.name === text); const pl = places.find((q) => q[0] === text); if (mode !== "look") { inspect(id.slice(1)); return; } if (s) showSpot({ ...s, kind: siteOf(s.name)?.kind }); else if (pl) showSpot(placeSpot(pl)); }); marks.append(e); labels.set(id, e); }
       e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; keep.add(id); return true;
     };
     if (route) { put("ra", route.an, ...route.a, "mk end"); put("rb", route.bn, ...route.b, "mk end"); }
@@ -518,6 +534,7 @@ export function openExplorer(o: ExplorerOptions) {
       for (const s of w.spots) if (put("s" + s.name, s.name, s.lon, s.lat, "mk star")) n++;
       const lo = alt * 0.045, hi = alt * 2.2; for (const p of places) { if (n >= max) break; const m = p[4] * 1000; if (m > hi || m < lo) continue; if (w.spots.some((s) => s.name === p[0])) continue; if (put("p" + p[0] + p[2], p[0], p[3], p[2], "mk")) n++; }
     }
+    if (built && names) for (const q of built.near) put("b" + q.name + q.lon.toFixed(5), q.name, q.lon, q.lat, "mk near", q.up);
     for (const [k, e] of labels) if (!keep.has(k)) { e.remove(); labels.delete(k); }
   };
 
@@ -572,10 +589,16 @@ if (!held && !(window as unknown as { __full?: number }).__full) slow += dt > 0.
       camLift = lift > camLift ? camLift + (lift - camLift) * Math.min(1, dt * 12) : camLift + (lift - camLift) * Math.min(1, dt * 3); const k = 1 + Math.max(camLift, cg - (l - w.R)) / l; cam = [cam[0] * k, cam[1] * k, cam[2] * k];
       const on = 4 / (1 + Math.max(0, back * s + camLift - 2.4) * 0.6); look = [P[0] + d[0] * 0.8 + F[0] * on, P[1] + d[1] * 0.8 + F[1] * on, P[2] + d[2] * 0.8 + F[2] * on]; up = d;
     }
+    if (close && mode !== "look") {
+      const q = close, t = built?.find(q.key); if (!t) close = null; else {
+        q.k = Math.min(1, q.k + dt / 1.3); q.yaw += q.spin * dt * 9; const e = smooth(q.k), c = Math.cos(q.pitch), s = Math.sin(q.pitch), F = fwd(t.d, q.yaw), T = at(t.d, t.alt + Math.min((t.item.tall ?? 2) * 0.48, q.far)), g: D3 = [T[0] + (F[0] * c + t.d[0] * s) * q.far, T[1] + (F[1] * c + t.d[1] * s) * q.far, T[2] + (F[2] * c + t.d[2] * s) * q.far];
+        const l = Math.hypot(...g), low = globe.surface(...toLL(g)) + 0.35, h = Math.max(1, (w.R + low) / l); for (let i = 0; i < 3; i++) { g[i]! *= h; cam[i] = cam[i]! + (g[i]! - cam[i]!) * e; look[i] = look[i]! + (T[i]! + t.d[i]! * q.far * 0.07 - look[i]!) * e; } up = t.d;
+      }
+    }
     lastCam = cam;
     const cl = Math.hypot(...cam), cu: D3 = [cam[0] / cl, cam[1] / cl, cam[2] / cl], cll = toLL(cu), ground = w.kind === "rock" || cl - w.R < w.R * 0.3 ? globe.height(cll[0], cll[1], Math.max(0.5, (cl - w.R) * 0.003)) : 0, agl = Math.max(0.5, cl - w.R - ground); lastAlt = agl;
     camera.position.set(0, 0, 0); camera.up.set(...up); camera.lookAt(look[0] - cam[0], look[1] - cam[1], look[2] - cam[2]);
-    const flying = mode === "fly" && agl > 60; camera.near = mode !== "look" && !flying ? 1 : clamp(agl * 0.12, 0.4, w.R * 0.2);
+    const flying = mode === "fly" && agl > 60; camera.near = close ? 0.25 : mode !== "look" && !flying ? 1 : clamp(agl * 0.12, 0.4, w.R * 0.2);
     const hz = Math.sqrt(Math.max(0, cl * cl - (w.R + Math.min(0, w.span[0])) ** 2)); camera.far = Math.max(hz + Math.sqrt(2 * w.R * Math.max(w.span[1], 2000) * globe.ex) * 1.5, w.ring ? cl + w.ring.r1 : 0, 4000) * 1.05; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
     skyCam.quaternion.copy(camera.quaternion); skyCam.updateProjectionMatrix(); skyCam.updateMatrixWorld();
     // Light: a chosen time of day where you are, or the real one.
@@ -595,9 +618,14 @@ if (!held && !(window as unknown as { __full?: number }).__full) slow += dt > 0.
     if (route) { const need = Math.max(3, agl * (agl > 5e4 ? 0.012 : 0.004)); const low = mode === "drive", z = low ? globe.fine(...toLL(craft.dir)) : 0, stale = low ? !laid || laid.z !== z || Math.hypot(...laid.d.map((v, i) => v - craft.dir[i]!)) * w.R > 250 : !!laid; if (stale) laid = low ? { d: [...craft.dir] as D3, z } : null;
       if (!line || stale || need > lineLift * 2 || need < lineLift / 2.2) { lineLift = need; buildLine(); } if (line) { line.position.set(lineC[0] - cam[0], lineC[1] - cam[1], lineC[2] - cam[2]); const lm = line.material as LineMaterial; lm.resolution.set(canvas.width / ratio, canvas.height / ratio); lm.depthTest = agl > 5e4 || (mode !== "look" && agl < 80); } }
     scatter(cam, clamp(el0 * 8 + 0.4, 0, 1));
+    if (built && globe.ex === 1) built.update(mode === "look" ? dirOf(view.lon, view.lat) : craft.dir, cam, agl, sun, clamp(el0 * 8 + 0.4, 0, 1), performance.now() / 1000);
     shade.visible = mode === "drive" && !!rover;
     if (rover) { rover.root.visible = mode === "drive"; if (mode === "drive") { settle(cam, dt); cast(cam, Math.max(0, craft.sit! - craft.ground - 0.3), clamp(el0 * 4, 0, 1)); const n = el0 < 0.06 ? 60 : 0; rover.lamps.forEach((l) => { l.intensity = n; }); } }
     if (rocket) { rocket.root.visible = mode === "fly"; if (mode === "fly") { place(rocket.root, craft.dir, craft.alt, craft.head, craft.pitch, craft.roll, cam); const p = 0.5 + 0.5 * axis().y + (axis().boost ? 0.9 : 0); rocket.flames.forEach((f) => f.scale.set(1, 1, 0.45 + p * 0.8 + Math.random() * 0.25)); } }
+    if (mode === "drive" && rover && w.kind === "rock" && !globe.sea(...toLL(craft.dir))) {
+      dust ??= new Dust(globe, w.g, !!w.air); const fd = fwd(craft.dir, craft.head);
+      dust.update(dt, cam, [-0.884, 0.884].map((x) => at(slide(slide(craft.dir, craft.head, -1.05).d, craft.head + 90, x).d, craft.sit! + 0.12)), fd, craft.dir, craft.v, !craft.up, clamp(el0 * 4 + 0.15, 0.06, 1), canvas.height / (2 * Math.tan((camera.fov / 2) * RAD)));
+    } else if (dust) dust.points.visible = false;
     const own = rover?.root.visible ? rover.root : rocket?.root.visible ? rocket.root : null;
     if (held) return;
     R.clear(); R.render(sky.back, skyCam); R.clearDepth();
@@ -614,14 +642,14 @@ if (!held && !(window as unknown as { __full?: number }).__full) slow += dt > 0.
       credit.hidden = true;
     }
   };
-  if (import.meta.env.DEV || import.meta.env.VITE_DBG) (window as unknown as { __xp?: object }).__xp = { view, craft, get rover() { return rover; }, get cam() { return lastCam; }, get globe() { return globe; }, flyTo, land, go, setMode, showSpot, frame, plan, solve, startRide, hand, get route() { return route; }, get w() { return w; }, setHour: (h: number) => { hour = h; realTime = false; paint(); } };
+  if (import.meta.env.DEV || import.meta.env.VITE_DBG) (window as unknown as { __xp?: object }).__xp = { inspect, get close() { return close; }, visit: (n: string) => { const q = siteOf(n); if (q) visit(q); }, get built() { return built; }, view, craft, get rover() { return rover; }, get cam() { return lastCam; }, get globe() { return globe; }, flyTo, land, go, setMode, showSpot, frame, plan, solve, startRide, hand, get route() { return route; }, get w() { return w; }, setHour: (h: number) => { hour = h; realTime = false; paint(); } };
   paint();
   void go(w.id, o.spot);
   if (o.pick) sheet("worlds");
   raf = requestAnimationFrame(tick);
   return {
     go,
-    close: () => { dead = true; cancelAnimationFrame(raf); removeEventListener("keydown", onKey, true); removeEventListener("keyup", onKey, true); ro.disconnect(); globe?.dispose(); env.dispose(); pm.dispose(); rocks?.dispose(); R.dispose(); root.remove(); },
+    close: () => { dead = true; cancelAnimationFrame(raf); removeEventListener("keydown", onKey, true); removeEventListener("keyup", onKey, true); ro.disconnect(); globe?.dispose(); env.dispose(); pm.dispose(); rocks?.dispose(); dust?.dispose(); built?.dispose(); R.dispose(); root.remove(); },
   };
 }
 
