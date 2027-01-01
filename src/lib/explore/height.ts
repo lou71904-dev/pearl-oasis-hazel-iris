@@ -12,7 +12,7 @@ export type Ground = {
   /** What the land is made of, which decides its shapes: mesas, ice ridges, lava, hills. */ land: Land;
   /** Metres below which there is liquid instead of ground, and the latitude it starts at. */ sea?: readonly [level: number, fromLat: number];
   grids: Grid[];
-  /** Ground levelled by people: where, how wide in metres, and how high above the sea it really is. */ flats?: { d: [number, number, number]; r: number; h: number; /** how far the levelling takes to fade out */ out: number }[];
+  /** Ground levelled by people: where, how wide in metres, and how high above the sea it really is. */ flats?: { d: [number, number, number]; r: number; /** left out: whatever height the middle already is */ h?: number; seen?: string; /** how far the levelling takes to fade out */ out: number }[];
 };
 export type Land = "desert" | "lunar" | "lava" | "cracked" | "icehills" | "dunes" | "earth";
 const RAD = Math.PI / 180;
@@ -112,6 +112,7 @@ export function heightAt(G: Ground, lon: number, lat: number, step: number): num
 }
 /** The same, for a direction already worked out. */
 export function heightDir(G: Ground, dx: number, dy: number, dz: number, lon: number, lat: number, step: number): number {
+  if (G.flats) plots(G);
   const R = G.R, x = R * dx, y = R * dy, z = R * dz;
   if (G.land === "earth") {
     // The height map has one point every 14 km, which makes square bays. Wander a little when reading it and the coast comes out ragged, as coasts are.
@@ -162,9 +163,16 @@ export function heightDir(G: Ground, dx: number, dy: number, dz: number, lon: nu
     const e = (dx - f.d[0]) ** 2 + (dy - f.d[1]) ** 2 + (dz - f.d[2]) ** 2, far = f.out / R; if (e > far * far) continue;
     // Water near a launch site stays water.
     const k = 1 - sm(f.r, wet.v ? f.r * 1.5 : f.out, Math.sqrt(e) * R); if (k <= 0) continue;
-    const want = f.h + (step < 90 ? noise(x / 170, y / 170, z / 170, 977) * 0.55 + (step < 9 ? noise(x / 19, y / 19, z / 19, 978) * 0.09 : 0) : 0); h += (want - h) * k; if (k > 0.3) wet.v = 0;
+    const want = f.h! + (step < 90 ? noise(x / 170, y / 170, z / 170, 977) * 0.55 + (step < 9 ? noise(x / 19, y / 19, z / 19, 978) * 0.09 : 0) : 0); h += (want - h) * k; if (k > 0.3) wet.v = 0;
   }
   return h;
+}
+/** The height of a building plot is its own middle, worked out again whenever better measurements arrive. */
+function plots(G: Ground) {
+  for (const f of G.flats!) if (f.h === undefined || f.seen !== undefined) {
+    const key = G.grids.length + ":" + (G.grids[0]?.d ?? 0) + ":" + (G.grids[G.grids.length - 1]?.lon ?? 0); if (f.seen === key) continue;
+    const all = G.flats; G.flats = undefined; f.h = heightAt(G, Math.atan2(f.d[0], f.d[2]) / RAD, Math.asin(f.d[1]) / RAD, 60); G.flats = all; f.seen = key;
+  }
 }
 const sm = (a: number, b: number, v: number) => { const t = v <= a ? 0 : v >= b ? 1 : (v - a) / (b - a); return t * t * (3 - 2 * t); };
 const n3 = (L: number, s: number) => noise(P3.x / L, P3.y / L, P3.z / L, s);

@@ -158,8 +158,8 @@ export function openExplorer(o: ExplorerOptions) {
     card.hidden = false; panel.hidden = true; panelOf = ""; paint();
   };
   /** Set down beside what is standing here, looking at it. */
-  const visit = (q: Site) => { const s = slide(dirOf(q.lon, q.lat), q.stand[1], q.stand[0]), [lo, la] = toLL(s.d); gaze = q.stand[0] > 90 ? 1 : 0; land(lo, la, s.head + 180 - (q.stand[0] < 40 ? 17 : 7), undefined, q.name); const ms = (q.moments ?? []).map(momentOf).filter((m): m is Moment => !!m); tvKey?.remove(); tvKey = null; if (ms.length) { tvKey = deskKey("Watch what happened here", "amber", () => watch(ms)); tvKey.classList.add("xp-tvkey"); board.append(tvKey); } };
-  let tvKey: HTMLElement | null = null;
+  const visit = (q: Site) => { const s = slide(dirOf(q.lon, q.lat), q.stand[1], q.stand[0]), [lo, la] = toLL(s.d); gaze = q.stand[0] > 90 && w.kind === "rock" ? 1 : 0; if (built) built.visiting = q.name; land(lo, la, s.head + 180 - (q.stand[0] < 40 ? 17 : 7), undefined, q.name); const ms = (q.moments ?? []).map(momentOf).filter((m): m is Moment => !!m); tvKey?.remove(); tvKey = null; tag?.remove(); tag = null; if (q.kind === "Imagined" || q.line.startsWith("Planned")) { tag = el("p", "xp-tag", q.kind === "Imagined" && !q.line.startsWith("Planned") ? "Imagined. This is not really there." : "Planned. Not there yet."); board.append(tag); } if (ms.length) { tvKey = deskKey("Watch what happened here", "amber", () => watch(ms)); tvKey.classList.add("xp-tvkey"); board.append(tvKey); } };
+  let tvKey: HTMLElement | null = null, tag: HTMLElement | null = null;
   const siteOf = (name: string) => SITES[w.id]?.find((q) => q.name === name);
   const placeSpot = (p: Place) => ({ name: p[0], lon: p[3], lat: p[2], range: clamp(p[4] * 2600, w.R * 0.012, w.R * 2.4), line: p[5] ? `Name: ${p[5].replace(/\.$/, "")}.` : "", kind: KIND[p[1]] ?? "Place", size: p[4] });
   const search = (q: string) => { const s = q.trim().toLowerCase(); if (!s) return w.spots.map((x) => ({ ...x, kind: siteOf(x.name)?.kind ?? "Worth seeing" })); const a = w.spots.filter((x) => x.name.toLowerCase().includes(s)), have = new Set(a.map((x) => x.name)); return [...a.map((x) => ({ ...x, kind: siteOf(x.name)?.kind ?? "Worth seeing" })), ...places.filter((p) => !have.has(p[0]) && p[0].toLowerCase().includes(s)).sort((x, y) => +!x[0].toLowerCase().startsWith(s) - +!y[0].toLowerCase().startsWith(s) || y[4] - x[4]).slice(0, 24).map(placeSpot)]; };
@@ -349,7 +349,7 @@ export function openExplorer(o: ExplorerOptions) {
       else { craft.alt = Math.max(g + (w.kind === "rock" ? 60 : w.R * 0.004), was === "look" ? g + clamp(view.range * 0.55, 60, w.R * 0.1) : craft.alt + 40); craft.v = 30; void (rocket ? 0 : makeRocket(o.base).then((c) => { rocket = c; if (dead) return; actors.add(c.root); })); }
       if (!quiet) say(m === "drive" ? (phone ? "Left stick drives. Drag the view to look around." : "W A S D to drive, Space to jump, Shift to boost. Drag to look around.") : phone ? "Left stick steers. Up and Down change height." : "W A S D to steer, E and Q to climb and drop, Shift to boost.");
     }
-    if (m === "look") { ride = -1; tvKey?.remove(); tvKey = null; }
+    if (m === "look") { ride = -1; tvKey?.remove(); tvKey = null; tag?.remove(); tag = null; }
     close = null; mode = m; craft.camPitch = restPitch(); card.hidden = true; paint();
   };
 
@@ -362,12 +362,12 @@ export function openExplorer(o: ExplorerOptions) {
     if (globe) { globe.dispose(); }
     if (line) { line.geometry.dispose(); line = null; }
     route = null; plan.a = plan.b = null; ride = -1; card.hidden = true; panel.hidden = true; panelOf = ""; rocks?.dispose(); rocks = null; dust?.dispose(); dust = null; built?.dispose(); built = null; mode = "look"; fly = null;
-    tvKey?.remove(); tvKey = null; telly?.remove(); telly = null; w = n; places = []; marks.replaceChildren(); labels.clear();
+    tvKey?.remove(); tvKey = null; tag?.remove(); tag = null; telly?.remove(); telly = null; w = n; places = []; marks.replaceChildren(); labels.clear();
     globe = new Globe(w, phone, R.capabilities.getMaxAnisotropy());
     const au = Math.hypot(...helio(w.sun, julian(Date.now()))) || 1;
     sky = new Sky(w, o.base, globe.air, w.id === "sun" ? 1 : au, globe.how, globe.skyTex);
     globe.scene.add(sky.veil);
-    built = new Structures(globe, phone); built.onMeet = (t) => say(t, 8000);
+    built = new Structures(globe, phone, w.kind === "gas" ? actors : undefined); built.onMeet = (t) => say(t, 8000);
     cloudM = rings = null; extras.clear(); globe.scene.add(extras);
     if (w.clouds) { const c = w.clouds, m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.FrontSide, uniforms: { m: { value: null }, s: globe.air.uSun!, o: { value: 1 }, t: { value: new THREE.Vector3(...(c.col ?? [1, 1, 1])) }, full: { value: c.col ? 1 : 0 } }, vertexShader: "varying vec2 u; varying vec3 n; void main(){ u = uv; n = normal; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }", fragmentShader: "uniform sampler2D m; uniform vec3 s, t; uniform float o, full; varying vec2 u; varying vec3 n; void main(){ vec3 c = texture2D(m, u).rgb; float l = smoothstep(-.12, .7, dot(normalize(n), s)); float a = mix(smoothstep(.12, .85, c.r), 1., full); gl_FragColor = vec4(mix(vec3(1.), c, full) * t * (l * 1.02 + .015), a * o); }" });
       new THREE.TextureLoader().load(o.base + c.file, (t) => { t.colorSpace = THREE.NoColorSpace; t.wrapS = THREE.RepeatWrapping; m.uniforms.m!.value = t; });
@@ -633,6 +633,7 @@ if (!held && !(window as unknown as { __full?: number }).__full) slow += dt > 0.
       if (!line || stale || need > lineLift * 2 || need < lineLift / 2.2) { lineLift = need; buildLine(); } if (line) { line.position.set(lineC[0] - cam[0], lineC[1] - cam[1], lineC[2] - cam[2]); const lm = line.material as LineMaterial; lm.resolution.set(canvas.width / ratio, canvas.height / ratio); lm.depthTest = agl > 5e4 || (mode !== "look" && agl < 80); } }
     { const q = built?.nearest(here()); if (q) { const d = dirOf(q.lon, q.lat), r = w.R + q.level!; (globe.shared.uSite!.value as THREE.Vector4).set(d[0] * r - cam[0], d[1] * r - cam[1], d[2] * r - cam[2], q.wide ?? 900); (globe.shared.uSiteCol!.value as THREE.Vector3).set(...q.ground!); } }
     scatter(cam, clamp(el0 * 8 + 0.4, 0, 1));
+    if (built) built.high = craft.alt;
     if (built && globe.ex === 1) built.update(mode === "look" ? dirOf(view.lon, view.lat) : craft.dir, cam, agl, sun, clamp(el0 * 8 + 0.4, 0, 1), performance.now() / 1000);
     shade.visible = mode === "drive" && !!rover;
     if (rover) { rover.root.visible = mode === "drive"; if (mode === "drive") { settle(cam, dt); cast(cam, Math.max(0, craft.sit! - craft.ground - 0.3), clamp(el0 * 4, 0, 1)); const n = el0 < 0.06 ? 60 : 0; rover.lamps.forEach((l) => { l.intensity = n; }); } }
@@ -647,7 +648,7 @@ if (!held && !(window as unknown as { __full?: number }).__full) slow += dt > 0.
     globe.scene.add(lights.key, lights.hemi); globe.scene.environment = env;
     if (own && !flying) globe.scene.add(own);
     R.render(globe.scene, camera);
-    if (own && flying) { actors.add(own); actors.environment = env; actors.environmentIntensity = globe.scene.environmentIntensity; actors.add(lights.key, lights.hemi); const n = camera.near, f = camera.far; camera.near = 0.4; camera.far = 200; camera.updateProjectionMatrix(); R.clearDepth(); R.render(actors, camera); camera.near = n; camera.far = f; camera.updateProjectionMatrix(); }
+    if (own && flying) { actors.add(own); actors.environment = env; actors.environmentIntensity = globe.scene.environmentIntensity; actors.add(lights.key, lights.hemi); const n = camera.near, f = camera.far; camera.near = w.kind === "gas" ? 1 : 0.4; camera.far = w.kind === "gas" ? 60_000 : 200; camera.updateProjectionMatrix(); R.clearDepth(); R.render(actors, camera); camera.near = n; camera.far = f; camera.updateProjectionMatrix(); }
     drawNames(cam);
     if ((uiT += dt) > 0.12) {
       uiT = 0; const gh = w.kind === "rock" ? globe.height(ll[0], ll[1], 20) / globe.ex : 0;

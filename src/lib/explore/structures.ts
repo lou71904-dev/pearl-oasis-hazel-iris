@@ -19,8 +19,9 @@ type Stood = { marks: { mesh: THREE.Mesh; cells: D3[] } | null; item: Item; site
 export class Structures {
   private sites: { s: Site; d: D3; out: Stood[] | null; due: number }[]; private tick = 0;
   /** things close enough to name */ near: { name: string; lon: number; lat: number; up: number }[] = [];
+  /** the place you set out to see, and how high you are flying */ visiting = ""; high = 0;
   onMeet: ((s: string) => void) | null = null;
-  constructor(private globe: Globe, private phone: boolean) { this.sites = (SITES[globe.w.id] ?? []).map((s) => ({ s, d: dirOf(s.lon, s.lat), out: null, due: 0 })); }
+  constructor(private globe: Globe, private phone: boolean, /** what to draw them with */ private scene: THREE.Scene = globe.scene) { this.sites = (SITES[globe.w.id] ?? []).map((s) => ({ s, d: dirOf(s.lon, s.lat), out: null, due: 0 })); }
   /** metres east and north of a place */
   private off(d: D3, x: number, n: number): D3 { const c = Math.hypot(d[0], d[2]) || 1e-9, e: D3 = [d[2] / c, 0, -d[0] / c], N: D3 = [d[1] * e[2] - 0, d[2] * e[0] - d[0] * e[2], -d[1] * e[0]], R = this.globe.w.R, o: D3 = [d[0] + (e[0] * x + N[0] * n) / R, d[1] + (N[1] * n) / R, d[2] + (e[2] * x + N[2] * n) / R], l = Math.hypot(...o); return [o[0] / l, o[1] / l, o[2] / l]; }
   private ll(d: D3): [number, number] { return [Math.atan2(d[0], d[2]) / RAD, Math.asin(Math.max(-1, Math.min(1, d[1]))) / RAD]; }
@@ -33,13 +34,14 @@ export class Structures {
   update(here: D3, cam: D3, agl: number, sun: THREE.Vector3, day: number, time: number, tall = 1) {
     const R = this.globe.w.R; this.tick++; this.near = [];
     for (const q of this.sites) {
-      const far = Math.hypot(here[0] - q.d[0], here[1] - q.d[1], here[2] - q.d[2]) * R, reach = q.s.reach ?? 3000, show = far < reach * 1.6 + 2000 && agl < reach * 2.5 + 2500;
+      const far = Math.hypot(here[0] - q.d[0], here[1] - q.d[1], here[2] - q.d[2]) * R, reach = q.s.reach ?? 3000, show = (!q.s.items[0]?.escort || this.visiting === q.s.name) && far < reach * 1.6 + 2000 && agl < reach * 2.5 + 2500;
       if (!show) { if (q.out && (far > 60_000 || agl > 60_000)) { q.out.forEach((t) => this.drop(t)); q.out = null; } else q.out?.forEach((t) => { t.root.visible = false; if (t.marks) t.marks.mesh.visible = false; t.shades.forEach((m) => { m.visible = false; }); }); continue; }
       if (!q.out) { q.out = []; q.due = 0; }
       // One machine a frame, so nothing stutters as a place comes into view.
       if (q.due < q.s.items.length) q.out.push(this.stand(q.s, q.d, q.s.items[q.due++]!));
       for (const t of q.out) {
-        if ((this.tick + t.born) % 24 === 0 || t.alt === -1e9) this.seat(t, tall);
+        if (t.item.escort !== undefined) { t.d = this.off(here, t.item.at[0], t.item.at[1]); this.seat(t, 1); t.alt = this.high + t.item.escort; }
+        else if ((this.tick + t.born) % 24 === 0 || t.alt === -1e9) this.seat(t, tall);
         const r = R + t.alt, x = t.d[0] * r - cam[0], y = t.d[1] * r - cam[1], z = t.d[2] * r - cam[2]; t.root.visible = true; t.root.position.set(x, y, z); t.item.live?.(t.root, time, sun); if (t.marks) { const o = R + (t.marks.mesh.userData.alt as number); t.marks.mesh.visible = true; t.marks.mesh.position.set(t.d[0] * o - cam[0], t.d[1] * o - cam[1], t.d[2] * o - cam[2]); (t.marks.mesh.material as THREE.ShaderMaterial).uniforms.uDay!.value = day; }
         const el = sun.dot(t.up), l = Math.hypot(x, y, z), lit = !!t.mat && el > 0.03 && l < (this.phone ? 260 : 700) + t.item.r * 12;
         for (const m of t.shades) m.visible = lit;
@@ -57,7 +59,7 @@ export class Structures {
   private stand(site: Site, c: D3, item: Item): Stood {
     const b = new Build(); item.make(b); const root = b.done(this.globe.w.id), mat = item.noShade ? null : shadowMat(), shades: THREE.Mesh[] = [];
     if (mat) for (const m of root.children as THREE.Mesh[]) { const k = (m.material as THREE.MeshStandardMaterial); if (k.transparent) continue; const s = new THREE.Mesh(m.geometry, mat); s.frustumCulled = false; s.renderOrder = 4; root.add(s); shades.push(s); }
-    this.globe.scene.add(root); const at = this.off(c, item.at[0], item.at[1]); let marks: Stood["marks"] = null;
+    this.scene.add(root); const at = this.off(c, item.at[0], item.at[1]); let marks: Stood["marks"] = null;
     if (item.tracks || item.blast) {
       const nx = item.tracks ? 6 : 14, ny = item.tracks ? 44 : 14, [wide, long] = item.tracks ?? [item.blast! * 2, item.blast! * 2], g = new THREE.PlaneGeometry(1, 1, nx, ny), cells: D3[] = [], h0 = ((item.head ?? 0) * Math.PI) / 180;
       // Tracks trail off behind, curving the way it came.

@@ -216,7 +216,7 @@ export class Globe {
 
   constructor(readonly w: World, readonly phone: boolean, private maxAniso: number) {
     const gas = w.kind !== "rock", how = (this.how = lookOf(w.id, gas)), cores = navigator.hardwareConcurrency || 4, small = phone || cores <= 4;
-    this.ground = { R: w.R, rough: w.rough, craters: w.craters, dunes: w.dunes ?? 0, clouds: gas, seed: w.id.length * 97 + w.id.charCodeAt(0), land: how.land, sea: how.sea, grids: [], flats: (SITES[w.id] ?? []).filter((q) => q.level !== undefined).map((q) => ({ d: dirOf(q.lon, q.lat), r: q.wide ?? 900, h: q.level!, out: q.level! < 30 ? 16000 : (q.wide ?? 900) * 3 })) };
+    this.ground = { R: w.R, rough: w.rough, craters: w.craters, dunes: w.dunes ?? 0, clouds: gas, seed: w.id.length * 97 + w.id.charCodeAt(0), land: how.land, sea: how.sea, grids: [], flats: (SITES[w.id] ?? []).filter((q) => q.level !== undefined || q.plot).map((q) => q.plot ? { d: dirOf(q.lon, q.lat), r: q.plot, h: undefined, out: q.plot * 4.5 } : ({ d: dirOf(q.lon, q.lat), r: q.wide ?? 900, h: q.level!, out: q.level! < 30 ? 16000 : (q.wide ?? 900) * 3 })) };
     this.M = small ? 128 : 160; this.Q = phone ? 2 : 3; this.c0 = w.kind === "rock" ? 0.5 : w.kind === "gas" ? 150 : 4000;
     this.top = Math.ceil(Math.log2((2.3 * w.R) / ((this.M / 2) * this.c0)));
     this.map = blank(...(w.tone as [number, number, number]));
