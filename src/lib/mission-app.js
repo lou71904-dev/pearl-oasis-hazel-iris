@@ -4,7 +4,9 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { startCexSockets } from './cex-ws.js';
 import { liveBundle, spotTick } from './browser-feed.js';
 import { canExplore, dressSystem } from './explore/system';
-import { drawPaths } from './explore/paths';
+import { flightPaths } from './explore/paths';
+import { exploreCraft } from './explore/crafts';
+import { model } from './explore/hangar';
 import { makeHubble, makeIss, makeRock, makeStarlink, makeSwarm, makeTiangong } from './explore/craft';
 import { keepShownBurns, liveMode } from './burn-rules.js';
 import { formatElonPx } from './format-price';
@@ -1332,8 +1334,6 @@ export function startMission() {
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.anisotropy = 8;
       tex.wrapS = THREE.RepeatWrapping;
-      tex.repeat.x = -1;
-      tex.offset.x = 1;
       return tex;
     }
     function reliefFrom(image, like) {
@@ -1462,8 +1462,6 @@ export function startMission() {
       const roughTex = new THREE.CanvasTexture(canvas);
       roughTex.colorSpace = THREE.NoColorSpace;
       roughTex.wrapS = THREE.RepeatWrapping;
-      roughTex.repeat.x = -1;
-      roughTex.offset.x = 1;
       roughTex.needsUpdate = true;
       const mCanvas = document.createElement('canvas');
       mCanvas.width = w;
@@ -1472,8 +1470,6 @@ export function startMission() {
       const metalTex = new THREE.CanvasTexture(mCanvas);
       metalTex.colorSpace = THREE.NoColorSpace;
       metalTex.wrapS = THREE.RepeatWrapping;
-      metalTex.repeat.x = -1;
-      metalTex.offset.x = 1;
       metalTex.needsUpdate = true;
       return { rough: roughTex, metal: metalTex };
     }
@@ -1495,8 +1491,7 @@ export function startMission() {
       const maps = mapsFromSpec(earthSpecImage);
       earthMatRef.roughnessMap = maps.rough;
       earthMatRef.roughness = 1;
-      earthMatRef.metalnessMap = maps.metal;
-      earthMatRef.metalness = 0.62;
+      earthMatRef.metalness = 0;
       earthMatRef.needsUpdate = true;
     }
     new THREE.TextureLoader().load(BASE + 'textures/earth-spec.jpg', (loaded) => {
@@ -1822,8 +1817,6 @@ export function startMission() {
       new THREE.TextureLoader().load(BASE + 'worlds/earth-night.webp', (tex) => {
         tex.colorSpace = THREE.SRGBColorSpace;
         tex.wrapS = THREE.RepeatWrapping;
-        tex.repeat.x = -1;
-        tex.offset.x = 1;
         tex.anisotropy = 4;
         earthMatRef.emissiveMap = tex;
         earthMatRef.needsUpdate = true;
@@ -1848,7 +1841,6 @@ export function startMission() {
       neptune.userData.mesh.material.color.setHex(0xffffff);
       bindRelief(mercury.userData.mesh.material, 0.95);
       bindRelief(venus.userData.mesh.material, 0.05);
-      bindRelief(earth.userData.mesh.material, 0.42);
       bindRelief(mars.userData.mesh.material, 1.15);
       bindRelief(jupiter.userData.mesh.material, 0.05);
       bindRelief(saturn.userData.mesh.material, 0.05);
@@ -4440,7 +4432,7 @@ export function startMission() {
     // Psyche SPACECRAFT (distinct from asteroid Psyche) — en route / near asteroid
     const psycheCraft = makeCraft(
       'Psyche spacecraft',
-      'NASA orbiter en route to metal-rich asteroid Psyche — huge circular solar arrays.',
+      'NASA orbiter en route to metal-rich asteroid Psyche — cross-shaped solar wings.',
       (g) => {
         const bus = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.55, 1.1), craftMats.busGray);
         g.add(bus);
@@ -4696,7 +4688,7 @@ export function startMission() {
     starShell.userData.info = {
       name: 'Starlink',
       blurb: 'SpaceX satellites in low Earth orbit, just outside the station.',
-      more: 'About 6,000 are up there for real. This shows a couple of thousand in their real kinds of orbit, not live positions.',
+      more: 'More than 9,000 are up there for real. This shows a couple of thousand in their real kinds of orbit, not live positions.',
       links: starlinkLinks,
     };
     scene.add(starShell);
@@ -4735,7 +4727,7 @@ export function startMission() {
         const lon = lonDeg * Math.PI / 180;
         const nx = Math.cos(lat) * Math.cos(lon);
         const ny = Math.sin(lat);
-        const nz = Math.cos(lat) * Math.sin(lon);
+        const nz = -Math.cos(lat) * Math.sin(lon);
         const g = new THREE.Group();
         g.position.set(r * nx, r * ny, r * nz);
         const nrm = new THREE.Vector3(nx, ny, nz).normalize();
@@ -4801,7 +4793,7 @@ export function startMission() {
         const lon = lonDeg * Math.PI / 180;
         const nx = Math.cos(lat) * Math.cos(lon);
         const ny = Math.sin(lat);
-        const nz = Math.cos(lat) * Math.sin(lon);
+        const nz = -Math.cos(lat) * Math.sin(lon);
         const g = new THREE.Group();
         g.position.set(r * nx, r * ny, r * nz);
         g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(nx, ny, nz).normalize());
@@ -4876,7 +4868,7 @@ export function startMission() {
       maven.userData.nearOut = 48;
       maven.userData.info = {
         name: 'MAVEN',
-        blurb: 'Mars atmosphere orbiter on a higher, tilted loop.',
+        blurb: 'It found out how Mars lost its air. It went silent in December 2025 and is still circling.',
         more: 'Only visible when you zoom in on Mars.',
         link: { url: 'https://science.nasa.gov/mission/maven/', label: 'NASA: MAVEN' },
       };
@@ -4887,23 +4879,39 @@ export function startMission() {
     }
 
     // ========== AU ORBIT LABEL RINGS ==========
-    const paths = drawPaths({
-      scene, at: heliocentricEcliptic, toScene: sceneFromAu, day: () => simJulianDay(Date.now()), phone: LOW_Q,
-      earth: { el: EL_EARTH, colour: 0, body: earth }, mars: { el: EL_MARS, colour: 0, body: mars },
-      planets: [
-        { name: 'Mercury', el: EL_MERCURY, colour: 0xb9a48c, body: mercury }, { name: 'Venus', el: EL_VENUS, colour: 0xf2cf8a, body: venus },
-        { name: 'Earth', el: EL_EARTH, colour: 0x5aa9ff, body: earth }, { name: 'Mars', el: EL_MARS, colour: 0xff6a3c, body: mars },
-        { name: 'Jupiter', el: EL_JUPITER, colour: 0xe0a878, body: jupiter }, { name: 'Saturn', el: EL_SATURN, colour: 0xf0d79a, body: saturn },
-        { name: 'Uranus', el: EL_URANUS, colour: 0x7fe0dc, body: uranus }, { name: 'Neptune', el: EL_NEPTUNE, colour: 0x5f7dff, body: neptune },
-      ],
-    });
+    const paths = flightPaths({ at: heliocentricEcliptic, day: () => simJulianDay(Date.now()), earth: { el: EL_EARTH, body: earth }, mars: { el: EL_MARS, body: mars } });
 
-    const terminator = new THREE.Mesh(
-      new THREE.SphereGeometry(earth.userData.radius * 1.03, 24, 16, 0, Math.PI),
-      new THREE.MeshBasicMaterial({ color: 0x02040a, transparent: true, opacity: 0.38, side: THREE.DoubleSide })
-    );
-    terminator.userData.info = { name: 'Earth night side', blurb: 'Terminator · dark half faces away from the Sun' };
-    scene.add(terminator);
+    // Three more that NASA has flying further out.
+    const lro = new THREE.Group(), juno = new THREE.Group(), parker = new THREE.Group();
+    Object.assign(lro.userData, { mode: 'shell', angle: 1.1, radius: (luna.userData.radius || 1.4) + 0.5, speed: 0.4, inc: 1.5, node: 0.6, nearIn: 14, nearOut: 46, baseScale: 0.06, info: { name: 'Lunar Reconnaissance Orbiter', blurb: 'NASA’s mapmaker at the Moon since 2009.', more: 'It has photographed the Apollo landing sites from above.', link: { url: 'https://science.nasa.gov/mission/lro/', label: 'NASA: LRO' } } });
+    Object.assign(juno.userData, { mode: 'shell', angle: 0.4, radius: jupiter.userData.radius * 1.5, speed: 0.16, inc: 1.5, node: 1.2, nearIn: 60, nearOut: 190, baseScale: 0.3, info: { name: 'Juno', blurb: 'NASA’s orbiter at Jupiter since 2016.', more: 'It loops over the poles to stay out of the worst radiation.', link: { url: 'https://science.nasa.gov/mission/juno/', label: 'NASA: Juno' } } });
+    Object.assign(parker.userData, { mode: 'shell', angle: 2.2, radius: SUN_R * 1.7, speed: 0.12, inc: 0.06, node: 0.3, nearIn: 120, nearOut: 320, baseScale: 0.3, info: { name: 'Parker Solar Probe', blurb: 'The fastest thing people have ever built, skimming past the Sun.', more: 'Its shield keeps the instruments at room temperature.', link: { url: 'https://science.nasa.gov/mission/parker-solar-probe/', label: 'NASA: Parker Solar Probe' } } });
+    scene.add(lro, juno, parker);
+
+    // Every spacecraft wears its real shape: NASA's own models where there is one, and ones built from published sizes where there is not.
+    const Q90 = Math.PI / 2;
+    function wear(group, file, half, turn) {
+      return model(BASE + 'worlds/', file, false).then((m) => {
+        for (const c of [...group.children]) if (!c.userData.pickOnly) group.remove(c);
+        const box = new THREE.Box3().setFromObject(m), size = box.getSize(new THREE.Vector3()), inner = new THREE.Group();
+        m.position.sub(box.getCenter(new THREE.Vector3()));
+        m.traverse((o) => { o.raycast = () => {}; });
+        inner.add(m);
+        inner.rotation.set(...(turn || [0, 0, 0]));
+        inner.scale.setScalar(half / (Math.max(size.x, size.y, size.z) / 2));
+        group.add(inner);
+      }).catch((e) => console.warn('spacecraft did not load', file, e));
+    }
+    setTimeout(async () => {
+      await rocketParts;
+      const jobs = [
+        [station, 'iss', 54, [0, Q90, 0]], [hubble, 'hubble', 6.4, [-Q90, 0, 0]], [tiangong, 'tiangong', 27], ...satellites.map((q) => [q, 'starlink', 15]),
+        [goes, 'goes', 2.6, [Q90, 0, 0]], [comsat, 'intelsat', 3.2, [-Q90, 0, 0]], [gps, 'gps', 2.6], [tess, 'tess', 2.2], [jwst, 'webb', 3, [-Q90, 0, 0]],
+        [mro, 'mro', 2.4], [maven, 'maven', 2.4], [lro, 'lro', 2.2], [juno, 'juno', 2.6], [parker, 'parker', 2.4],
+        [voyager, 'voyager', 3.4, [Q90, 0, 0]], [voyager2, 'voyager', 3.4, [Q90, 0, 0]], [newHorizons, 'new-horizons', 1.7, [Q90, 0, 0]], [psycheCraft, 'psyche', 3.6],
+      ];
+      for (const [g, f, h, t] of jobs) if (g) await wear(g, f, h, t);
+    }, 400);
 
     // ========== SPACEX ROCKET ==========
     // Official brand colors + embedded SVG marks (no external CORS for logos)
@@ -4972,286 +4980,87 @@ export function startMission() {
       return s === 'DEX' || s === 'Birdeye' || s.startsWith('DEX-') || s.startsWith('Uniswap') || s.startsWith('Uni');
     }
 
-    function makeLogoTexture(brand) {
+    // Trades ride SpaceX's Starship. Buys leave Earth on the full stack and drop the booster on the way. Sells come home on the ship alone.
+    const rocketParts = Promise.all(['starship', 'super-heavy'].map((f) => model(BASE + 'worlds/', f, false).then((g) => { g.traverse((o) => { o.raycast = () => {}; }); return g; }))).catch((e) => { console.warn('rocket did not load', e); return null; });
+    const METRE = 12.1 / 127, ALONE = 9 / 53; // one metre in rocket units: whole stack, and the ship by itself
+    /** Flame that is hot at the bell, thins out along the plume, and shows the bright knots you see behind a real rocket. */
+    const plume = (() => {
       const c = document.createElement('canvas');
-      c.width = 128;
-      c.height = 64;
-      const ctx = c.getContext('2d', { alpha: true });
-      const hex = '#' + (brand.color >>> 0).toString(16).padStart(6, '0');
-      ctx.clearRect(0, 0, 128, 64);
-      ctx.fillStyle = hex;
-      if (typeof ctx.roundRect === 'function') {
-        ctx.beginPath();
-        ctx.roundRect(4, 8, 120, 48, 8);
-        ctx.fill();
-      } else {
-        ctx.fillRect(4, 8, 120, 48);
-      }
-      ctx.fillStyle = '#fff';
-      ctx.font = '700 20px ui-sans-serif, system-ui, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(String(brand.label || 'DEX').slice(0, 5), 64, 33);
-      const tex = new THREE.CanvasTexture(c);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      tex.generateMipmaps = false;
-      tex.minFilter = THREE.LinearFilter;
-      tex.magFilter = THREE.LinearFilter;
-      tex.needsUpdate = true;
-      return tex;
-    }
-
-
-    function makeHeatTiles() {
-      const c = document.createElement('canvas');
-      c.width = 64;
-      c.height = 128;
-      const ctx = c.getContext('2d');
-      ctx.fillStyle = '#14161a';
-      ctx.fillRect(0, 0, 64, 128);
-      ctx.strokeStyle = '#3c414a';
-      ctx.lineWidth = 1;
-      for (let row = 0; row < 16; row++) {
-        const ox = (row % 2) * 6;
-        for (let col = 0; col < 5; col++) {
-          ctx.strokeRect(2 + col * 12 + ox, 3 + row * 8, 10, 6);
-        }
-      }
-      const tex = new THREE.CanvasTexture(c);
-      tex.wrapS = THREE.RepeatWrapping;
-      tex.wrapT = THREE.RepeatWrapping;
-      tex.colorSpace = THREE.SRGBColorSpace;
-      tex.needsUpdate = true;
-      return tex;
-    }
-
-    function makeSteelPanels() {
-      const c = document.createElement('canvas');
-      c.width = 128;
-      c.height = 512;
+      c.width = 4;
+      c.height = 256;
       const g = c.getContext('2d');
-      g.fillStyle = '#d5d8de';
-      g.fillRect(0, 0, 128, 512);
-      g.strokeStyle = 'rgba(28, 32, 40, 0.45)';
-      g.lineWidth = 1;
-      for (let y = 8; y < 512; y += 16) {
-        g.beginPath();
-        g.moveTo(0, y);
-        g.lineTo(128, y);
-        g.stroke();
+      for (let y = 0; y < 256; y++) {
+        const t = 1 - y / 255; // 0 at the bell, 1 at the tip
+        const v = Math.pow(1 - t, 1.9) * (0.72 + 0.28 * Math.cos(t * 46) * Math.exp(-t * 5)) * 255;
+        g.fillStyle = `rgb(${v},${v},${v})`;
+        g.fillRect(0, 255 - y, 4, 1);
       }
-      for (let x = 8; x < 128; x += 16) {
-        g.beginPath();
-        g.moveTo(x, 0);
-        g.lineTo(x, 512);
-        g.stroke();
-      }
-      g.fillStyle = 'rgba(18, 20, 26, 0.16)';
-      for (let i = 0; i < 48; i++) g.fillRect((i * 29) % 112, (i * 47) % 496, 13, 12);
       const tex = new THREE.CanvasTexture(c);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      tex.wrapS = THREE.RepeatWrapping;
-      tex.wrapT = THREE.RepeatWrapping;
-      tex.anisotropy = 4;
+      tex.flipY = false;
       return tex;
+    })();
+    const pickTube = new THREE.CylinderGeometry(0.9, 0.9, 12, 8).translate(0, 6, 0);
+    const pickSkin = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });
+    const spent = [];
+    /** The booster lets go and falls back, turning over, while the ship lights its own engines. */
+    function dropBooster(rocket, ud) {
+      const b = ud.booster;
+      ud.booster = null;
+      ud.staging = 0;
+      scene.attach(b);
+      const back = new THREE.Vector3(0, -1, 0).applyQuaternion(rocket.quaternion);
+      spent.push({ b, v: back.multiplyScalar(rocket.scale.x * 2.4), axis: new THREE.Vector3(1, 0, 0), t: 0, s: b.scale.x });
+      ud.exhaust.visible = false;
+      if (ud.exhaustCore) ud.exhaustCore.visible = false;
     }
-    const steelPanels = makeSteelPanels();
-    const shipSkin = new THREE.MeshStandardMaterial({
-      map: steelPanels, color: 0xffffff, metalness: 0.7, roughness: 0.42,
-    });
-    const shipSteel = new THREE.MeshStandardMaterial({
-      color: 0xc5c8ce, metalness: 0.86, roughness: 0.32,
-    });
-    const shipShade = new THREE.MeshStandardMaterial({
-      color: 0x8d939b, metalness: 0.72, roughness: 0.4,
-    });
-    const shipTile = new THREE.MeshStandardMaterial({
-      color: 0x1a1c20, metalness: 0.2, roughness: 0.7, map: makeHeatTiles(),
-      side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1,
-    });
-    const raptorMat = new THREE.MeshStandardMaterial({ color: 0x2c2e33, metalness: 0.78, roughness: 0.32 });
-    const geoBooster = new THREE.CylinderGeometry(0.5, 0.54, 6.5, 32);
-    const geoSkirt = new THREE.CylinderGeometry(0.56, 0.62, 0.5, 32);
-    const geoRing = new THREE.CylinderGeometry(0.58, 0.54, 0.22, 24);
-    const geoShip = new THREE.CylinderGeometry(0.44, 0.48, 3.35, 32);
-    const geoNose = new THREE.SphereGeometry(0.44, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2);
-    const geoShield = new THREE.CylinderGeometry(0.49, 0.49, 3.35, 20, 1, true, 0, Math.PI);
-    const geoNoseShield = new THREE.SphereGeometry(0.46, 16, 10, 0, Math.PI, 0, Math.PI / 2);
-    const geoAftFlap = new THREE.BoxGeometry(0.7, 1.22, 0.055);
-    const geoFwdFlap = new THREE.BoxGeometry(0.5, 0.92, 0.048);
-    const geoBell = new THREE.CylinderGeometry(0.02, 0.09, 0.28, 10);
-    const geoFinPost = new THREE.BoxGeometry(0.04, 0.62, 0.03);
-    const geoFinRail = new THREE.BoxGeometry(0.04, 0.03, 0.42);
-    const geoSeamB = new THREE.TorusGeometry(0.53, 0.01, 4, 22);
-    const geoSeamS = new THREE.TorusGeometry(0.47, 0.009, 4, 18);
+    function tickStaging(ud, dt) {
+      if (ud.staging === undefined || ud.staging >= 1) return;
+      ud.staging = Math.min(1, ud.staging + dt / 1.3);
+      const e = ud.staging * ud.staging * (3 - 2 * ud.staging);
+      ud.ship.position.y = 74 * METRE * (1 - e);
+      ud.ship.scale.setScalar(METRE + (ALONE - METRE) * e);
+      if (ud.staging >= 1) ud.exhaust.visible = true;
+    }
+    function tickSpent(dt) {
+      for (let i = spent.length - 1; i >= 0; i--) {
+        const q = spent[i];
+        q.t += dt;
+        q.b.position.addScaledVector(q.v, dt);
+        q.b.rotateOnAxis(q.axis, dt * 0.8);
+        if (q.t > 2.2) q.b.scale.setScalar(q.s * Math.max(0.001, 1 - (q.t - 2.2) / 1.2));
+        if (q.t > 3.4) { scene.remove(q.b); spent.splice(i, 1); }
+      }
+    }
 
     function createRocket(source, returning, burning) {
-      const brand = brandFor(source);
       const side = burning ? 0xff6a12 : returning ? 0xf87171 : 0x4ade80;
-      const group = new THREE.Group();
-      const hullPts = [
-        new THREE.Vector2(0.68, 0),
-        new THREE.Vector2(0.56, 0.28),
-        new THREE.Vector2(0.5, 0.75),
-        new THREE.Vector2(0.5, 6.65),
-        new THREE.Vector2(0.6, 7.02),
-        new THREE.Vector2(0.43, 7.42),
-        new THREE.Vector2(0.43, 10.3),
-        new THREE.Vector2(0.28, 11.15),
-        new THREE.Vector2(0.1, 11.78),
-        new THREE.Vector2(0.0, 12.1),
-      ];
-      const hull = new THREE.Mesh(new THREE.LatheGeometry(hullPts, 40), shipSkin);
-      group.add(hull);
-      for (const y of [1.8, 3.55, 5.4]) {
-        const seam = new THREE.Mesh(geoSeamB, shipShade);
-        seam.rotation.x = Math.PI / 2;
-        seam.position.y = y;
-        group.add(seam);
-      }
-      const race = new THREE.Mesh(new THREE.BoxGeometry(0.04, 5.5, 0.05), shipShade);
-      race.position.set(0.08, 3.6, -0.56);
-      group.add(race);
-
-      for (let i = 0; i < 4; i++) {
-        const a = (i / 4) * Math.PI * 2 + Math.PI / 4;
-        const fin = new THREE.Group();
-        const postL = new THREE.Mesh(geoFinPost, shipSteel);
-        postL.position.z = -0.19;
-        fin.add(postL);
-        const postR = new THREE.Mesh(geoFinPost, shipSteel);
-        postR.position.z = 0.19;
-        fin.add(postR);
-        const railT = new THREE.Mesh(geoFinRail, shipSteel);
-        railT.position.y = 0.29;
-        fin.add(railT);
-        const railB = new THREE.Mesh(geoFinRail, shipSteel);
-        railB.position.y = -0.29;
-        fin.add(railB);
-        for (const dy of [-0.14, 0, 0.14]) {
-          const bar = new THREE.Mesh(geoFinRail, raptorMat);
-          bar.position.y = dy;
-          bar.scale.set(0.7, 0.7, 0.86);
-          fin.add(bar);
-        }
-        fin.position.set(Math.cos(a) * 1.15, 6.55, Math.sin(a) * 1.15);
-        fin.rotation.y = a;
-        group.add(fin);
-      }
-
-      const ring = new THREE.Mesh(geoRing, raptorMat);
-      ring.position.y = 7.12;
-      group.add(ring);
-
-      const shield = new THREE.Mesh(geoShield, shipTile);
-      shield.position.y = 9.0;
-      group.add(shield);
-      const seamS = new THREE.Mesh(geoSeamS, shipShade);
-      seamS.rotation.x = Math.PI / 2;
-      seamS.position.y = 8.55;
-      group.add(seamS);
-
-      const noseShield = new THREE.Mesh(geoNoseShield, shipTile);
-      noseShield.scale.y = 2.55;
-      noseShield.position.y = 10.67;
-      group.add(noseShield);
-      const win = new THREE.Mesh(
-        new THREE.CircleGeometry(0.05, 12),
-        new THREE.MeshBasicMaterial({ color: 0x101218 })
-      );
-      win.position.set(0, 11.2, -0.24);
-      win.rotation.y = Math.PI;
-      group.add(win);
-
-      function addFlap(geo, y, angle) {
-        const hinge = new THREE.Group();
-        hinge.position.set(Math.cos(angle) * 0.5, y, Math.sin(angle) * 0.5);
-        hinge.rotation.y = angle;
-        const swing = new THREE.Group();
-        swing.rotation.z = -0.36;
-        const plate = new THREE.Mesh(geo, shipSteel);
-        plate.position.x = geo.parameters.width * 0.5;
-        swing.add(plate);
-        const belly = new THREE.Mesh(geo, shipTile);
-        belly.position.set(geo.parameters.width * 0.5, 0, 0.04);
-        belly.scale.set(0.84, 0.88, 0.35);
-        swing.add(belly);
-        hinge.add(swing);
-        group.add(hinge);
-      }
-      addFlap(geoAftFlap, 7.85, 0);
-      addFlap(geoAftFlap, 7.85, Math.PI);
-      addFlap(geoFwdFlap, 10.25, Math.PI / 2);
-      addFlap(geoFwdFlap, 10.25, -Math.PI / 2);
-
-      const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.58, 0.16, 20), raptorMat);
-      plate.position.y = 0.16;
-      group.add(plate);
-      const addBell = (x, z) => {
-        const bell = new THREE.Mesh(geoBell, raptorMat);
-        bell.position.set(x, -0.02, z);
-        group.add(bell);
-      };
-      addBell(0, 0);
-      for (let i = 0; i < 6; i++) {
-        const a = (i / 6) * Math.PI * 2;
-        addBell(Math.cos(a) * 0.16, Math.sin(a) * 0.16);
-      }
-      for (let i = 0; i < 10; i++) {
-        const a = (i / 10) * Math.PI * 2 + 0.18;
-        addBell(Math.cos(a) * 0.34, Math.sin(a) * 0.34);
-      }
-
-      const legs = [];
-      for (let i = 0; i < 4; i++) {
-        const a = (i / 4) * Math.PI * 2 + Math.PI / 4;
-        const leg = new THREE.Group();
-        const strut = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.15, 0.06), shipShade);
-        strut.position.set(0.28, 0.55, 0);
-        strut.rotation.z = 0.55;
-        leg.add(strut);
-        const foot = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.045, 0.12), raptorMat);
-        foot.position.set(0.55, 0.04, 0);
-        leg.add(foot);
-        leg.position.set(Math.cos(a) * 0.5, 0.08, Math.sin(a) * 0.5);
-        leg.rotation.y = a;
-        leg.visible = false;
-        group.add(leg);
-        legs.push(leg);
-      }
-
-      const logoMat = new THREE.MeshBasicMaterial({ map: makeLogoTexture(brand), transparent: true });
-      const logo = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.38), logoMat);
-      logo.position.set(0, 3.6, 0.58);
-      group.add(logo);
-      const logo2 = logo.clone();
-      logo2.position.z = -0.58;
-      logo2.rotation.y = Math.PI;
-      group.add(logo2);
-
-      const accent = new THREE.Mesh(
-        new THREE.TorusGeometry(0.52, 0.022, 6, 20),
-        new THREE.MeshBasicMaterial({ color: side, toneMapped: false })
-      );
-      accent.rotation.x = Math.PI / 2;
-      accent.position.y = 0.02;
-      group.add(accent);
+      const group = new THREE.Group(), ship = new THREE.Group(), legs = [];
+      const full = !returning && !burning;
+      let booster = null;
+      if (full) { booster = new THREE.Group(); booster.scale.setScalar(METRE); group.add(booster); }
+      ship.scale.setScalar(full ? METRE : ALONE);
+      ship.position.y = full ? 74 * METRE : 0;
+      group.add(ship);
+      const pick = new THREE.Mesh(pickTube, pickSkin);
+      group.add(pick);
+      rocketParts.then((p) => { if (!p) return; ship.add(p[0].clone(true)); if (booster) booster.add(p[1].clone(true)); });
 
       const exhaust = new THREE.Mesh(
-        new THREE.ConeGeometry(0.62, 7.2, 20),
+        new THREE.ConeGeometry(0.5, 8.4, 28, 1, true),
         new THREE.MeshBasicMaterial({
-          color: 0xff9a3c, transparent: true, opacity: 0.55,
+          color: 0xffa860, alphaMap: plume, side: THREE.DoubleSide, transparent: true, opacity: 0.55,
           depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false,
         })
       );
-      exhaust.position.y = -3.7;
+      exhaust.position.y = -4.1;
       exhaust.rotation.x = Math.PI;
       exhaust.visible = false;
       group.add(exhaust);
       const exhaustOuter = new THREE.Mesh(
-        new THREE.ConeGeometry(1.25, 10.5, 24, 1, true),
+        new THREE.ConeGeometry(0.8, 12, 28, 1, true),
         new THREE.MeshBasicMaterial({
-          color: burning ? 0xff3a00 : 0xff5a18,
+          color: burning ? 0xff3a00 : 0xff7a3c,
+          alphaMap: plume,
           transparent: true,
           opacity: 0.22,
           depthWrite: false,
@@ -5260,19 +5069,19 @@ export function startMission() {
           side: THREE.DoubleSide,
         })
       );
-      exhaustOuter.position.y = -6.4;
+      exhaustOuter.position.y = -5.9;
       exhaustOuter.rotation.x = Math.PI;
       exhaustOuter.visible = false;
       group.add(exhaustOuter);
       const exhaustCore = new THREE.Mesh(
-        new THREE.ConeGeometry(0.16, 1.7, 12),
+        new THREE.ConeGeometry(0.34, 4.6, 20, 1, true),
         new THREE.MeshBasicMaterial({
-          color: 0xfff6e8,
+          color: 0xfff6e8, alphaMap: plume,
           transparent: true, opacity: 0.95,
           depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false,
         })
       );
-      exhaustCore.position.y = -0.95;
+      exhaustCore.position.y = -2.2;
       exhaustCore.rotation.x = Math.PI;
       exhaustCore.visible = false;
       group.add(exhaustCore);
@@ -5302,7 +5111,7 @@ export function startMission() {
         burnGlow.raycast = () => {};
         group.add(burnGlow);
       }
-      group.userData = { exhaust, exhaustOuter, exhaustCore, particles, legs, side, burnGlow };
+      group.userData = { exhaust, exhaustOuter, exhaustCore, particles, legs, side, burnGlow, ship, booster };
       return group;
     }
 
@@ -5410,7 +5219,7 @@ export function startMission() {
         extra.push(a);
       }
       if (extra.length) lines.push(`<details><summary>More</summary>${extra.map((l) => `<p>${l}</p>`).join('')}</details>`);
-      const go = canExplore(name);
+      const go = canExplore(name) || exploreCraft(name);
       if (go) lines.push(`<button type="button" class="key red go" data-explore="${go.id}"><span>Explore ${escapeInfoHtml(go.name.replace(/^The /, 'the '))}</span></button>`);
       return lines.map((l) => `<div>${l}</div>`).join('');
     }
@@ -5449,12 +5258,6 @@ export function startMission() {
       muteBtn.setAttribute('aria-pressed', String(!muted));
     }
     syncMuteBtn();
-    // Orbit lines on or off, remembered. The lines are drawn further down, so this runs once they exist.
-    const orbitBtn = document.getElementById('orbitBtn');
-    const syncOrbits = (on) => { paths.shown = on; if (!orbitBtn) return; orbitBtn.classList.toggle('lit', on); orbitBtn.setAttribute('aria-pressed', String(on)); };
-    try { syncOrbits(localStorage.getItem('dogelon_orbits') !== '0'); } catch (e) { syncOrbits(true); }
-    orbitBtn?.addEventListener('click', () => { syncOrbits(!paths.shown); try { localStorage.setItem('dogelon_orbits', paths.shown ? '1' : '0'); } catch (e) {} });
-
     muteBtn?.addEventListener('click', () => {
       muted = !muted;
       try { localStorage.setItem('dogelon_muted', muted ? '1' : '0'); } catch(e) {}
@@ -7037,16 +6840,20 @@ export function startMission() {
       const trailN = isBig ? 36 : 22;
       const tgeo = new THREE.BufferGeometry();
       tgeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(trailN * 3), 3));
+      const tint = new THREE.Color(burning ? 0xff7a22 : returning ? 0xff8d8d : 0x7dffb0), fade = new Float32Array(trailN * 3);
+      for (let k = 0; k < trailN; k++) { const f = (k / (trailN - 1)) ** 2.4; fade.set([tint.r * f, tint.g * f, tint.b * f], k * 3); }
+      tgeo.setAttribute('color', new THREE.BufferAttribute(fade, 3));
       const trail = new THREE.Line(
         tgeo,
         new THREE.LineBasicMaterial({
-          color: burning ? 0xff7a22 : returning ? 0xff8d8d : 0x7dffb0,
+          vertexColors: true,
           transparent: true,
           opacity: isBig ? 0.78 : 0.58,
           blending: THREE.AdditiveBlending,
           toneMapped: false,
         })
       );
+      trail.visible = false; // the sparks show buy or sell; no lines across the sky
       scene.add(trail);
       rocket.userData.trail = trail;
       rocket.userData.trailPts = [];
@@ -7059,9 +6866,6 @@ export function startMission() {
         rocket.userData.trailPts.push(start.clone());
       }
       trail.geometry.attributes.position.needsUpdate = true;
-
-      const bodyGlow = addCraftGlow(rocket, burning ? 0xffb060 : returning ? 0xffb0b0 : 0xb8ffd0, isBig ? 3.2 : 2.4);
-      bodyGlow.position.y = 8.4;
 
       scene.add(rocket);
       rockets.push(rocket);
@@ -7098,10 +6902,9 @@ export function startMission() {
     function worldTargets() {
       return [
         sunGroup, ...clickablePlanets, station, tiangong, ...satellites, ...geoSats, ...crafts,
-        beltInst, ...namedBelt, ...marsColony, mro, maven, terminator, ...moons,
+        beltInst, ...namedBelt, ...marsColony, mro, maven, lro, juno, parker, ...moons,
         ...moonLodGroups.map((g) => g.mesh),
         trojans.mesh, kuiper.mesh, hildas.mesh, centaurs.mesh, oortCloud, ...comets,
-        ...paths.targets(),
       ].filter(Boolean);
     }
 
@@ -7175,7 +6978,7 @@ export function startMission() {
     const _craftNdc = new THREE.Vector3();
     const easyCraft = [
       station, tiangong, hubble, jwst, voyager, voyager2, newHorizons, psycheCraft,
-      mro, maven, perseveranceMarker, curiosityMarker, ...geoSats, ...satellites,
+      mro, maven, lro, juno, parker, perseveranceMarker, curiosityMarker, ...geoSats, ...satellites,
     ].filter(Boolean);
     function addCraftPick(obj, radius) {
       if (!obj) return;
@@ -7194,6 +6997,7 @@ export function startMission() {
     satellites.forEach((s) => addCraftPick(s, 3.2));
     addCraftPick(mro, 3.6);
     addCraftPick(maven, 3.6);
+    for (const q of [lro, juno, parker]) addCraftPick(q, 3.6);
     addCraftPick(perseveranceMarker, 2.4);
     addCraftPick(curiosityMarker, 2.4);
     function craftNearCursor(clientX, clientY) {
@@ -7232,7 +7036,8 @@ export function startMission() {
           || t.closest('.btn-tour') || t.closest('.btn-earth') || t.closest('.btn-mute') || t.closest('.btn-alert')
           || t.closest('#banner') || t.closest('iframe')) return;
         if (t.closest('#info')) {
-          if (t.closest('a') || t.closest('[data-explore]')) return;
+          // "More" opens inside the card, so a tap on it must not count as closing the card.
+          if (t.closest('a') || t.closest('button:not(.info-x)') || t.closest('details')) return;
           const closing = !!(t.closest && t.closest('.info-x'));
           hideInfoCard();
           if (closing) endBodyFocus();
@@ -7279,7 +7084,7 @@ export function startMission() {
           ? `<br><a class="tx-link" href="${d.link}" target="_blank" rel="noopener noreferrer">View transaction</a>`
           : '';
         showInfoCard(`<strong>${d.kind==='sell'?'Mars to Earth':'Earth to Mars'}${badge}</strong><br>
-            ${Number(d.amount).toLocaleString()} ELON<br>${pathLine}<br>${d.source ? d.source + ' · ' : ''}${d.time}${href}`, openName, 5500);
+            ${Number(d.amount).toLocaleString()} ELON<br>${pathLine}<br>${d.source ? d.source + ' · ' : ''}${d.time}${href}<div><button type="button" class="key red go" data-explore="craft/starship"><span>Explore Starship</span></button></div>`, openName, 14000);
         return;
       }
       const p = hit.info;
@@ -7288,7 +7093,7 @@ export function startMission() {
         hideInfoCard();
         return;
       }
-      showInfoCard(infoHtml(p, { icon }), p && p.name, canExplore(p?.name || '') ? 30000 : 9000);
+      showInfoCard(infoHtml(p, { icon }), p && p.name, canExplore(p?.name || '') || exploreCraft(p?.name || '') ? 30000 : 9000);
     }
 
     window.addEventListener('dblclick', (e) => {
@@ -7332,7 +7137,6 @@ export function startMission() {
         hoverEl.style.display = 'none';
         return;
       }
-      paths.light(hit.name);
       hoverEl.textContent = hit.name;
       hoverEl.style.display = 'block';
       hoverEl.style.left = e.clientX + 'px';
@@ -7905,8 +7709,6 @@ export function startMission() {
         ud.orbitRadius = orbitOf(rAu);
       });
 
-      paths.redraw();
-
       try {
         const neptuneSpan = orbitOf(30.07);
         const camReach = Math.max(camera.position.length(), neptuneSpan);
@@ -8018,6 +7820,7 @@ export function startMission() {
     const _moonToward = new THREE.Vector3();
     const _moonAxis = new THREE.Vector3(1, 0, 0);
     const _earthAway = new THREE.Vector3();
+    const _spinSun = new THREE.Vector3(), _spinQ = new THREE.Quaternion();
     /** Its own small size up close, and never so small from further off that you lose it. */
     function sizeCraft(obj, base, half, minPx) {
       const far = apparentRadius(camera.position.distanceTo(obj.position), minPx) / half;
@@ -8112,7 +7915,10 @@ export function startMission() {
         if (p.userData.spinG && p.userData.rot && p.userData.poleRa) {
           const d = jdNow - JD_J2000;
           const w = p.userData.rot.W0 + p.userData.rot.Wdot * d;
-          p.userData.spinG.rotation.y = spinForPrimeMeridian(p.userData.poleRa[0], p.userData.poleRa[1], w);
+          const g = p.userData.spinG;
+          // This board is laid out as a mirror image, so turn each planet the other way about the Sun's direction. That keeps maps the right way round and daylight on the right side.
+          const s = _spinSun.copy(p.position).negate().applyQuaternion(g.parent.getWorldQuaternion(_spinQ).invert());
+          g.rotation.y = 2 * Math.atan2(s.x, s.z) + Math.PI - spinForPrimeMeridian(p.userData.poleRa[0], p.userData.poleRa[1], w);
         } else if (p.userData.tiltG) {
           p.userData.tiltG.rotation.y += (p.userData.spin || 0.35) * dt;
         }
@@ -8389,9 +8195,6 @@ export function startMission() {
       geoSats.forEach((s) => tickFleetCraft(s, earthPos, dt));
 
       // Earth night hemisphere faces away from the Sun (origin)
-      terminator.position.copy(earth.position);
-      terminator.lookAt(0, 0, 0);
-      terminator.rotateY(Math.PI);
 
       // Moons (no drawn orbit rings — space doesn't have those)
       moons.forEach((m) => {
@@ -8500,6 +8303,9 @@ export function startMission() {
       try {
         if (mro) tickFleetCraft(mro, mars.position, dt);
         if (maven) tickFleetCraft(maven, mars.position, dt);
+        tickFleetCraft(lro, luna.position, dt);
+        tickFleetCraft(juno, jupiter.position, dt);
+        tickFleetCraft(parker, sunGroup.position, dt);
         const marsClose = camera.position.distanceTo(mars.position) < 48;
         if (perseveranceMarker) perseveranceMarker.visible = marsClose;
         if (curiosityMarker) curiosityMarker.visible = marsClose;
@@ -8685,6 +8491,8 @@ export function startMission() {
           const center = ud.route ? ud.route.end : getPlanetWorldPos(destPlanet);
           const lift = (destPlanet.userData.radius || 4.6) + 1.7;
 
+          if (ud.booster && t > 0.1) dropBooster(rocket, ud);
+          tickStaging(ud, dt);
           if (ud.curve) {
             let pos = ud.curve.getPoint(t);
             if (ud.aside) pos.addScaledVector(ud.aside, Math.sin(Math.PI * t));
@@ -8731,7 +8539,7 @@ export function startMission() {
             ud.exhaust.material.opacity = 0.62 + Math.random() * 0.2;
           }
           if (ud.exhaustCore) {
-            ud.exhaustCore.visible = true;
+            ud.exhaustCore.visible = ud.exhaust.visible;
             ud.exhaustCore.scale.y = 0.75 + Math.random() * 0.4;
           }
           ud.particles.update(dt);
@@ -8778,7 +8586,7 @@ export function startMission() {
       }
 
       holdBodySizes();
-      paths.tick(dt, viewW(), viewH(), new Set(rockets.map((k) => k.userData.route).filter(Boolean)), camera);
+      tickSpent(dt);
       tickGuidedTour(dt);
       tickMarsFly();
       if (bodyFocus) tickBodyFocus(dt);
@@ -8797,7 +8605,7 @@ export function startMission() {
     }
     const dressed = dressSystem(scene, BASE + 'worlds/', { sun: sunGroup, sunMesh: sunCore, sunR: SUN_R, bodies: [...moons, ...namedBelt], });
     globalThis.__dogelonBusy = dressed.hold;
-    if (import.meta.env.DEV) globalThis.__mc = { scene, camera, controls, earth, mars, station, tiangong, hubble, jwst, satellites, geoSats, crafts, THREE, paths, rockets, SUN_R };
+    if (import.meta.env.DEV || import.meta.env.VITE_DBG) globalThis.__mc = { spawnRocket, pickWorld, scene, camera, controls, earth, mars, station, tiangong, hubble, jwst, satellites, geoSats, crafts, THREE, paths, rockets, SUN_R };
     animate();
 
     const fitBoard = () => {

@@ -9,7 +9,8 @@ import { Dust } from "./dust";
 import { Rocks } from "./rocks";
 import { SITES, type Site } from "./sites";
 import { Structures } from "./structures";
-import { type Moment, momentOf, playerOf } from "../history";
+import { type Moment, momentOf } from "../history";
+import { telly as makeTelly } from "./telly";
 import { gather } from "./files";
 import { type Craft, makeRocket, makeRover } from "./kit";
 import { angle, bearing, type How, type LonLat, type Route, toLL } from "./route";
@@ -29,7 +30,7 @@ const wind = (b: number) => WIND[Math.round(b / 45) % 8]!;
 const clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v);
 const wrap = (l: number) => ((((l + 180) % 360) + 360) % 360) - 180;
 type Mode = "look" | "fly" | "drive";
-export type ExplorerOptions = { host: HTMLElement; base: string; world?: string; spot?: string; /** open on the list of worlds */ pick?: boolean; onClose: () => void; onStars: () => void; sound?: () => boolean };
+export type ExplorerOptions = { host: HTMLElement; base: string; world?: string; spot?: string; /** open on the list of worlds */ pick?: boolean; onClose: () => void; onStars: () => void; onCraft?: () => void; sound?: () => boolean };
 
 /** Smoothing edges is cheap on a strong graphics chip and slow on a small one, so ask which this is. */
 const strongGpu = () => { try { const g = document.createElement("canvas").getContext("webgl2", { powerPreference: "high-performance" }), x = g?.getExtension("WEBGL_debug_renderer_info"), n = g && x ? String(g.getParameter(x.UNMASKED_RENDERER_WEBGL)) : ""; g?.getExtension("WEBGL_lose_context")?.loseContext(); return /nvidia|geforce|rtx|gtx|quadro|radeon (rx|pro)|\barc\b|apple/i.test(n) && !/llvmpipe|swiftshader/i.test(n); } catch { return false; } };
@@ -168,10 +169,7 @@ export function openExplorer(o: ExplorerOptions) {
   /** A little television, for the moments that happened where you are. */
   let telly: HTMLElement | null = null;
   const watch = (ms: Moment[], k = 0) => {
-    telly?.remove(); const m = ms[k]!, t = (telly = el("section", "xp-tv")), f = el("iframe"), x = el("button", "xp-x", "Close"), foot = el("div", "xp-tvfoot"), a = el("a", "", "Open on YouTube");
-    t.setAttribute("aria-label", "Television"); f.src = playerOf(m, false, true); f.title = m.title; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; x.type = "button"; x.addEventListener("click", () => { t.remove(); telly = null; });
-    a.href = `https://www.youtube.com/watch?v=${m.yt}`; a.target = "_blank"; a.rel = "noopener"; const tube = el("div", "xp-tube"); tube.append(f); foot.append(el("b", "", `${m.year}: ${m.title}`), el("span", "", `Video: ${m.who}`), a);
-    if (ms.length > 1) { const n = deskKey("Next moment", "white small", () => watch(ms, (k + 1) % ms.length)); foot.append(n); } t.append(x, tube, foot); board.append(t);
+    telly?.remove(); telly = makeTelly(ms[k]!, () => { telly?.remove(); telly = null; }, ms.length > 1 ? deskKey("Next moment", "white small", () => watch(ms, (k + 1) % ms.length)) : undefined); board.append(telly);
   };
   const choose = (s: ReturnType<typeof search>[number]) => { hits.hidden = true; box.value = ""; box.blur(); showSpot(s); };
   board.addEventListener("pointerdown", (e) => { if (!find.contains(e.target as Node)) hits.hidden = true; });
@@ -187,7 +185,7 @@ export function openExplorer(o: ExplorerOptions) {
       panel.append(el("h2", "", "Where to?"));
       const wrapL = el("div", "xp-worlds"), groups = [...new Set(WORLDS.map((q) => q.group))];
       for (const g of groups) { const s = el("section"); s.append(el("h3", "", g)); const r = el("div"); for (const q of WORLDS.filter((v) => v.group === g)) { const b = el("button"), i = el("i"); b.type = "button"; i.style.backgroundImage = `url(${o.base}thumb/${q.id}.webp)`; b.append(i, el("span", "", q.name)); if (q.id === w.id) b.setAttribute("aria-current", "true"); b.addEventListener("click", () => { sheet(""); void go(q.id); }); r.append(b); } s.append(r); wrapL.append(s); }
-      const st = el("section"); st.append(el("h3", "", "Beyond")); const r = el("div"), b = el("button"), i = el("i", "stars"); b.type = "button"; b.append(i, el("span", "", "The stars")); b.addEventListener("click", o.onStars); r.append(b); st.append(r); wrapL.append(st);
+      const st = el("section"); st.append(el("h3", "", "Beyond")); const r = el("div"), b = el("button"), i = el("i", "stars"); b.type = "button"; b.append(i, el("span", "", "The stars")); b.addEventListener("click", o.onStars); r.append(b); if (o.onCraft) { const v = el("button"), q = el("i"); v.type = "button"; q.style.backgroundImage = `url(${o.base}craft/thumb/iss.webp)`; v.append(q, el("span", "", "Spacecraft")); v.addEventListener("click", o.onCraft); r.append(v); } st.append(r); wrapL.append(st);
       panel.append(wrapL);
     } else if (k === "views") {
       panel.append(el("h2", "", "Views"));
@@ -385,7 +383,7 @@ export function openExplorer(o: ExplorerOptions) {
     await globe.start(o.base).then(() => Promise.race([Promise.all([files, globe.sharp]), new Promise((r) => setTimeout(r, 25000))])).catch(() => { failed = true; });
     if (g !== gen || dead) return;
     if (w.kind === "rock") void getRover();
-    const opened = () => { if (first) showSpot(first); else { flyTo(view.lon + 42, 8, view.range * 0.8, 0); say(failed ? `Some of ${n.name} did not load. Check your connection.` : w.fact, 7000); } };
+    const opened = () => { const q = first && siteOf(first.name); if (q) visit(q); else if (first) showSpot(first); else { flyTo(view.lon + 42, 8, view.range * 0.8, 0); say(failed ? `Some of ${n.name} did not load. Check your connection.` : w.fact, 7000); } };
     if (held) { held.done = opened; held.files = false; } else opened();
   };
 

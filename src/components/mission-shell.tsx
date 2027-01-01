@@ -59,7 +59,7 @@ function Key({ label, lens = "white", className = "", ...p }: { label: string; l
 
 /** Mission Control: the solar system on the big board, the flight controller's desk under it. */
 /** The place a link points at, or null when it is not one we know. */
-const deepLink = () => { const [w, s] = location.hash.slice(1).split("/"); return w && (w === "stars" || w === "worlds" || WORLD_PLACES.some((x) => x.id === w)) ? [w, s] : null; };
+const deepLink = () => { const [w, s] = location.hash.slice(1).split("/"); return w && (w === "stars" || w === "worlds" || w === "craft" || WORLD_PLACES.some((x) => x.id === w)) ? [w, s] : null; };
 
 export function MissionShell() {
   const [tip, setTip] = useState(false), [scale, setScale] = useState(0), [away, setAway] = useState(false), [page, setPage] = useState<Page>("off");
@@ -82,13 +82,14 @@ export function MissionShell() {
     open.current?.close(); open.current = null;
     history.replaceState(null, "", "#" + to + (spot ? "/" + encodeURIComponent(spot) : ""));
     if (to === "stars") { const s = await import("@/lib/explore/stars"); if (t === turn.current) open.current = s.openStars({ host: host.current!, base: WORLDS, onClose: home, onWorld: (id) => void go(id) }); }
-    else { const x = await import("@/lib/explore/explorer"); if (t === turn.current) open.current = x.openExplorer({ host: host.current!, base: WORLDS, world: to === "worlds" ? "mars" : to, pick: to === "worlds", spot, onClose: home, onStars: () => void go("stars") }); }
+    else if (to === "craft") { const c = await import("@/lib/explore/craftview"); if (t === turn.current) open.current = c.openCraft({ host: host.current!, base: WORLDS, id: spot ?? "iss", onClose: home, onWorld: (id, s) => void go(id, s), onPick: (id) => void go("craft", id) }); }
+    else { const x = await import("@/lib/explore/explorer"); if (t === turn.current) open.current = x.openExplorer({ host: host.current!, base: WORLDS, world: to === "worlds" ? "mars" : to, pick: to === "worlds", spot, onClose: home, onStars: () => void go("stars"), onCraft: () => void go("craft", "iss") }); }
   }, [home]);
 
   useEffect(() => {
     const [w, s] = deepLink() ?? [];
     if (w) void go(w, s ? decodeURIComponent(s) : undefined);
-    const click = (e: MouseEvent) => { const b = (e.target as HTMLElement).closest?.<HTMLElement>("[data-explore]"); if (b) { const i = document.getElementById("info"); if (i) i.style.display = "none"; void go(b.dataset.explore!); } };
+    const click = (e: MouseEvent) => { const b = (e.target as HTMLElement).closest?.<HTMLElement>("[data-explore]"); if (b) { const i = document.getElementById("info"); if (i) i.style.display = "none"; const [w, s] = b.dataset.explore!.split("/"); void go(w!, s); } };
     addEventListener("click", click);
     return () => { removeEventListener("click", click); open.current?.close(); open.current = null; };
   }, [go]);
@@ -139,7 +140,6 @@ export function MissionShell() {
             <Key label="Burns" {...tab("burns")} />
             <Key label="Exchanges" {...tab("venues")} />
             <AlertPrefs />
-            <Key label="Orbits" id="orbitBtn" />
             <Key label="Sound" id="muteBtn" className="btn-mute" />
           </div>
         </div>
