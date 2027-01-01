@@ -4,6 +4,7 @@
  * as he stands at rest: metres, y up, facing +z, his left is +x.
  */
 import * as THREE from "three";
+import { device } from "./lite";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { clone } from "three/examples/jsm/utils/SkeletonUtils.js";
@@ -218,9 +219,16 @@ export class Dogelon {
     for (const [bone, l] of b.by) for (const shine of [false, true]) { const q = l.filter((x) => !!x.shine === shine); if (!q.length) continue; const gs = q.map(({ g, c }) => { const n = g.attributes.position!.count, a = new Float32Array(n * 3), k = C(c); for (let i = 0; i < n; i++) a.set([k.r, k.g, k.b], i * 3); const h = new THREE.BufferGeometry(); h.setAttribute("position", g.attributes.position!.clone()); h.setAttribute("normal", g.attributes.normal!.clone()); h.setAttribute("color", new THREE.BufferAttribute(a, 3)); return h; }); put(bone, mergeGeometries(gs)!, shine ? src.shine : src.soft); }
     for (const [bone, l] of b.art) put(bone, mergeGeometries(l)!, mark); for (const [bone, l] of b.glass) put(bone, mergeGeometries(l)!, src.glass);
   }
-  play(m: Move, fade = 0.35, once = false) { if (this.style.chair !== undefined && m !== "sit") m = "sit"; if (m === this.now && !once) return; const a = this.acts.get(m); if (!a) return; const was = this.acts.get(this.now); a.reset(); a.setLoop(once ? THREE.LoopOnce : m === "walk" ? THREE.LoopRepeat : THREE.LoopPingPong, once ? 1 : Infinity); a.clampWhenFinished = true; a.timeScale = this.style.age === "elder" ? 0.8 : this.style.age === "pup" ? 1.15 : 1; a.play(); if (was && was !== a && fade) a.crossFadeFrom(was, fade, false); else if (was && was !== a) was.stop(); this.now = m; }
+  play(m: Move, fade = 0.35, once = false) { if (m !== this.wish || once) { this.wish = m; this.since = 0; this.brief = once; } if (this.style.chair !== undefined && m !== "sit") m = "sit"; if (m === this.now && !once) return; const a = this.acts.get(m); if (!a) return; const was = this.acts.get(this.now); a.reset(); a.setLoop(once ? THREE.LoopOnce : m === "walk" ? THREE.LoopRepeat : THREE.LoopPingPong, once ? 1 : Infinity); a.clampWhenFinished = true; a.timeScale = this.style.age === "elder" ? 0.8 : this.style.age === "pup" ? 1.15 : 1; a.play(); if (was && was !== a && fade) a.crossFadeFrom(was, fade, false); else if (was && was !== a) was.stop(); this.now = m; }
   get move() { return this.now; }
   long(m: Move) { return (this.acts.get(m)?.getClip().duration ?? 3) / (this.style.age === "elder" ? 0.8 : 1); }
+  private wish = ""; private since = 0; private brief = false; private both = 0; private one = 0; private floor: number | null = null;
+  /** Point a bone at its child's new place, in the body's own directions: x to their left, y up, z ahead. */
+  private aim(bone: string, child: string, x: number, y: number, z: number, k: number) { const b = this.B[bone], c = this.B[child]; if (!b || !c) return; b.updateWorldMatrix(true, false); c.updateWorldMatrix(false, false); this.root.getWorldQuaternion(QR); A1.setFromMatrixPosition(c.matrixWorld).sub(A2.setFromMatrixPosition(b.matrixWorld)).normalize(); A2.set(x, y, z).normalize().applyQuaternion(QR); QA.identity().slerp(QB.setFromUnitVectors(A1, A2), k); b.getWorldQuaternion(QB).premultiply(QA); b.parent!.getWorldQuaternion(QC).invert(); b.quaternion.copy(QC.multiply(QB)); }
+  /** Arms right up for a cheer, one hand high for a wave. People in wheelchairs too. */
+  private arms(dt: number) { this.since += dt; const t = this.t, j = this.wish === "cheer", w = this.wish === "wave" && (!this.brief || this.since < 2.6), me = this.root.children[0]!; this.both += ((j ? 1 : 0) - this.both) * Math.min(1, dt * 6); this.one += ((w ? 1 : 0) - this.one) * Math.min(1, dt * 6); this.floor ??= me.position.y; const old = this.style.age === "elder" ? 0.6 : 1;
+    if (this.both > 0.01) { const p = Math.sin(t * 8.5 * old); for (const [k, s] of [["L", 1], ["R", -1]] as const) { this.aim("arm" + k, "forearm" + k, s * 0.75, 0.8 + 0.1 * p, 0.25, this.both); this.aim("forearm" + k, "hand" + k, s * (0.28 + 0.16 * p), 1, 0.12, this.both); } } if (this.style.chair === undefined) me.position.y = this.floor + this.both * 0.1 * old * old * this.scale * Math.max(0, Math.sin(t * 8.5 * old));
+    if (this.one > 0.01) { this.aim("armR", "forearmR", -0.95, 0.42, 0.3, this.one); this.aim("forearmR", "handR", -0.2 + 0.5 * Math.sin(t * 9 * old), 1, 0.25, this.one); } }
   /** How fast this one's feet really go, metres a second. */
   get pace() { return (this.style.fem ? 0.83 : 0.7) * this.scale * (this.style.age === "elder" ? 0.8 : this.style.age === "pup" ? 1.15 : 1); }
   update(dt: number, rolled = 0) {
@@ -230,17 +238,18 @@ export class Dogelon {
     const wag = this.talking || this.now === "cheer" || this.style.age === "pup" ? 0.5 : 0.18; B.tail1!.rotation.y = Math.sin(t * (this.talking ? 11 : 5)) * wag; B.tail2!.rotation.y = Math.sin(t * (this.talking ? 11 : 5) - 0.8) * wag;
     this.gz += (Math.max(-0.9, Math.min(0.9, this.gaze)) - this.gz) * Math.min(1, dt * 4); if (Math.abs(this.gz) > 0.01) { B.neck!.rotateOnWorldAxis(UP.set(0, 1, 0), this.gz * 0.35); B.head!.rotateOnWorldAxis(UP, this.gz * 0.5); }
     if (e && this.style.chair === undefined) { B.spine2!.rotateX(0.14); B.neck!.rotateX(-0.12); }
+    this.arms(dt);
     for (const w of this.wheels) { w.rotation.order = "ZXY"; w.rotation.x += rolled / (0.274 * this.scale); }
   }
   dispose() { this.mix.stopAllAction(); this.root.removeFromParent(); for (const o of this.own) o.dispose(); }
 }
-const UP = new THREE.Vector3();
+const UP = new THREE.Vector3(), A1 = new THREE.Vector3(), A2 = new THREE.Vector3(), QA = new THREE.Quaternion(), QB = new THREE.Quaternion(), QC = new THREE.Quaternion(), QR = new THREE.Quaternion();
 type Stock = { cuts: Record<"top" | "leg" | "shoe" | "suit", THREE.BufferGeometry>; scene: THREE.Object3D; clips: THREE.AnimationClip[]; face: HTMLImageElement; skin: THREE.Texture; cloth: THREE.Texture; inv: Map<string, THREE.Matrix4>; eye: THREE.Material; glint: THREE.Material; soft: THREE.Material; shine: THREE.Material; glass: THREE.Material };
 let stock: Promise<Stock> | null = null;
 /** Everything they share, fetched once. */
 export const getStock = (base: string) => (stock ??= (async () => {
   const L = new GLTFLoader(); L.setMeshoptDecoder(MeshoptDecoder); const tx = async (f: string) => { const t = await new THREE.TextureLoader().loadAsync(base + "people/" + f); t.flipY = false; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
-  const face = new Image(); face.src = base + "people/face.webp"; const [g, skin, cloth] = await Promise.all([L.loadAsync(base + "people/dogelon.glb"), tx("fur.webp"), tx("cloth.webp"), face.decode(), document.fonts?.ready]);
+  const face = new Image(); face.src = base + "people/face.webp"; const [g, skin, cloth] = await Promise.all([L.loadAsync(base + (device.lite ? "people/dogelon-s.glb" : "people/dogelon.glb")), tx("fur.webp"), tx("cloth.webp"), face.decode(), document.fonts?.ready]);
   const scene = g.scene, inv = new Map<string, THREE.Matrix4>(); scene.updateMatrixWorld(true);
   scene.traverse((o) => { const k = o as THREE.SkinnedMesh; if (!k.isSkinnedMesh) return; const b = k.skeleton.bones[0]!, M = b.matrixWorld.clone().multiply(k.skeleton.boneInverses[0]!).multiply(k.bindMatrix), p = k.geometry.attributes.position!, n = p.count, a = new Float32Array(n * 3), h = new Float32Array(n), v = new THREE.Vector3(), hm = k.geometry.attributes._hm; for (let i = 0; i < n; i++) { v.fromBufferAttribute(p, i).applyMatrix4(M); v.toArray(a, i * 3); h[i] = hm ? hm.getX(i) : 0; } k.geometry.setAttribute("bindP", new THREE.BufferAttribute(a, 3)); k.geometry.setAttribute("hairM", new THREE.BufferAttribute(h, 1)); for (const q of k.skeleton.bones) inv.set(q.name, q.matrixWorld.clone().invert()); });
   // The parts of his body each kind of garment grows from.

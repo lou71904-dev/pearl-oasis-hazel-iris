@@ -1,5 +1,6 @@
 /** What the town is made of: real-size brick, board, tile and glass, shared by every building. */
 import * as THREE from "three";
+import { device } from "./lite";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { mats as shopMats, signBase } from "./shop";
@@ -22,7 +23,7 @@ const roomMat = () => { const m = new THREE.MeshStandardMaterial({ color: 0x0c0f
   }; m.customProgramCacheKey = () => "dgl-room"; return m; };
 const nightly = { value: 0 }; export const setNight = (v: number) => { nightly.value = v; };
 let made: Record<string, THREE.Material> | null = null;
-const tx = (base: string, f: string, srgb: boolean) => { const t = new THREE.TextureLoader().load(`${base}town/${f}.webp`); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; };
+const tx = (base: string, f: string, srgb: boolean) => { const t = new THREE.TextureLoader().load(`${base}town/${device.lite ? "s/" : ""}${f}.webp`); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = device.lite ? 4 : 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; };
 export function townMats(base: string): Record<string, THREE.Material> {
   if (made) return made; signBase(base); const M = (p: THREE.MeshStandardMaterialParameters) => new THREE.MeshStandardMaterial({ vertexColors: true, ...p }), out: Record<string, THREE.Material> = {};
   for (const [k, [r, b]] of Object.entries(PIC)) out[k] = M({ map: tx(base, k, true), normalMap: tx(base, k + "-n", false), normalScale: new THREE.Vector2(b, b), roughness: r, metalness: k === "seam" ? 0.25 : 0, side: k === "roof" || k === "tile" || k === "seam" || k === "plank" ? THREE.DoubleSide : THREE.FrontSide });
@@ -32,7 +33,7 @@ export function townMats(base: string): Record<string, THREE.Material> {
 }
 const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder); const kept = new Map<string, Promise<THREE.Group>>();
 /** One baked building, dressed. Its shapes are shared, so don't throw them away with the copy. */
-export const townModel = (base: string, file: string) => { let p = kept.get(file); if (!p) { p = loader.loadAsync(`${base}town/${file}.glb`).then((g) => { const m = townMats(base), solid: THREE.Mesh[] = []; g.scene.updateMatrixWorld(true); g.scene.traverse((o) => { const k = o as THREE.Mesh; if (!k.isMesh) return; const n = (k.material as THREE.Material).name; k.material = m[n] ?? m.paint!; k.geometry.userData.keep = true; k.castShadow = false; k.receiveShadow = !["glass", "room", "lawn", "pave", "leaf", "hedge"].includes(n); if (!["glass", "room", "lawn", "pave", "water", "sign", "food", "gold", "lit", "rubber"].includes(n)) solid.push(k); if (n === "glass" || n === "water") k.renderOrder = 6; }); // one plain copy of the whole thing, just for throwing shadows
+export const townModel = (base: string, file: string) => { let p = kept.get(file); if (!p) { p = loader.loadAsync(`${base}town/${device.lite ? "s/" : ""}${file}.glb`).then((g) => { const m = townMats(base), solid: THREE.Mesh[] = []; g.scene.updateMatrixWorld(true); g.scene.traverse((o) => { const k = o as THREE.Mesh; if (!k.isMesh) return; const n = (k.material as THREE.Material).name; k.material = m[n] ?? m.paint!; k.geometry.userData.keep = true; k.castShadow = false; k.receiveShadow = !["glass", "room", "lawn", "pave", "leaf", "hedge"].includes(n); if (!["glass", "room", "lawn", "pave", "water", "sign", "food", "gold", "lit", "rubber"].includes(n)) solid.push(k); if (n === "glass" || n === "water") k.renderOrder = 6; }); // one plain copy of the whole thing, just for throwing shadows
     const n = solid.reduce((a, q) => a + q.geometry.attributes.position!.count, 0), P = new Float32Array(n * 3), I: number[] = [], v = new THREE.Vector3(); let o = 0; for (const q of solid) { const p = q.geometry.attributes.position!, ix = q.geometry.index!; for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(q.matrixWorld); v.toArray(P, (o + i) * 3); } for (let i = 0; i < ix.count; i++) I.push(ix.getX(i) + o); o += p.count; } const sh = new THREE.BufferGeometry(); sh.setAttribute("position", new THREE.BufferAttribute(P, 3)); sh.setIndex(I); sh.userData.keep = true; shades.set(file, sh); return g.scene; }); kept.set(file, p); p.catch(() => kept.delete(file)); } return p.then((g) => g.clone(true)); };
 const shades = new Map<string, THREE.BufferGeometry>();
 /** The plain copy of a building that its shadow on the ground is cut from. */

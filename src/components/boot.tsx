@@ -6,8 +6,8 @@ import "../boot.css";
 type Step = { say: string; worth: number; part: number };
 
 /**
- * The first screen. It stays up until the desk, the solar system and all of Mars are here, so nothing pops in later
- * and Explore opens straight away. The page's own HTML draws the same screen before any code has arrived.
+ * The first screen. It stays up until the desk and the solar system are here. The worlds follow in the background
+ * while you look around, so Explore opens quickly. The page's own HTML draws the same screen before any code has arrived.
  */
 export function Boot({ base, skip }: { base: string; skip: () => boolean }) {
   const [on, setOn] = useState(true), [out, setOut] = useState(false), [line, setLine] = useState("Switching on"), [late, setLate] = useState(false);
@@ -17,7 +17,7 @@ export function Boot({ base, skip }: { base: string; skip: () => boolean }) {
     // A link straight to a world has its own loading screen.
     if (skip()) { setOn(false); return; }
     let gone = false;
-    const from = performance.now(), steps: Record<"desk" | "sky" | "mars" | "rover", Step> = { desk: { say: "Warming up the desk", worth: 1, part: 0 }, sky: { say: "Placing the planets", worth: 2, part: 0 }, mars: { say: "Bringing in Mars", worth: 4, part: 0 }, rover: { say: "Fuelling the rover", worth: 1, part: 0 } };
+    const from = performance.now(), steps: Record<"desk" | "sky", Step> = { desk: { say: "Warming up the desk", worth: 1, part: 0 }, sky: { say: "Placing the planets", worth: 2, part: 0 } };
     const paint = () => {
       if (gone) return;
       const l = Object.values(steps), v = l.reduce((a, s) => a + s.worth * s.part, 0) / l.reduce((a, s) => a + s.worth, 0);
@@ -39,18 +39,16 @@ export function Boot({ base, skip }: { base: string; skip: () => boolean }) {
       m.onProgress = was; set("sky", 1);
     };
     const saver = !!(navigator as unknown as { connection?: { saveData?: boolean } }).connection?.saveData;
-    const mars = async () => {
+    // The worlds come down quietly afterwards, nearest first, so the first screen never waits for them.
+    const rest = async () => {
       if (saver) return;
-      const { gather } = await import("@/lib/explore/files");
-      await gather(["mars-s.webp", "mars-hs.webp", "mars.webp", "mars-h.webp"].map((f) => base + f), (p) => set("mars", p), true);
-    };
-    const rover = async () => {
-      if (saver) return;
-      const files = ["kit/rover.glb", "kit/rover-wheel.glb", "kit/rider.glb", "sky.webp", "stars.bin", "stars.json", "mars-names.json"]; let n = 0;
-      await Promise.all([import("@/lib/explore/explorer").then(() => set("rover", 0.3)), ...files.map((f) => fetch(base + f).then((r) => r.arrayBuffer()).catch(() => {}).then(() => set("rover", ++n / (files.length + 1))))]);
+      const get = (l: string[]) => Promise.all(l.map((f) => fetch(base + f, { priority: "low" } as RequestInit).then((r) => r.arrayBuffer()).catch(() => {}))), phone = matchMedia("(pointer: coarse)").matches || innerWidth < 760;
+      await import("@/lib/explore/explorer").catch(() => {});
+      await get(["mars-s.webp", "mars-hs.webp", "sky.webp", "kit/rover.glb", "kit/rover-wheel.glb", "kit/rider.glb", "stars.bin", "stars.json"]); await get(["mars.webp", `mars-${phone ? "hm" : "h"}.webp`, "mars-names.json"]);
+      await get(["earth-s.webp", "earth-hs.webp", "earth.webp"]); await get([`earth-${phone ? "hm" : "h"}.webp`, "earth-night.webp", "earth-clouds.webp", "earth-names.json"]); await get([phone ? "people/dogelon-s.glb" : "people/dogelon.glb", "people/face.webp", "people/fur.webp", "people/cloth.webp"]);
     };
     void (document.fonts?.ready ?? Promise.resolve()).then(() => set("desk", 1));
-    void Promise.all([sky(), mars().catch(() => {}).then(() => set("mars", 1)), rover().catch(() => {}).then(() => set("rover", 1)), wait(900)]).then(async () => { paint(); await wait(Math.max(250, 1200 - (performance.now() - from))); leave.current(); });
+    void Promise.all([sky(), wait(700)]).then(async () => { paint(); await wait(Math.max(150, 900 - (performance.now() - from))); leave.current(); await wait(1200); await rest(); });
     return () => { gone = true; clearTimeout(slow); clearTimeout(stop); };
     // Runs once, when the page opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps

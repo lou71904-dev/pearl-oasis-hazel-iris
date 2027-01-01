@@ -4,6 +4,7 @@
  * Nothing is streamed: shapes and surface are worked out here, with the world's map only as a guide for colour.
  */
 import * as THREE from "three";
+import { device } from "./lite";
 import { SITES } from "./sites";
 import { BAKE } from "./bake";
 import { drop, grab } from "./files";
@@ -258,12 +259,12 @@ export class Globe {
     const wear = (t: THREE.Texture) => { if (this.dead) return t.dispose(); const o = this.map; this.shared.uMap!.value = this.map = t; o.dispose(); };
     const whole = (g: NonNullable<World["h"]>, u: string) => this.addGrid(base + u, { ...g, lon: -180, lat: 90, d: 360 / g.w, wrap: true, ppd: g.w / 360 });
     await Promise.all([tex(`${w.id}-s.webp`).then(wear), w.s ? whole(w.s, `${w.id}-hs.webp`) : null]);
-    this.sharp = Promise.all([tex(`${w.map ?? w.id}.webp`).then(wear), w.h ? whole(w.h, `${w.id}-h.webp`) : null, w.id === "earth" ? tex("earth-night.webp").then((t) => { if (!this.dead) this.shared.uNight!.value = this.night = t; }) : null, this.ready]).then(() => {}, () => {});
+    this.sharp = Promise.all([tex(`${w.map ?? w.id}.webp`).then(wear), w.h ? (device.lite ? whole({ ...w.h, q: w.h.q * 2, w: w.h.w / 2, h: w.h.h / 2 }, `${w.id}-hm.webp`) : whole(w.h, `${w.id}-h.webp`)) : null, w.id === "earth" ? tex("earth-night.webp").then((t) => { if (!this.dead) this.shared.uNight!.value = this.night = t; }) : null, this.ready]).then(() => {}, () => {});
   }
   /** Done when the full colour map and the full heights are in. */
   sharp: Promise<void> = Promise.resolve();
   /** The files a world opens with. After these, nothing more is ever downloaded for its ground except the close-ups of famous places. */
-  static files(w: World, base: string) { return [`${w.id}-s.webp`, w.s && `${w.id}-hs.webp`, `${w.map ?? w.id}.webp`, w.h && `${w.id}-h.webp`, w.id === "earth" && "earth-night.webp"].filter((x): x is string => !!x).map((x) => base + x); }
+  static files(w: World, base: string) { return [`${w.id}-s.webp`, w.s && `${w.id}-hs.webp`, `${w.map ?? w.id}.webp`, w.h && `${w.id}-${device.lite ? "hm" : "h"}.webp`, w.id === "earth" && "earth-night.webp"].filter((x): x is string => !!x).map((x) => base + x); }
   private fileCb = new Map<number, (d: Uint16Array | null) => void>(); private fileId = 0; private stop = new AbortController();
   private file(url: string, w: number, h: number): Promise<Uint16Array> {
     if (typeof OffscreenCanvas === "undefined" || typeof createImageBitmap === "undefined") return pixels(url).then((p) => unpack(p, w, h));

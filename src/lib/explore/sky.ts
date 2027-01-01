@@ -1,5 +1,6 @@
 /** What is above you: real stars where they really are, the Milky Way, the Sun, and the planet or moon hanging in the sky. */
 import * as THREE from "three";
+import { device } from "./lite";
 import { AIR, airUniforms } from "./globe";
 import type { Look } from "./looks";
 import { type World, WORLDS, apply, skyFrame, worldOf } from "./worlds";
@@ -71,7 +72,7 @@ export class Sky {
         // How thick the cloud is over one spot: two sizes of lump, pushed about by a third.
         float cloud(vec2 p, vec2 a, vec2 b){ vec2 w = (textureGrad(uPic, p * .21 + uT * .0004, a * .21, b * .21).bg - .5) * .5; vec4 x = textureGrad(uPic, p + w + uT * .0012, a, b), y = textureGrad(uPic, p * 3.7 - w * 2. + uT * .003, a * 3.7, b * 3.7); return mix(x.r * .72 + y.r * .28, x.g * .6 + y.g * .4, uCl.w); }
         void main(){
-          vec4 h = uInv * vec4(v, 0.5, 1.0); vec3 rd = normalize(h.xyz / h.w); float el = dot(rd, uCamUp), day = smoothstep(-.16, .10, dot(uCamUp, uSun)), g = max(dot(rd, uSun), 0.); vec4 a = air(rd, 1e9, 10);
+          vec4 h = uInv * vec4(v, 0.5, 1.0); vec3 rd = normalize(h.xyz / h.w); float el = dot(rd, uCamUp), day = smoothstep(-.16, .10, dot(uCamUp, uSun)), g = max(dot(rd, uSun), 0.); vec4 a = air(rd, 1e9, ${device.lite ? 6 : 10});
           vec3 c = a.rgb; float al = a.a;
           float under = uCl.x * (1. - smoothstep(uCl.y * .7, uCl.y, uAltk));
           if (under > 0. && el > .004) {
@@ -101,7 +102,7 @@ export class Sky {
     this.turn.matrixAutoUpdate = false;
     this.turn.matrix.set(...f[0], 0, ...f[1], 0, ...f[2], 0, 0, 0, 0, 1);
     this.turn.matrixWorldNeedsUpdate = true;
-    this.milky.material.color.setScalar(3.6 * (1 - dayLight * 0.9) * dim);
+    this.milky.material.color.setScalar(3.6 * Math.max(0, 1 - dayLight * 1.15) * dim);
     if (this.star) this.star.uniforms.uDim!.value = Math.max(0, 1 - dayLight * 1.6) * dim;
     const a = Math.max(0.5 / Math.max(this.auFromSun, 0.3), 0.045) * 0.06;
     this.sun.position.copy(sun).multiplyScalar(3.5); this.glow.position.copy(this.sun.position);

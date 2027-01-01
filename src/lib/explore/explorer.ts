@@ -15,6 +15,7 @@ import { gather } from "./files";
 import { type Craft, makeRocket, makeRover } from "./kit";
 import { angle, bearing, type How, type LonLat, type Route, toLL } from "./route";
 import { ringGeo, Sky } from "./sky";
+import { device } from "./lite";
 import { Town } from "./town";
 import { setNight } from "./brick";
 import { Chat, type Extra, snapshot } from "./chat";
@@ -46,7 +47,8 @@ export function openExplorer(o: ExplorerOptions) {
   board.append(canvas, marks);
   o.host.append(root);
   const phone = matchMedia("(pointer: coarse)").matches || innerWidth < 760;
-  const R = new THREE.WebGLRenderer({ canvas, antialias: strongGpu(), stencil: true, powerPreference: "high-performance" });
+  const R = new THREE.WebGLRenderer({ canvas, antialias: phone || strongGpu(), stencil: true, powerPreference: "high-performance" });
+  device.lite = phone; R.debug.checkShaderErrors = !!import.meta.env.VITE_DBG;
   R.autoClear = false;
   R.outputColorSpace = THREE.SRGBColorSpace;
   const camera = new THREE.PerspectiveCamera(46, 1, 0.1, 100), nextCam = new THREE.PerspectiveCamera(46, 1, 1, 1e6), skyCam = new THREE.PerspectiveCamera(46, 1, 0.01, 20);
@@ -109,7 +111,7 @@ export function openExplorer(o: ExplorerOptions) {
   waitBar.setAttribute("role", "progressbar"); waitBar.append(waitFill); waitGo.type = "button"; wait.append(waitName, waitSay, waitBar, waitGo);
 
   /* ------------------------------------------------------------------ loading: nothing is shown until it is whole */
-  let held: { from: number; most: number; part: number; base: number; quiet: number; done: () => void; files: boolean } | null = null;
+  let held: { from: number; most: number; part: number; base: number; quiet: number; done: () => void; files: boolean; /** still getting something else ready */ block?: boolean; /** drawing behind the cover, so nothing is new when it lifts */ warm?: number } | null = null;
   const showPart = (v: number) => { if (!held) return; held.part = Math.max(held.part, Math.min(1, v)); waitFill.style.transform = `scaleX(${held.part})`; waitBar.setAttribute("aria-valuenow", String(Math.round(held.part * 100))); };
   /** Cover the view. `base` is how much of the bar the files take; the rest is the ground being built. */
   const cover = (name: string, line: string, base: number, done: () => void) => {
@@ -128,7 +130,8 @@ export function openExplorer(o: ExplorerOptions) {
     showPart(h.base + (1 - h.base) * 0.98 * (1 - left / h.most));
     // Only ever lifted on ground that is whole, all the way round.
     h.quiet = left === 0 ? h.quiet + 1 : 0;
-    if (h.quiet > 3 || age > 90000) reveal();
+    const set = !h.block && (mode === "look" || age > 20000 || ((built?.ready ?? true) && (town?.ready ?? true)));
+    if (h.warm) { if (++h.warm > 5) reveal(); } else if ((h.quiet > 3 && set) || age > 90000) h.warm = 1;
   };
 
   let noteT = 0;
@@ -551,15 +554,21 @@ export function openExplorer(o: ExplorerOptions) {
   let arrive: ReturnType<typeof clearing> | null = null;
   const climbIn = () => {
     if (!route) return; const r = route; if (angle(r.a, r.b) * w.R < 1500) { say("That is close enough to drive."); return; } panel.hidden = true; panelOf = ""; const A = clearing(...r.a), [lo, la] = toLL(A.d); parked?.dispose(); parked = null;
-    land(lo, la, bearing(r.a, r.b), "fly", "the launch pad", () => { arrive = clearing(...r.b); voyage?.dispose(); voyage = new Voyage(globe, o.base, { a: A.d, b: arrive.d, from: r.an, to: r.bn }, phone, env, say, o.sound?.() ?? true); seat.firstElementChild!.textContent = "Window seat"; trip.hidden = false; root.classList.add("flying"); });
+    land(lo, la, bearing(r.a, r.b), "fly", "the launch pad", () => { seat.firstElementChild!.textContent = "Window seat"; trip.hidden = false; });
+    // Both ends of the trip are made ready behind the cover, so nothing has to be built on the way down.
+    const h = held, g = gen, ok = () => g === gen && !dead && held === h; if (!h) return; h.block = true; waitName.textContent = "Boarding"; waitSay.textContent = `Getting Starship and ${r.bn} ready`;
+    void (async () => {
+      await globe.near(o.base, ...r.b); while (ok() && h.files) await new Promise((q) => setTimeout(q, 40)); if (!ok()) return; arrive = clearing(...r.b); voyage?.dispose(); voyage = new Voyage(globe, o.base, { a: A.d, b: arrive.d, from: r.an, to: r.bn }, phone, env, say, o.sound?.() ?? true); root.classList.add("flying");
+      await Promise.race([getRover(), new Promise((q) => setTimeout(q, 8000))]); if (arrive.site) { if (built) built.only = ""; await Promise.race([Promise.all([built?.prepare(arrive.site.name, ok), w.id === "earth" ? town?.prepare(arrive.site, ok) : null, voyage.room.ready]), new Promise((q) => setTimeout(q, 25000))]); } else if (town) { town.hold = null; }
+    })().catch(() => {}).finally(() => { h.block = false; });
   };
   /** Straight to the landing, once the ground there is whole. */
   const hurry = () => { if (voyage?.skip()) { note.classList.remove("on"); cover("Coming down", `Building the ground at ${voyage.to}`, 0, () => {}); } };
   /** Step out at the other end. */
   const stepOut = () => {
-    const v = voyage, a = arrive; if (!v || !a) return; voyage = null; parked = v; trip.hidden = true; root.classList.remove("flying"); route = null; plan.a = plan.b = null; buildLine(); craft.dir = a.out.d; craft.head = a.out.head; craft.v = 0; if (built && a.site) built.visiting = a.site.name; mode = "fly"; setMode("drive", true); if (rocks) rocks.free = craft.dir; free = craft.dir; swoop = 1; gaze = a.site && a.site.stand[0] > 90 ? 1 : 0; say(`Welcome to ${v.to}. Your rover is ready.`, 6000);
+    const v = voyage, a = arrive; if (!v || !a) return; voyage = null; parked = v; trip.hidden = true; root.classList.remove("flying"); route = null; plan.a = plan.b = null; buildLine(); craft.dir = a.out.d; craft.head = a.out.head; craft.v = 0; if (built && a.site) built.visiting = a.site.name; if (town) town.hold = null; mode = "fly"; setMode("drive", true); if (rocks) rocks.free = craft.dir; free = craft.dir; swoop = 1; gaze = a.site && a.site.stand[0] > 90 ? 1 : 0; say(`Welcome to ${v.to}. Your rover is ready.`, 6000);
   };
-  const endTrip = () => { voyage?.dispose(); parked?.dispose(); voyage = parked = null; trip.hidden = true; root.classList.remove("flying"); };
+  const endTrip = () => { if (town) town.hold = null; voyage?.dispose(); parked?.dispose(); voyage = parked = null; trip.hidden = true; root.classList.remove("flying"); };
   const inspect = (key: string) => {
     const t = built?.find(key); if (!t) return;
     const r = Math.max(t.item.r, (t.item.tall ?? 2) * 0.6), [lo, la] = toLL(craft.dir), [x, y] = toLL(t.d);
@@ -597,17 +606,16 @@ export function openExplorer(o: ExplorerOptions) {
 
   /* ------------------------------------------------------------------ every frame */
   let seen: D3 | null = null; const roam: [number, number] = [0, 0];
-  let stare = 0, raise = 0, camLift = 0, last = performance.now(), lastAlt = 1e7, raf = 0, uiT = 0, slow = 0, ratio = Math.min(devicePixelRatio || 1, 1.5);
+  let stare = 0, raise = 0, camLift = 0, last = performance.now(), lastAlt = 1e7, raf = 0, uiT = 0, good = 0, ratio = Math.min(devicePixelRatio || 1, 1.5), top = Math.min(devicePixelRatio || 1, 2); const low = Math.min(1, devicePixelRatio || 1), times: number[] = [];
   const size = () => { const W0 = board.clientWidth, H0 = board.clientHeight; R.setPixelRatio(ratio); R.setSize(W0, H0, false); camera.aspect = skyCam.aspect = W0 / Math.max(1, H0); camera.fov = skyCam.fov = W0 < H0 ? 58 : 46; };
   const ro = new ResizeObserver(size); ro.observe(board); size();
   const smooth = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
   const tick = (now: number) => {
     raf = requestAnimationFrame(tick);
-    const dt = Math.min(0.06, (now - last) / 1000); last = now;
+    const gone = (now - last) / 1000, dt = Math.min(0.06, gone); last = now;
     if (!globe) return;
-    // Slow device: draw fewer pixels rather than fewer frames.
-if (!held && !(window as unknown as { __full?: number }).__full) slow += dt > 0.055 ? 4 : dt > 0.03 ? 1.5 : dt < 0.02 ? -0.6 : 0;
-    if (slow > 50) { slow = 0; if (ratio > 0.8) { ratio = Math.max(0.75, ratio * 0.8); size(); } else if (globe.ease < 1.6) globe.ease += 0.2; } slow = Math.max(-60, slow);
+    // Draw as sharp as this device can keep up with. Judged on a typical frame, so one hiccup never costs sharpness, and it comes back when there is room.
+    if (!held && !(window as unknown as { __full?: number }).__full && gone < 0.25) { times.push(gone); if (times.length >= 60) { times.sort((x, y) => x - y); const typical = times[30]!; times.length = 0; if (typical > 0.0285 && ratio > low) { top = Math.min(top, ratio * 0.97); ratio = Math.max(low, ratio * 0.87); good = 0; size(); } else if (typical > 0.036 && globe.ease < 1.5) { globe.ease += 0.15; } else if (typical < 0.0195 && ratio < top - 0.04 && ++good >= 4) { good = 0; ratio = Math.min(top, ratio * 1.1); size(); } } }
     frame(dt);
   };
   /** The camera for a view hung off a point on the ground. */
@@ -685,7 +693,7 @@ if (!held && !(window as unknown as { __full?: number }).__full) slow += dt > 0.
     scatter(cam, clamp(el0 * 8 + 0.4, 0, 1));
     if (built) built.high = craft.alt;
     if (built && globe.ex === 1) built.update(mode === "look" ? dirOf(view.lon, view.lat) : craft.dir, cam, agl, sun, clamp(el0 * 8 + 0.4, 0, 1), performance.now() / 1000);
-    if (town) { setNight(1 - clamp(el0 * 5 + 0.3, 0, 1)); town.update(held ? 0 : dt, craft.dir, Math.abs(craft.v), cam, sun, clamp(el0 * 8 + 0.4, 0, 1), mode !== "look" && globe.ex === 1 && agl < 700 && (!voyage || agl < 300)); hail.hidden = !hail.dataset.on || !!chat || mode !== "drive" || !!held; goKey.hidden = mode !== "drive" || !!chat || !!held || !town.canLaunch; }
+    if (town) { setNight(1 - clamp(el0 * 5 + 0.3, 0, 1)); town.update(held ? 0 : dt, craft.dir, Math.abs(craft.v), cam, sun, clamp(el0 * 8 + 0.4, 0, 1), (!!voyage || mode !== "look") && globe.ex === 1 && (!!voyage || agl < 700), !!held); hail.hidden = !hail.dataset.on || !!chat || mode !== "drive" || !!held; goKey.hidden = mode !== "drive" || !!chat || !!held || !town.canLaunch; }
     if (voyage) voyage.smokeStep(held ? 0 : dt, sun, clamp(el0 * 8 + 0.4, 0, 1)); else if (parked) { parked.rest(cam); parked.smokeStep(dt, sun, clamp(el0 * 8 + 0.4, 0, 1)); if (parked.far > 12_000) { parked.dispose(); parked = null; } }
     shade.visible = mode === "drive" && !!rover;
     if (rover) { rover.root.visible = mode === "drive"; if (mode === "drive") { settle(cam, dt); cast(cam, Math.max(0, craft.sit! - craft.ground - 0.3), clamp(el0 * 4, 0, 1)); const n = el0 < 0.06 ? 60 : 0; rover.lamps.forEach((l) => { l.intensity = n; }); } }
@@ -695,13 +703,16 @@ if (!held && !(window as unknown as { __full?: number }).__full) slow += dt > 0.
       dust.update(dt, cam, [-0.884, 0.884].map((x) => at(slide(slide(craft.dir, craft.head, -1.05).d, craft.head + 90, x).d, craft.sit! + 0.12)), fd, craft.dir, craft.v, !craft.up, clamp(el0 * 4 + 0.15, 0.06, 1), canvas.height / (2 * Math.tan((camera.fov / 2) * RAD)));
     } else if (dust) dust.points.visible = false;
     if (parked && parked.body.parent !== globe.scene) globe.scene.add(parked.body); const own = voyage ? voyage.body : rover?.root.visible ? rover.root : rocket?.root.visible ? rocket.root : null;
-    if (held) return;
+    if (held && !held.warm) return;
+    // Behind the cover, draw everything once, even what is out of view, so phones have it all in hand.
+    const loose: THREE.Object3D[] = [], hid: THREE.Object3D[] = []; if (held?.warm === 1) { for (const r of [...(built?.roots() ?? []), ...(town?.roots() ?? []), ...(rover ? [(globe.scene.add(rover.root), rover.root)] : [])]) { if (!r.visible) { r.visible = true; hid.push(r); } } globe.scene.traverse((q) => { if (q.frustumCulled && (q as THREE.Mesh).isMesh) { q.frustumCulled = false; loose.push(q); } }); if (voyage) { R.compile(voyage.room.scene, voyage.room.eye); voyage.room.step(0.016, voyage.t, { free: true, seated: false, shake: 0, heat: 0, h: 0, left: 60, speed: "" }); } }
     R.clear(); R.render(sky.back, skyCam); R.clearDepth();
     globe.scene.add(lights.key, lights.hemi); globe.scene.environment = env;
     if (own && !flying) globe.scene.add(own);
     R.render(globe.scene, camera);
     if (own && flying) { actors.add(own); actors.environment = env; actors.environmentIntensity = globe.scene.environmentIntensity; actors.add(lights.key, lights.hemi); const n = camera.near, f = camera.far; camera.near = voyage ? 2 : w.kind === "gas" ? 1 : 0.4; camera.far = voyage ? 1500 : w.kind === "gas" ? 60_000 : 200; camera.updateProjectionMatrix(); R.clearDepth(); R.render(actors, camera); camera.near = n; camera.far = f; camera.updateProjectionMatrix(); }
-    if (voyage?.inside) { const e = voyage.room.eye; e.aspect = camera.aspect; e.fov = camera.aspect < 1 ? 74 : 56; e.updateProjectionMatrix(); R.clearDepth(); R.render(voyage.room.scene, e); }
+    for (const q of loose) q.frustumCulled = true; for (const q of hid) q.visible = false;
+    if (voyage && (voyage.inside || held?.warm)) { const e = voyage.room.eye; e.aspect = camera.aspect; e.fov = camera.aspect < 1 ? 74 : 56; e.updateProjectionMatrix(); R.clearDepth(); R.render(voyage.room.scene, e); }
     if (!voyage) drawNames(cam); else if (labels.size) { for (const e of labels.values()) e.remove(); labels.clear(); }
     if ((uiT += dt) > 0.12) {
       uiT = 0; if (voyage) { [...tBar.children].forEach((c, i) => { c.className = i < voyage!.stage ? "did" : i === voyage!.stage ? "now" : ""; }); tH.textContent = dist(Math.max(0, voyage.h)); tV.textContent = `${Math.round(Math.min(voyage.speed, Math.sqrt(w.g * Math.min(w.R, voyage.far2))) * 3.6).toLocaleString("en")} km/h`; tL.textContent = `${Math.ceil(voyage.left)} s`; } const gh = w.kind === "rock" ? globe.height(ll[0], ll[1], 20) / globe.ex : 0;

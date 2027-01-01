@@ -4,8 +4,20 @@ Live $ELON trades fly as rockets between Earth and Mars on the big board. Below 
 
 - **35 worlds.** Look down from orbit, land, drive Dogelon's rover or fly his rocket. The Sun and the giant planets have no ground, so you fly through their clouds.
 - **Find a place.** Search official place names on 27 worlds.
-- **Routes.** Pick two places and choose walk, rover or rocket hop. Routes follow the ground and avoid steep slopes. Press **Ride it** to travel one.
+- **Routes.** Pick two places and choose walk, rover or Starship. Routes on the ground avoid steep slopes. Press **Board** to fly there as a passenger, with a window seat.
+- **Towns.** Sixteen famous places on Earth have a small Dogelon town beside them, with people to talk to, traffic, and a launch board. On launch days the rocket leaves when the real one does.
 - **Stars.** Fly among 10,188 real stars.
+
+## The exchange names on the tape are not listings
+
+The tape shows $ELON buys and sells as they happen, and the exchange name next to each one only says **where that trade took place**. It is not a listing announcement, a partnership or an endorsement, and no exchange has any part in this app.
+
+- **Buy or sell** is which way the trade went. A buy flies from Earth to Mars, a sell flies back.
+- **The name** (such as Gate, KuCoin, MEXC, Crypto.com or Uniswap) is the market the trade came from, read from that market's public price feed.
+- **A lamp** on the desk means the app is receiving that market's feed right now. A dark lamp means no connection, not that the market stopped trading $ELON.
+- **If a name is missing,** it only means the app does not read that market. The tape is not a full list of places that trade $ELON.
+
+Check an exchange's own site before you trade there. Nothing here is financial advice.
 
 ## Run it
 
