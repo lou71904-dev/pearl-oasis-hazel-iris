@@ -1,6 +1,7 @@
 /** The living part of the mini world: Dogelons who walk, wave and talk, traffic, the launch board, and launches on the days they really happen. */
 import * as THREE from "three";
 import { CARS, car } from "./cars";
+import { Crew } from "./crew";
 import { CAST, type Folk } from "./cast";
 import { Dogelon, getStock } from "./dogelons";
 import { Plume, Smoke, Thunder } from "./fire";
@@ -24,12 +25,14 @@ export class Town {
   private acts: Actor[] = []; private autos: Auto[] = []; private blob = blobMat(); private tick = 0; private q = new THREE.Quaternion(); private stock: Awaited<ReturnType<typeof getStock>> | null = null; private todo: Actor[] = []; private carsDue = 0; private talkTo: Actor | null = null; private closest: Actor | null = null; private list: Flight[] = []; private board: { root: THREE.Group; tex: THREE.CanvasTexture; g: CanvasRenderingContext2D; at: number; alt: number } | null = null;
   private show: { t: number; real: boolean; flight: Flight | null; rocket: THREE.Object3D; root: THREE.Object3D; item: { d: D3; alt: number; up: THREE.Vector3; head: number }; plume: Plume; smoke: Smoke; loud: Thunder; puff: number; said: number; side: number } | null = null; private done = new Set<string>();
   /** a place being got ready from far away */ hold: Site | null = null;
-  get ready() { return !this.site || !this.v || (!!this.stock && !this.todo.length); }
-  roots() { return [...this.acts.map((a) => a.me?.root), ...this.autos.map((a) => a.root)].filter((r): r is THREE.Group => !!r); }
+  /** whoever works in the factories */ readonly crew: Crew;
+  get ready() { return this.crew.ready && this.still; }
+  private get still() { return !this.site || !this.v || (!!this.stock && !this.todo.length); }
+  roots() { return [...this.crew.roots(), ...this.acts.map((a) => a.me?.root), ...this.autos.map((a) => a.root)].filter((r): r is THREE.Group => !!r); }
   private step() { const a = this.todo.shift(); if (!a || !this.stock) return; a.me = new Dogelon(a.folk.look, this.stock, a.n); a.me.root.visible = false; this.io.globe.scene.add(a.me.root); }
   /** Cast a town before anybody gets there. */
   async prepare(s: Site, left: () => boolean) { this.hold = s; if (this.site !== s) this.open(s); if (!this.v) return; this.stock = await getStock(this.io.base); while (this.todo.length && left()) { this.step(); await new Promise((r) => setTimeout(r, 0)); } while (this.carsDue && left()) { this.carsDue--; this.park(this.carsDue); await new Promise((r) => setTimeout(r, 0)); } for (const r of this.roots()) r.visible = false; }
-  constructor(private io: TownIO) { void flights().then((l) => { this.list = l; if (this.site) this.next = this.pick(this.site); }); }
+  constructor(private io: TownIO) { this.crew = new Crew(io, this.blob); void flights().then((l) => { this.list = l; if (this.site) this.next = this.pick(this.site); }); }
   private off(x: number, n: number): D3 { const c = dirOf(this.site!.lon, this.site!.lat), h = Math.hypot(c[0], c[2]) || 1e-9, e: D3 = [c[2] / h, 0, -c[0] / h], N: D3 = [c[1] * e[2], c[2] * e[0] - c[0] * e[2], -c[1] * e[0]], R = this.io.globe.w.R, o: D3 = [c[0] + (e[0] * x + N[0] * n) / R, c[1] + (N[1] * n) / R, c[2] + (e[2] * x + N[2] * n) / R], l = Math.hypot(...o); return [o[0] / l, o[1] / l, o[2] / l]; }
   private ll(d: D3): [number, number] { return [Math.atan2(d[0], d[2]) / RAD, Math.asin(Math.max(-1, Math.min(1, d[1]))) / RAD]; }
   /** metres east and north of the site */
@@ -52,7 +55,12 @@ export class Town {
   /** Stand something on the spot, facing a compass heading. Our people look along +z, machines along -z. */
   private set(o: THREE.Object3D, d: D3, alt: number, head: number, cam: D3, plusZ: boolean) { const R = this.io.globe.w.R + alt, up = V1.set(...d), e = V2.set(d[2], 0, -d[0]).normalize(), n = V3.crossVectors(up, e), h = head * RAD, z = V4.copy(n).multiplyScalar(Math.cos(h)).addScaledVector(e, Math.sin(h)); if (!plusZ) z.negate(); const x = V5.crossVectors(up, z).normalize(); o.quaternion.setFromRotationMatrix(M.makeBasis(x, up, z)); o.position.set(d[0] * R - cam[0], d[1] * R - cam[1], d[2] * R - cam[2]); }
   update(dt: number, here: D3, v0: number, cam: D3, sun: THREE.Vector3, day: number, on: boolean, quick = false) {
-    const g = this.io.globe, R = g.w.R; this.tick++; this.near = []; let s: Site | null = null, m = 1e9; if (on) for (const q of SITES.earth ?? []) { const c = dirOf(q.lon, q.lat), d = Math.hypot(here[0] - c[0], here[1] - c[1], here[2] - c[2]) * R; if (d < m) { m = d; s = q; } } if (m > 1400) s = null; if (this.hold) s = this.hold;
+    this.crew.update(dt, here, v0, cam, on, (o, d, alt, head) => this.set(o, d, alt, head, cam, true), quick); this.streets(dt, here, v0, cam, sun, day, on, quick); this.near.push(...this.crew.near);
+    const w = this.crew.closest, mine = this.pal && (!w || this.palFar < this.crew.gap) ? this.pal.folk : w && this.crew.gap < 7.5 && v0 < 8 ? this.crew.folkOf(w) : null; if (mine?.id !== this.met) { this.met = mine?.id; this.who = mine; this.io.onNear(mine); } else if (mine) this.who = mine;
+  }
+  private pal: Actor | null = null; private palFar = 1e9; private met: string | undefined; private who: Folk | null = null;
+  private streets(dt: number, here: D3, v0: number, cam: D3, sun: THREE.Vector3, day: number, on: boolean, quick: boolean) {
+    this.pal = null; const g = this.io.globe, R = g.w.R; this.tick++; this.near = []; let s: Site | null = null, m = 1e9; if (on) for (const q of SITES.earth ?? []) { const c = dirOf(q.lon, q.lat), d = Math.hypot(here[0] - c[0], here[1] - c[1], here[2] - c[2]) * R; if (d < m) { m = d; s = q; } } if (m > 1400) s = null; if (this.hold) s = this.hold;
     if (s !== this.site) { if (s) this.open(s); else this.close(); } if (!this.site || !this.v) return; if (this.hold) { const c = dirOf(this.site.lon, this.site.lat); if (Math.hypot(c[0] * R - cam[0], c[1] * R - cam[1], c[2] * R - cam[2]) > 2500) { for (const a of this.acts) { if (a.me) a.me.root.visible = false; a.blob.visible = false; } for (const a of this.autos) a.root.visible = a.blob.visible = false; if (this.board) this.board.root.visible = false; return; } } if (this.board) this.board.root.visible = true; const built = this.io.built(), me = this.en(here), [mf, mr] = this.fr(...me);
     // somebody new steps out every few frames, so nothing stalls
     if (this.stock && this.todo.length && (quick || this.tick % 5 === 0)) this.step();
@@ -73,16 +81,16 @@ export class Town {
       const [e, n] = this.v.to(a.f, a.r), d = this.off(e, n); if ((this.tick + a.low * 3) % 9 === 0 || a.alt < -1e8) { const onSq = sq !== undefined && Math.hypot(a.f - SQUARE[0], a.r - SQUARE[1]) < 11, b = built?.topAt(d) ?? -1e9, want = Math.max(this.ground(d), onSq ? sq + 0.15 : -1e9, b); a.alt = a.alt < -1e8 || Math.abs(want - a.alt) > 1 ? want : a.alt + (want - a.alt) * 0.5; }
       const far = Math.hypot(...([0, 1, 2] as const).map((i) => d[i] * (R + a.alt) - cam[i])); p.root.visible = a.blob.visible = far < (this.io.phone ? 55 : 150); if (!p.root.visible) continue; this.set(p.root, d, a.alt, a.head, cam, true); this.set(a.blob, d, a.alt + 0.02, a.head, cam, true); const slow = far > 45 ? 3 : 1; if ((this.tick + a.low) % slow === 0) p.update(dt * slow, moved * slow); if (far < 32 && on) { const [lon, lat] = this.ll(d); this.near.push({ key: a.folk.id, name: a.folk.name, lon, lat, up: a.folk.look.tall + 0.22 }); }
     }
-    const pal = cd < 6.5 && v0 < 8 ? close : null; if (pal !== this.closest) { this.closest = pal; this.io.onNear(pal?.folk ?? null); } if (this.talkTo && cd > 13) this.hush();
+    this.closest = this.pal = cd < 6.5 && v0 < 8 ? close : null; this.palFar = cd; if (this.talkTo && cd > 13) this.hush();
     if (road !== undefined) this.drive(dt, me, road, cam); this.signs(cam, here); this.launchLoop(dt, cam, sun, day, here);
   }
-  get folk() { return this.closest?.folk ?? null; }
+  get folk() { return this.who; }
   /** Somebody to look at closely while they talk. */
-  find(key: string) { const a = this.acts.find((q) => q.folk.id === key); if (!a?.me || !this.v) return null; return { d: this.off(...this.v.to(a.f, a.r)), alt: a.alt, head: a.head, item: { tall: a.folk.look.tall, r: 0.55, note: undefined } }; }
-  talk(key: string): Folk | null { const a = this.acts.find((q) => q.folk.id === key); if (!a?.me) return null; this.hush(); this.talkTo = a; a.goal = null; this.speak(true); return a.folk; }
-  speak(on: boolean, big = false) { const p = this.talkTo?.me; if (!p) return; p.talking = on ? 1 : 0; p.play(on ? (big ? "excited" : "talk") : "idle", 0.4); }
-  cheer() { this.talkTo?.me?.play("cheer", 0.3); }
-  hush() { const a = this.talkTo; if (a?.me) { a.me.talking = 0; a.me.play("idle"); a.busy = 0; a.wait = 4; } this.talkTo = null; }
+  find(key: string) { if (key.startsWith("w:")) return this.crew.find(key); const a = this.acts.find((q) => q.folk.id === key); if (!a?.me || !this.v) return null; return { d: this.off(...this.v.to(a.f, a.r)), alt: a.alt, head: a.head, item: { tall: a.folk.look.tall, r: 0.55, note: undefined } }; }
+  talk(key: string): Folk | null { if (key.startsWith("w:")) { this.hush(); const f = this.crew.talk(key); if (f) this.speak(true); return f; } const a = this.acts.find((q) => q.folk.id === key); if (!a?.me) return null; this.hush(); this.talkTo = a; a.goal = null; this.speak(true); return a.folk; }
+  speak(on: boolean, big = false) { const p = this.talkTo?.me ?? this.crew.hand; if (!p) return; p.talking = on ? 1 : 0; p.play(on ? (big ? "excited" : "talk") : "idle", 0.4); }
+  cheer() { (this.talkTo?.me ?? this.crew.hand)?.play("cheer", 0.3); }
+  hush() { this.crew.hush(); const a = this.talkTo; if (a?.me) { a.me.talking = 0; a.me.play("idle"); a.busy = 0; a.wait = 4; } this.talkTo = null; }
   get talking() { return !!this.talkTo; }
   /* ---------------------------------------------------------------- traffic */
   private park(i: number) {
@@ -133,7 +141,7 @@ export class Town {
     const late = t - Math.max(far, dist) / 343, heard = late > -2 ? Math.min(1, (late + 2) / 2) * Math.min(1, power) : 0, loud = heard * Math.min(1, (700 * P.kick) / Math.max(250, dist)) ** 0.8; S.loud.set(loud, Math.min(1, 900 / dist)); this.shake = loud * 0.05; if (t > 62) this.finish();
   }
   private finish() { const S = this.show; if (!S) return; this.show = null; S.plume.dispose(); S.smoke.dispose(); S.loud.close(); S.rocket.quaternion.identity(); S.rocket.position.set(0, 0, 0); S.rocket.visible = !S.real; this.eye = null; this.shake = 0; this.io.onLaunch("gone", S.real ? "And it is away. The pad stays empty until the next one rolls out." : "Practice over. The rocket is back on its pad."); void flights().then((l) => { this.list = l; if (this.site) this.next = this.pick(this.site); }); }
-  private close() { this.finish(); this.hush(); for (const a of this.acts) { a.me?.dispose(); a.blob.removeFromParent(); a.blob.geometry.dispose(); } for (const a of this.autos) { a.root.removeFromParent(); a.root.traverse((o) => (o as THREE.Mesh).geometry?.dispose()); a.blob.removeFromParent(); a.blob.geometry.dispose(); } if (this.board) { this.board.root.removeFromParent(); this.board.root.traverse((o) => (o as THREE.Mesh).geometry?.dispose()); this.board.tex.dispose(); this.board = null; } this.acts = []; this.autos = []; this.todo = []; this.site = null; this.v = null; if (this.closest) { this.closest = null; this.io.onNear(null); } this.near = []; }
-  dispose() { this.close(); this.blob.dispose(); }
+  private close() { this.finish(); this.hush(); for (const a of this.acts) { a.me?.dispose(); a.blob.removeFromParent(); a.blob.geometry.dispose(); } for (const a of this.autos) { a.root.removeFromParent(); a.root.traverse((o) => (o as THREE.Mesh).geometry?.dispose()); a.blob.removeFromParent(); a.blob.geometry.dispose(); } if (this.board) { this.board.root.removeFromParent(); this.board.root.traverse((o) => (o as THREE.Mesh).geometry?.dispose()); this.board.tex.dispose(); this.board = null; } this.acts = []; this.autos = []; this.todo = []; this.site = null; this.v = null; this.closest = this.pal = null; this.near = []; }
+  dispose() { this.close(); this.crew.clear(); this.blob.dispose(); }
 }
 const V1 = new THREE.Vector3(), V2 = new THREE.Vector3(), V3 = new THREE.Vector3(), V4 = new THREE.Vector3(), V5 = new THREE.Vector3(), M = new THREE.Matrix4();

@@ -6,6 +6,7 @@ Live $ELON trades fly as rockets between Earth and Mars on the big board. Below 
 - **Find a place.** Search official place names on 27 worlds.
 - **Routes.** Pick two places and choose walk, rover or Starship. Routes on the ground avoid steep slopes. Press **Board** to fly there as a passenger, with a window seat.
 - **Towns.** Sixteen famous places on Earth have a small Dogelon town beside them, with people to talk to, traffic, and a launch board. On launch days the rocket leaves when the real one does.
+- **Factories you can drive into.** Starbase factory, Hawthorne, McGregor, Roberts Road, Redmond, five Tesla plants and the Colossus training hall in Memphis. Follow the numbered stations and the building explains itself. Search for a place by name to go there.
 - **Stars.** Fly among 10,188 real stars.
 
 ## The exchange names on the tape are not listings
@@ -27,6 +28,15 @@ Check an exchange's own site before you trade there. Nothing here is financial a
     npm run build:site   # plain files for any web host, in dist-site
 
 The full app reads `ETHERSCAN_KEY`, `RADAR_PASSWORD` and `BIRDEYE_API_KEY` from a `.env` file, which is not in this repository. The version with no server needs no keys: it asks public price sources directly.
+
+## The factories
+
+- **The places are real** and come from public addresses, placed to within about a kilometre. Each is marked "Really there".
+- **The insides are a fair guess.** The order of work is right. Where a wall, a door or a machine stands comes from public photos or is guessed, and the notes say so. The halls are shorter than the real ones.
+- **Numbers** appear in a note only when they are published. If they are not, they are left out.
+- **Cars and trucks are plain stand-ins,** not copies of the real ones. Each plant names only what it was known to build at the end of 2026.
+- **No link.** SpaceX, Tesla and xAI have no part in this app and have not approved it.
+- Halls live in `src/lib/explore/floors.ts` (what stands where, and the notes) and `works.ts` (the shapes). The people are in `crew.ts`.
 
 ## Links
 

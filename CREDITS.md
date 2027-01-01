@@ -22,3 +22,12 @@ Orbits come from published planet positions. The Earth to Mars shortcut follows 
 - How the characters move comes from the Microsoft Rocketbox library, Copyright (c) Microsoft Corporation, MIT licence. The full notice is in `public/worlds/people/rocketbox-license.txt`.
 - The shops, homes, town square and cars were made for this app. The towns beside the launch sites are imagined, not real places.
 - Launch dates come from Launch Library 2 by The Space Devs.
+
+## Factories: where the facts come from
+
+- Starship rings, flaps, engines and grid fins: Wikipedia, "SpaceX Starship". Mega Bays: Wikipedia, "SpaceX Starbase". Tiles made in Florida: SpaceX, October 2025.
+- Starlink satellites: starlink.com/technology. McGregor: spacex.com/sites. Falcon tanks and octaweb: SpaceX press kit, BBC Science Focus.
+- Gigabay, Florida: FAA filing for the height; SpaceX, December 2026, for the first booster.
+- What each Tesla plant builds: Tesla's 2026 quarterly updates filed with the SEC. Fremont and Shanghai history: Wikipedia, Autoblog, Autoevolution. Berlin's shops: Clean Energy Wire.
+- Colossus: address and power from Data Center Footprint and SpaceX's 2026 prospectus as reported. Its past as an Electrolux factory: Wikipedia.
+- No company logos, drawings or photos are used. All shapes are made for this app.

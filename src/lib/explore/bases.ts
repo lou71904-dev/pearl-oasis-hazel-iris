@@ -12,21 +12,21 @@ export function lattice(b: Build, k: Mat, w: number, d: number, h: number, step:
   }
 }
 /** Steps going up in flights, with a handrail. */
-const stairs = (b: Build, x: number, z: number, h: number, flight = 3.2, run = 3.4) => { for (let i = 0; i * flight < h; i++) { const s = i % 2 ? -1 : 1, y = i * flight; b.at(x, y + flight / 2, z + (i % 2) * 1.1, { rz: s * Math.atan2(flight, run) }, () => { b.box("grey", Math.hypot(flight, run), 0.1, 0.95); for (const q of [-1, 1]) b.box("yellow", Math.hypot(flight, run), 0.05, 0.05, 0, 1, q * 0.46); }); b.box("grey", 1.2, 0.1, 2.3, x + s * (run / 2 + 0.5), y + flight, z + 0.55); } };
+export const stairs = (b: Build, x: number, z: number, h: number, flight = 3.2, run = 3.4) => { for (let i = 0; i * flight < h; i++) { const s = i % 2 ? -1 : 1, y = i * flight; b.at(x, y + flight / 2, z + (i % 2) * 1.1, { rz: s * Math.atan2(flight, run) }, () => { b.box("grey", Math.hypot(flight, run), 0.1, 0.95); for (const q of [-1, 1]) b.box("yellow", Math.hypot(flight, run), 0.05, 0.05, 0, 1, q * 0.46); }); b.box("grey", 1.2, 0.1, 2.3, x + s * (run / 2 + 0.5), y + flight, z + 0.55); } };
 /** Floodlights on a pole. */
-const flood = (b: Build, x: number, z: number, h: number, face: number) => { b.tube("grey", 0.22, h, x, h / 2, z, { r2: 0.14 }); b.at(x, h, z, { ry: face }, () => { b.box("grey", 3.2, 0.14, 0.2); for (let i = -2; i <= 2; i++) b.box("lamp", 0.5, 0.42, 0.16, i * 0.62, 0.32, -0.12, { rx: 0.5 }); }); };
-const truck = (b: Build, x: number, z: number, ry: number, k: Mat = "white") => b.at(x, 0, z, { ry }, () => { b.box(k, 1.9, 0.75, 4.9, 0, 0.85, 0).box(k, 1.75, 0.7, 1.9, 0, 1.55, -0.55).box("lens", 1.78, 0.5, 1.92, 0, 1.6, -0.55).box("dark", 1.95, 0.2, 4.95, 0, 0.5, 0); for (const X of [-0.85, 0.85]) for (const Z of [-1.55, 1.5]) b.tube("black", 0.4, 0.26, X, 0.4, Z, { rz: Q }).tube("alu", 0.22, 0.28, X, 0.4, Z, { rz: Q }); for (const X of [-0.7, 0.7]) b.box("lamp", 0.32, 0.18, 0.05, X, 0.95, -2.46); });
+export const flood = (b: Build, x: number, z: number, h: number, face: number) => { b.tube("grey", 0.22, h, x, h / 2, z, { r2: 0.14 }); b.at(x, h, z, { ry: face }, () => { b.box("grey", 3.2, 0.14, 0.2); for (let i = -2; i <= 2; i++) b.box("lamp", 0.5, 0.42, 0.16, i * 0.62, 0.32, -0.12, { rx: 0.5 }); }); };
+export const truck = (b: Build, x: number, z: number, ry: number, k: Mat = "white") => b.at(x, 0, z, { ry }, () => { b.box(k, 1.9, 0.75, 4.9, 0, 0.85, 0).box(k, 1.75, 0.7, 1.9, 0, 1.55, -0.55).box("lens", 1.78, 0.5, 1.92, 0, 1.6, -0.55).box("dark", 1.95, 0.2, 4.95, 0, 0.5, 0); for (const X of [-0.85, 0.85]) for (const Z of [-1.55, 1.5]) b.tube("black", 0.4, 0.26, X, 0.4, Z, { rz: Q }).tube("alu", 0.22, 0.28, X, 0.4, Z, { rz: Q }); for (const X of [-0.7, 0.7]) b.box("lamp", 0.32, 0.18, 0.05, X, 0.95, -2.46); });
 /** A liquid-gas tank standing on a skirt, with its pipes and ladder. */
-const tank = (b: Build, k: Mat, r: number, h: number, x: number, z: number) => { b.tube(k, r, h, x, h / 2 + 1, z, { u: 3, v: Math.max(1, Math.round(h / 12)) }).ball(k, r, x, h + 1, z, 0, Q).tube("concrete", r * 1.1, 1, x, 0.5, z).box("grey", 0.5, h, 0.12, x + r + 0.14, h / 2 + 1, z).rod("steel", 0.18, [x - r - 0.3, 0.8, z], [x - r - 0.3, h * 0.9, z]); for (let y = 3; y < h; y += 4) b.ring("grey", r * 1.004, 0.06, x, y, z, { rx: Q }); };
+export const tank = (b: Build, k: Mat, r: number, h: number, x: number, z: number) => { b.tube(k, r, h, x, h / 2 + 1, z, { u: 3, v: Math.max(1, Math.round(h / 12)) }).ball(k, r, x, h + 1, z, 0, Q).tube("concrete", r * 1.1, 1, x, 0.5, z).box("grey", 0.5, h, 0.12, x + r + 0.14, h / 2 + 1, z).rod("steel", 0.18, [x - r - 0.3, 0.8, z], [x - r - 0.3, h * 0.9, z]); for (let y = 3; y < h; y += 4) b.ring("grey", r * 1.004, 0.06, x, y, z, { rx: Q }); };
 /** Flat ground for things to stand on, with footings that go down into any slope. */
-const slab = (b: Build, k: Mat, w: number, d: number, x = 0, z = 0, top = 0.25, deep = 7) => { const g = new THREE.BoxGeometry(w, deep, d), uv = g.attributes.uv!, p = g.attributes.position!, n = g.attributes.normal!; for (let i = 0; i < uv.count; i++) uv.setXY(i, (Math.abs(n.getX(i)) > 0.5 ? p.getZ(i) : p.getX(i)) / 16, (Math.abs(n.getY(i)) > 0.5 ? p.getZ(i) : p.getY(i)) / 16); b.add(k, g, x, top - deep / 2, z); };
+export const slab = (b: Build, k: Mat, w: number, d: number, x = 0, z = 0, top = 0.25, deep = 7) => { const g = new THREE.BoxGeometry(w, deep, d), uv = g.attributes.uv!, p = g.attributes.position!, n = g.attributes.normal!; for (let i = 0; i < uv.count; i++) uv.setXY(i, (Math.abs(n.getX(i)) > 0.5 ? p.getZ(i) : p.getX(i)) / 16, (Math.abs(n.getY(i)) > 0.5 ? p.getZ(i) : p.getY(i)) / 16); b.add(k, g, x, top - deep / 2, z); };
 /** An engine bell, mouth down. */
-const bell = (b: Build, r: number, x: number, y: number, z: number, k: Mat = "dark") => b.spin(k, [[r * 0.28, r * 2.1], [r * 0.34, r * 1.7], [r * 0.6, r * 1.1], [r * 0.85, r * 0.5], [r, 0], [r * 0.94, 0], [r * 0.5, r * 1.1], [r * 0.2, r * 1.7]], x, y, z, { seg: r > 0.6 ? 28 : 18 });
+export const bell = (b: Build, r: number, x: number, y: number, z: number, k: Mat = "dark") => b.spin(k, [[r * 0.28, r * 2.1], [r * 0.34, r * 1.7], [r * 0.6, r * 1.1], [r * 0.85, r * 0.5], [r, 0], [r * 0.94, 0], [r * 0.5, r * 1.1], [r * 0.2, r * 1.7]], x, y, z, { seg: b.slim ? 12 : r > 0.6 ? 28 : 18 });
 
 /** The Super Heavy booster, standing on its engines. 9 m across, 72 m tall, 33 engines. */
-export function booster(b: Build, y = 0) {
+export function booster(b: Build, y = 0, /** which engines are on */ has: (i: number) => boolean = () => true) {
   b.tube("stain", 4.5, 69, 0, y + 37.5, 0, { u: 2, v: 5 }).tube("dark", 4.52, 3.4, 0, y + 2.6, 0, { open: true });
-  ring(20, (a) => bell(b, 0.65, Math.cos(a) * 3.75, y, Math.sin(a) * 3.75)); ring(10, (a) => bell(b, 0.62, Math.cos(a) * 2.25, y + 0.1, Math.sin(a) * 2.25)); ring(3, (a) => bell(b, 0.62, Math.cos(a) * 0.85, y + 0.1, Math.sin(a) * 0.85));
+  ring(20, (a, i) => has(i) && bell(b, 0.65, Math.cos(a) * 3.75, y, Math.sin(a) * 3.75)); ring(10, (a, i) => has(20 + i) && bell(b, 0.62, Math.cos(a) * 2.25, y + 0.1, Math.sin(a) * 2.25)); ring(3, (a) => bell(b, 0.62, Math.cos(a) * 0.85, y + 0.1, Math.sin(a) * 0.85));
   // Chines that hold batteries and gas bottles, and the wiring tunnel between them.
   ring(4, (a) => b.at(0, y, 0, { ry: a + 0.5 }, () => { b.box("stain", 1.5, 26, 1.1, 0, 15, 4.75).add("stain", new THREE.ConeGeometry(0.85, 4, 4), 0, 30, 4.7, { ry: Q / 2 }); })); b.box("grey", 0.5, 66, 0.35, 4.62, y + 38, 0);
   // Three grid fins, catch pins, and the open ring the ship pushes off from.
@@ -36,7 +36,7 @@ export function booster(b: Build, y = 0) {
 /** The Starship upper stage: steel on one side, black heat tiles on the other. 52 m tall. */
 export function ship(b: Build, y = 0, engines = true) {
   const nose: [number, number][] = [[4.5, 0], [4.46, 2.5], [4.2, 6], [3.7, 9], [2.9, 12], [1.9, 14.6], [0.9, 16.4], [0.02, 17.2]], H = 34.5;
-  const half = (k: Mat, from: number, r: number) => { const pts = ([[r, 0], [r, H]] as [number, number][]).concat(nose.slice(1).map(([a, h]) => [a * (r / 4.5), h + H])); b.add(k, new THREE.LatheGeometry(pts.map((p) => new THREE.Vector2(...p)), 32, from, Math.PI), 0, y, 0, { u: 3, v: 7 }); };
+  const half = (k: Mat, from: number, r: number) => { const pts = ([[r, 0], [r, H]] as [number, number][]).concat(nose.slice(1).map(([a, h]) => [a * (r / 4.5), h + H])); b.add(k, new THREE.LatheGeometry(pts.map((p) => new THREE.Vector2(...p)), b.slim ? 16 : 32, from, Math.PI), 0, y, 0, { u: 3, v: 7 }); };
   half("stain", -Q, 4.5); half("tile", Q, 4.53);
   b.tube("dark", 4.42, 0.3, 0, y + 1.7, 0);
   if (engines) { ring(3, (a) => bell(b, 1.15, Math.cos(a) * 2.7, y - 0.9, Math.sin(a) * 2.7)); ring(3, (a) => bell(b, 0.62, Math.cos(a + 1) * 0.95, y - 0.3, Math.sin(a + 1) * 0.95)); }
@@ -68,10 +68,6 @@ export function bay(b: Build, w: number, h: number, d: number, k: Mat, open: num
   b.box("black", w * 0.62, h * 0.86, 0.4, 0, h * 0.43, -d / 2 - 0.15); for (let i = 0; i < 9; i++) b.box("white", w * 0.62, (h * 0.86 * (1 - open)) / 9 - 0.2, 0.3, 0, h * 0.86 - ((i + 0.5) * h * 0.86 * (1 - open)) / 9, -d / 2 - 0.45);
   for (let i = -3; i <= 3; i++) b.box("lamp", 1.4, 0.3, 0.3, (i * w) / 8, h * 0.9, -d / 2 - 0.5); b.box("grey", w * 0.9, 2.4, d * 0.5, 0, h + 1.2, 0); if (words) for (let r = 0; r < 6; r++) for (let i = 0; i < 9; i++) b.box("window", (w / 11) * 0.8, 1.6, 0.12, -w / 2 + ((i + 1.5) * w) / 11, h * 0.9 - 0, d / 2 + 0.1 - 0);
   b.at(w / 2 + 0.6, 0, d / 4, {}, () => stairs(b, 1, 0, Math.min(h, 40)));
-}
-export function starfactory(b: Build) {
-  slab(b, "asphalt", 330, 150, 0, -8); b.box("facade", 290, 20, 92, 0, 10, 0).box("white", 292, 1.2, 94, 0, 20.4, 0); for (let i = -13; i <= 13; i++) { b.box("grey", 0.5, 20, 0.5, i * 10.7, 10, -46.3); if (i % 3) b.box("window", 7.4, 3, 0.2, i * 10.7 + 5.3, 15, -46.2); } for (let i = 0; i < 5; i++) b.box("black", 12, 13, 0.4, -110 + i * 52, 6.5, -46.4); for (let i = 0; i < 18; i++) b.box("grey", 4, 2, 4, -130 + i * 15.3, 22, (i % 3) * 18 - 18);
-  for (let i = 0; i < 22; i++) truck(b, -120 + i * 10.6 + (i % 4), -66 - (i % 2) * 7.5, Q * (i % 2 ? 1 : -1), (["white", "grey", "dark", "red", "white"] as const)[i % 5]);
 }
 /** Starhopper: the stubby first test ship from 2019. It now carries lights and cameras. */
 export function hopper(b: Build) { b.tube("stain", 4.5, 13, 0, 9.5, 0, { u: 2, v: 1 }).ball("stain", 4.5, 0, 16, 0, 0, Q); ring(3, (a) => b.at(0, 0, 0, { ry: a }, () => { b.tube("stain", 1.1, 17, 0, 8.5, 6.2).add("stain", new THREE.ConeGeometry(1.1, 2.5, 24), 0, 18.2, 6.2).box("stain", 0.5, 9, 2.4, 0, 7, 5.2).tube("dark", 1.6, 0.5, 0, 0.25, 6.2); })); bell(b, 0.65, 0, 2, 0); b.tube("grey", 0.12, 6, 0, 22, 0).box("lamp", 1.6, 0.5, 0.4, 0, 24, 0); }
