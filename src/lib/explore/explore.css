@@ -69,3 +69,10 @@
 .stars .mod-read{flex:1 1 0;grid-template-columns:repeat(3,minmax(0,1fr))}.stars .mod-read .read{display:block}.stars .mod-read .read output{font-size:15px}
 @media (hover:hover) and (pointer:fine){.stars .xp-stick,.stars .xp-boost{display:none!important}}
 .xp .mk.near{font-weight:600;min-height:32px}.mk.near i{background:#6fe3c0;border-color:#0b2a22}
+
+.xp .key.xp-tvkey{position:absolute;left:12px;bottom:14px;z-index:6;min-height:44px;padding:0 16px}
+.xp-tv{position:absolute;right:16px;top:70px;z-index:8;width:min(460px,calc(100% - 32px));padding:14px 14px 12px;border-radius:22px;background:linear-gradient(160deg,#f0712c,#c23f12);box-shadow:0 14px 40px #000a,inset 0 2px 0 #ffffff55}
+.xp-tv .xp-x{position:absolute;right:16px;top:-16px;z-index:2}.xp-tube{aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:8px solid #1c0f08;background:#000}.xp-tube iframe{width:100%;height:100%;border:0;display:block}
+.xp-tvfoot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:10px 4px 0;color:#fff7ea;font-size:14px}.xp-tvfoot b{flex:1 1 100%;font-size:16px}.xp-tvfoot a{color:#fff;text-decoration:underline;min-height:32px;display:inline-flex;align-items:center}.xp-tvfoot .key{margin-left:auto}
+@media(max-width:760px){.xp-tv{left:16px;right:16px;width:auto}.xp .key.xp-tvkey{left:50%;transform:translateX(-50%);bottom:150px}}
+.xp .xp-tv .xp-x{right:12px;top:-20px;min-height:40px;padding:0 16px;border-radius:20px;background:#fff7ea;color:#3a1a0c;font-weight:700;box-shadow:0 3px 10px #0007}

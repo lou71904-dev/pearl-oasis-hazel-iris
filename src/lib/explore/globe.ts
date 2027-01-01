@@ -4,6 +4,7 @@
  * Nothing is streamed: shapes and surface are worked out here, with the world's map only as a guide for colour.
  */
 import * as THREE from "three";
+import { SITES } from "./sites";
 import { BAKE } from "./bake";
 import { drop, grab } from "./files";
 import { type Look, lookOf } from "./looks";
@@ -61,6 +62,9 @@ const VERT = /* glsl */ `
 const FRAG = /* glsl */ `
   precision highp float;
   uniform sampler2D uMap, uSlope, uCoarse, uNight, uSoil, uCrag; uniform vec3 uAE, uAU, uNear, uRockC, uSeaC, uSkyC; uniform float uEx, uLook, uLo, uHi, uTime, uKind, uGrid, uGain, uPaint, uStrata, uRipple, uFlat, uRough, uVivid;
+  #ifdef CITY
+  uniform vec4 uSite; uniform vec3 uSiteCol;
+  #endif
   varying vec3 vP, vUp; varying vec2 vS, vSC, vT; varying float vH, vK;
   ${AIR}
   ${TONE}
@@ -100,7 +104,15 @@ const FRAG = /* glsl */ `
     float close = 1.0 - smoothstep(4.0e4, 5.0e5, dist), detail = 1.0 - smoothstep(2.2e4, 1.1e5, dist), dry = smoothstep(.02, .20, s.a);
     // Colour: the map from far away, the real stuff underfoot as you come down to it.
     float lm = dot(map, vec3(.3, .55, .15)), ln = dot(uNear, vec3(.3, .55, .15)); vec3 near = uNear * mix(1.0, clamp(lm / max(ln, .01), .55, 1.7), .55);
-    alb = mix(map, near, uPaint * close); alb *= 1.0 + var * mix(0.16, 0.30, close);
+    alb = mix(map, near, uPaint * close);
+    #ifdef CITY
+      { // From orbit the picture is right. On foot it needs grass, soil and sand of its own.
+        float under = 1.0 - smoothstep(6.0e3, 9.0e4, dist), dryland = smoothstep(.92, 1.35, map.r / max(map.g, .004)), frost = smoothstep(.42, .7, lm);
+        vec4 pa = texture2D(uSoil, vT / 41.0), pb = texture2D(uSoil, vT.yx / 233.0); vec3 grass = mix(vec3(.105, .150, .038), vec3(.215, .215, .075), smoothstep(.35, .65, pa.a * .5 + pb.a * .5)), sand = mix(vec3(.40, .29, .17), vec3(.50, .39, .25), pb.b), g0 = mix(mix(grass, sand, dryland), vec3(.72, .76, .82), frost);
+        float sk = 1.0 - smoothstep(uSite.w, uSite.w * 2.4, length(vP - uSite.xyz)); g0 = mix(g0, uSiteCol * mix(.72, 1.3, smoothstep(.3, .7, pa.a * .45 + pb.a * .55)), sk); alb = mix(alb, g0, under * .9);
+      }
+    #endif
+    alb *= 1.0 + var * mix(0.16, 0.30, close);
     vec4 so = detail > 0.0 ? two(uSoil, vT, t1, t2) : vec4(.5); vec2 lean = (so.rg - .5) * 2.0 * detail; float tn = (so.b - .5) * detail;
     // Bare rock wherever it is too steep for dust to lie.
     float rk = smoothstep(.055, .20, steep + (so.a - .5) * .07 * detail + var * .015) * (.45 + .55 * close) * uRough;
@@ -194,7 +206,7 @@ export class Globe {
   private gen = 1; private ids = 0;
   private map: THREE.Texture; private night: THREE.Texture | null = null;
   private white = blank(255, 255, 255);
-  private shared: Record<string, THREE.IUniform>;
+  shared: Record<string, THREE.IUniform>;
   private routeCb = new Map<number, (r: Route) => void>();
   private cur: Sheet; private next: Sheet | null = null; private spare: Ring[] = [];
   private uvA: THREE.BufferAttribute; private M: number; private Q: number; private c0: number; private top: number;
@@ -204,7 +216,7 @@ export class Globe {
 
   constructor(readonly w: World, readonly phone: boolean, private maxAniso: number) {
     const gas = w.kind !== "rock", how = (this.how = lookOf(w.id, gas)), cores = navigator.hardwareConcurrency || 4, small = phone || cores <= 4;
-    this.ground = { R: w.R, rough: w.rough, craters: w.craters, dunes: w.dunes ?? 0, clouds: gas, seed: w.id.length * 97 + w.id.charCodeAt(0), land: how.land, sea: how.sea, grids: [] };
+    this.ground = { R: w.R, rough: w.rough, craters: w.craters, dunes: w.dunes ?? 0, clouds: gas, seed: w.id.length * 97 + w.id.charCodeAt(0), land: how.land, sea: how.sea, grids: [], flats: (SITES[w.id] ?? []).filter((q) => q.level !== undefined).map((q) => ({ d: dirOf(q.lon, q.lat), r: q.wide ?? 900, h: q.level!, out: q.level! < 30 ? 16000 : (q.wide ?? 900) * 3 })) };
     this.M = small ? 128 : 160; this.Q = phone ? 2 : 3; this.c0 = w.kind === "rock" ? 0.5 : w.kind === "gas" ? 150 : 4000;
     this.top = Math.ceil(Math.log2((2.3 * w.R) / ((this.M / 2) * this.c0)));
     this.map = blank(...(w.tone as [number, number, number]));
@@ -215,7 +227,7 @@ export class Globe {
     this.air.uRk.value = w.R / 1000;
     const baked = () => { const t = new THREE.DataTexture(new Uint8Array([128, 128, 128, 128]), 1, 1); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true; return t; };
     const pics = { soil: baked(), crag: baked(), sky: baked() }; pics.soil.anisotropy = Math.min(phone ? 2 : 8, maxAniso); pics.crag.anisotropy = 2; this.skyTex = pics.sky; this.crag = pics.crag;
-    this.shared = { uSoil: { value: pics.soil }, uCrag: { value: pics.crag }, uMap: { value: this.map }, uNight: { value: this.white }, uEx: { value: 1 }, uLook: { value: 0 }, uLo: { value: w.span[0] }, uHi: { value: w.span[1] }, uTime: { value: 0 }, uKind: { value: w.kind === "star" ? 2 : w.kind === "gas" ? 1 : 0 }, uGrid: { value: 0 }, uGain: { value: w.gain ?? 1 }, uNear: { value: lin(how.near) }, uRockC: { value: lin(how.crag) }, uSeaC: { value: lin(how.seaCol ?? [20, 30, 50]) }, uSkyC: { value: lin(w.id === "titan" ? [214, 142, 62] : [150, 188, 224]) }, uPaint: { value: how.paint }, uStrata: { value: how.strata ?? 0.12 }, uRipple: { value: how.ripple ?? 0 }, uFlat: { value: 0.8 }, uVivid: { value: w.kind === "gas" ? (w.id === "saturn" ? 0.35 : 1.15) : w.kind === "star" ? 0 : how.vivid ?? 0.35 }, uRough: { value: 1 }, ...this.air };
+    this.shared = { uSoil: { value: pics.soil }, uCrag: { value: pics.crag }, uMap: { value: this.map }, uNight: { value: this.white }, uEx: { value: 1 }, uLook: { value: 0 }, uLo: { value: w.span[0] }, uHi: { value: w.span[1] }, uTime: { value: 0 }, uKind: { value: w.kind === "star" ? 2 : w.kind === "gas" ? 1 : 0 }, uGrid: { value: 0 }, uGain: { value: w.gain ?? 1 }, uNear: { value: lin(how.near) }, uRockC: { value: lin(how.crag) }, uSeaC: { value: lin(how.seaCol ?? [20, 30, 50]) }, uSkyC: { value: lin(w.id === "titan" ? [214, 142, 62] : [150, 188, 224]) }, uPaint: { value: how.paint }, uStrata: { value: how.strata ?? 0.12 }, uRipple: { value: how.ripple ?? 0 }, uFlat: { value: 0.8 }, uVivid: { value: w.kind === "gas" ? (w.id === "saturn" ? 0.35 : 1.15) : w.kind === "star" ? 0 : how.vivid ?? 0.35 }, uRough: { value: 1 }, uSite: { value: new THREE.Vector4(0, 0, 0, 1) }, uSiteCol: { value: new THREE.Vector3(0.2, 0.2, 0.08) }, ...this.air };
     const k = Math.min(phone ? 4 : 6, Math.max(2, cores - 2));
     this.ready = new Promise((ok) => { this.baked = ok; }); this.bakes = 3;
     for (let i = 0; i < k; i++) {

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type HlsType from "hls.js";
 import { launchFeed } from "@/lib/browser-feed.js";
+import { type Moment, MOMENTS, playerOf, REEL } from "@/lib/history";
 
 type LaunchCard = {
   id: string;
@@ -281,6 +282,7 @@ const CHANNELS = [
   { n: 8, id: "short", name: "Shorts", all: "Dogelon shorts" },
   { n: 9, id: "sfn", name: "SF Now", all: "Spaceflight Now" },
   { n: 10, id: "launch", name: "Launch", all: "" },
+  { n: 11, id: "history", name: "History", all: "Moments in space history" },
 ] as const;
 const PARTS = ["Morning", "Afternoon", "Tonight"];
 const eastern = (d: Date) => {
@@ -297,6 +299,7 @@ export function Television({ page, setPage, children }: { page: Page; setPage: (
   const [hidden, setHidden] = useState(true);
   const [big, setBig] = useState(false), [told, setTold] = useState(""), [banner, setBanner] = useState(0);
   const [chosen, setChosen] = useState<string | null>(null);
+  const [past, setPast] = useState<{ i: number; one: Moment | null }>({ i: 0, one: null });
   const [sound, setSound] = useState(false), [level, setLevel] = useState(0);
   const [endedId, setEndedId] = useState<string | null>(null);
   const [, setTick] = useState(0);
@@ -392,6 +395,8 @@ export function Television({ page, setPage, children }: { page: Page; setPage: (
       // YouTube tells us what is on, which is how a channel with no listing gets its title.
       const name = data?.info?.videoData?.title;
       if (typeof name === "string" && name) setTold(name);
+      // History plays one moment after another. A video that will not play here is passed over.
+      if (watchRef.current === "history") { if ((data?.event === "onStateChange" && Number(data.info) === 0 && Date.now() > ignoreEndedUntil.current - 9000) || data?.event === "onError") setPast((p) => (p.one ? { i: REEL.findIndex((m) => m.id === p.one!.id) + 1, one: null } : { i: p.i + 1, one: null })); return; }
       if (data?.event !== "onStateChange" || Number(data.info) !== 0) return;
       if (Date.now() < ignoreEndedUntil.current) return;
       if (watchRef.current !== "launch") return;
@@ -448,7 +453,9 @@ export function Television({ page, setPage, children }: { page: Page; setPage: (
           live: true,
         }
       : null;
-  const picks = [launchPick, ...(feed?.air?.picks || [])].filter((row): row is AirPick => Boolean(row && canEmbed(row.embedUrl)));
+  const moment = past.one ?? REEL[past.i % REEL.length]!;
+  const pastPick: AirPick = { id: "history", label: "History", title: `${moment.year}: ${moment.title}`, embedUrl: playerOf(moment, !past.one), url: `https://www.youtube.com/watch?v=${moment.yt}`, slot: "history", live: false };
+  const picks = [launchPick, ...(feed?.air?.picks || []), pastPick].filter((row): row is AirPick => Boolean(row && canEmbed(row.embedUrl)));
   const auto = launchPick ? "launch" : feed?.air?.featured;
   const current = picks.find((row) => row.id === chosen) || picks.find((row) => row.id === auto) || picks[0];
   watchRef.current = current?.id ?? null;
@@ -491,6 +498,7 @@ export function Television({ page, setPage, children }: { page: Page; setPage: (
     if (page === "show" || playing) watch(n.id); else { setChosen(n.id); setPage("guide"); }
   };
   const poster = current ? thumb(current.embedUrl) : "";
+  const replay = (m: Moment | null) => { setPast(m ? { i: 0, one: m } : { i: 0, one: null }); watch("history"); };
 
   // The listings creep upward by themselves, the way the guide channel did, and stop when you touch them.
   useEffect(() => {
@@ -512,6 +520,7 @@ export function Television({ page, setPage, children }: { page: Page; setPage: (
       if (e.day === here.day && Number.isFinite(at.getTime())) return [...(e.part ? [dead(0, e.part, "", "x")] : []), dead(e.part, 3 - e.part, `${time} ${launchName(next)}`)];
       return dead(0, 3, `${at.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}, ${time}: ${launchName(next)}`);
     }
+    if (c.id === "history") return <button type="button" className={cls()} style={{ gridColumn: "2 / span 3" }} onClick={() => replay(null)}><span>Play the whole story, back to back</span></button>;
     if (!pick) return dead(0, 3, "Off the air");
     if (pick.live || !("part" in c) || c.part === 0) return btn(0, 3, pick.title);
     return [dead(0, c.part, here.part < c.part ? "Last show below" : "", "x"), btn(c.part, 3 - c.part, pick.title)].map((x, i) => (i === 0 && here.part < c.part ? btn(0, c.part, "Latest show", "l") : x));
@@ -539,6 +548,7 @@ export function Television({ page, setPage, children }: { page: Page; setPage: (
             <div className="list" ref={list} tabIndex={0} aria-label="TV listings">
               <div className="row head"><div className="cell time" suppressHydrationWarning>{clock}</div>{PARTS.map((p, i) => <div key={p} className={`cell${i === here.part ? " nowpart" : ""}`}>{p}</div>)}</div>
               {CHANNELS.filter((c) => c.id !== "sfn" || picks.some((p) => p.id === "sfn")).map((c) => <div className="row" key={c.id}><div className="cell ch">{c.n} {c.name}</div>{cells(c)}</div>)}
+              {MOMENTS.map((m) => <div className="row past" key={m.id}><div className="cell ch">{m.year}</div><button type="button" className={`cell${playing && current?.id === "history" && moment.id === m.id ? " on" : ""}`} style={{ gridColumn: "2 / span 3" }} onClick={() => replay(m)}><span>{m.title}</span></button></div>)}
             </div>
           </div>
           {children}
@@ -547,7 +557,7 @@ export function Television({ page, setPage, children }: { page: Page; setPage: (
         </div>
       </div>
       <div className="panel">
-        <button type="button" className="knob ch" onClick={() => turn(1)} onContextMenu={(e) => { e.preventDefault(); turn(-1); }} aria-label="Next channel"><i style={{ transform: `rotate(${((channel?.n ?? 2) - 2) * 36}deg)` }} /></button>
+        <button type="button" className="knob ch" onClick={() => turn(1)} onContextMenu={(e) => { e.preventDefault(); turn(-1); }} aria-label="Next channel"><i style={{ transform: `rotate(${((channel?.n ?? 2) - 2) * 30}deg)` }} /></button>
         <span>Channel</span>
         <button type="button" className="knob vol" onClick={turnVolume} aria-label={`TV volume: ${["off", "low", "full"][level]}`}><i style={{ transform: `rotate(${[-125, 0, 125][level]}deg)` }} /></button>
         <span>{["Volume off", "Volume low", "Volume full"][level]}</span>

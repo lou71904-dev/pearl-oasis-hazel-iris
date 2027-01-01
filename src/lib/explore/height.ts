@@ -12,6 +12,7 @@ export type Ground = {
   /** What the land is made of, which decides its shapes: mesas, ice ridges, lava, hills. */ land: Land;
   /** Metres below which there is liquid instead of ground, and the latitude it starts at. */ sea?: readonly [level: number, fromLat: number];
   grids: Grid[];
+  /** Ground levelled by people: where, how wide in metres, and how high above the sea it really is. */ flats?: { d: [number, number, number]; r: number; h: number; /** how far the levelling takes to fade out */ out: number }[];
 };
 export type Land = "desert" | "lunar" | "lava" | "cracked" | "icehills" | "dunes" | "earth";
 const RAD = Math.PI / 180;
@@ -148,12 +149,20 @@ export function heightDir(G: Ground, dx: number, dy: number, dz: number, lon: nu
   }
   P3.x = x; P3.y = y; P3.z = z;
   h += shape(G, step, res) + dunes(G, x, y, z, step);
+  // On Earth, land near sea level is plains and marsh. Keep the made-up hills for places that are high enough to have them.
+  if (G.land === "earth" && m.h > -60) h = m.h + (h - m.h) * (0.045 + 0.955 * sm(60, 1100, m.h));
   tint.v = tw ? t / tw : 0;
   if (G.sea && Math.abs(lat) > G.sea[1]) {
     // A beach, then a flat surface.
     const k = Math.min(1, (Math.abs(lat) - G.sea[1]) / 4), lev = G.sea[0] - (1 - k) * (G.sea[1] > 0 ? 4000 : 0);
     if (G.sea[1] > 0) h -= 3600 * k; // a wide basin round the poles
     if (h < lev) { wet.v = 1; h = lev; } else if (h < lev + 60) h = lev + (h - lev) ** 2 / 60 * 0.6 + (h - lev) * 0.4;
+  }
+  if (G.flats) for (const f of G.flats) {
+    const e = (dx - f.d[0]) ** 2 + (dy - f.d[1]) ** 2 + (dz - f.d[2]) ** 2, far = f.out / R; if (e > far * far) continue;
+    // Water near a launch site stays water.
+    const k = 1 - sm(f.r, wet.v ? f.r * 1.5 : f.out, Math.sqrt(e) * R); if (k <= 0) continue;
+    const want = f.h + (step < 90 ? noise(x / 170, y / 170, z / 170, 977) * 0.55 + (step < 9 ? noise(x / 19, y / 19, z / 19, 978) * 0.09 : 0) : 0); h += (want - h) * k; if (k > 0.3) wet.v = 0;
   }
   return h;
 }

@@ -25,7 +25,7 @@ export class Structures {
   private off(d: D3, x: number, n: number): D3 { const c = Math.hypot(d[0], d[2]) || 1e-9, e: D3 = [d[2] / c, 0, -d[0] / c], N: D3 = [d[1] * e[2] - 0, d[2] * e[0] - d[0] * e[2], -d[1] * e[0]], R = this.globe.w.R, o: D3 = [d[0] + (e[0] * x + N[0] * n) / R, d[1] + (N[1] * n) / R, d[2] + (e[2] * x + N[2] * n) / R], l = Math.hypot(...o); return [o[0] / l, o[1] / l, o[2] / l]; }
   private ll(d: D3): [number, number] { return [Math.atan2(d[0], d[2]) / RAD, Math.asin(Math.max(-1, Math.min(1, d[1]))) / RAD]; }
   /** Nothing loose lies under a building. */
-  clear(d: D3, r: number) { const R = this.globe.w.R; for (const q of this.sites) for (const t of q.out ?? []) { const m = t.item.r + r + 0.3; if (Math.hypot(d[0] - t.d[0], d[1] - t.d[1], d[2] - t.d[2]) * R < m) return false; } return true; }
+  clear(d: D3, r: number) { const R = this.globe.w.R; for (const q of this.sites) for (const t of q.out ?? []) { if (t.item.flat) continue; const m = t.item.r + r + 0.3; if (Math.hypot(d[0] - t.d[0], d[1] - t.d[1], d[2] - t.d[2]) * R < m) return false; } return true; }
   /** Bump into what is standing here. */
   hit(d: D3, high: number): D3 | null {
     const R = this.globe.w.R; for (const q of this.sites) for (const t of q.out ?? []) { if (t.item.soft || high > (t.item.tall ?? 2)) continue; const x = (d[0] - t.d[0]) * R, y = (d[1] - t.d[1]) * R, z = (d[2] - t.d[2]) * R, l = Math.hypot(x, y, z), g = t.item.r * 0.86 + 1; if (l < g && l > 1e-3) { const k = g / l / R, o: D3 = [t.d[0] + x * k, t.d[1] + y * k, t.d[2] + z * k], m = Math.hypot(...o); return [o[0] / m, o[1] / m, o[2] / m]; } } return null;
@@ -49,6 +49,8 @@ export class Structures {
       }
     }
   }
+  /** The closest place whose ground people have levelled. */
+  nearest([lon, lat]: [number, number]): Site | null { let b: Site | null = null, m = 1e9; for (const q of this.sites) if (q.s.ground) { const e = dirOf(lon, lat), k = Math.hypot(e[0] - q.d[0], e[1] - q.d[1], e[2] - q.d[2]); if (k < m) { m = k; b = q.s; } } return b; }
   find(key: string) { for (const q of this.sites) for (const t of q.out ?? []) if (t.item.name && t.item.name + this.ll(t.d)[0].toFixed(5) === key) return t; return null; }
   /** All the machines of the place you are going to are there. */
   get ready() { return this.sites.every((q) => !q.out || q.due >= q.s.items.length); }
