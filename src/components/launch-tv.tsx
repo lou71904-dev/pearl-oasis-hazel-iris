@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type HlsType from "hls.js";
 import { launchFeed } from "@/lib/browser-feed.js";
+import { Remote, type Spot, clockOf } from "../lib/tv-remote";
 import { type Moment, MOMENTS, playerOf, REEL } from "@/lib/history";
 
 type LaunchCard = {
@@ -243,13 +244,13 @@ export function AlertPrefs() {
   );
 }
 
-function HlsVideo({ src, sound }: { src: string; sound: boolean }) {
+function HlsVideo({ src, sound, onScreen }: { src: string; sound: boolean; onScreen: (v: HTMLVideoElement) => void }) {
   const ref = useRef<HTMLVideoElement | null>(null);
   const play = `/api/webcast?src=${encodeURIComponent(src)}`;
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
-    let player: HlsType | null = null, gone = false;
+    let player: HlsType | null = null, gone = false; onScreen(video);
     const start = () => { video.muted = true; void video.play().catch(() => {}); };
     if (video.canPlayType("application/vnd.apple.mpegurl")) { video.src = play; start(); }
     else void import("hls.js").then(({ default: Hls }) => {
@@ -304,10 +305,10 @@ export function Television({ page, setPage, children }: { page: Page; setPage: (
   const [endedId, setEndedId] = useState<string | null>(null);
   const [, setTick] = useState(0);
   const activeIdRef = useRef<string | null>(null);
-  const frameRef = useRef<HTMLIFrameElement | null>(null);
   const soundRef = useRef(false), levelRef = useRef(0);
   const watchRef = useRef<string | null>(null);
   const ignoreEndedUntil = useRef(0);
+  const held = useRef<AirPick | null>(null), [off, setOff] = useState(false);
   const seenEmbed = useRef<Map<string, string> | null>(null);
   const heldEmbed = useRef<{ id: string; url: string } | null>(null);
   const openedLive = useRef(false);
@@ -318,7 +319,7 @@ export function Television({ page, setPage, children }: { page: Page; setPage: (
 
   useEffect(() => {
     if (openedLive.current) return;
-    if (feed?.active?.live && isHls(feed.active.embedUrl || "")) {
+    if (!off && feed?.active?.live && isHls(feed.active.embedUrl || "")) {
       openedLive.current = true;
       setHidden(false);
       setChosen("launch");
@@ -380,61 +381,31 @@ export function Television({ page, setPage, children }: { page: Page; setPage: (
     };
   }, []);
 
+  const remote = useRef<Remote | null>(null), [spot, setSpot] = useState<Spot>({ at: 0, len: 0, paused: false, live: false, ready: false }), [drag, setDrag] = useState<number | null>(null);
   useEffect(() => {
-    const onMsg = (e: MessageEvent) => {
-      const host = String(e.origin || "");
-      if (!/youtube\.com|youtube-nocookie\.com/.test(host)) return;
-      let data = e.data;
-      if (typeof data === "string") {
-        try {
-          data = JSON.parse(data);
-        } catch {
-          return;
-        }
-      }
-      // YouTube tells us what is on, which is how a channel with no listing gets its title.
-      const name = data?.info?.videoData?.title;
-      if (typeof name === "string" && name) setTold(name);
-      // History plays one moment after another. A video that will not play here is passed over.
-      if (watchRef.current === "history") { if ((data?.event === "onStateChange" && Number(data.info) === 0 && Date.now() > ignoreEndedUntil.current - 9000) || data?.event === "onError") setPast((p) => (p.one ? { i: REEL.findIndex((m) => m.id === p.one!.id) + 1, one: null } : { i: p.i + 1, one: null })); return; }
-      if (data?.event !== "onStateChange" || Number(data.info) !== 0) return;
-      if (Date.now() < ignoreEndedUntil.current) return;
-      if (watchRef.current !== "launch") return;
+    const r = new Remote(setSpot, (what, text) => {
+      if (what === "title") return setTold(text || "");
+      // A video that has finished, or will not play here, hands over to the next one.
+      if (watchRef.current === "history") return setPast((p) => p.one ? { i: 0, one: MOMENTS[(MOMENTS.findIndex((m) => m.id === p.one!.id) + 1) % MOMENTS.length]! } : { i: p.i + 1, one: null });
+      held.current = null;
       // A launch webcast is often split into parts. One part ending is not the flight ending.
-      void launchFeed()
-        .then((data) => {
-          if (data) setFeed(data as LaunchFeed);
-        })
-        .catch(() => {});
-    };
-    window.addEventListener("message", onMsg);
-    return () => window.removeEventListener("message", onMsg);
+      if (watchRef.current === "launch" && Date.now() > ignoreEndedUntil.current) void launchFeed().then((d) => { if (d) setFeed(d as LaunchFeed); }).catch(() => {});
+    });
+    remote.current = r; return () => r.drop();
   }, []);
-
-  function tellPlayer(func: string, args: unknown[] = []) {
-    const frame = frameRef.current;
-    if (!frame?.contentWindow) return;
-    frame.contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "*");
-  }
 
   /** Say hello to a player that has just loaded, and set it to the volume on the knob. */
   function armStream(frame: HTMLIFrameElement) {
-    frameRef.current = frame;
-    ignoreEndedUntil.current = Date.now() + 12_000;
-    const hello = () => {
-      if (frameRef.current !== frame || !frame.contentWindow) return;
-      frame.contentWindow.postMessage(JSON.stringify({ event: "listening", id: "mc-launch", channel: "widget" }), "*");
-      tellPlayer(soundRef.current ? "unMute" : "mute");
-      if (soundRef.current) tellPlayer("setVolume", [levelRef.current === 1 ? 35 : 100]);
-    };
-    hello(); window.setTimeout(hello, 1500);
+    ignoreEndedUntil.current = Date.now() + 12_000; const r = remote.current; if (!r) return; r.aim(frame);
+    const loud = () => { if (!frame.isConnected) return; r.tell(soundRef.current ? "unMute" : "mute"); if (soundRef.current) r.tell("setVolume", [levelRef.current === 1 ? 35 : 100]); };
+    loud(); window.setTimeout(loud, 1500);
   }
   /** The volume knob has three stops: off, low and full. */
   function turnVolume() {
     const n = (level + 1) % 3;
     setLevel(n); levelRef.current = n; soundRef.current = n > 0; setSound(n > 0);
-    tellPlayer(n ? "unMute" : "mute");
-    if (n) tellPlayer("setVolume", [n === 1 ? 35 : 100]);
+    remote.current?.tell(n ? "unMute" : "mute");
+    if (n) remote.current?.tell("setVolume", [n === 1 ? 35 : 100]);
   }
 
   const live = feed?.active && feed.active.id !== endedId ? feed.active : null;
@@ -457,7 +428,10 @@ export function Television({ page, setPage, children }: { page: Page; setPage: (
   const pastPick: AirPick = { id: "history", label: "History", title: `${moment.year}: ${moment.title}`, embedUrl: playerOf(moment, !past.one), url: `https://www.youtube.com/watch?v=${moment.yt}`, slot: "history", live: false };
   const picks = [launchPick, ...(feed?.air?.picks || []), pastPick].filter((row): row is AirPick => Boolean(row && canEmbed(row.embedUrl)));
   const auto = launchPick ? "launch" : feed?.air?.featured;
-  const current = picks.find((row) => row.id === chosen) || picks.find((row) => row.id === auto) || picks[0];
+  const listed = picks.find((row) => row.id === chosen) || picks.find((row) => row.id === auto) || picks[0];
+  // Whatever is playing stays on until it ends or you change the channel. Fresh listings arrive every few seconds and must not cut in.
+  if (hidden) held.current = null; else if (listed && (!held.current || listed.id === "history" || held.current.id !== (chosen ?? held.current.id))) held.current = listed;
+  const current = hidden ? listed : held.current ?? listed;
   watchRef.current = current?.id ?? null;
 
   useEffect(() => {
@@ -490,7 +464,7 @@ export function Television({ page, setPage, children }: { page: Page; setPage: (
   const showTitle = playing && told && !current?.live && /videoseries|live_stream/.test(current?.embedUrl ?? "") ? told : current?.title ?? "";
   const channel = CHANNELS.find((c) => c.id === current?.id);
   const osd = () => { setBanner((n) => n + 1); };
-  const watch = (id: string) => { setChosen(id); setTold(""); setHidden(false); setFreshIds((ids) => ids.filter((x) => x !== id)); setPage("show"); osd(); };
+  const watch = (id: string) => { setChosen(id); setTold(""); setHidden(false); setOff(false); if (id !== held.current?.id) held.current = null; setFreshIds((ids) => ids.filter((x) => x !== id)); setPage("show"); osd(); };
   /** One click of the channel knob: the next channel with something on it. */
   const turn = (step: number) => {
     const on = CHANNELS.filter((c) => picks.some((p) => p.id === c.id)); if (!on.length) return;
@@ -520,18 +494,21 @@ export function Television({ page, setPage, children }: { page: Page; setPage: (
       if (e.day === here.day && Number.isFinite(at.getTime())) return [...(e.part ? [dead(0, e.part, "", "x")] : []), dead(e.part, 3 - e.part, `${time} ${launchName(next)}`)];
       return dead(0, 3, `${at.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}, ${time}: ${launchName(next)}`);
     }
-    if (c.id === "history") return <button type="button" className={cls()} style={{ gridColumn: "2 / span 3" }} onClick={() => replay(null)}><span>Play the whole story, back to back</span></button>;
+    if (c.id === "history") return <button type="button" className={cls()} style={{ gridColumn: "2 / span 3" }} onClick={() => replay(null)}><span>Highlights, a minute of each</span></button>;
     if (!pick) return dead(0, 3, "Off the air");
     if (pick.live || !("part" in c) || c.part === 0) return btn(0, 3, pick.title);
     return [dead(0, c.part, here.part < c.part ? "Last show below" : "", "x"), btn(c.part, 3 - c.part, pick.title)].map((x, i) => (i === 0 && here.part < c.part ? btn(0, c.part, "Latest show", "l") : x));
   };
 
+  const lastPage = useRef(page); useEffect(() => { if (lastPage.current !== page) { lastPage.current = page; if (page !== "off") setOff(false); } }, [page]);
+  const power = () => { if (off) { setOff(false); setPage("guide"); } else { setOff(true); setHidden(true); setBig(false); } };
+  const at = drag ?? spot.at, r = remote.current;
   return (
-    <section className={`tvset${big ? " big" : ""}`} data-page={page} aria-label="Television">
+    <section className={`tvset${big ? " big" : ""}${off ? " dark" : ""}${playing ? " rolling" : ""}`} data-page={page} aria-label="Television">
       <div className="tube">
         <div className="crt">
           <div className="vid">
-            {playing ? (isHls(current.embedUrl) ? <HlsVideo src={current.embedUrl} sound={sound} /> : (
+            {playing ? (isHls(current.embedUrl) ? <HlsVideo src={current.embedUrl} sound={sound} onScreen={(v) => remote.current?.aim(v)} /> : (
               <iframe key={current.embedUrl} src={current.embedUrl} onLoad={(e) => armStream(e.currentTarget)} title={current.title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
             )) : (
               <button type="button" className="poster" disabled={!current} onClick={() => current && watch(current.id)} aria-label={current ? `Watch ${current.title}` : "Nothing on yet"} style={poster ? { backgroundImage: `url(${poster})` } : undefined}>
@@ -552,6 +529,14 @@ export function Television({ page, setPage, children }: { page: Page; setPage: (
             </div>
           </div>
           {children}
+          {playing ? <div className="remote" role="group" aria-label="TV remote">
+            <button type="button" onClick={() => r?.skip(-10)} aria-label="Rewind 10 seconds">Rewind</button>
+            <button type="button" className="go" onClick={() => r?.toggle()}>{spot.paused ? "Play" : "Pause"}</button>
+            <button type="button" onClick={() => r?.skip(10)} aria-label="Fast forward 10 seconds">Forward</button>
+            <input type="range" min={0} max={Math.max(1, Math.floor(spot.len))} step={1} value={Math.floor(at)} disabled={!spot.len || spot.live} aria-label="Place in the video" onChange={(e) => setDrag(+e.target.value)} onPointerUp={(e) => { r?.seek(+e.currentTarget.value); setDrag(null); }} onKeyUp={(e) => { r?.seek(+e.currentTarget.value); setDrag(null); }} />
+            <span>{spot.live || (current.live && !spot.len) ? "Live" : spot.len ? `${clockOf(at)} / ${clockOf(spot.len)}` : ""}</span>
+          </div> : null}
+          {off ? <button type="button" className="asleep" onClick={power} aria-label="Turn the TV on"><i key="dot" /></button> : null}
           {banner ? <div className="osd" key={banner}>{channel?.n} {channel?.name}</div> : null}
           <i className="sheen" />
         </div>
@@ -562,6 +547,7 @@ export function Television({ page, setPage, children }: { page: Page; setPage: (
         <button type="button" className="knob vol" onClick={turnVolume} aria-label={`TV volume: ${["off", "low", "full"][level]}`}><i style={{ transform: `rotate(${[-125, 0, 125][level]}deg)` }} /></button>
         <span>{["Volume off", "Volume low", "Volume full"][level]}</span>
         <div className="grille" aria-hidden="true" />
+        <button type="button" className={`size power${off ? "" : " lit"}`} onClick={power} aria-pressed={!off}>{off ? "Turn on" : "Turn off"}</button>
         <button type="button" className="size" onClick={() => setBig(!big)} aria-pressed={big}>{big ? "Smaller" : "Bigger"}</button>
       </div>
       <i className="feet" aria-hidden="true" />

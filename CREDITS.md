@@ -15,3 +15,10 @@ Pictures were resized and colour balanced for this app. Files marked CC BY-SA st
 ## Flight paths
 
 Orbits come from published planet positions. The Earth to Mars shortcut follows the idea in Marcelo de Oliveira Souza's work on asteroid 2001 CA21 ([preprint](https://www.preprints.org/manuscript/202510.0450/v1)). Routes are worked out in `src/lib/explore/lanes.ts`.
+
+## The mini world
+
+- The Dogelon character model and face are community work by Edwin (generaledwin.github.io/Dogelon2420). The clothes, hair and accessories were made for this app.
+- How the characters move comes from the Microsoft Rocketbox library, Copyright (c) Microsoft Corporation, MIT licence. The full notice is in `public/worlds/people/rocketbox-license.txt`.
+- The shops, homes, town square and cars were made for this app. The towns beside the launch sites are imagined, not real places.
+- Launch dates come from Launch Library 2 by The Space Devs.

@@ -1,0 +1,23 @@
+/** Lays out a small Dogelon town beside each famous place on Earth. No two towns are the same. */
+import { SIGNS } from "./shop";
+import type { Item } from "./sites";
+export type Trade = "coffee" | "diner" | "garage" | "outfit" | "school" | "bakery" | "clinic" | "records" | "gym" | "cinema" | "market" | "hair" | "rental" | "motel";
+export const TRADES: Trade[] = ["coffee", "diner", "garage", "outfit", "school", "bakery", "clinic", "records", "gym", "cinema", "market", "hair", "rental", "motel"];
+/** how deep the building is, and how far its pavement comes out */
+const DEEP: Record<Trade, [number, number, number]> = { coffee: [9, 4.4, 8], diner: [7.4, 4.8, 8], garage: [9.5, 9.3, 9], outfit: [9, 3.4, 8], school: [10, 8.3, 9], bakery: [8.6, 3.6, 8], clinic: [9.5, 4, 8], records: [8.6, 3.4, 8], gym: [10, 3.4, 8], cinema: [12, 3.8, 9], market: [10, 4.2, 9], hair: [8, 3.3, 7], rental: [9, 5.4, 8], motel: [7.5, 8.7, 10] };
+const PICK: Record<string, [Trade[], number[]]> = { Starbase: [["coffee", "garage", "outfit", "diner"], [0, 7, 3, 1]], "Starbase factory": [["gym", "market", "bakery"], [4, 15, 9, 8]], "Kennedy pad 39B": [["diner", "outfit", "clinic"], [5, 2, 12, 11]], "Kennedy pad 39A": [["motel", "bakery", "coffee"], [13, 3, 10, 0]], "Vehicle Assembly Building": [["school", "cinema", "market"], [6, 9, 5, 7]], "Landing Zone 1": [["records", "coffee", "rental"], [2, 4, 13, 1]], Vandenberg: [["diner", "garage", "hair"], [12, 8, 11, 15]], "Johnson Space Center": [["clinic", "coffee", "cinema", "gym"], [14, 0, 9, 10]], "Jet Propulsion Laboratory": [["bakery", "records", "school"], [3, 12, 7, 2]], Goldstone: [["motel", "garage", "diner"], [4, 11, 15, 8]], Baikonur: [["market", "school", "coffee"], [6, 14, 1, 7]], "Guiana Space Centre": [["bakery", "rental", "clinic"], [10, 11, 5, 3]], Wenchang: [["market", "hair", "diner"], [15, 2, 9, 4]], "Satish Dhawan Space Centre": [["school", "market", "records"], [11, 10, 0, 7]], Tanegashima: [["coffee", "rental", "outfit"], [7, 13, 5, 2]], "Pyramids of Giza": [["market", "motel", "bakery"], [3, 11, 7, 12]] };
+export type Spot = { /** metres east and north of the site */ at: [number, number]; head: number };
+export type Village = { items: Item[]; /** ahead and to the right of where you arrive, in metres, as east and north */ to: (f: number, r: number) => [number, number]; /** which way you look when you arrive */ look: number; shops: (Spot & { trade: Trade; /** where the owner stands */ door: [f: number, r: number] })[]; homes: [f: number, r: number][]; /** the street, as east, north points */ street: [number, number][] };
+const RAD = Math.PI / 180, memo = new Map<string, Village | null>();
+export const SQUARE: [number, number] = [22, 18];
+/** `stand`: where you arrive, metres away and which way. The square is ahead of you, the street runs along beyond it. */
+export function village(name: string, stand: [number, number]): Village | null {
+  if (memo.has(name)) return memo.get(name)!; const pick = PICK[name]; if (!pick) { memo.set(name, null); return null; } const [trades, houses] = pick;
+  const look = (stand[1] + 180) % 360, s = Math.sin(look * RAD), c = Math.cos(look * RAD), E0 = Math.sin(stand[1] * RAD) * stand[0], N0 = Math.cos(stand[1] * RAD) * stand[0];
+  const to = (f: number, r: number): [number, number] => [E0 + s * f + c * r, N0 + c * f - s * r], items: Item[] = [], shops: Village["shops"] = [], homes: Village["homes"] = [];
+  items.push({ at: to(...SQUARE), head: look, r: 11, foot: 8, tall: 4, plumb: true, soft: true, deck: 0.13, seen: 400, name: "Town square", town: "square" });
+  // Shops stand on the far side of the street and look back at you. Homes are on both sides, further along.
+  let f = 42; trades.forEach((t) => { const [d, out, half] = DEEP[t]; f -= half + 1; const r = 39.4 + out + d / 2, at = to(f, r); shops.push({ trade: t, at, head: (look + 270) % 360, door: [f + 2.2, 39.4 + out - 1.1] }); items.push({ at, head: (look + 270) % 360, r: Math.min(half, d * 0.75), foot: 6, tall: 9, plumb: true, deck: 0.13, seen: 260, name: SIGNS[TRADES.indexOf(t)]!, town: t }); f -= half + 1; });
+  const lots: [number, number, number][] = [[-7, 20, 90], [f - 9.5, 49.6, 270], [-27, 20, 90], [-47, 20, 90]]; houses.forEach((h, i) => { const [hf, hr, hd] = lots[i]!, at = to(hf, hr); homes.push([hf, hd === 90 ? 28.6 : 41]); items.push({ at, head: (look + hd) % 360, r: 6.5, foot: 7, tall: 10, plumb: true, deck: 0.05, town: "home" + h }); });
+  const v: Village = { items, to, look, shops, homes, street: [to(-74, 34.6), to(-20, 34.6), to(20, 34.6), to(66, 34.6)] }; memo.set(name, v); return v;
+}

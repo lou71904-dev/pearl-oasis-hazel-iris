@@ -84,8 +84,8 @@ export class Sky {
             float haze = exp(-t * .012 * mix(1., .4, uCl.w)), m = d * haze * under / max(uCl.x, .01) * mix(.95, .62, uCl.w); c = mix(c, k, m); al = mix(al, 1., m);
           }
           // Worlds without air still shine a little at the edge: dust thrown up off the ground, and gas leaking away.
-          float rim = exp(-max(el + .02, 0.) * 9.) * smoothstep(-.12, .0, el) * exp(-uAltk * .004); c += uGlow * rim * (.35 + 1.7 * pow(g, 5.) + .5 * day); al = max(al, dot(uGlow, vec3(.4)) * rim * .5);
-          if (uAur.x + uAur.y > 0. && el > 0.) { float x = atan(dot(rd, uE), dot(rd, uN)); vec2 q = vec2(x * 1.6 + uT * .004, .3); float n = texture2D(uPic, q).r + (texture2D(uPic, q * 3.1 + uT * .006).g - .5) * .7, base = .10 + n * .22, ray = texture2D(uPic, vec2(x * 7. + uT * .01, .7)).g; float k = smoothstep(base - .02, base + .03, el) * exp(-(el - base) * 6.5) * smoothstep(.42, .72, n) * (.45 + .8 * ray); c += mix(uAur, uAur.brg, clamp((el - base) * 2.6, 0., 1.)) * k * .55 * (1.25 - day * .5) * exp(-uAltk * .003); }
+          float hz = el + acos(clamp(uRk / (uRk + max(uAltk, 0.)), 0., 1.)); float rim = exp(-max(hz + .02, 0.) * 9.) * smoothstep(-.12, .0, hz) * exp(-uAltk * (.004 + 3. / uRk)); c += uGlow * rim * (.35 + 1.7 * pow(g, 5.) + .5 * day); al = max(al, dot(uGlow, vec3(.4)) * rim * .5);
+          if (uAur.x + uAur.y > 0. && el > 0.) { float x = atan(dot(rd, uE), dot(rd, uN)); vec2 q = vec2(x * 1.6 + uT * .004, .3); float n = texture2D(uPic, q).r + (texture2D(uPic, q * 3.1 + uT * .006).g - .5) * .7, base = .10 + n * .22, ray = texture2D(uPic, vec2(x * 7. + uT * .01, .7)).g; float k = .55 * smoothstep(base - .05, base + .12, el) * exp(-(el - base) * 6.5) * smoothstep(.42, .72, n) * (.45 + .8 * ray); c += mix(uAur, uAur.brg, clamp((el - base) * 2.6, 0., 1.)) * k * .55 * (1.25 - day * .5) * exp(-uAltk * .003); }
           c *= .92; c = (c * (2.51 * c + .03)) / (c * (2.43 * c + .59) + .14); c = pow(clamp(c, 0., 1.), vec3(1. / 2.2)); gl_FragColor = vec4(c, clamp(al * 1.2 + max(c.r, max(c.g, c.b)) * (uHk > 0. ? .9 : .5), 0., 1.));
         }`,
     }));

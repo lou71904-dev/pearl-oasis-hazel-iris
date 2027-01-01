@@ -98,3 +98,14 @@
 @media (max-width:1180px) and (max-height:500px){.price,.pup,.tape{display:none!important}#board{--info:0px}.console{--bank:0px;--tv:min(250px,68vh)}.bank{bottom:100%}.deck{flex-wrap:nowrap;gap:9px;padding-top:42px;padding-bottom:22px}.deck .key{flex:1 1 0;min-height:42px;font-size:14px}.deck .big{flex:1.9 1 0;font-size:16px;min-height:44px}}
 @media (max-width:560px){.plate{left:14px}.plate h1{font-size:20px;max-width:170px}.plate p{font-size:15px}.corner{right:10px;gap:4px;font-size:15px}.corner button{padding:0 11px}#info{left:10px}#mcTip{left:10px;right:10px;top:104px;max-width:none}#banner{top:104px;font-size:17px;padding:10px 18px}.pages td{padding-right:6px}.tvset[data-page=biggest] .pg.biggest{grid-template-columns:1fr}.pages{font-size:15.5px}.row{grid-template-columns:76px 1fr 1fr 1fr}.desk-app .cell{padding:4px 6px;font-size:14.5px}.guide .now{padding:7px 10px 0}#alertPrefs{left:10px;right:10px;width:auto}.now strong{font-size:16px}.now b,.now span{font-size:14px}}
 @media (prefers-reduced-motion:reduce){#flash,.knob i{transition:none}.flip{animation:none}}
+
+/* The remote, along the bottom of the picture, and the power switch. */
+.remote{position:absolute;left:0;right:0;bottom:0;z-index:10;display:none;align-items:center;gap:8px;padding:22px 20px 12px;background:linear-gradient(0deg,#1c0f08f2 62%,#1c0f0800)}
+.tvset[data-page=show].rolling .remote{display:flex}.tvset[data-page=show].rolling .vid{height:calc(100% - 62px)}
+.desk-app .remote button{flex:none;min-height:40px;padding:0 13px;border-radius:12px;background:linear-gradient(#fff7e6,#e2cba0);color:#3a1a0c;font:700 15px/1 var(--desk-mono);box-shadow:0 3px 0 #7a4a20}
+.desk-app .remote button:active{transform:translateY(2px);box-shadow:0 1px 0 #7a4a20}.desk-app .remote .go{min-width:76px;background:linear-gradient(#ff8a42,#dd4a16);color:#fff;box-shadow:0 3px 0 #7c2407}
+.remote input{flex:1 1 60px;min-width:40px;height:32px;margin:0;accent-color:#ee5f1f}.remote input:disabled{opacity:.35}.remote span{flex:none;font:700 14px/1 var(--desk-mono);color:#fff3dc;font-variant-numeric:tabular-nums}
+.asleep{position:absolute;inset:0;z-index:12;width:100%;background:radial-gradient(80% 80% at 40% 30%,#26221d,#0a0807)!important;border-radius:inherit}
+.asleep i{position:absolute;left:50%;top:50%;width:100%;height:100%;background:#fff;transform:translate(-50%,-50%);animation:tvoff .42s cubic-bezier(.3,0,.2,1) forwards}@keyframes tvoff{0%{height:100%;opacity:.9}55%{width:100%;height:3px;opacity:1}100%{width:0;height:3px;opacity:0}}
+.desk-app .power.lit{background:var(--red,#c7362c);box-shadow:0 0 10px #ff5a2c99}
+@media(max-width:760px){.remote{flex-wrap:wrap;gap:6px;padding:10px 10px 8px;background:#1c0f08f2}.remote input{order:5;flex:1 1 60%;height:24px}.remote span{order:6}.desk-app .remote button{flex:1 1 0;padding:0 6px}.tvset[data-page=show].rolling .vid{height:calc(100% - 88px)}}

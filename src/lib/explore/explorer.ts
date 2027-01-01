@@ -15,12 +15,18 @@ import { gather } from "./files";
 import { type Craft, makeRocket, makeRover } from "./kit";
 import { angle, bearing, type How, type LonLat, type Route, toLL } from "./route";
 import { ringGeo, Sky } from "./sky";
+import { Town } from "./town";
+import { setNight } from "./brick";
+import { Chat, type Extra, snapshot } from "./chat";
+import type { Folk } from "./cast";
+import { isToday, when } from "./launches";
+import { STAGES, Voyage } from "./voyage";
 import { helio, julian, type Spot, sunDir, WORLDS, type World, worldOf } from "./worlds";
 
 const RAD = Math.PI / 180;
 type Place = [name: string, code: string, lat: number, lon: number, size: number, origin: string];
 const KIND: Record<string, string> = { AA: "Crater", MO: "Mountain", PL: "Plain", CH: "Canyon", CM: "Canyon", VA: "Valley", RI: "Rille", DO: "Ridge", PA: "Volcanic crater", TH: "Volcanic dome", TA: "Highland", FO: "Trough", RU: "Cliff", PM: "High plain", LF: "Landing site", ME: "Sea", OC: "Ocean", SI: "Bay", LC: "Lake", LA: "Lake", FA: "Bright spot", MA: "Dark spot", RE: "Region", LI: "Line", CR: "Corona", CA: "Chain of craters", CO: "Hills", LB: "Maze", UN: "Dunes", TE: "Tile-like ground", FL: "Flow", MN: "Mesa", SC: "Cliffs", VS: "Wrinkle ridge", ER: "Active volcano", PR: "Cape", PE: "Island", IN: "Island", RT: "Net of ridges", LG: "Large ring", AS: "Scar", FR: "Ground", AR: "Arc", FE: "Bright streak", FT: "Bright streak", SU: "Groove", AL: "Bright spot", LE: "Hummocky ground", CB: "Cavities", VI: "Wind streaks", FM: "River", SF: "Satellite crater" };
-const HOW: How[] = [{ id: "walk", name: "Walk", max: 20, speed: 1.1, hours: 7 }, { id: "rover", name: "Rover", max: 25, speed: 4.2, hours: 10 }, { id: "hop", name: "Rocket hop", max: 90, speed: 0, hours: 24, hop: true }];
+const HOW: How[] = [{ id: "walk", name: "Walk", max: 20, speed: 1.1, hours: 7 }, { id: "rover", name: "Rover", max: 25, speed: 4.2, hours: 10 }, { id: "hop", name: "Starship", max: 90, speed: 0, hours: 24, hop: true }];
 const el = <K extends keyof HTMLElementTagNameMap>(t: K, c = "", s = "") => { const e = document.createElement(t); if (c) e.className = c; if (s) e.textContent = s; return e; };
 export const deskKey = (label: string, lens: string, on: () => void) => { const b = el("button", `key ${lens}`); b.type = "button"; b.append(el("span", "", label)); b.addEventListener("click", on); return b; };
 const dist = (m: number) => (m < 1000 ? `${Math.round(m)} m` : m < 1e5 ? `${(m / 1000).toFixed(1)} km` : m < 1e9 ? `${Math.round(m / 1000).toLocaleString("en")} km` : `${(m / 1e9).toFixed(2)}M km`);
@@ -62,6 +68,7 @@ export function openExplorer(o: ExplorerOptions) {
   let route: { r: Route; a: LonLat; b: LonLat; an: string; bn: string; how: How } | null = null;
   let line: Line2 | null = null, lineC: D3 = [0, 0, 0], lineLift = 0, ride = -1;
   let cloudM: THREE.Mesh | null = null, rings: THREE.Mesh | null = null;
+  let town: Town | null = null, chat: Chat | null = null, perk = 0, eyeOff = false, voyage: Voyage | null = null, parked: Voyage | null = null;
   let built: Structures | null = null, dust: Dust | null = null, rocks: Rocks | null = null, free: D3 | null = null;
   let fly: { t: number; dur: number; a: typeof view; b: typeof view; hump: number; done?: () => void; to: Mode } | null = null;
 
@@ -196,6 +203,7 @@ export function openExplorer(o: ExplorerOptions) {
       row("Grid", [["Show", globe.gridOn, () => { globe.gridOn = true; }], ["Hide", !globe.gridOn, () => { globe.gridOn = false; }]]);
       if (w.clouds) row("Clouds", [["Show", clouds, () => { clouds = true; }], ["Hide", !clouds, () => { clouds = false; }]]);
       panel.append(el("p", "small", w.src === "measured" ? `The shape of ${w.name} is measured from orbit. Ground smaller than ${dist(w.id === "moon" ? 14000 : w.id === "earth" ? 14000 : 7400)} is modelled, except at famous places, where the measurements are much finer.` : w.src === "relief" ? `The shape of ${w.name} is worked out from relief maps, so heights are close but not exact. Small detail is modelled.` : w.kind === "rock" ? `The picture of ${w.name} is real. Nobody has measured all its heights, so the hills here are modelled.` : "The colours are real. The cloud shapes are modelled."));
+      if (w.id === "earth") panel.append(el("p", "small", "The towns and the people in them are imagined. Dogelon model by Edwin. Movement from Microsoft Rocketbox, MIT licence. Launch dates from The Space Devs."));
     } else routeSheet();
     paint();
   };
@@ -215,13 +223,14 @@ export function openExplorer(o: ExplorerOptions) {
     const r = route;
     if (!plan.b) { panel.append(el("p", "small", "Routes follow the real shape of the ground and avoid slopes that are too steep.")); return; }
     if (!r) return;
+    if (r.how.hop) { const P = el("div", "xp-pass"), a = el("div"), b = el("div"), c = el("div", "stub"), im = el("img"); im.src = `${o.base}people/face.webp`; im.alt = ""; a.append(el("span", "", "From"), el("b", "", r.an === "Where I am" ? nearest(...r.a) : r.an)); b.append(el("span", "", "To"), el("b", "", r.bn)); c.append(im, el("b", "", "Starship"), el("span", "", "Window seat")); P.append(c, a, b); panel.append(P); }
     const T = el("div", "xp-total"), days = r.r.hours / r.how.hours;
     const flight = Math.min(Math.PI * Math.sqrt(w.R / w.g), 2 * Math.sqrt((r.r.straight || 1) / w.g)) / 60;
     T.append(el("b", "", dist(r.r.dist)), el("span", "", r.how.hop ? `about ${Math.max(1, Math.round(flight))} minutes in the air` : days < 1 ? `${r.r.hours < 1 ? `${Math.max(1, Math.round(r.r.hours * 60))} minutes` : `${r.r.hours.toFixed(1)} hours`}` : `${Math.ceil(days).toLocaleString("en")} days, ${r.how.hours} hours a day`));
     panel.append(T);
     if (!r.r.ok) panel.append(el("p", "warn", `Too steep for ${r.how.id === "walk" ? "walking" : "the rover"} in places: up to ${Math.round(r.r.steep)}°. Take the rocket, or expect a hard climb.`));
     if (!r.how.hop) panel.append(profile(r.r), el("p", "small", `Climbs ${Math.round(r.r.up).toLocaleString("en")} m, drops ${Math.round(r.r.down).toLocaleString("en")} m. Steepest part ${Math.round(r.r.steep)}°. ${Math.round((r.r.dist / Math.max(r.r.straight, 1) - 1) * 100)}% longer than a straight line.`));
-    const acts = el("div", "xp-acts"); acts.append(deskKey(ride >= 0 ? "Stop" : "Ride it", "green", () => { if (ride >= 0) { ride = -1; sheet("route"); sheet("route"); } else startRide(); }), deskKey("Clear", "white", () => { route = null; plan.a = plan.b = null; ride = -1; buildLine(); sheet(""); })); panel.append(acts);
+    const acts = el("div", "xp-acts"); acts.append(deskKey(r.how.hop ? "Board" : ride >= 0 ? "Stop" : "Ride it", "green", () => { if (ride >= 0) { ride = -1; sheet("route"); sheet("route"); } else startRide(); }), deskKey("Clear", "white", () => { route = null; plan.a = plan.b = null; ride = -1; buildLine(); sheet(""); })); panel.append(acts);
     const ol = el("ol", "xp-steps"); for (const s of steps(r)) ol.append(el("li", "", s)); panel.append(ol);
   };
   const profile = (r: Route) => {
@@ -232,7 +241,7 @@ export function openExplorer(o: ExplorerOptions) {
   };
   /** Turn-by-turn, told by the places you pass. */
   const steps = (r: NonNullable<typeof route>) => {
-    if (r.how.hop) return [`Launch from ${r.an === "Where I am" ? "here" : r.an}, heading ${wind(bearing(r.a, r.b))}.`, "Engines off. Coast over the top.", `Turn tail first and land at ${r.bn}.`];
+    if (r.how.hop) return [`Lift off from ${r.an === "Where I am" ? "here" : r.an}, heading ${wind(bearing(r.a, r.b))}.`, w.id === "earth" || w.id === "venus" ? "The booster lets go and flies itself home." : "No booster needed here. Starship lifts off alone.", "Engines off. Coast through space, with a window seat.", w.air ? "Fall belly first through the air, then flip upright." : "Turn tail first and light the engines.", `Land standing up at ${r.bn}.`];
     const P = r.r.pts, out: string[] = [], acc = [0]; for (let i = 1; i < P.length; i++) acc.push(acc[i - 1]! + angle(P[i - 1]!, P[i]!) * w.R);
     const tot = acc[acc.length - 1]!, legs = clamp(Math.round(tot / Math.max(tot / 7, 2000)), 1, 7), used = new Set([r.an, r.bn]);
     for (let k = 0; k < legs; k++) {
@@ -279,7 +288,7 @@ export function openExplorer(o: ExplorerOptions) {
     const g = new LineGeometry(); g.setPositions(pts);
     line = new Line2(g, new LineMaterial({ color: 0xffb52e, linewidth: phone ? 5 : 4, worldUnits: false })); line.frustumCulled = false; line.renderOrder = 20; globe.scene.add(line);
   };
-  const startRide = () => { if (!route) return; ride = 0; const p = route.r.pts[0]!; panel.hidden = true; panelOf = ""; land(p[0], p[1], bearing(p, route.r.pts[Math.min(4, route.r.pts.length - 1)]!), route.how.hop ? "fly" : "drive"); say(`Riding to ${route.bn}. Take the stick any time to drive yourself.`); };
+  const startRide = () => { if (!route) return; if (route.how.hop) { climbIn(); return; } ride = 0; const p = route.r.pts[0]!; panel.hidden = true; panelOf = ""; land(p[0], p[1], bearing(p, route.r.pts[Math.min(4, route.r.pts.length - 1)]!), route.how.hop ? "fly" : "drive"); say(`Riding to ${route.bn}. Take the stick any time to drive yourself.`); };
 
   /* ------------------------------------------------------------------ modes */
   /** The closest thing with a name, for telling you where you are going. */
@@ -317,11 +326,11 @@ export function openExplorer(o: ExplorerOptions) {
   let gaze = 0;
   /** Looking closely at one thing: the camera circles it until you drive on. */
   let close: { key: string; yaw: number; pitch: number; far: number; min: number; spin: number; k: number } | null = null;
-  const land = (lon: number, lat: number, head?: number, as?: Mode, name?: string) => {
+  const land = (lon: number, lat: number, head?: number, as?: Mode, name?: string, then?: () => void) => {
     const to: Mode = as ?? (w.kind === "rock" ? "drive" : "fly");
     if (w.kind !== "rock") { flyTo(lon, lat, w.R * 0.02, 72, head ?? 0, () => setMode(to), to); return; }
     if (mode !== "look") setMode("look", true);
-    const g = gen, wrapUp = () => { swoop = 1; if (ride < 0) say(to === "drive" ? (phone ? "Left stick drives. Drag the view to look around." : "W A S D to drive, Space to jump, Shift to boost. Drag to look around.") : phone ? "Left stick steers. Up and Down change height." : "W A S D to steer, E and Q to climb and drop, Shift to boost.", 7000); };
+    const g = gen, wrapUp = () => { if (then) { then(); return; } swoop = 1; if (ride < 0) say(to === "drive" ? (phone ? "Left stick drives. Drag the view to look around." : "W A S D to drive, Space to jump, Shift to boost. Drag to look around.") : phone ? "Left stick steers. Up and Down change height." : "W A S D to steer, E and Q to climb and drop, Shift to boost.", 7000); };
     fly = null; card.hidden = true;
     cover("Landing", `Building the ground at ${name ?? nearest(lon, lat)}`, 0.15, wrapUp);
     void Promise.all([globe.near(o.base, lon, lat), Promise.race([globe.sharp, new Promise((r) => setTimeout(r, 12000))]), to === "drive" ? getRover() : null]).catch(() => {}).then(() => {
@@ -347,7 +356,7 @@ export function openExplorer(o: ExplorerOptions) {
       else { craft.alt = Math.max(g + (w.kind === "rock" ? 60 : w.R * 0.004), was === "look" ? g + clamp(view.range * 0.55, 60, w.R * 0.1) : craft.alt + 40); craft.v = 30; void (rocket ? 0 : makeRocket(o.base).then((c) => { rocket = c; if (dead) return; actors.add(c.root); })); }
       if (!quiet) say(m === "drive" ? (phone ? "Left stick drives. Drag the view to look around." : "W A S D to drive, Space to jump, Shift to boost. Drag to look around.") : phone ? "Left stick steers. Up and Down change height." : "W A S D to steer, E and Q to climb and drop, Shift to boost.");
     }
-    if (m === "look") { ride = -1; tvKey?.remove(); tvKey = null; tag?.remove(); tag = null; }
+    if (m !== "drive") hush(); if (m === "look") { ride = -1; tvKey?.remove(); tvKey = null; tag?.remove(); tag = null; }
     close = null; mode = m; craft.camPitch = restPitch(); card.hidden = true; paint();
   };
 
@@ -359,13 +368,13 @@ export function openExplorer(o: ExplorerOptions) {
     cover(n.name, n.fact, 0.75, () => {});
     if (globe) { globe.dispose(); }
     if (line) { line.geometry.dispose(); line = null; }
-    route = null; plan.a = plan.b = null; ride = -1; card.hidden = true; panel.hidden = true; panelOf = ""; rocks?.dispose(); rocks = null; dust?.dispose(); dust = null; built?.dispose(); built = null; mode = "look"; fly = null;
+    route = null; plan.a = plan.b = null; ride = -1; card.hidden = true; panel.hidden = true; panelOf = ""; rocks?.dispose(); rocks = null; dust?.dispose(); dust = null; hush(); town?.dispose(); town = null; endTrip(); hail.hidden = goKey.hidden = big.hidden = true; built?.dispose(); built = null; mode = "look"; fly = null;
     tvKey?.remove(); tvKey = null; tag?.remove(); tag = null; telly?.remove(); telly = null; w = n; places = []; marks.replaceChildren(); labels.clear();
     globe = new Globe(w, phone, R.capabilities.getMaxAnisotropy());
     const au = Math.hypot(...helio(w.sun, julian(Date.now()))) || 1;
     sky = new Sky(w, o.base, globe.air, w.id === "sun" ? 1 : au, globe.how, globe.skyTex);
     globe.scene.add(sky.veil);
-    built = new Structures(globe, phone, w.kind === "gas" ? actors : undefined); built.onMeet = (t) => say(t, 8000);
+    built = new Structures(globe, phone, w.kind === "gas" ? actors : undefined, o.base); built.onMeet = (t) => { if (!chat && !voyage) say(t, 8000); }; if (w.id === "earth") town = newTown();
     cloudM = rings = null; extras.clear(); globe.scene.add(extras);
     if (w.clouds) { const c = w.clouds, m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.FrontSide, uniforms: { m: { value: null }, s: globe.air.uSun!, o: { value: 1 }, t: { value: new THREE.Vector3(...(c.col ?? [1, 1, 1])) }, full: { value: c.col ? 1 : 0 } }, vertexShader: "varying vec2 u; varying vec3 n; void main(){ u = uv; n = normal; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }", fragmentShader: "uniform sampler2D m; uniform vec3 s, t; uniform float o, full; varying vec2 u; varying vec3 n; void main(){ vec3 c = texture2D(m, u).rgb; float l = smoothstep(-.12, .7, dot(normalize(n), s)); float a = mix(smoothstep(.12, .85, c.r), 1., full); gl_FragColor = vec4(mix(vec3(1.), c, full) * t * (l * 1.02 + .015), a * o); }" });
       new THREE.TextureLoader().load(o.base + c.file, (t) => { t.colorSpace = THREE.NoColorSpace; t.wrapS = THREE.RepeatWrapping; m.uniforms.m!.value = t; });
@@ -398,7 +407,7 @@ export function openExplorer(o: ExplorerOptions) {
     if (!p) return;
     const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
     if (close) { close.yaw += dx * 0.35; close.pitch = clamp(close.pitch + dy * 0.006, -0.05, 1.45); close.spin = 0; if (ptr.size >= 2) { const [a, b] = [...ptr.values()] as [typeof p, typeof p], d = Math.hypot(a.x - b.x, a.y - b.y); if (pinch) close.far = clamp((close.far * pinch) / d, close.min, close.min * 9); pinch = d; } return; }
-    if (mode !== "look") { craft.camHead -= dx * 0.28; craft.camPitch = clamp(craft.camPitch + dy * 0.005, -0.25, 1.3); craft.lag = 1.6; return; }
+    if (mode !== "look") { craft.camHead -= dx * 0.28; craft.camPitch = clamp(craft.camPitch + dy * 0.005, -0.25, 1.3); craft.lag = 1.6; if (Math.abs(dx) + Math.abs(dy) > 1) eyeOff = true; return; }
     if (ptr.size >= 2) {
       const [a, b] = [...ptr.values()] as [typeof p, typeof p], d = Math.hypot(a.x - b.x, a.y - b.y), an = Math.atan2(b.y - a.y, b.x - a.x);
       if (pinch) { view.range = clamp((view.range * pinch) / d, 60, w.R * 9); view.head -= wrap((an - twist) / RAD); view.tilt = clamp(view.tilt - dy * 0.12, 0, 86); }
@@ -436,7 +445,7 @@ export function openExplorer(o: ExplorerOptions) {
   holdB(boost, () => { craft.boost = true; }, () => { craft.boost = false; }); holdB(upB, () => { hand.up = 1; }, () => { hand.up = 0; }); holdB(dnB, () => { hand.up = -1; }, () => { hand.up = 0; });
   const onKey = (e: KeyboardEvent) => {
     if (e.target instanceof HTMLInputElement) { if (e.key === "Escape") (e.target as HTMLInputElement).blur(); return; }
-    if (e.type === "keydown") { if (e.key === "Escape") { if (!panel.hidden) sheet(""); else if (!card.hidden) card.hidden = true; else if (close) close = null; else if (mode !== "look") setMode("look"); else o.onClose(); return; } keysDown.add(e.code); if (e.code === "Space" || e.code.startsWith("Arrow")) e.preventDefault(); } else keysDown.delete(e.code);
+    if (e.type === "keydown") { if (e.key === "Escape") { if (chat) chat.leave(); else if (voyage) hurry(); else if (!panel.hidden) sheet(""); else if (!card.hidden) card.hidden = true; else if (close) close = null; else if (mode !== "look") setMode("look"); else o.onClose(); return; } keysDown.add(e.code); if (e.code === "KeyF" && !e.repeat && !chat && town?.folk) talk(town.folk.id); if (e.code === "Space" || e.code.startsWith("Arrow")) e.preventDefault(); } else keysDown.delete(e.code);
     e.stopPropagation();
   };
   addEventListener("keydown", onKey, true); addEventListener("keyup", onKey, true);
@@ -459,12 +468,12 @@ export function openExplorer(o: ExplorerOptions) {
       }
     }
     if (mode === "drive") {
-      const top = a.boost ? 60 : 24, grip = craft.up ? 0.15 : 1;
+      const top = (a.boost ? 60 : 24) * (perk > 0 ? 1.5 : 1), grip = craft.up ? 0.15 : 1;
       craft.v += (a.y * top - craft.v) * Math.min(1, dt * (a.y ? 0.9 : 0.6) * grip); if (Math.abs(craft.v) < 0.05 && !a.y) craft.v = 0;
       craft.head += a.x * dt * 78 * clamp(craft.v / 7, -1, 1) * (1 / (1 + Math.abs(craft.v) / 40)) * grip;
       // Compare where we were and where we are on the same ground, so ground that sharpens under the wheels never throws the rover.
       const was = G(craft.dir), s = slide(craft.dir, craft.head, craft.v * dt); craft.dir = s.d; craft.head = s.head;
-      const bump = rocks?.hit(craft.dir, craft.alt - was) ?? built?.hit(craft.dir, craft.alt - was); if (bump) { craft.dir = bump; craft.v *= Math.max(0, 1 - dt * 7); }
+      const bump = rocks?.hit(craft.dir, craft.alt - was) ?? town?.hit(craft.dir) ?? built?.hit(craft.dir, craft.alt - was); if (bump) { craft.dir = bump; craft.v *= Math.max(0, 1 - dt * 7); }
       const g = G(craft.dir); craft.ground = g;
       if (craft.up) { craft.vy -= Math.max(w.g, 2.4) * (keysDown.has("Space") ? 1 : 1.7) * dt; craft.alt += craft.vy * dt; if (craft.alt <= g) { craft.alt = g; craft.up = false; craft.vy = 0; } }
       else { const rise = (g - was) / Math.max(dt, 1e-3); if (a.jump) { craft.vy = Math.min(5, 2 + Math.sqrt(w.g * 5)); craft.up = true; craft.alt = g + 0.05; } else if (rise < craft.vy - w.g * dt * 3 - 2.4 && craft.v > 9) { craft.up = true; } else { craft.vy = clamp(rise, -14, 14); craft.alt = g; } }
@@ -515,6 +524,42 @@ export function openExplorer(o: ExplorerOptions) {
     q.needsUpdate = true; shade.position.set(g0[0] - cam[0], g0[1] - cam[1], g0[2] - cam[2]);
     if (shade.parent !== globe.scene) globe.scene.add(shade);
   };
+  /* ------------------------------------------------------------------ people */
+  const hail = el("button", "xp-hail"), goKey = deskKey("Practice launch", "red", () => { eyeOff = false; close = null; town?.launch(); }), big = el("p", "xp-count"); hail.type = "button"; hail.hidden = goKey.hidden = big.hidden = true; goKey.classList.add("xp-gokey"); big.setAttribute("role", "status"); board.append(hail, goKey, big);
+  hail.addEventListener("click", () => { const f = town?.folk; if (f) talk(f.id); });
+  const hush = () => { if (!chat) return; chat.dispose(); chat = null; town?.hush(); close = null; root.classList.remove("talking"); };
+  const PAINT = ["#2f6fd0", "#e23d2e", "#21a67a", "#f2b53c", "#7a4bd0", "#f4efe4", "#d8592b"]; let coat = -1;
+  const talk = (key: string) => {
+    if (mode !== "drive" || !town) return; hush(); const f = town.talk(key), t = town.find(key); if (!f || !t) return; craft.v = 0; telly?.remove(); telly = null; card.hidden = true; panel.hidden = true; panelOf = ""; note.classList.remove("on");
+    const tall = t.item.tall; close = { key, yaw: bearing(toLL(t.d), toLL(craft.dir)) + 52, pitch: 0.05, far: tall * 1.3 + 0.85, min: tall * 0.9, spin: 0, k: 0 };
+    const more: Extra[] = []; if (f.can) { const [label, what, they] = f.can; if (what !== "launch" || town.canLaunch) more.push({ label, on: () => { if (what === "boost") perk = 45; if (what === "paint") { coat = (coat + 1) % PAINT.length; rover?.paint?.(PAINT[coat]!); } if (what === "launch") { eyeOff = false; window.setTimeout(() => { hush(); town?.launch(); }, 3200); } if (what === "home") window.setTimeout(() => { hush(); plan.how = HOW[2]!; panelOf = ""; sheet("route"); }, 2600); return they; } }); }
+    more.push({ label: "When is the next launch?", on: () => { const n = town?.next; return !n ? "Nothing on the list from here right now. The board will show the next one." : isToday(n.at) ? `Today! ${n.rocket}, ${when(n).replace("today ", "")}. Don't go anywhere.` : `${n.rocket}, ${when(n)}. It is up on the board.`; } });
+    more.push({ label: "Take a picture", on: () => { town?.cheer(); window.setTimeout(() => { if (dead) return; frame(0); snapshot(canvas, `${o.base}people/face.webp`, `With ${f.name} at ${town?.site?.name ?? w.name}`, board); }, 650); return "Say Dogelon!"; } });
+    chat = new Chat(f, more, (on, b) => town?.speak(on, b), hush); board.append(chat.root); root.classList.add("talking"); hail.hidden = true;
+  };
+  let bigT = 0;
+  const newTown = () => new Town({ globe, base: o.base, phone, built: () => built, say, sound: () => o.sound?.() ?? true, maxAniso: 4, onNear: (f: Folk | null) => { if (f) hail.textContent = phone ? `Talk to ${f.name}` : `Talk to ${f.name} (F)`; hail.dataset.on = f ? "1" : ""; }, onLaunch: (s, t) => { if (s === "count" || s === "go") { big.textContent = t; big.hidden = false; big.classList.toggle("long", t.length > 3); big.style.animation = "none"; void big.offsetWidth; big.style.animation = ""; window.clearTimeout(bigT); bigT = window.setTimeout(() => { big.hidden = true; }, s === "go" ? 3500 : t.length > 3 ? 2600 : 1400); } else { eyeOff = false; say(t, 8000); } } });
+  /* ------------------------------------------------------------------ the Starship flight */
+  const trip = el("section", "xp-trip"), tBar = el("ol"), tH = el("b"), tV = el("b"), tL = el("b"), seat = deskKey("Window seat", "amber", () => { if (!voyage) return; voyage.inside = !voyage.inside; seat.firstElementChild!.textContent = voyage.inside ? "Outside" : "Window seat"; }), skip = deskKey("Skip", "white", () => hurry()); trip.hidden = true;
+  { const n = el("div", "nums"), cell = (l: string, v: HTMLElement) => { const d = el("div"); d.append(el("span", "", l), v); n.append(d); }; cell("Height", tH); cell("Speed", tV); cell("Arrive in", tL); tBar.append(...STAGES.map((s) => el("li", "", s))); const k = el("div", "keys"); k.append(seat, skip); trip.append(tBar, n, k); } board.append(trip);
+  /** Somewhere level and clear beside a place, for a pad. A famous place keeps its own ground to itself. */
+  const clearing = (lon: number, lat: number): { d: D3; /** where you end up */ out: { d: D3; head: number }; site: Site | null } => {
+    const s = (SITES[w.id] ?? []).find((q) => angle([q.lon, q.lat], [lon, lat]) * w.R < 1500) ?? null; if (!s) { const p = (globe.sea(lon, lat) ? shore(lon, lat) : null) ?? pad(lon, lat), d = dirOf(p.lon, p.lat), z = slide(d, p.head, 75); return { d, out: { d: z.d, head: z.head }, site: null }; }
+    const c = dirOf(s.lon, s.lat); let best = { d: c, v: -1e9 }; for (const r of [s.stand[0] + 190, s.stand[0] + 300, 480]) for (let k = 0; k < 16; k++) { const a = s.stand[1] + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 22.5, d = slide(c, a, r).d, E = Math.sin(a * RAD) * r, N = Math.cos(a * RAD) * r; let v = -k * 2 - r * 0.04; for (const g of [0, 90, 180, 270]) if (globe.sea(...toLL(slide(d, g, 45).d))) v -= 200; for (const t of s.items) if (!t.flat && !t.escort) v -= Math.max(0, t.r + 62 - Math.hypot(t.at[0] - E, t.at[1] - N)) * 4; for (const l of s.roads ?? []) for (const q of l) v -= Math.max(0, 50 - Math.hypot(q[0] - E, q[1] - N)); if (v > best.v) best = { d, v }; }
+    const z = slide(c, s.stand[1], s.stand[0]); return { d: best.d, out: { d: z.d, head: z.head + 180 - 7 }, site: s };
+  };
+  let arrive: ReturnType<typeof clearing> | null = null;
+  const climbIn = () => {
+    if (!route) return; const r = route; if (angle(r.a, r.b) * w.R < 1500) { say("That is close enough to drive."); return; } panel.hidden = true; panelOf = ""; const A = clearing(...r.a), [lo, la] = toLL(A.d); parked?.dispose(); parked = null;
+    land(lo, la, bearing(r.a, r.b), "fly", "the launch pad", () => { arrive = clearing(...r.b); voyage?.dispose(); voyage = new Voyage(globe, o.base, { a: A.d, b: arrive.d, from: r.an, to: r.bn }, phone, env, say, o.sound?.() ?? true); seat.firstElementChild!.textContent = "Window seat"; trip.hidden = false; root.classList.add("flying"); });
+  };
+  /** Straight to the landing, once the ground there is whole. */
+  const hurry = () => { if (voyage?.skip()) { note.classList.remove("on"); cover("Coming down", `Building the ground at ${voyage.to}`, 0, () => {}); } };
+  /** Step out at the other end. */
+  const stepOut = () => {
+    const v = voyage, a = arrive; if (!v || !a) return; voyage = null; parked = v; trip.hidden = true; root.classList.remove("flying"); route = null; plan.a = plan.b = null; buildLine(); craft.dir = a.out.d; craft.head = a.out.head; craft.v = 0; if (built && a.site) built.visiting = a.site.name; mode = "fly"; setMode("drive", true); if (rocks) rocks.free = craft.dir; free = craft.dir; swoop = 1; gaze = a.site && a.site.stand[0] > 90 ? 1 : 0; say(`Welcome to ${v.to}. Your rover is ready.`, 6000);
+  };
+  const endTrip = () => { voyage?.dispose(); parked?.dispose(); voyage = parked = null; trip.hidden = true; root.classList.remove("flying"); };
   const inspect = (key: string) => {
     const t = built?.find(key); if (!t) return;
     const r = Math.max(t.item.r, (t.item.tall ?? 2) * 0.6), [lo, la] = toLL(craft.dir), [x, y] = toLL(t.d);
@@ -522,7 +567,7 @@ export function openExplorer(o: ExplorerOptions) {
   };
   const scatter = (cam: D3, day: number) => {
     const near = w.kind === "rock" && globe.ex === 1 && lastAlt < 260;
-    if (near) if (!rocks) { rocks = new Rocks(globe, phone); rocks.free = free; rocks.keep = (d, r) => built?.clear(d, r) ?? true; }
+    if (near) if (!rocks) { rocks = new Rocks(globe, phone); rocks.free = free; rocks.keep = (d, r) => (built?.clear(d, r) ?? true) && ((voyage ?? parked)?.clear(d, r) ?? true); }
     rocks?.update(mode === "look" ? dirOf(view.lon, view.lat) : craft.dir, cam, near, globe.crag, day);
   };
 
@@ -532,11 +577,11 @@ export function openExplorer(o: ExplorerOptions) {
   const drawNames = (cam: D3) => {
     const W2 = canvas.clientWidth / 2, H2 = canvas.clientHeight / 2, alt = lastAlt, keep = new Set<string>(), boxes: [number, number, number, number][] = [];
     const put = (id: string, text: string, lon: number, lat: number, cls: string, up = 0) => {
-      const d = dirOf(lon, lat), h = alt > w.R * 0.1 ? 0 : cls === "mk near" ? globe.surface(lon, lat) : globe.height(lon, lat, 3000), p = at(d, h + up), r: D3 = [p[0] - cam[0], p[1] - cam[1], p[2] - cam[2]], l = Math.hypot(...r);
+      const d = dirOf(lon, lat), h = alt > w.R * 0.1 ? 0 : cls.startsWith("mk near") ? globe.surface(lon, lat) : globe.height(lon, lat, 3000), p = at(d, h + up), r: D3 = [p[0] - cam[0], p[1] - cam[1], p[2] - cam[2]], l = Math.hypot(...r);
       if ((r[0] * d[0] + r[1] * d[1] + r[2] * d[2]) / l > -0.035) return false;
       V.set(...r).project(camera); if (V.z > 1 || Math.abs(V.x) > 1.02 || Math.abs(V.y) > 0.96) return false;
       const x = (V.x + 1) * W2, y = (1 - V.y) * H2, ww = text.length * 7.4 + 18; for (const b of boxes) if (Math.abs(b[0] - x) < (b[2] + ww) / 2 && Math.abs(b[1] - y) < 25) return false;
-      boxes.push([x, y, ww, 24]); let e = labels.get(id); if (!e) { e = el("button", cls); (e as HTMLButtonElement).type = "button"; e.tabIndex = -1; e.append(el("i"), text); e.addEventListener("click", () => { const s = w.spots.find((q) => q.name === text); const pl = places.find((q) => q[0] === text); if (mode !== "look") { inspect(id.slice(1)); return; } if (s) showSpot({ ...s, kind: siteOf(s.name)?.kind }); else if (pl) showSpot(placeSpot(pl)); }); marks.append(e); labels.set(id, e); }
+      boxes.push([x, y, ww, 24]); let e = labels.get(id); if (!e) { e = el("button", cls); (e as HTMLButtonElement).type = "button"; e.tabIndex = -1; e.append(el("i"), text); e.addEventListener("click", () => { const s = w.spots.find((q) => q.name === text); const pl = places.find((q) => q[0] === text); if (mode !== "look") { if (id[0] === "f") talk(id.slice(1)); else inspect(id.slice(1)); return; } if (s) showSpot({ ...s, kind: siteOf(s.name)?.kind }); else if (pl) showSpot(placeSpot(pl)); }); marks.append(e); labels.set(id, e); }
       e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; keep.add(id); return true;
     };
     if (route) { put("ra", route.an, ...route.a, "mk end"); put("rb", route.bn, ...route.b, "mk end"); }
@@ -545,13 +590,14 @@ export function openExplorer(o: ExplorerOptions) {
       for (const s of w.spots) if (put("s" + s.name, s.name, s.lon, s.lat, "mk star")) n++;
       const lo = alt * 0.045, hi = alt * 2.2; for (const p of places) { if (n >= max) break; const m = p[4] * 1000; if (m > hi || m < lo) continue; if (w.spots.some((s) => s.name === p[0])) continue; if (put("p" + p[0] + p[2], p[0], p[3], p[2], "mk")) n++; }
     }
-    if (built && names) for (const q of built.near) put("b" + q.name + q.lon.toFixed(5), q.name, q.lon, q.lat, "mk near", q.up);
+    if (town && names && !chat) for (const q of town.near) put("f" + q.key, q.name, q.lon, q.lat, "mk near folk", q.up);
+    if (built && names && !chat) for (const q of built.near) put("b" + q.name + q.lon.toFixed(5), q.name, q.lon, q.lat, "mk near", q.up);
     for (const [k, e] of labels) if (!keep.has(k)) { e.remove(); labels.delete(k); }
   };
 
   /* ------------------------------------------------------------------ every frame */
   let seen: D3 | null = null; const roam: [number, number] = [0, 0];
-  let raise = 0, camLift = 0, last = performance.now(), lastAlt = 1e7, raf = 0, uiT = 0, slow = 0, ratio = Math.min(devicePixelRatio || 1, 1.5);
+  let stare = 0, raise = 0, camLift = 0, last = performance.now(), lastAlt = 1e7, raf = 0, uiT = 0, slow = 0, ratio = Math.min(devicePixelRatio || 1, 1.5);
   const size = () => { const W0 = board.clientWidth, H0 = board.clientHeight; R.setPixelRatio(ratio); R.setSize(W0, H0, false); camera.aspect = skyCam.aspect = W0 / Math.max(1, H0); camera.fov = skyCam.fov = W0 < H0 ? 58 : 46; };
   const ro = new ResizeObserver(size); ro.observe(board); size();
   const smooth = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
@@ -573,15 +619,17 @@ if (!held && !(window as unknown as { __full?: number }).__full) slow += dt > 0.
   };
   /** What you will see when this flight ends. */
   const ahead = () => {
-    if (!fly) return null;
-    const { cam, look, up } = pose(fly.to === "drive" ? { ...fly.b, range: 14, tilt: 78 } : fly.b), h = Math.max(20, Math.hypot(...cam) - w.R);
+    if (voyage ? !voyage.soon || !arrive : !fly) return null;
+    const { cam, look, up } = voyage ? pose({ lon: toLL(arrive!.out.d)[0], lat: toLL(arrive!.out.d)[1], head: arrive!.out.head, range: 60, tilt: 78 }) : pose(fly!.to === "drive" ? { ...fly!.b, range: 14, tilt: 78 } : fly!.b), h = Math.max(20, Math.hypot(...cam) - w.R);
     nextCam.fov = Math.min(90, camera.fov * 1.25); nextCam.aspect = camera.aspect; nextCam.near = 0.5; nextCam.far = Math.sqrt(2 * w.R * h + h * h) + w.R * 0.3;
     nextCam.up.set(...up); nextCam.lookAt(look[0] - cam[0], look[1] - cam[1], look[2] - cam[2]); nextCam.updateProjectionMatrix(); nextCam.updateMatrixWorld();
     return { cam, camera: nextCam };
   };
   const frame = (dt: number) => {
-    let cam: D3, look: D3, up: D3;
-    if (mode === "look") {
+    let cam: D3, look: D3, up: D3, trek: ReturnType<Voyage["step"]> | null = null; if (chat && !close) hush(); perk = Math.max(0, perk - dt); if (voyage?.done) stepOut();
+    if (voyage) {
+      trek = voyage.step(held ? 0 : dt, !!w.air); ({ cam, look, up } = trek); const l = Math.hypot(...cam); craft.dir = [cam[0] / l, cam[1] / l, cam[2] / l]; craft.alt = l - w.R; craft.v = voyage.speed;
+    } else if (mode === "look") {
       if (fly) {
         const f = fly; f.t = Math.min(1, f.t + dt / f.dur); const k = smooth(f.t), A = dirOf(f.a.lon, f.a.lat), B = dirOf(f.b.lon, f.b.lat), g = angle([f.a.lon, f.a.lat], [f.b.lon, f.b.lat]);
         // Pull out, cross over, drop in.
@@ -602,15 +650,19 @@ if (!held && !(window as unknown as { __full?: number }).__full) slow += dt > 0.
       const on = 4 / (1 + Math.max(0, back * s + camLift - 2.4) * 0.6); look = [P[0] + d[0] * 0.8 + F[0] * on, P[1] + d[1] * 0.8 + F[1] * on, P[2] + d[2] * 0.8 + F[2] * on]; { const h = Math.tan(lookUp) * (back + on); look = [look[0] + d[0] * h, look[1] + d[1] * h, look[2] + d[2] * h]; } up = d;
     }
     if (close && mode !== "look") {
-      const q = close, t = built?.find(q.key); if (!t) close = null; else {
-        q.k = Math.min(1, q.k + dt / 1.3); q.yaw += q.spin * dt * 9; const e = smooth(q.k), c = Math.cos(q.pitch), s = Math.sin(q.pitch), F = fwd(t.d, q.yaw), T = at(t.d, t.alt + Math.min((t.item.tall ?? 2) * 0.48, q.far)), g: D3 = [T[0] + (F[0] * c + t.d[0] * s) * q.far, T[1] + (F[1] * c + t.d[1] * s) * q.far, T[2] + (F[2] * c + t.d[2] * s) * q.far];
-        const l = Math.hypot(...g), low = globe.surface(...toLL(g)) + 0.35, h = Math.max(1, (w.R + low) / l); for (let i = 0; i < 3; i++) { g[i]! *= h; cam[i] = cam[i]! + (g[i]! - cam[i]!) * e; look[i] = look[i]! + (T[i]! + t.d[i]! * q.far * 0.07 - look[i]!) * e; } up = t.d;
+      const q = close, t = town?.find(q.key) ?? built?.find(q.key); if (!t) close = null; else {
+        q.k = Math.min(1, q.k + dt / 1.3); q.yaw += q.spin * dt * 9; const e = smooth(q.k), c = Math.cos(q.pitch), s = Math.sin(q.pitch), F = fwd(t.d, q.yaw), T = at(t.d, t.alt + (chat ? t.item.tall! * 0.66 : Math.min((t.item.tall ?? 2) * 0.48, q.far))), g: D3 = [T[0] + (F[0] * c + t.d[0] * s) * q.far, T[1] + (F[1] * c + t.d[1] * s) * q.far, T[2] + (F[2] * c + t.d[2] * s) * q.far];
+        const l = Math.hypot(...g), low = globe.surface(...toLL(g)) + 0.35, h = Math.max(1, (w.R + low) / l); for (let i = 0; i < 3; i++) { g[i]! *= h; cam[i] = cam[i]! + (g[i]! - cam[i]!) * e; look[i] = look[i]! + (T[i]! + t.d[i]! * q.far * (chat ? -0.2 : 0.07) - look[i]!) * e; } up = t.d;
       }
     }
+    if (town?.eye && mode === "drive" && !close && !eyeOff && Math.abs(craft.v) < 4) { stare += (1 - stare) * Math.min(1, dt * 0.9); craft.camHead += wrap(bearing(toLL(craft.dir), toLL(town.eye)) - 9 - craft.camHead) * Math.min(1, dt * 1.1); craft.lag = 0.5; } else stare *= 1 - Math.min(1, dt * 1.5);
+    if (town?.eye && stare > 0.002 && !trek && mode === "drive" && !close) { const e = town.eye, a = [look[0] - cam[0], look[1] - cam[1], look[2] - cam[2]], b = [e[0] - cam[0], e[1] - cam[1], e[2] - cam[2]], la = Math.hypot(...a), lb = Math.hypot(...b), k = smooth(stare), c0 = cam; look = [0, 1, 2].map((i) => c0[i]! + (a[i]! / la) * (1 - k) + (b[i]! / lb) * k) as D3; }
+    if (town?.shake && !trek) { const t = performance.now() / 1000, l = Math.hypot(look[0] - cam[0], look[1] - cam[1], look[2] - cam[2]) * 0.12 * town.shake; look = [look[0] + Math.sin(t * 71) * l, look[1] + Math.sin(t * 83) * l, look[2] + Math.sin(t * 67) * l]; }
+    { const e = town?.eye, full = camera.aspect < 1 ? 58 : 46, far = e ? Math.hypot(e[0] - cam[0], e[1] - cam[1], e[2] - cam[2]) : 0, want = e && !trek && mode === "drive" && !close ? full + (clamp((2 * Math.atan((camera.aspect < 1 ? 260 : 190) / far)) / RAD, 9, full) - full) * smooth(stare) : full; if (Math.abs(camera.fov - want) > 0.01) camera.fov = skyCam.fov = Math.abs(camera.fov - want) < 0.05 ? want : camera.fov + (want - camera.fov) * Math.min(1, dt * 2.5); }
     lastCam = cam;
     const cl = Math.hypot(...cam), cu: D3 = [cam[0] / cl, cam[1] / cl, cam[2] / cl], cll = toLL(cu), ground = w.kind === "rock" || cl - w.R < w.R * 0.3 ? globe.height(cll[0], cll[1], Math.max(0.5, (cl - w.R) * 0.003)) : 0, agl = Math.max(0.5, cl - w.R - ground); lastAlt = agl;
     camera.position.set(0, 0, 0); camera.up.set(...up); camera.lookAt(look[0] - cam[0], look[1] - cam[1], look[2] - cam[2]);
-    const flying = mode === "fly" && agl > 60; camera.near = close ? 0.25 : mode !== "look" && !flying ? 1 : clamp(agl * 0.12, 0.4, w.R * 0.2);
+    const flying = trek ? trek.high : mode === "fly" && agl > 60; camera.near = voyage ? (flying ? clamp(agl * 0.12, 1, w.R * 0.2) : 1) : close ? 0.25 : mode !== "look" && !flying ? 1 : clamp(agl * 0.12, 0.4, w.R * 0.2);
     const hz = Math.sqrt(Math.max(0, cl * cl - (w.R + Math.min(0, w.span[0])) ** 2)); camera.far = Math.max(hz + Math.sqrt(2 * w.R * Math.max(w.span[1], 2000) * globe.ex) * 1.5, w.ring ? cl + w.ring.r1 : 0, 4000) * 1.05; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
     skyCam.quaternion.copy(camera.quaternion); skyCam.updateProjectionMatrix(); skyCam.updateMatrixWorld();
     // Light: a chosen time of day where you are, or the real one.
@@ -628,42 +680,45 @@ if (!held && !(window as unknown as { __full?: number }).__full) slow += dt > 0.
     if (cloudM && w.clouds) { const k = clamp((agl - w.clouds.see * 0.35) / (w.clouds.see * 0.65), 0, 1); cloudM.visible = clouds && k > 0; (cloudM.material as THREE.ShaderMaterial).uniforms.o!.value = k; cloudM.position.set(-cam[0], -cam[1], -cam[2]); }
     if (rings) rings.position.set(-cam[0], -cam[1], -cam[2]);
     if (route) { const need = Math.max(3, agl * (agl > 5e4 ? 0.012 : 0.004)); const low = mode === "drive", z = low ? globe.fine(...toLL(craft.dir)) : 0, stale = low ? !laid || laid.z !== z || Math.hypot(...laid.d.map((v, i) => v - craft.dir[i]!)) * w.R > 250 : !!laid; if (stale) laid = low ? { d: [...craft.dir] as D3, z } : null;
-      if (!line || stale || need > lineLift * 2 || need < lineLift / 2.2) { lineLift = need; buildLine(); } if (line) { line.position.set(lineC[0] - cam[0], lineC[1] - cam[1], lineC[2] - cam[2]); const lm = line.material as LineMaterial; lm.resolution.set(canvas.width / ratio, canvas.height / ratio); lm.depthTest = agl > 5e4 || (mode !== "look" && agl < 80); } }
+      if (!line || stale || need > lineLift * 2 || need < lineLift / 2.2) { lineLift = need; buildLine(); } if (line) line.visible = !voyage; if (line) { line.position.set(lineC[0] - cam[0], lineC[1] - cam[1], lineC[2] - cam[2]); const lm = line.material as LineMaterial; lm.resolution.set(canvas.width / ratio, canvas.height / ratio); lm.depthTest = agl > 5e4 || (mode !== "look" && agl < 80); } }
     { const q = built?.nearest(here()); if (q) { const d = dirOf(q.lon, q.lat), r = w.R + q.level!; (globe.shared.uSite!.value as THREE.Vector4).set(d[0] * r - cam[0], d[1] * r - cam[1], d[2] * r - cam[2], q.wide ?? 900); (globe.shared.uSiteCol!.value as THREE.Vector3).set(...q.ground!); } }
     scatter(cam, clamp(el0 * 8 + 0.4, 0, 1));
     if (built) built.high = craft.alt;
     if (built && globe.ex === 1) built.update(mode === "look" ? dirOf(view.lon, view.lat) : craft.dir, cam, agl, sun, clamp(el0 * 8 + 0.4, 0, 1), performance.now() / 1000);
+    if (town) { setNight(1 - clamp(el0 * 5 + 0.3, 0, 1)); town.update(held ? 0 : dt, craft.dir, Math.abs(craft.v), cam, sun, clamp(el0 * 8 + 0.4, 0, 1), mode !== "look" && globe.ex === 1 && agl < 700 && (!voyage || agl < 300)); hail.hidden = !hail.dataset.on || !!chat || mode !== "drive" || !!held; goKey.hidden = mode !== "drive" || !!chat || !!held || !town.canLaunch; }
+    if (voyage) voyage.smokeStep(held ? 0 : dt, sun, clamp(el0 * 8 + 0.4, 0, 1)); else if (parked) { parked.rest(cam); parked.smokeStep(dt, sun, clamp(el0 * 8 + 0.4, 0, 1)); if (parked.far > 12_000) { parked.dispose(); parked = null; } }
     shade.visible = mode === "drive" && !!rover;
     if (rover) { rover.root.visible = mode === "drive"; if (mode === "drive") { settle(cam, dt); cast(cam, Math.max(0, craft.sit! - craft.ground - 0.3), clamp(el0 * 4, 0, 1)); const n = el0 < 0.06 ? 60 : 0; rover.lamps.forEach((l) => { l.intensity = n; }); } }
-    if (rocket) { rocket.root.visible = mode === "fly"; if (mode === "fly") { place(rocket.root, craft.dir, craft.alt, craft.head, craft.pitch, craft.roll, cam); const p = 0.5 + 0.5 * axis().y + (axis().boost ? 0.9 : 0); rocket.flames.forEach((f) => f.scale.set(1, 1, 0.45 + p * 0.8 + Math.random() * 0.25)); } }
+    if (rocket) { rocket.root.visible = mode === "fly" && !voyage; if (rocket.root.visible) { place(rocket.root, craft.dir, craft.alt, craft.head, craft.pitch, craft.roll, cam); const p = 0.5 + 0.5 * axis().y + (axis().boost ? 0.9 : 0); rocket.flames.forEach((f) => f.scale.set(1, 1, 0.45 + p * 0.8 + Math.random() * 0.25)); } }
     if (mode === "drive" && rover && w.kind === "rock" && !globe.sea(...toLL(craft.dir))) {
       dust ??= new Dust(globe, w.g, !!w.air); const fd = fwd(craft.dir, craft.head);
       dust.update(dt, cam, [-0.884, 0.884].map((x) => at(slide(slide(craft.dir, craft.head, -1.05).d, craft.head + 90, x).d, craft.sit! + 0.12)), fd, craft.dir, craft.v, !craft.up, clamp(el0 * 4 + 0.15, 0.06, 1), canvas.height / (2 * Math.tan((camera.fov / 2) * RAD)));
     } else if (dust) dust.points.visible = false;
-    const own = rover?.root.visible ? rover.root : rocket?.root.visible ? rocket.root : null;
+    if (parked && parked.body.parent !== globe.scene) globe.scene.add(parked.body); const own = voyage ? voyage.body : rover?.root.visible ? rover.root : rocket?.root.visible ? rocket.root : null;
     if (held) return;
     R.clear(); R.render(sky.back, skyCam); R.clearDepth();
     globe.scene.add(lights.key, lights.hemi); globe.scene.environment = env;
     if (own && !flying) globe.scene.add(own);
     R.render(globe.scene, camera);
-    if (own && flying) { actors.add(own); actors.environment = env; actors.environmentIntensity = globe.scene.environmentIntensity; actors.add(lights.key, lights.hemi); const n = camera.near, f = camera.far; camera.near = w.kind === "gas" ? 1 : 0.4; camera.far = w.kind === "gas" ? 60_000 : 200; camera.updateProjectionMatrix(); R.clearDepth(); R.render(actors, camera); camera.near = n; camera.far = f; camera.updateProjectionMatrix(); }
-    drawNames(cam);
+    if (own && flying) { actors.add(own); actors.environment = env; actors.environmentIntensity = globe.scene.environmentIntensity; actors.add(lights.key, lights.hemi); const n = camera.near, f = camera.far; camera.near = voyage ? 2 : w.kind === "gas" ? 1 : 0.4; camera.far = voyage ? 1500 : w.kind === "gas" ? 60_000 : 200; camera.updateProjectionMatrix(); R.clearDepth(); R.render(actors, camera); camera.near = n; camera.far = f; camera.updateProjectionMatrix(); }
+    if (voyage?.inside) { const e = voyage.room.eye; e.aspect = camera.aspect; e.fov = camera.aspect < 1 ? 74 : 56; e.updateProjectionMatrix(); R.clearDepth(); R.render(voyage.room.scene, e); }
+    if (!voyage) drawNames(cam); else if (labels.size) { for (const e of labels.values()) e.remove(); labels.clear(); }
     if ((uiT += dt) > 0.12) {
-      uiT = 0; const gh = w.kind === "rock" ? globe.height(ll[0], ll[1], 20) / globe.ex : 0;
+      uiT = 0; if (voyage) { [...tBar.children].forEach((c, i) => { c.className = i < voyage!.stage ? "did" : i === voyage!.stage ? "now" : ""; }); tH.textContent = dist(Math.max(0, voyage.h)); tV.textContent = `${Math.round(Math.min(voyage.speed, Math.sqrt(w.g * Math.min(w.R, voyage.far2))) * 3.6).toLocaleString("en")} km/h`; tL.textContent = `${Math.ceil(voyage.left)} s`; } const gh = w.kind === "rock" ? globe.height(ll[0], ll[1], 20) / globe.ex : 0;
       rd.lat.v.textContent = deg(ll[1], "N", "S"); rd.lon.v.textContent = deg(ll[0], "E", "W"); rd.el.v.textContent = w.kind === "rock" ? `${Math.round(gh).toLocaleString("en")} m` : "none"; rd.alt.v.textContent = dist(mode === "drive" ? (craft.up ? Math.max(0, craft.alt - craft.ground) : 0) : agl); const v = mode === "look" ? 0 : Math.abs(craft.v) * 3.6; rd.spd.v.textContent = v > 36000 ? `${Math.round(v / 3600).toLocaleString("en")} km/s` : `${Math.round(v).toLocaleString("en")} km/h`; rd.hdg.v.textContent = `${String(Math.round((((mode === "look" ? view.head : craft.head) % 360) + 360) % 360) % 360).padStart(3, "0")}°`;
       if (realTime) paint();
       root.classList.toggle("busy", globe.busy > 6);
       credit.hidden = true;
     }
   };
-  if (import.meta.env.DEV || import.meta.env.VITE_DBG) (window as unknown as { __xp?: object }).__xp = { inspect, get close() { return close; }, visit: (n: string) => { const q = siteOf(n); if (q) visit(q); }, get built() { return built; }, view, craft, get rover() { return rover; }, get cam() { return lastCam; }, get globe() { return globe; }, flyTo, land, go, setMode, showSpot, frame, plan, solve, startRide, hand, get route() { return route; }, get w() { return w; }, setHour: (h: number) => { hour = h; realTime = false; paint(); } };
+  if (import.meta.env.DEV || import.meta.env.VITE_DBG) (window as unknown as { __xp?: object }).__xp = { R, get sky() { return sky; }, inspect, get close() { return close; }, get town() { return town; }, get voyage() { return voyage; }, talk, climbIn, clearing, visit: (n: string) => { const q = siteOf(n); if (q) visit(q); }, get built() { return built; }, view, craft, get rover() { return rover; }, get cam() { return lastCam; }, get globe() { return globe; }, flyTo, land, go, setMode, showSpot, frame, plan, solve, startRide, hand, get route() { return route; }, get w() { return w; }, setHour: (h: number) => { hour = h; realTime = false; paint(); } };
   paint();
   void go(w.id, o.spot);
   if (o.pick) sheet("worlds");
   raf = requestAnimationFrame(tick);
   return {
     go,
-    close: () => { dead = true; cancelAnimationFrame(raf); removeEventListener("keydown", onKey, true); removeEventListener("keyup", onKey, true); ro.disconnect(); globe?.dispose(); env.dispose(); pm.dispose(); rocks?.dispose(); dust?.dispose(); built?.dispose(); R.dispose(); root.remove(); },
+    close: () => { dead = true; cancelAnimationFrame(raf); removeEventListener("keydown", onKey, true); removeEventListener("keyup", onKey, true); ro.disconnect(); globe?.dispose(); env.dispose(); pm.dispose(); rocks?.dispose(); dust?.dispose(); chat?.dispose(); town?.dispose(); endTrip(); built?.dispose(); R.dispose(); root.remove(); },
   };
 }
 

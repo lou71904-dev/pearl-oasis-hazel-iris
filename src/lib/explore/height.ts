@@ -12,7 +12,7 @@ export type Ground = {
   /** What the land is made of, which decides its shapes: mesas, ice ridges, lava, hills. */ land: Land;
   /** Metres below which there is liquid instead of ground, and the latitude it starts at. */ sea?: readonly [level: number, fromLat: number];
   grids: Grid[];
-  /** Ground levelled by people: where, how wide in metres, and how high above the sea it really is. */ flats?: { d: [number, number, number]; r: number; /** left out: whatever height the middle already is */ h?: number; seen?: string; /** how far the levelling takes to fade out */ out: number }[];
+  /** Ground levelled by people: where, how wide in metres, and how high above the sea it really is. */ flats?: { d: [number, number, number]; r: number; /** left out: whatever height the middle already is */ h?: number; seen?: string; /** how far the levelling takes to fade out */ out: number; /** a town stands here, so keep it smooth */ town?: boolean; /** the nearest shore: which way, which way along it, and how far */ shore?: { to: number[]; along: number[]; m: number; lift: number } }[];
 };
 export type Land = "desert" | "lunar" | "lava" | "cracked" | "icehills" | "dunes" | "earth";
 const RAD = Math.PI / 180;
@@ -163,7 +163,15 @@ export function heightDir(G: Ground, dx: number, dy: number, dz: number, lon: nu
     const e = (dx - f.d[0]) ** 2 + (dy - f.d[1]) ** 2 + (dz - f.d[2]) ** 2, far = f.out / R; if (e > far * far) continue;
     // Water near a launch site stays water.
     const k = 1 - sm(f.r, wet.v ? f.r * 1.5 : f.out, Math.sqrt(e) * R); if (k <= 0) continue;
-    const want = f.h! + (step < 90 ? noise(x / 170, y / 170, z / 170, 977) * 0.55 + (step < 9 ? noise(x / 19, y / 19, z / 19, 978) * 0.09 : 0) : 0); h += (want - h) * k; if (k > 0.3) wet.v = 0;
+    const want = f.h! + (step < 90 ? noise(x / 170, y / 170, z / 170, 977) * (f.town ? 0.10 : 0.55) + (step < 9 ? noise(x / 19, y / 19, z / 19, 978) * (f.town ? 0.035 : 0.09) : 0) : 0); h += (want - h) * k; if (k > 0.3) wet.v = 0;
+  }
+  // The world map is too coarse to know where the beach is beside a launch pad, so those shores are drawn from charts.
+  if (G.flats) for (const f of G.flats) {
+    if (!f.shore) continue;
+    const c = f.shore, px = (dx - f.d[0]) * R, py = (dy - f.d[1]) * R, pz = (dz - f.d[2]) * R; if (px * px + py * py + pz * pz > 9e8) continue;
+    const a = px * c.to[0]! + py * c.to[1]! + pz * c.to[2]!, l = px * c.along[0]! + py * c.along[1]! + pz * c.along[2]!;
+    const s = a - c.m - 60 * noise(x / 1900, y / 1900, z / 1900, 981) * Math.min(1, c.m / 600) - (step < 60 ? 7 * noise(x / 130, y / 130, z / 130, 982) : 0) - 5000 * sm(6000, 15000, Math.abs(l));
+    if (s > 0) { wet.v = 1; h = 0; } else if (s > -c.lift && h > 0) { const t = -s / c.lift; h *= t * (2 - t); }
   }
   return h;
 }

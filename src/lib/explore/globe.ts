@@ -91,8 +91,8 @@ const FRAG = /* glsl */ `
       float mu = max(dot(up, V), 0.0); gl_FragColor = vec4(tone(c * c * (.18 + 1.2 * mu)), 1.0); return;
     }
     if (uKind > 0.5) {   // cloud tops
-      float cl = clamp(1.0 - dist / (uRk * 900.0), 0.0, 1.0); vec4 a = two(uSoil, vT / 64., t1 / 64., t2 / 64.), b = texture2D(uSoil, g * vec2(26., 40.)), d2 = texture2D(uSoil, g.yx * vec2(90., 60.) + .3);
-      n = normalize(vec3(n.xy * cl + ((b.rg - .5) * .5 + (d2.rg - .5) * .3 + (a.rg - .5) * 2.4) * .5 * cl, n.z)); vec3 N = normalize(E * n.x + Nn * n.y + up * n.z);
+      float cl = clamp(1.0 - dist / (uRk * 900.0), 0.0, 1.0); vec4 a = two(uSoil, vT / 64., t1 / 64., t2 / 64.), b = texture2D(uSoil, g * vec2(26., 40.)) /* from far off the small cloud picture would repeat like wallpaper, so it bows out */, d2 = texture2D(uSoil, g.yx * vec2(90., 60.) + .3);
+      float ck = 1.0 - smoothstep(2.5e5, 1.4e6, dist); a = mix(vec4(.5), a, ck); n = normalize(vec3(n.xy * cl + ((b.rg - .5) * .5 + (d2.rg - .5) * .3 + (a.rg - .5) * 2.4) * .5 * cl, n.z)); vec3 N = normalize(E * n.x + Nn * n.y + up * n.z);
       alb *= 1.0 + ((b.b - .5) * .35 + (d2.b - .5) * .2) * cl + var * .16 * cl + (a.b - .5) * .85 * cl;
       // Tall tops in the light, and warm shadow far down between them.
       float top = smoothstep(-.8, 1.0, vH / (uRk * 4.2)); alb *= mix(vec3(1.0), mix(vec3(.50, .36, .30), vec3(1.22), top), cl); { float q = dot(alb, vec3(.3, .55, .15)); alb = mix(vec3(q), alb, 1.0 - .15 * cl); }
@@ -109,7 +109,7 @@ const FRAG = /* glsl */ `
       { // From orbit the picture is right. On foot it needs grass, soil and sand of its own.
         float under = 1.0 - smoothstep(6.0e3, 9.0e4, dist), dryland = smoothstep(.92, 1.35, map.r / max(map.g, .004)), frost = smoothstep(.42, .7, lm);
         vec4 pa = texture2D(uSoil, vT / 41.0), pb = texture2D(uSoil, vT.yx / 233.0); vec3 grass = mix(vec3(.105, .150, .038), vec3(.215, .215, .075), smoothstep(.35, .65, pa.a * .5 + pb.a * .5)), sand = mix(vec3(.40, .29, .17), vec3(.50, .39, .25), pb.b), g0 = mix(mix(grass, sand, dryland), vec3(.72, .76, .82), frost);
-        float sk = 1.0 - smoothstep(uSite.w, uSite.w * 2.4, length(vP - uSite.xyz)); g0 = mix(g0, uSiteCol * mix(.72, 1.3, smoothstep(.3, .7, pa.a * .45 + pb.a * .55)), sk); alb = mix(alb, g0, under * .9);
+        float sk = 1.0 - smoothstep(uSite.w, uSite.w * 2.4, length(vP - uSite.xyz)); g0 = mix(g0, uSiteCol * mix(.72, 1.3, smoothstep(.3, .7, pa.a * .45 + pb.a * .55)), sk); g0 = mix(g0, vec3(.56, .47, .33) * mix(.85, 1.15, pa.a), (1.0 - smoothstep(1.1, 2.1, vH)) * (1.0 - smoothstep(uSite.w * 2.0, uSite.w * 5.0, length(vP - uSite.xyz)))); alb = mix(alb, g0, under * .9);
       }
     #endif
     alb *= 1.0 + var * mix(0.16, 0.30, close);
@@ -148,7 +148,7 @@ const FRAG = /* glsl */ `
     if (dry < 1.0 && uLook < 0.5) {   // sea
       vec4 a = two(uSoil, vT + uTime * vec2(.35, .2), t1, t2), b = texture2D(uSoil, vT / 61.0 - uTime * .006); vec2 wv = ((a.rg - .5) * .30 + (b.rg - .5) * .16) * detail;
       vec3 W = normalize(E * wv.x + Nn * wv.y + up), H2 = normalize(uSun + V); float fr = .03 + .97 * pow(1.0 - max(dot(W, V), 0.0), 5.0);
-      vec3 sc = mix(uSeaC, map, .35 * (1.0 - close)) * (sunC * max(dot(W, uSun), 0.0) * 1.6 + sky * .8 + .02) + uSkyC * day * fr + sunC * pow(max(dot(W, H2), 0.0), 220.0) * 2.4 * day;
+      vec3 sc = mix(uSeaC, map, .35 * (1.0 - close)) * (sunC * max(dot(W, uSun), 0.0) * 1.6 + sky * .8 + .02) + uSkyC * day * fr + sunC * pow(max(dot(W, H2), 0.0), mix(220.0, 46.0, smoothstep(2e4, 6e5, dist))) * mix(2.4, .30, smoothstep(2e4, 6e5, dist)) * day;
       c = mix(sc, c, dry);
     }
     if (uGrid > 0.5) { vec2 gl = abs(fract(g * vec2(36., 18.) + .5) - .5) / max(abs(g1) + abs(g2), 1e-9) / vec2(36., 18.); c = mix(c, vec3(1.0, .72, .3), (1.0 - min(min(gl.x, gl.y), 1.0)) * .35); }
@@ -156,6 +156,11 @@ const FRAG = /* glsl */ `
     gl_FragColor = vec4(tone(c * (1.0 - a.a) + a.rgb), 1.0);
   }`;
 
+/** Turn "the sea is 800 m that way" into directions in space. */
+const shoreOf = (lon: number, lat: number, [b, m]: readonly [number, number], level: number) => {
+  const o = lon * Math.PI / 180, a = lat * Math.PI / 180, E = [Math.cos(o), 0, -Math.sin(o)], N = [-Math.sin(a) * Math.sin(o), Math.cos(a), -Math.sin(a) * Math.cos(o)], s = Math.sin(b * Math.PI / 180), c = Math.cos(b * Math.PI / 180);
+  return { to: E.map((e, i) => e * s + N[i]! * c), along: E.map((e, i) => e * c - N[i]! * s), m, lift: level < 8 ? 70 : Math.min(m * .7, level * 7) };
+};
 const blank = (r: number, g: number, b: number) => { const t = new THREE.DataTexture(new Uint8Array([r, g, b, 255]), 1, 1); t.needsUpdate = true; return t; };
 /** Load a picture without stopping the screen while it opens. */
 export const picture = async (url: string, signal?: AbortSignal): Promise<THREE.Texture> => {
@@ -216,7 +221,7 @@ export class Globe {
 
   constructor(readonly w: World, readonly phone: boolean, private maxAniso: number) {
     const gas = w.kind !== "rock", how = (this.how = lookOf(w.id, gas)), cores = navigator.hardwareConcurrency || 4, small = phone || cores <= 4;
-    this.ground = { R: w.R, rough: w.rough, craters: w.craters, dunes: w.dunes ?? 0, clouds: gas, seed: w.id.length * 97 + w.id.charCodeAt(0), land: how.land, sea: how.sea, grids: [], flats: (SITES[w.id] ?? []).filter((q) => q.level !== undefined || q.plot).map((q) => q.plot ? { d: dirOf(q.lon, q.lat), r: q.plot, h: undefined, out: q.plot * 4.5 } : ({ d: dirOf(q.lon, q.lat), r: q.wide ?? 900, h: q.level!, out: q.level! < 30 ? 16000 : (q.wide ?? 900) * 3 })) };
+    this.ground = { R: w.R, rough: w.rough, craters: w.craters, dunes: w.dunes ?? 0, clouds: gas, seed: w.id.length * 97 + w.id.charCodeAt(0), land: how.land, sea: how.sea, grids: [], flats: (SITES[w.id] ?? []).filter((q) => q.level !== undefined || q.plot).map((q) => q.plot ? { d: dirOf(q.lon, q.lat), r: q.plot, h: undefined, out: q.plot * 4.5 } : ({ d: dirOf(q.lon, q.lat), r: q.wide ?? 900, h: q.level!, out: q.level! < 30 ? 16000 : (q.wide ?? 900) * 3, town: !!q.roads, shore: q.shore && shoreOf(q.lon, q.lat, q.shore, q.level!) })) };
     this.M = small ? 128 : 160; this.Q = phone ? 2 : 3; this.c0 = w.kind === "rock" ? 0.5 : w.kind === "gas" ? 150 : 4000;
     this.top = Math.ceil(Math.log2((2.3 * w.R) / ((this.M / 2) * this.c0)));
     this.map = blank(...(w.tone as [number, number, number]));
