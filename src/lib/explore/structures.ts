@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { type D3, dirOf, type Globe } from "./globe";
 import { model } from "./hangar";
 import { shadeOf, townModel } from "./brick";
+import { AT_HOME, AT_WORK, RESTING } from "./afoot";
 import { device } from "./lite";
 import { Build, signBase } from "./shop";
 import { type Item, type Rect, type Site, SITES, type Worker } from "./sites";
@@ -20,7 +21,7 @@ const markMat = (tracks: boolean) => new THREE.ShaderMaterial({ transparent: tru
 
 const roadMat = () => new THREE.ShaderMaterial({ side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -6, uniforms: { uDay: { value: 1 } }, vertexShader: "varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); gl_Position.z -= .0002 * gl_Position.w; }",
   fragmentShader: "varying vec2 u; uniform float uDay; float h(vec2 p){ return fract(sin(dot(p, vec2(12.9, 78.2))) * 43758.5); } void main(){ float n = h(floor(u * vec2(60., 60.))) * .012, x = abs(u.x - .5); vec3 c = vec3(.052, .052, .055) + n; c = mix(c, vec3(.62, .45, .06), smoothstep(.011, .008, x) * step(fract(u.y * 1.1), .5)); c = mix(c, vec3(.6), smoothstep(.009, .006, abs(x - .455))); gl_FragColor = vec4(c * (.08 + 1.5 * uDay), 1.); gl_FragColor = linearToOutputTexel(gl_FragColor); }" });
-type Stood = { marks: { mesh: THREE.Mesh; cells: D3[] } | null; item: Item; site: Site; d: D3; root: THREE.Group; shades: THREE.Mesh[]; mat: THREE.ShaderMaterial | null; alt: number; up: THREE.Vector3; head: number; born: number; told: boolean; /** its building is here, or coming */ got?: boolean };
+export type Stood = { /** who is in, once somebody has looked */ hosts?: { at: [number, number]; y: number; face: number; kind: string }[]; marks: { mesh: THREE.Mesh; cells: D3[] } | null; item: Item; site: Site; d: D3; root: THREE.Group; shades: THREE.Mesh[]; mat: THREE.ShaderMaterial | null; alt: number; up: THREE.Vector3; head: number; born: number; told: boolean; /** its building is here, or coming */ got?: boolean };
 export type Post = { key: string; d: D3; alt: number; head: number; far: number; work: Worker; site: Site; note?: string };
 /** how close you are before the machines inside a hall are put in */ const CLOSE = { phone: 300, desk: 760 };
 export class Structures {
@@ -36,8 +37,8 @@ export class Structures {
   clear(d: D3, r: number) { const R = this.globe.w.R; for (const q of this.sites) if (q.s.roads) { const x = (d[0] - q.d[0]) * R, y = (d[1] - q.d[1]) * R, z = (d[2] - q.d[2]) * R; if (Math.hypot(x, y, z) > 2500) continue; const c = Math.hypot(q.d[0], q.d[2]) || 1e-9, e = (q.d[2] * x - q.d[0] * z) / c, n = (-(q.d[1] * q.d[0]) * x + c * c * y - q.d[1] * q.d[2] * z) / c, m = 5.5 + r * 1.3; for (const l of [...q.s.roads, ...(q.s.aisles ?? []), ...q.s.items.filter((i) => i.way).map((i) => i.way!)]) for (let i = 1; i < l.length; i++) { const a = l[i - 1]!, b = l[i]!, u = b[0] - a[0], v = b[1] - a[1], t = Math.max(0, Math.min(1, ((e - a[0]) * u + (n - a[1]) * v) / (u * u + v * v || 1))); if (Math.hypot(e - a[0] - u * t, n - a[1] - v * t) < m) return false; } }
     for (const q of this.sites) for (const t of q.out ?? []) { if (t.item.flat) continue; const m = t.item.r + r + 0.3; if (Math.hypot(d[0] - t.d[0], d[1] - t.d[1], d[2] - t.d[2]) * R < m) return false; } return true; }
   /** Bump into what is standing here. */
-  hit(d: D3, high: number): D3 | null {
-    const R = this.globe.w.R; for (const q of this.sites) for (const t of q.out ?? []) { if (t.item.soft || high > (t.item.tall ?? 2)) continue; if (t.item.rects) { const o = this.push(t, d, t.item.rects); if (o) return o; continue; } const x = (d[0] - t.d[0]) * R, y = (d[1] - t.d[1]) * R, z = (d[2] - t.d[2]) * R, l = Math.hypot(x, y, z), g = t.item.r * 0.86 + 1; if (l < g && l > 1e-3) { const k = g / l / R, o: D3 = [t.d[0] + x * k, t.d[1] + y * k, t.d[2] + z * k], m = Math.hypot(...o); return [o[0] / m, o[1] / m, o[2] / m]; } } return null;
+  hit(d: D3, high: number, /** how wide you are */ wide = 1.35, /** on foot, houses keep their own plan */ afoot = false): D3 | null {
+    const R = this.globe.w.R; for (const q of this.sites) for (const t of q.out ?? []) { if (t.item.soft || (afoot && t.item.town) || high > (t.item.tall ?? 2)) continue; if (t.item.rects) { const o = this.push(t, d, t.item.rects, wide); if (o) return o; continue; } const x = (d[0] - t.d[0]) * R, y = (d[1] - t.d[1]) * R, z = (d[2] - t.d[2]) * R, l = Math.hypot(x, y, z), g = t.item.r * 0.86 + (wide < 1 ? 0.3 : 1); if (l < g && l > 1e-3) { const k = g / l / R, o: D3 = [t.d[0] + x * k, t.d[1] + y * k, t.d[2] + z * k], m = Math.hypot(...o); return [o[0] / m, o[1] / m, o[2] / m]; } } return null;
   }
   /* ---------------------------------------------------------------- halls you can drive into */
   private L1 = new THREE.Vector3(); private L2 = new THREE.Vector3(); private Qi = new THREE.Quaternion();
@@ -45,12 +46,14 @@ export class Structures {
   private local(t: Stood, p: D3, out: THREE.Vector3) { const r = this.globe.w.R + t.alt; return out.set(p[0] - t.d[0] * r, p[1] - t.d[1] * r, p[2] - t.d[2] * r).applyQuaternion(this.Qi.copy(t.root.quaternion).invert()); }
   private back(t: Stood, x: number, z: number): D3 { const v = this.L2.set(x, 0, z).applyQuaternion(t.root.quaternion), r = this.globe.w.R + t.alt, o: D3 = [t.d[0] * r + v.x, t.d[1] * r + v.y, t.d[2] * r + v.z], l = Math.hypot(...o); return [o[0] / l, o[1] / l, o[2] / l]; }
   /** Slide out of any wall or machine by the shortest way. */
-  private push(t: Stood, d: D3, rects: Rect[]): D3 | null {
-    const R = this.globe.w.R + t.alt, p = this.local(t, [d[0] * R, d[1] * R, d[2] * R], this.L1), G = 1.35; let x = p.x, z = p.z, hit = false;
+  private push(t: Stood, d: D3, rects: Rect[], G = 1.35): D3 | null {
+    const R = this.globe.w.R + t.alt, p = this.local(t, [d[0] * R, d[1] * R, d[2] * R], this.L1); let x = p.x, z = p.z, hit = false;
     for (let n = 0; n < 2; n++) for (const [cx, cz, w, e, h] of rects) { if (h < 0.35) continue; const dx = x - cx, dz = z - cz, ox = w / 2 + G - Math.abs(dx), oz = e / 2 + G - Math.abs(dz); if (ox <= 0 || oz <= 0) continue; hit = true; if (ox < oz) x = cx + Math.sign(dx || 1) * (w / 2 + G + 0.01); else z = cz + Math.sign(dz || 1) * (e / 2 + G + 0.01); }
     return hit ? this.back(t, x, z) : null;
   }
   private near2(d: D3, far: number) { const R = this.globe.w.R, o: Stood[] = []; for (const q of this.sites) { if (!q.out || Math.hypot(d[0] - q.d[0], d[1] - q.d[1], d[2] - q.d[2]) * R > 3000) continue; for (const t of q.out) if (t.alt > -1e8 && Math.hypot(d[0] - t.d[0], d[1] - t.d[1], d[2] - t.d[2]) * R < far + t.item.r) o.push(t); } return o; }
+  /** Whatever stands within reach. */
+  close(d: D3, far: number) { return this.near2(d, far); }
   /** The hall you are in. */
   hall(d: D3): Stood | null { for (const t of this.near2(d, 10)) { if (!t.item.roof || !t.item.floor) continue; const R = this.globe.w.R + t.alt, p = this.local(t, [d[0] * R, d[1] * R, d[2] * R], this.L1), [x, z, w, e] = t.item.floor; if (Math.abs(p.x - x) < w / 2 && Math.abs(p.z - z) < e / 2) return t; } return null; }
   /** How high the wheels stand here: a hall's floor or a road lies a little above the ground, with a soft edge up to it. */
@@ -74,7 +77,8 @@ export class Structures {
   }
   /** Everybody at work within reach, the closest first. */
   posts(here: D3, reach: number): Post[] {
-    const R = this.globe.w.R, o: Post[] = []; for (const t of this.near2(here, reach)) { if (!t.item.crew || !t.root.visible) continue; t.item.crew.forEach((work, i) => {
+    const R = this.globe.w.R, o: Post[] = []; for (const t of this.near2(here, reach)) { if (t.hosts && t.root.visible && t.item.town) t.hosts.forEach((w, i) => { const d = this.back(t, w.at[0], w.at[1]), far = Math.hypot(d[0] - here[0], d[1] - here[1], d[2] - here[2]) * R, no = +(t.item.town!.slice(4)) || 0, home = t.item.town!.startsWith("home"); if (far < reach) o.push({ key: `in|${t.item.town}|${i}`, d, alt: t.alt + w.y, head: t.head + w.face, far, work: { at: w.at, does: w.kind === "rest" ? "sit" : home ? "look" : "wave", job: w.kind === "rest" ? "Having a rest" : home ? "Lives here" : "At work", says: w.kind === "rest" ? RESTING[no % RESTING.length]! : home ? AT_HOME[no % AT_HOME.length]! : AT_WORK[t.item.town!] ?? "Come in, have a look round." }, site: t.site }); });
+      if (!t.item.crew || !t.root.visible) continue; t.item.crew.forEach((work, i) => {
       let [x, z] = work.at, face = work.face ?? 0; if (work.to) { const L = Math.hypot(work.to[0] - x, work.to[1] - z), rest = 3.4, T = L / 0.85 + rest, s = (performance.now() / 1000 + i * 7.3 + t.born) % (2 * T), back = s > T, q = Math.min(1, ((s % T) * 0.85) / L), k = back ? 1 - q : q; const sg = back ? -1 : 1; if (q < 1) face = (Math.atan2((work.to[0] - x) * sg, -(work.to[1] - z) * sg) * 180) / Math.PI; else face = work.face ?? 0; x += (work.to[0] - x) * k; z += (work.to[1] - z) * k; }
       const d = this.back(t, x, z), far = Math.hypot(d[0] - here[0], d[1] - here[1], d[2] - here[2]) * R; if (far < reach) o.push({ key: `${t.item.on}|${t.item.name}|${i}`, d, alt: t.alt + (work.y ?? 0) + (t.item.floor && !t.item.on ? t.item.floor[4] : 0), head: t.head + face, far, work, site: t.site, note: t.item.note }); }); } return o.sort((a, b) => a.far - b.far);
   }

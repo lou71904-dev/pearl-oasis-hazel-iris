@@ -195,7 +195,7 @@ function chair(col: number, ink: number): { root: THREE.Group; wheels: THREE.Obj
 const blink = (t: number) => { const q = t % 4.1; return q < 0.16 ? Math.sin((q / 0.16) * Math.PI) : 0; };
 export class Dogelon {
   readonly root = new THREE.Group(); private mix!: THREE.AnimationMixer; private acts = new Map<string, THREE.AnimationAction>(); private now = ""; private B: Record<string, THREE.Object3D> = {}; private t = Math.random() * 20; private wheels: THREE.Object3D[] = []; private own: { dispose(): void }[] = [];
-  talking = 0; /** where he looks, turned from straight ahead */ gaze = 0; private gz = 0; readonly scale: number;
+  /** how much faster than a stroll his feet go */ tempo = 1; talking = 0; /** where he looks, turned from straight ahead */ gaze = 0; private gz = 0; readonly scale: number;
   constructor(readonly style: Style, src: Stock, n: number) {
     const s = style, me = clone(src.scene), pup = s.age === "pup"; this.scale = s.tall / 1.46; this.root.add(me); me.scale.setScalar(this.scale);
     const art = new THREE.CanvasTexture(design(s, src.face, n)); art.colorSpace = THREE.SRGBColorSpace; art.anisotropy = 4; art.generateMipmaps = true; this.own.push(art);
@@ -232,7 +232,7 @@ export class Dogelon {
   /** How fast this one's feet really go, metres a second. */
   get pace() { return (this.style.fem ? 0.83 : 0.7) * this.scale * (this.style.age === "elder" ? 0.8 : this.style.age === "pup" ? 1.15 : 1); }
   update(dt: number, rolled = 0) {
-    this.t += dt; this.mix.update(dt); const B = this.B, t = this.t, e = this.style.age === "elder";
+    this.t += dt; this.mix.update(dt * (this.now === "walk" ? this.tempo : 1)); const B = this.B, t = this.t, e = this.style.age === "elder";
     const lid = blink(t) + (e ? 0.22 : 0); for (const k of ["L", "R"]) { B["lidT" + k]!.rotation.x = lid * 0.62; B["lidB" + k]!.rotation.x = -lid * 0.3; B["earA" + k]!.rotation.x = -0.05 + 0.05 * Math.sin(t * 1.3 + (k === "L" ? 0 : 2)) - (this.talking ? 0.06 : 0); }
     B.jaw!.rotation.x = this.talking ? Math.max(0, Math.sin(t * 13) * 0.5 + Math.sin(t * 7.3) * 0.5) * 0.24 * this.talking : 0;
     const wag = this.talking || this.now === "cheer" || this.style.age === "pup" ? 0.5 : 0.18; B.tail1!.rotation.y = Math.sin(t * (this.talking ? 11 : 5)) * wag; B.tail2!.rotation.y = Math.sin(t * (this.talking ? 11 : 5) - 0.8) * wag;

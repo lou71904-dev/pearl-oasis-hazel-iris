@@ -6,6 +6,8 @@ import { LineGeometry } from "three/examples/jsm/lines/LineGeometry.js";
 import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
 import { type D3, dirOf, Globe } from "./globe";
 import { Dust } from "./dust";
+import { Afoot, SNACKS, Tune, type Use } from "./afoot";
+import { Dogelon, getStock } from "./dogelons";
 import { Rocks } from "./rocks";
 import { SITES, type Site } from "./sites";
 import { Structures } from "./structures";
@@ -36,7 +38,7 @@ const WIND = ["north", "north-east", "east", "south-east", "south", "south-west"
 const wind = (b: number) => WIND[Math.round(b / 45) % 8]!;
 const clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v);
 const wrap = (l: number) => ((((l + 180) % 360) + 360) % 360) - 180;
-type Mode = "look" | "fly" | "drive";
+type Mode = "look" | "fly" | "drive" | "walk";
 export type ExplorerOptions = { host: HTMLElement; base: string; world?: string; spot?: string; /** open on the list of worlds */ pick?: boolean; onClose: () => void; onStars: () => void; onCraft?: () => void; sound?: () => boolean };
 
 /** Smoothing edges is cheap on a strong graphics chip and slow on a small one, so ask which this is. */
@@ -142,7 +144,7 @@ export function openExplorer(o: ExplorerOptions) {
     keys.route.classList.toggle("lit", !!route || panelOf === "route"); keys.views.classList.toggle("lit", panelOf === "views");
     nowB.classList.toggle("lit", realTime);
     const h = realTime ? localHour() : hour; timeV.textContent = `${String(Math.floor(h)).padStart(2, "0")}:${String(Math.floor((h % 1) * 60)).padStart(2, "0")}`; if (realTime) time.value = String(h);
-    root.dataset.mode = mode;
+    root.dataset.mode = mode; boost.textContent = mode === "walk" ? "Run" : "Boost";
     wName.textContent = w.name; wSub.textContent = "Change world"; { const im = `url("${o.base}thumb/${w.id}.webp")`; if (wPic.style.backgroundImage !== im) wPic.style.backgroundImage = im; }
   };
   const here = (): LonLat => (mode === "look" ? [view.lon, view.lat] : toLL(craft.dir));
@@ -291,6 +293,43 @@ export function openExplorer(o: ExplorerOptions) {
     const g = new LineGeometry(); g.setPositions(pts);
     line = new Line2(g, new LineMaterial({ color: 0xffb52e, linewidth: phone ? 5 : 4, worldUnits: false })); line.frustumCulled = false; line.renderOrder = 20; globe.scene.add(line);
   };
+  /* ------------------------------------------------------------------ on foot */
+  const WHO = { fur: 0xe0a34a, hair: "tousle" as const, hairCol: 0x4a2412, tall: 1.5, round: 0.15, blazer: [0x2b4f9e, 0xffffff, "plain"] as [number, number, "plain"], wear: { top: ["shirt", 0xffffff] as [string, number], legs: ["jeans", 0x22304e] as [string, number], shoes: ["boots", 0x6b4428, 0x2a1c12] as [string, number, number] }, print: "orbit" as const, ink: [0xffd23e, 0xff5a36] as [number, number] };
+  let me: Dogelon | null = null, meFor = "", afoot: Afoot | null = null, tune: Tune | null = null, useNow: Use | null = null, parkAt: { dir: D3; sit: number; head: number; a: number; s: number } | null = null;
+  const walkS = { vy: 0, up: false, seat: null as null | { use: Use; back: D3; alt: number }, far: 1, run: 0, nap: 0, at: null as null | { t: import("./structures").Stood; alt: number } }, faceIm = new Image(); faceIm.src = `${o.base}people/face.webp`;
+  const body = async () => { const suit = !w.air || w.id !== "earth", want = suit ? "suit" : "home"; if (me && meFor === want) return; const st = await getStock(o.base); if (dead) return; me?.dispose(); meFor = want; me = new Dogelon((suit ? { ...WHO, blazer: undefined, wear: { top: ["tee", 0xffffff], outer: ["spacesuit", 0xf3f1ea, 0x2b4f9e, 0xff7a1f], shoes: ["moon", 0xe9e6dd, 0x8f959c, 0x2b4f9e] }, gear: ["suit"] } : WHO) as ConstructorParameters<typeof Dogelon>[0], st, 7); me.root.visible = false; };
+  const outKey = deskKey("Get out and walk", "amber", () => setMode("walk")), useKey = el("button", "xp-hail xp-use"), jumpB = el("button", "xp-jump", "Jump"); useKey.type = jumpB.type = "button"; outKey.classList.add("xp-out"); outKey.hidden = useKey.hidden = true; board.append(outKey, useKey, jumpB); let jump = false; jumpB.addEventListener("pointerdown", () => { jump = true; });
+  const nearRover = () => !!parkAt && Math.hypot(...parkAt.dir.map((v, i) => v - craft.dir[i]!)) * w.R < 3.4;
+  const stand = () => { const s = walkS.seat; if (!s) return; walkS.seat = null; craft.dir = s.back; craft.alt = s.alt; };
+  const doUse = () => { if (walkS.seat) { stand(); return; } const u = useNow; if (!u) { if (nearRover()) setMode("drive"); return; }
+    if (u.kind === "sit") { const p = afoot!.out(u.t, ...u.mark.at); walkS.seat = { use: u, back: craft.dir, alt: craft.alt }; craft.dir = p.d; craft.alt = p.alt; craft.head = u.t.head + u.mark.ry / RAD; craft.camHead = craft.head + 150; craft.lag = 3; return; }
+    if (u.kind === "rest") { walkS.nap = 1; window.setTimeout(() => { const late = hour >= 17 || hour < 5; hour = late ? 7.5 : 20; realTime = false; time.value = String(hour); paint(); say(late ? "Good morning. You slept like a log." : "You meant to close your eyes for a minute. It is evening."); }, 900); window.setTimeout(() => { walkS.nap = 0; }, 1900); return; }
+    if (u.kind === "tv") { if (afoot) { afoot.channel++; const n = town?.next; afoot.news = n ? `${n.rocket}, ${when(n)}` : ""; } return; }
+    if (u.kind === "music") { if (tune) { tune.stop(); return; } if (!(o.sound?.() ?? true)) { say("The sound is off. Turn it on at the desk to hear this."); return; } tune = new Tune([...u.t.item.town!].reduce((a, c) => a + c.charCodeAt(0), 0), () => { tune = null; }); return; }
+    if (u.kind === "snack") { say(SNACKS[Math.floor(Math.random() * SNACKS.length)]!); me?.play("cheer", 0.3, true); snackT = 1.6; return; }
+    if (u.kind === "look") say(w.id === "earth" ? "You find Mars: a small, steady, orange dot. That's where the next ELON goes." : "You find Earth. Everybody you know is on that dot."); };
+  let snackT = 0; useKey.addEventListener("click", doUse);
+  const stepWalk = (dt: number) => {
+    const a = axis(), mag = Math.min(1, Math.hypot(a.x, a.y)); if (chat) { craft.v = 0; if (mag > 0.3) hush(); return; } if (walkS.nap) { craft.v = 0; return; } snackT = Math.max(0, snackT - dt);
+    if (walkS.seat) { craft.v = 0; if (mag > 0.4 || a.jump || jump) { jump = false; stand(); } else return; }
+    const top = a.boost ? 5.2 : 2.3; craft.v += (mag * top - craft.v) * Math.min(1, dt * 9); if (craft.v < 0.03 && !mag) craft.v = 0;
+    if (mag > 0.08) { const want = craft.camHead + Math.atan2(a.x, a.y) / RAD; craft.head += wrap(want - craft.head) * Math.min(1, dt * 11); }
+    // The ground sharpens as it loads, and houses settle with it. Go along with them rather than being left in the air or under the floor.
+    { const t = afoot?.on(craft.dir) ?? null; if (t) { if (walkS.at?.t === t && Math.abs(t.alt - walkS.at.alt) > 0.02) { craft.alt += t.alt - walkS.at.alt; craft.ground += t.alt - walkS.at.alt; } walkS.at = { t, alt: t.alt }; } else { walkS.at = null; } const g = soil(craft.dir), lost = t ? Math.abs(craft.alt - t.alt) > 14 : g > craft.alt + 0.5 || (!walkS.up && craft.alt - g > 9); if (lost) { craft.alt = craft.ground = t ? t.alt + 0.7 : g; walkS.up = !!t; walkS.vy = 0; } }
+    const feet = craft.alt, go1 = (d: D3): boolean => { let q = d; const b = built?.hit(q, 0, 0.34, true); if (b) q = b; const c = town?.hit(q); if (c && Math.hypot(...c.map((v, i) => v - q[i]!)) * w.R < 1.4) q = c; if (parkAt) { const g = Math.hypot(...parkAt.dir.map((v, i) => v - q[i]!)) * w.R; if (g < 1.45) { const k = 1.45 / Math.max(g, 0.05), o2 = parkAt.dir, m: D3 = [o2[0] + (q[0] - o2[0]) * k, o2[1] + (q[1] - o2[1]) * k, o2[2] + (q[2] - o2[2]) * k], l = Math.hypot(...m); q = [m[0] / l, m[1] / l, m[2] / l]; } } const y = afoot ? afoot.step(q, feet, soil(q)) : soil(q); if (y === null) return false; craft.dir = q; craft.ground = y; return true; };
+    const dist1 = craft.v * dt, n = Math.max(1, Math.ceil(dist1 / 0.09)); for (let i = 0; i < n; i++) { const m = dist1 / n; if (!go1(slide(craft.dir, craft.head, m).d)) { let ok = false; for (const t of [24, -24, 48, -48, 74, -74]) if (go1(slide(craft.dir, craft.head + t, m * Math.cos(t * RAD)).d)) { ok = true; break; } if (!ok) { craft.v *= 0.6; break; } } } if (!craft.v) { const y = afoot?.step(craft.dir, feet, soil(craft.dir)); if (y !== null && y !== undefined) craft.ground = y; else if (!afoot) craft.ground = soil(craft.dir); }
+    if ((a.jump || jump) && !walkS.up) { walkS.up = true; walkS.vy = Math.min(3.4, 1.6 + Math.sqrt(w.g * 0.9)) ; if (afoot?.in) walkS.vy = Math.min(walkS.vy, 2.2); } jump = false;
+    if (walkS.up) { walkS.vy -= Math.max(w.g, 1.2) * dt; craft.alt += walkS.vy * dt; if (craft.alt <= craft.ground) { craft.alt = craft.ground; walkS.up = false; walkS.vy = 0; } } else if (craft.ground < craft.alt - 0.6) { walkS.up = true; walkS.vy = 0; } else craft.alt += (craft.ground - craft.alt) * Math.min(1, dt * 16);
+    craft.lag = Math.max(0, craft.lag - dt); if (!craft.lag && craft.v > 0.4) { const t = wrap(craft.head - craft.camHead); if (Math.abs(t) < 140) craft.camHead += t * Math.min(1, dt * 1.1); craft.camPitch += (0.16 - craft.camPitch) * Math.min(1, dt * 0.8); }
+  };
+  /** Where the camera hangs: over the shoulder outside, close in indoors, never through a wall. */
+  const eyeWalk = (dt: number): { cam: D3; look: D3; up: D3 } => {
+    const d = craft.dir, tall = me?.style.tall ?? 1.5, sat = !!walkS.seat, inn = !!afoot?.in, F = fwd(d, craft.camHead), S = fwd(d, craft.camHead + 90), P0 = at(d, craft.alt + (sat ? 0.45 : tall * 0.9)), side = inn ? 0.16 : 0.34, back = (inn ? 2.3 : 3.7) * (innerWidth < innerHeight ? 1.12 : 1), cp = craft.camPitch + (inn ? 0.06 : 0.02), c = Math.cos(cp), s = Math.sin(cp), P: D3 = [P0[0] + S[0] * side, P0[1] + S[1] * side, P0[2] + S[2] * side];
+    const v: D3 = [0, 1, 2].map((i) => -F[i]! * back * c + d[i]! * back * s) as D3; let k = 1; for (let i = 1; i <= 18; i++) { const t = i / 18, q: D3 = [P[0] + v[0] * t, P[1] + v[1] * t, P[2] + v[2] * t], l = Math.hypot(...q), e: D3 = [q[0] / l, q[1] / l, q[2] / l]; if (afoot?.blocks(e, l - w.R, craft.alt) || l - w.R < globe.surface(...toLL(e)) + 0.25) { k = Math.max(0.06, (i - 1.6) / 18); break; } } if (built) k = Math.min(k, Math.max(0.06, built.sight(P, [P[0] + v[0], P[1] + v[1], P[2] + v[2]]) * 0.92));
+    walkS.far = k < walkS.far ? walkS.far + (k - walkS.far) * Math.min(1, dt * 20) : walkS.far + (k - walkS.far) * Math.min(1, dt * 2.6); const f = Math.min(walkS.far, k + 0.05); const cam: D3 = [P[0] + v[0] * f, P[1] + v[1] * f, P[2] + v[2] * f]; if (me) me.root.visible = back * f > 0.72;
+    return { cam, look: [P[0] + F[0] * 3 - d[0] * 3 * Math.tan(cp) * 0.9, P[1] + F[1] * 3 - d[1] * 3 * Math.tan(cp) * 0.9, P[2] + F[2] * 3 - d[2] * 3 * Math.tan(cp) * 0.9], up: d };
+  };
+  const afootOff = () => { useKey.hidden = true; useNow = null; };
   const startRide = () => { if (!route) return; if (route.how.hop) { climbIn(); return; } ride = 0; const p = route.r.pts[0]!; panel.hidden = true; panelOf = ""; land(p[0], p[1], bearing(p, route.r.pts[Math.min(4, route.r.pts.length - 1)]!), route.how.hop ? "fly" : "drive"); say(`Riding to ${route.bn}. Take the stick any time to drive yourself.`); };
 
   /* ------------------------------------------------------------------ modes */
@@ -348,18 +387,21 @@ export function openExplorer(o: ExplorerOptions) {
   const setMode = (m: Mode, quiet = false) => {
     if (m === "drive" && w.kind !== "rock") { say(`${w.name} has no ground to drive on. Fly instead.`); m = "fly"; }
     if (m === mode && !quiet) return;
-    const was = mode;
+    if (m === "walk") { if (w.kind !== "rock") { say(`${w.name} has no ground to walk on.`); return; } if (mode === "look") { land(view.lon, view.lat); return; } if (mode === "fly") setMode("drive", true); }
+    const was = mode; if (was === "walk") { stand(); walkS.nap = 0; tune?.stop(); if (me) me.root.visible = false; if (parkAt && m === "drive") { craft.dir = parkAt.dir; craft.head = parkAt.head; } parkAt = null; if (town) town.crew.afoot = false; }
     fly = null;
     if (m === "look") { const [lo, la] = toLL(craft.dir); if (was !== "look") { view.lon = lo; view.lat = la; view.head = craft.head; view.tilt = 62; view.range = Math.max(craft.alt * 1.5, w.kind === "rock" ? 900 : w.R * 0.05); } }
     else {
       if (was === "look") { craft.dir = dirOf(view.lon, view.lat); craft.head = view.head; craft.v = 0; void globe.near(o.base, view.lon, view.lat); }
       const g = globe.surface(...toLL(craft.dir));
-      craft.vy = 0; craft.sit = null; craft.pitch = 0; craft.camHead = craft.head;
+      craft.vy = 0; craft.pitch = 0; craft.camHead = craft.head;
+      if (m === "walk") { void body(); parkAt = { dir: craft.dir, sit: craft.sit ?? g, head: craft.head, a: tilt.a, s: tilt.s }; if (built && w.id === "earth") afoot ??= new Afoot(globe, built, o.base, faceIm); if (town) town.crew.afoot = true; for (const q of [-90, 90, 180, 0]) { const p = slide(craft.dir, craft.head + q, 1.9).d; if (!built?.hit(p, 0, 0.34)) { craft.dir = p; break; } } craft.v = 0; craft.alt = craft.ground = soil(craft.dir); craft.sit = null; craft.up = false; walkS.up = false; walkS.far = 0.4; close = null; mode = m; craft.camPitch = 0.16; craft.lag = 1; card.hidden = true; panel.hidden = true; panelOf = ""; ride = -1; eyeOff = true; say(phone ? "Left stick walks. Drag the view to look around. Walk up to a door and it opens." : "W A S D to walk, Shift to run, Space to jump, E to use things. Walk up to a door and it opens.", 7000); paint(); return; }
+      craft.sit = null;
       if (m === "drive") { craft.alt = g; craft.up = false; void getRover(); }
       else { craft.alt = Math.max(g + (w.kind === "rock" ? 60 : w.R * 0.004), was === "look" ? g + clamp(view.range * 0.55, 60, w.R * 0.1) : craft.alt + 40); craft.v = 30; void (rocket ? 0 : makeRocket(o.base).then((c) => { rocket = c; if (dead) return; actors.add(c.root); })); }
       if (!quiet) say(m === "drive" ? (phone ? "Left stick drives. Drag the view to look around." : "W A S D to drive, Space to jump, Shift to boost. Drag to look around.") : phone ? "Left stick steers. Up and Down change height." : "W A S D to steer, E and Q to climb and drop, Shift to boost.");
     }
-    if (m !== "drive") hush(); if (m === "look") { ride = -1; tvKey?.remove(); tvKey = null; tag?.remove(); tag = null; }
+    if (m !== "drive") hush(); afootOff(); if (m === "look") { ride = -1; tvKey?.remove(); tvKey = null; tag?.remove(); tag = null; }
     close = null; mode = m; craft.camPitch = restPitch(); card.hidden = true; paint();
   };
 
@@ -371,7 +413,7 @@ export function openExplorer(o: ExplorerOptions) {
     cover(n.name, n.fact, 0.75, () => {});
     if (globe) { globe.dispose(); }
     if (line) { line.geometry.dispose(); line = null; }
-    route = null; plan.a = plan.b = null; ride = -1; card.hidden = true; panel.hidden = true; panelOf = ""; rocks?.dispose(); rocks = null; dust?.dispose(); dust = null; hush(); town?.dispose(); town = null; endTrip(); hail.hidden = goKey.hidden = big.hidden = true; built?.dispose(); built = null; mode = "look"; fly = null;
+    route = null; plan.a = plan.b = null; ride = -1; card.hidden = true; panel.hidden = true; panelOf = ""; me?.dispose(); me = null; meFor = ""; afoot?.dispose(); afoot = null; parkAt = null; walkS.seat = null; tune?.stop(); rocks?.dispose(); rocks = null; dust?.dispose(); dust = null; hush(); town?.dispose(); town = null; endTrip(); hail.hidden = goKey.hidden = big.hidden = true; built?.dispose(); built = null; mode = "look"; fly = null;
     tvKey?.remove(); tvKey = null; tag?.remove(); tag = null; telly?.remove(); telly = null; w = n; places = []; marks.replaceChildren(); labels.clear();
     globe = new Globe(w, phone, R.capabilities.getMaxAnisotropy());
     const au = Math.hypot(...helio(w.sun, julian(Date.now()))) || 1;
@@ -448,7 +490,7 @@ export function openExplorer(o: ExplorerOptions) {
   holdB(boost, () => { craft.boost = true; }, () => { craft.boost = false; }); holdB(upB, () => { hand.up = 1; }, () => { hand.up = 0; }); holdB(dnB, () => { hand.up = -1; }, () => { hand.up = 0; });
   const onKey = (e: KeyboardEvent) => {
     if (e.target instanceof HTMLInputElement) { if (e.key === "Escape") (e.target as HTMLInputElement).blur(); return; }
-    if (e.type === "keydown") { if (e.key === "Escape") { if (chat) chat.leave(); else if (voyage) hurry(); else if (!panel.hidden) sheet(""); else if (!card.hidden) card.hidden = true; else if (close) close = null; else if (mode !== "look") setMode("look"); else o.onClose(); return; } keysDown.add(e.code); if (e.code === "KeyF" && !e.repeat && !chat && town?.folk) talk(town.folk.id); if (e.code === "Space" || e.code.startsWith("Arrow")) e.preventDefault(); } else keysDown.delete(e.code);
+    if (e.type === "keydown") { if (e.key === "Escape") { if (chat) chat.leave(); else if (voyage) hurry(); else if (!panel.hidden) sheet(""); else if (!card.hidden) card.hidden = true; else if (close) close = null; else if (mode !== "look") setMode("look"); else o.onClose(); return; } keysDown.add(e.code); if (e.code === "KeyE" && !e.repeat && mode === "walk" && !chat) doUse(); if (e.code === "KeyG" && !e.repeat && !chat) { if (mode === "drive" && Math.abs(craft.v) < 6) setMode("walk"); else if (mode === "walk" && nearRover()) setMode("drive"); } if (e.code === "KeyF" && !e.repeat && !chat && town?.folk) talk(town.folk.id); if (e.code === "Space" || e.code.startsWith("Arrow")) e.preventDefault(); } else keysDown.delete(e.code);
     e.stopPropagation();
   };
   addEventListener("keydown", onKey, true); addEventListener("keyup", onKey, true);
@@ -529,13 +571,15 @@ export function openExplorer(o: ExplorerOptions) {
     q.needsUpdate = true; shade.position.set(g0[0] - cam[0], g0[1] - cam[1], g0[2] - cam[2]);
     if (shade.parent !== globe.scene) globe.scene.add(shade);
   };
+  let parkTick = 0; const myShade = new THREE.Mesh(new THREE.PlaneGeometry(1.05, 1.05).rotateX(-Math.PI / 2), (shade.material as THREE.ShaderMaterial).clone()); myShade.renderOrder = 5; myShade.frustumCulled = false; myShade.visible = false;
+  const castMe = (cam: D3, day: number) => { if (myShade.parent !== globe.scene) globe.scene.add(myShade); (myShade.material as THREE.ShaderMaterial).uniforms.o!.value = (afoot?.in ? 0.34 : 0.25 + 0.4 * day) / (1 + Math.max(0, craft.alt - craft.ground) * 0.9); place(myShade, craft.dir, craft.ground + 0.025, craft.head, 0, 0, cam); };
   /* ------------------------------------------------------------------ people */
   const hail = el("button", "xp-hail"), goKey = deskKey("Practice launch", "red", () => { eyeOff = false; close = null; town?.launch(); }), big = el("p", "xp-count"); hail.type = "button"; hail.hidden = goKey.hidden = big.hidden = true; goKey.classList.add("xp-gokey"); big.setAttribute("role", "status"); board.append(hail, goKey, big);
   hail.addEventListener("click", () => { const f = town?.folk; if (f) talk(f.id); });
   const hush = () => { if (!chat) return; chat.dispose(); chat = null; town?.hush(); close = null; root.classList.remove("talking"); };
   const PAINT = ["#2f6fd0", "#e23d2e", "#21a67a", "#f2b53c", "#7a4bd0", "#f4efe4", "#d8592b"]; let coat = -1;
   const talk = (key: string) => {
-    if (mode !== "drive" || !town) return; hush(); const f = town.talk(key), t = town.find(key); if (!f || !t) return; craft.v = 0; telly?.remove(); telly = null; card.hidden = true; panel.hidden = true; panelOf = ""; note.classList.remove("on");
+    if ((mode !== "drive" && mode !== "walk") || !town) return; hush(); const f = town.talk(key), t = town.find(key); if (!f || !t) return; craft.v = 0; telly?.remove(); telly = null; card.hidden = true; panel.hidden = true; panelOf = ""; note.classList.remove("on");
     const tall = t.item.tall; close = { key, yaw: bearing(toLL(t.d), toLL(craft.dir)) + 52, pitch: 0.05, far: tall * 1.3 + 0.85, min: tall * 0.9, spin: 0, k: 0 };
     const more: Extra[] = [], works = key.startsWith("w:"); if (f.can) { const [label, what, they] = f.can; if (what !== "launch" || town.canLaunch) more.push({ label, on: () => { if (what === "boost") perk = 45; if (what === "paint") { coat = (coat + 1) % PAINT.length; rover?.paint?.(PAINT[coat]!); } if (what === "launch") { eyeOff = false; window.setTimeout(() => { hush(); town?.launch(); }, 3200); } if (what === "home") window.setTimeout(() => { hush(); plan.how = HOW[2]!; panelOf = ""; sheet("route"); }, 2600); return they; } }); }
     if (!works || town.next) more.push({ label: "When is the next launch?", on: () => { const n = town?.next; return !n ? "Nothing on the list from here right now. The board will show the next one." : isToday(n.at) ? `Today! ${n.rocket}, ${when(n).replace("today ", "")}. Don't go anywhere.` : `${n.rocket}, ${when(n)}. It is up on the board.`; } });
@@ -543,7 +587,7 @@ export function openExplorer(o: ExplorerOptions) {
     chat = new Chat(f, more, (on, b) => town?.speak(on, b), hush); board.append(chat.root); root.classList.add("talking"); hail.hidden = true;
   };
   let bigT = 0;
-  const newTown = () => new Town({ globe, base: o.base, phone, built: () => built, say, sound: () => o.sound?.() ?? true, maxAniso: 4, onNear: (f: Folk | null) => { if (f) hail.textContent = phone ? `Talk to ${f.name}` : `Talk to ${f.name} (F)`; hail.dataset.on = f ? "1" : ""; }, onLaunch: (s, t) => { if (s === "count" || s === "go") { big.textContent = t; big.hidden = false; big.classList.toggle("long", t.length > 3); big.style.animation = "none"; void big.offsetWidth; big.style.animation = ""; window.clearTimeout(bigT); bigT = window.setTimeout(() => { big.hidden = true; }, s === "go" ? 3500 : t.length > 3 ? 2600 : 1400); } else { eyeOff = false; say(t, 8000); } } });
+  const newTown = () => new Town({ globe, base: o.base, phone, built: () => built, say, sound: () => o.sound?.() ?? true, maxAniso: 4, meets: (d, alt) => mode !== "walk" || !afoot || afoot.same(d, alt), onNear: (f: Folk | null) => { if (f) hail.textContent = phone ? `Talk to ${f.name}` : `Talk to ${f.name} (F)`; hail.dataset.on = f ? "1" : ""; }, onLaunch: (s, t) => { if (s === "count" || s === "go") { big.textContent = t; big.hidden = false; big.classList.toggle("long", t.length > 3); big.style.animation = "none"; void big.offsetWidth; big.style.animation = ""; window.clearTimeout(bigT); bigT = window.setTimeout(() => { big.hidden = true; }, s === "go" ? 3500 : t.length > 3 ? 2600 : 1400); } else { eyeOff = false; say(t, 8000); } } });
   /* ------------------------------------------------------------------ the Starship flight */
   const trip = el("section", "xp-trip"), tBar = el("ol"), tH = el("b"), tV = el("b"), tL = el("b"), seat = deskKey("Window seat", "amber", () => { if (!voyage) return; voyage.inside = !voyage.inside; seat.firstElementChild!.textContent = voyage.inside ? "Outside" : "Window seat"; }), skip = deskKey("Skip", "white", () => hurry()); trip.hidden = true;
   { const n = el("div", "nums"), cell = (l: string, v: HTMLElement) => { const d = el("div"); d.append(el("span", "", l), v); n.append(d); }; cell("Height", tH); cell("Speed", tV); cell("Arrive in", tL); tBar.append(...STAGES.map((s) => el("li", "", s))); const k = el("div", "keys"); k.append(seat, skip); trip.append(tBar, n, k); } board.append(trip);
@@ -597,13 +641,13 @@ export function openExplorer(o: ExplorerOptions) {
       e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; keep.add(id); return true;
     };
     if (route) { put("ra", route.an, ...route.a, "mk end"); put("rb", route.bn, ...route.b, "mk end"); }
-    if (names && mode !== "drive") {
+    if (names && mode !== "drive" && mode !== "walk") {
       let n = 0; const max = phone ? 9 : 18;
       for (const s of w.spots) if (put("s" + s.name, s.name, s.lon, s.lat, "mk star")) n++;
       const lo = alt * 0.045, hi = alt * 2.2; for (const p of places) { if (n >= max) break; const m = p[4] * 1000; if (m > hi || m < lo) continue; if (w.spots.some((s) => s.name === p[0])) continue; if (put("p" + p[0] + p[2], p[0], p[3], p[2], "mk")) n++; }
     }
     if (town && names && !chat) for (const q of town.near) put("f" + q.key, q.name, q.lon, q.lat, "mk near folk", q.up);
-    if (built && names && !chat) for (const q of built.near) put("b" + q.name + q.lon.toFixed(5), q.name, q.lon, q.lat, "mk near", q.up);
+    if (built && names && !chat && !(mode === "walk" && afoot?.in)) for (const q of built.near) put("b" + q.name + q.lon.toFixed(5), q.name, q.lon, q.lat, "mk near", q.up);
     for (const [k, e] of labels) if (!keep.has(k)) { e.remove(); labels.delete(k); }
   };
 
@@ -649,6 +693,8 @@ export function openExplorer(o: ExplorerOptions) {
         if (f.t >= 1) { fly = null; f.done?.(); }
       }
       ({ cam, look, up } = pose(view));
+    } else if (mode === "walk") {
+      if (!held) { afoot?.update(dt, craft.dir, craft.alt); stepWalk(dt); } ({ cam, look, up } = eyeWalk(dt));
     } else {
       stepCraft(held ? 0 : dt);
       swoop = Math.max(0, swoop - dt / 2.4); const ch = craft.camHead, cp = craft.camPitch + 0.25 * swoop, back = (mode === "drive" ? 9.2 : 11.5) * (innerWidth < innerHeight ? 1.25 : 1) * (1 + 5 * swoop * swoop * (3 - 2 * swoop)), d = craft.dir, F = fwd(d, ch), P = at(d, (mode === "drive" ? craft.sit ?? craft.alt : craft.alt) + (mode === "drive" ? 1.7 : 1.4)), c = Math.cos(cp), s = Math.sin(cp);
@@ -663,7 +709,8 @@ export function openExplorer(o: ExplorerOptions) {
     }
     if (close && mode !== "look") {
       const q = close, t = town?.find(q.key) ?? built?.find(q.key); if (!t) close = null; else {
-        q.k = Math.min(1, q.k + dt / 1.3); q.yaw += q.spin * dt * 9; const e = smooth(q.k), c = Math.cos(q.pitch), s = Math.sin(q.pitch), F = fwd(t.d, q.yaw), T = at(t.d, t.alt + (chat ? t.item.tall! * 0.66 : Math.min((t.item.tall ?? 2) * 0.48, q.far))), g: D3 = [T[0] + (F[0] * c + t.d[0] * s) * q.far, T[1] + (F[1] * c + t.d[1] * s) * q.far, T[2] + (F[2] * c + t.d[2] * s) * q.far];
+        q.k = Math.min(1, q.k + dt / 1.3); q.yaw += q.spin * dt * 9; const e = smooth(q.k), room = !!chat && mode === "walk" && !!afoot?.in, pt = room ? Math.max(q.pitch, 0.34) : q.pitch, c = Math.cos(pt), s = Math.sin(pt), F = fwd(t.d, q.yaw), T = at(t.d, t.alt + (chat ? t.item.tall! * 0.66 : Math.min((t.item.tall ?? 2) * 0.48, q.far))), V1: D3 = [F[0] * c + t.d[0] * s, F[1] * c + t.d[1] * s, F[2] * c + t.d[2] * s]; let far = q.far; if (room) for (let i = 2; i <= 16; i++) { const k = (q.far * i) / 16, p: D3 = [T[0] + V1[0] * k, T[1] + V1[1] * k, T[2] + V1[2] * k], l = Math.hypot(...p); if (afoot!.blocks([p[0] / l, p[1] / l, p[2] / l], l - w.R, t.alt)) { far = Math.max(0.7, (q.far * (i - 1.4)) / 16); break; } }
+        const g: D3 = [T[0] + V1[0] * far, T[1] + V1[1] * far, T[2] + V1[2] * far];
         const l = Math.hypot(...g), low = globe.surface(...toLL(g)) + 0.35, h = Math.max(1, (w.R + low) / l); if (built) { const s = built.sight(T, g); if (s < 1) for (let i = 0; i < 3; i++) g[i] = T[i]! + (g[i]! - T[i]!) * Math.max(0.15, s * 0.92); }
         for (let i = 0; i < 3; i++) { g[i]! *= h; cam[i] = cam[i]! + (g[i]! - cam[i]!) * e; look[i] = look[i]! + (T[i]! + t.d[i]! * q.far * (chat ? -0.2 : 0.07) - look[i]!) * e; } up = t.d;
       }
@@ -671,11 +718,11 @@ export function openExplorer(o: ExplorerOptions) {
     if (town?.eye && mode === "drive" && !close && !eyeOff && Math.abs(craft.v) < 4) { stare += (1 - stare) * Math.min(1, dt * 0.9); craft.camHead += wrap(bearing(toLL(craft.dir), toLL(town.eye)) - 9 - craft.camHead) * Math.min(1, dt * 1.1); craft.lag = 0.5; } else stare *= 1 - Math.min(1, dt * 1.5);
     if (town?.eye && stare > 0.002 && !trek && mode === "drive" && !close) { const e = town.eye, a = [look[0] - cam[0], look[1] - cam[1], look[2] - cam[2]], b = [e[0] - cam[0], e[1] - cam[1], e[2] - cam[2]], la = Math.hypot(...a), lb = Math.hypot(...b), k = smooth(stare), c0 = cam; look = [0, 1, 2].map((i) => c0[i]! + (a[i]! / la) * (1 - k) + (b[i]! / lb) * k) as D3; }
     if (town?.shake && !trek) { const t = performance.now() / 1000, l = Math.hypot(look[0] - cam[0], look[1] - cam[1], look[2] - cam[2]) * 0.12 * town.shake; look = [look[0] + Math.sin(t * 71) * l, look[1] + Math.sin(t * 83) * l, look[2] + Math.sin(t * 67) * l]; }
-    { const e = town?.eye, full = camera.aspect < 1 ? 58 : 46, far = e ? Math.hypot(e[0] - cam[0], e[1] - cam[1], e[2] - cam[2]) : 0, want = e && !trek && mode === "drive" && !close ? full + (clamp((2 * Math.atan((camera.aspect < 1 ? 260 : 190) / far)) / RAD, 9, full) - full) * smooth(stare) : full; if (Math.abs(camera.fov - want) > 0.01) camera.fov = skyCam.fov = Math.abs(camera.fov - want) < 0.05 ? want : camera.fov + (want - camera.fov) * Math.min(1, dt * 2.5); }
+    { const e = town?.eye, full = mode === "walk" && !chat ? (camera.aspect < 1 ? (afoot?.in ? 74 : 66) : afoot?.in ? 64 : 54) : camera.aspect < 1 ? 58 : 46, far = e ? Math.hypot(e[0] - cam[0], e[1] - cam[1], e[2] - cam[2]) : 0, want = e && !trek && mode === "drive" && !close ? full + (clamp((2 * Math.atan((camera.aspect < 1 ? 260 : 190) / far)) / RAD, 9, full) - full) * smooth(stare) : full; if (Math.abs(camera.fov - want) > 0.01) camera.fov = skyCam.fov = Math.abs(camera.fov - want) < 0.05 ? want : camera.fov + (want - camera.fov) * Math.min(1, dt * 2.5); }
     lastCam = cam;
     const cl = Math.hypot(...cam), cu: D3 = [cam[0] / cl, cam[1] / cl, cam[2] / cl], cll = toLL(cu), ground = w.kind === "rock" || cl - w.R < w.R * 0.3 ? globe.height(cll[0], cll[1], Math.max(0.5, (cl - w.R) * 0.003)) : 0, agl = Math.max(0.5, cl - w.R - ground); lastAlt = agl;
     camera.position.set(0, 0, 0); camera.up.set(...up); camera.lookAt(look[0] - cam[0], look[1] - cam[1], look[2] - cam[2]);
-    const flying = trek ? trek.high : mode === "fly" && agl > 60; camera.near = voyage ? (flying ? clamp(agl * 0.12, 1, w.R * 0.2) : 1) : close ? 0.25 : mode !== "look" && !flying ? (built?.indoors ? 0.35 : 1) : clamp(agl * 0.12, 0.4, w.R * 0.2);
+    const flying = trek ? trek.high : mode === "fly" && agl > 60; camera.near = voyage ? (flying ? clamp(agl * 0.12, 1, w.R * 0.2) : 1) : close && mode !== "walk" ? 0.25 : mode === "walk" ? (afoot?.in ? 0.08 : 0.16) : mode !== "look" && !flying ? (built?.indoors ? 0.35 : 1) : clamp(agl * 0.12, 0.4, w.R * 0.2);
     const hz = Math.sqrt(Math.max(0, cl * cl - (w.R + Math.min(0, w.span[0])) ** 2)); camera.far = Math.max(hz + Math.sqrt(2 * w.R * Math.max(w.span[1], 2000) * globe.ex) * 1.5, w.ring ? cl + w.ring.r1 : 0, 4000) * 1.05; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
     skyCam.quaternion.copy(camera.quaternion); skyCam.updateProjectionMatrix(); skyCam.updateMatrixWorld();
     // Light: a chosen time of day where you are, or the real one.
@@ -692,16 +739,19 @@ export function openExplorer(o: ExplorerOptions) {
     watchLoad();
     if (cloudM && w.clouds) { const k = clamp((agl - w.clouds.see * 0.35) / (w.clouds.see * 0.65), 0, 1); cloudM.visible = clouds && k > 0; (cloudM.material as THREE.ShaderMaterial).uniforms.o!.value = k; cloudM.position.set(-cam[0], -cam[1], -cam[2]); }
     if (rings) rings.position.set(-cam[0], -cam[1], -cam[2]);
-    if (route) { const need = Math.max(3, agl * (agl > 5e4 ? 0.012 : 0.004)); const low = mode === "drive", z = low ? globe.fine(...toLL(craft.dir)) : 0, stale = low ? !laid || laid.z !== z || Math.hypot(...laid.d.map((v, i) => v - craft.dir[i]!)) * w.R > 250 : !!laid; if (stale) laid = low ? { d: [...craft.dir] as D3, z } : null;
+    if (route) { const need = Math.max(3, agl * (agl > 5e4 ? 0.012 : 0.004)); const low = mode === "drive" || mode === "walk", z = low ? globe.fine(...toLL(craft.dir)) : 0, stale = low ? !laid || laid.z !== z || Math.hypot(...laid.d.map((v, i) => v - craft.dir[i]!)) * w.R > 250 : !!laid; if (stale) laid = low ? { d: [...craft.dir] as D3, z } : null;
       if (!line || stale || need > lineLift * 2 || need < lineLift / 2.2) { lineLift = need; buildLine(); } if (line) line.visible = !voyage; if (line) { line.position.set(lineC[0] - cam[0], lineC[1] - cam[1], lineC[2] - cam[2]); const lm = line.material as LineMaterial; lm.resolution.set(canvas.width / ratio, canvas.height / ratio); lm.depthTest = agl > 5e4 || (mode !== "look" && agl < 80); } }
     { const q = built?.nearest(here()); if (q) { const d = dirOf(q.lon, q.lat), r = w.R + q.level!; (globe.shared.uSite!.value as THREE.Vector4).set(d[0] * r - cam[0], d[1] * r - cam[1], d[2] * r - cam[2], q.wide ?? 900); (globe.shared.uSiteCol!.value as THREE.Vector3).set(...q.ground!); } }
     scatter(cam, clamp(el0 * 8 + 0.4, 0, 1));
     if (built) built.high = craft.alt;
     if (built && globe.ex === 1) built.update(mode === "look" ? dirOf(view.lon, view.lat) : craft.dir, cam, agl, sun, clamp(el0 * 8 + 0.4, 0, 1), performance.now() / 1000);
-    if (town) { setNight(1 - clamp(el0 * 5 + 0.3, 0, 1)); town.update(held ? 0 : dt, craft.dir, Math.abs(craft.v), cam, sun, clamp(el0 * 8 + 0.4, 0, 1), (!!voyage || mode !== "look") && globe.ex === 1 && (!!voyage || agl < 700), !!held); hail.hidden = !hail.dataset.on || !!chat || mode !== "drive" || !!held; goKey.hidden = mode !== "drive" || !!chat || !!held || !town.canLaunch; }
+    if (town) { setNight(1 - clamp(el0 * 5 + 0.3, 0, 1)); town.update(held ? 0 : dt, craft.dir, Math.abs(craft.v), cam, sun, clamp(el0 * 8 + 0.4, 0, 1), (!!voyage || mode !== "look") && globe.ex === 1 && (!!voyage || agl < 700), !!held); hail.hidden = !hail.dataset.on || !!chat || (mode !== "drive" && mode !== "walk") || !!held || !!walkS.seat; goKey.hidden = mode !== "drive" || !!chat || !!held || !town.canLaunch; }
     if (voyage) voyage.smokeStep(held ? 0 : dt, sun, clamp(el0 * 8 + 0.4, 0, 1)); else if (parked) { parked.rest(cam); parked.smokeStep(dt, sun, clamp(el0 * 8 + 0.4, 0, 1)); if (parked.far > 12_000) { parked.dispose(); parked = null; } }
     shade.visible = mode === "drive" && !!rover;
-    if (rover) { rover.root.visible = mode === "drive"; if (mode === "drive") { settle(cam, dt); cast(cam, Math.max(0, craft.sit! - craft.ground - 0.3), clamp(el0 * 4, 0, 1)); const n = el0 < 0.06 ? 60 : 0; rover.lamps.forEach((l) => { l.intensity = n; }); } }
+    outKey.hidden = mode !== "drive" || !!held || !!chat || !!voyage || Math.abs(craft.v) > 2.5 || !rover || craft.up; useNow = mode === "walk" && !chat && !walkS.seat && afoot ? afoot.use(craft.dir, craft.alt) : null; { const t = mode !== "walk" || chat || held ? "" : walkS.seat ? "Stand up" : useNow ? (useNow.kind === "music" && tune ? "Stop the music" : useNow.label) : nearRover() ? "Get in the rover" : ""; useKey.hidden = !t; if (t && useKey.dataset.t !== t) { useKey.dataset.t = t; useKey.textContent = phone ? t : `${t} (E)`; } } root.classList.toggle("napping", walkS.nap > 0);
+    if (me && mode === "walk") { if (me.root.parent !== globe.scene) globe.scene.add(me.root); const sat = walkS.seat, V0 = craft.v; me.tempo = Math.min(2.7, Math.max(0.7, V0 / me.pace)); if (!snackT) me.play(sat ? "sit" : V0 > 0.12 ? "walk" : chat ? "talk" : "idle", 0.18); place(me.root, craft.dir, craft.alt - (sat ? 0.40 : 0), craft.head + 180, 0, 0, cam); me.update(dt); if (!sat) castMe(cam, clamp(el0 * 4, 0, 1)); } else if (me) me.root.visible = false; myShade.visible = mode === "walk" && !!me?.root.visible && !walkS.seat;
+    if (rover && mode === "walk" && parkAt) { const p = parkAt; rover.root.visible = true; if (rover.rider) rover.rider.visible = false; if ((parkTick = (parkTick + 1) % 20) === 0) p.sit += (soil(p.dir) - 0.02 - p.sit) * (Math.abs(soil(p.dir) - p.sit) > 0.35 ? 1 : 0); place(rover.root, p.dir, p.sit, p.head, 0, 0, cam, [p.a, p.s]); }
+    else if (rover) { if (rover.rider) rover.rider.visible = true; rover.root.visible = mode === "drive"; if (mode === "drive") { settle(cam, dt); cast(cam, Math.max(0, craft.sit! - craft.ground - 0.3), clamp(el0 * 4, 0, 1)); const n = el0 < 0.06 ? 60 : 0; rover.lamps.forEach((l) => { l.intensity = n; }); } }
     if (rocket) { rocket.root.visible = mode === "fly" && !voyage; if (rocket.root.visible) { place(rocket.root, craft.dir, craft.alt, craft.head, craft.pitch, craft.roll, cam); const p = 0.5 + 0.5 * axis().y + (axis().boost ? 0.9 : 0); rocket.flames.forEach((f) => f.scale.set(1, 1, 0.45 + p * 0.8 + Math.random() * 0.25)); } }
     if (mode === "drive" && rover && w.kind === "rock" && !built?.indoors && !globe.sea(...toLL(craft.dir))) {
       dust ??= new Dust(globe, w.g, !!w.air); const fd = fwd(craft.dir, craft.head);
@@ -727,7 +777,7 @@ export function openExplorer(o: ExplorerOptions) {
       credit.hidden = true;
     }
   };
-  if (import.meta.env.DEV || import.meta.env.VITE_DBG) (window as unknown as { __xp?: object }).__xp = { R, get sky() { return sky; }, inspect, get close() { return close; }, get town() { return town; }, get voyage() { return voyage; }, talk, climbIn, clearing, visit: (n: string) => { const q = siteOf(n); if (q) visit(q); }, get built() { return built; }, view, craft, get rover() { return rover; }, get cam() { return lastCam; }, get globe() { return globe; }, flyTo, land, go, setMode, showSpot, frame, plan, solve, startRide, hand, get route() { return route; }, get w() { return w; }, setHour: (h: number) => { hour = h; realTime = false; paint(); } };
+  if (import.meta.env.DEV || import.meta.env.VITE_DBG) (window as unknown as { __xp?: object }).__xp = { R, get afoot() { return afoot; }, get me() { return me; }, walkS, doUse, get useNow() { return useNow; }, get sky() { return sky; }, inspect, get close() { return close; }, get town() { return town; }, get voyage() { return voyage; }, talk, climbIn, clearing, visit: (n: string) => { const q = siteOf(n); if (q) visit(q); }, get built() { return built; }, view, craft, get rover() { return rover; }, get cam() { return lastCam; }, get globe() { return globe; }, flyTo, land, go, setMode, showSpot, frame, plan, solve, startRide, hand, get route() { return route; }, get w() { return w; }, setHour: (h: number) => { hour = h; realTime = false; paint(); } };
   paint();
   void go(w.id, o.spot);
   if (o.pick) sheet("worlds");

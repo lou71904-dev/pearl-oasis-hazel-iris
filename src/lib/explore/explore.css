@@ -107,4 +107,15 @@
 @container xp (max-width:760px){.xp .xp-hail{bottom:166px}.xp .key.xp-gokey{left:auto;right:12px;bottom:206px}.xp-talk{bottom:8px;padding:12px 14px 14px}.xp-talk>p{font-size:16px;min-height:4.4em}.xp-says{max-height:190px;overflow-y:auto}.xp-trip li:not(.now){font-size:0;padding:5px 9px;height:10px;align-self:center}.xp-trip .nums{justify-content:space-between;width:100%}}
 @media (prefers-reduced-motion:reduce){.xp-count{animation:none}}
 .flying .xp-note{top:auto;bottom:104px}@container xp (max-width:980px){.flying .xp-note{bottom:190px}}
-@container xp (max-width:760px){.talking .xp-desk{display:none}.xp .xp-says button{font-size:14px;padding:0 13px}.xp-says{max-height:none}.xp .key.xp-gokey,.xp .key.xp-tvkey{left:auto;right:12px;transform:none;min-height:44px;font-size:13px;padding:0 12px}.xp .key.xp-tvkey{bottom:132px}.xp .key.xp-gokey{bottom:190px}.xp .xp-hail{bottom:26px;min-height:48px;padding:0 14px;font-size:16px;max-width:128px;line-height:1.15}}
+@container xp (max-width:760px){.talking .xp-desk{display:none}.xp .xp-says button{font-size:14px;padding:0 13px}.xp-says{max-height:none}.xp .key.xp-gokey,.xp .key.xp-tvkey{left:auto;right:12px;transform:none;min-height:44px;font-size:13px;padding:0 12px}.xp .key.xp-tvkey{bottom:184px}.xp .key.xp-gokey{bottom:236px}.xp .xp-hail{bottom:26px;min-height:48px;padding:0 14px;font-size:16px;max-width:128px;line-height:1.15}}
+
+.xp .key.xp-out{position:absolute;right:16px;bottom:22px;z-index:6;min-height:46px;padding:0 18px}
+.xp .xp-hail.xp-use{bottom:90px;background:linear-gradient(#fffdf6,#e6d3ab);box-shadow:0 5px 0 #8a5a2a,0 12px 20px #0005;font-size:18px;min-height:46px}
+.xp .xp-jump{display:none;position:absolute;z-index:2;right:calc(max(20px,env(safe-area-inset-right)) + 104px);bottom:24px;width:66px;height:66px;border-radius:50%;background:linear-gradient(#fffdf6,#dcc8a1);box-shadow:0 0 0 4px var(--brown);color:var(--ink);font:700 16px/1 var(--desk-mono);touch-action:none}
+.xp[data-mode=walk] .xp-jump{display:block}.xp[data-mode=walk] .xp-tvkey{display:none}.talking .xp-jump,.flying .xp-jump,.talking .xp-use,.talking .xp-out{display:none!important}
+@media (hover:hover) and (pointer:fine){.xp .xp-jump{display:none!important}}
+.xp-board::after{content:"";position:absolute;inset:0;z-index:5;background:#05070c;opacity:0;pointer-events:none;transition:opacity .8s}.napping .xp-board::after{opacity:1}
+@container xp (max-width:760px){.xp .key.xp-out{right:12px;bottom:132px;min-height:44px;font-size:13px;padding:0 12px}}
+@media (hover:none),(pointer:coarse){.xp[data-mode=walk] .xp-hail{left:auto;right:max(14px,env(safe-area-inset-right));bottom:136px;transform:none;min-height:46px;padding:0 18px;font-size:17px;max-width:46%}.xp[data-mode=walk] .xp-hail.xp-use{bottom:194px}.xp[data-mode=walk] .xp-hail:active{transform:translateY(3px)}}
+@container xp (max-height:480px){.xp .xp-hail.xp-use{bottom:84px}}
+@container xp (max-width:760px){.xp[data-mode=drive] .xp-hail{bottom:186px}.xp[data-mode=drive]:has(.xp-hail:not(.xp-use):not([hidden])) :is(.xp-tvkey,.xp-gokey){visibility:hidden}}

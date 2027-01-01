@@ -29,6 +29,18 @@ Check an exchange's own site before you trade there. Nothing here is financial a
 
 The full app reads `ETHERSCAN_KEY`, `RADAR_PASSWORD` and `BIRDEYE_API_KEY` from a `.env` file, which is not in this repository. The version with no server needs no keys: it asks public price sources directly.
 
+## Get out and walk
+
+Park the rover and press "Get out and walk" (or G). It works on every world with solid ground. Where there is no air to breathe, he wears a spacesuit.
+
+- On a phone: left stick walks, drag to look, Run and Jump are on the right. On a keyboard: W A S D, Shift to run, Space to jump, E to use something, F to talk.
+- In the ten towns every house and shop can be entered. Doors open as you walk up. Homes with an upstairs have stairs you can climb.
+- Sit down, sleep until morning or evening, change the TV channel, play a record or a jukebox, have a snack, look through a telescope.
+- People live in the houses and work in the shops. The same people are in the same place each visit.
+- The rover stays where you left it. Press "Get in the rover" beside it, or Drive from anywhere.
+
+The towns, the rooms and the people are imagined. Rooms load only when you are on foot and close, so driving and the boot screen do not wait for them.
+
 ## The factories
 
 - **The places are real** and come from public addresses, placed to within about a kilometre. Each is marked "Really there".

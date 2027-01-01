@@ -25,7 +25,7 @@ const dress = (root: THREE.Object3D, map: THREE.Texture) => root.traverse((o) =>
   const k = (m.material as THREE.Material).name;
   m.material = new THREE.MeshStandardMaterial(k === "glow" ? { map, emissive: 0xffffff, emissiveMap: map, emissiveIntensity: 0.9, roughness: 0.4 } : k === "metal" ? { map, metalness: 0.75, roughness: 0.34 } : { map, metalness: 0.06, roughness: 0.4 });
 });
-export type Craft = { /** a new colour for the bodywork */ paint?: (hex: string) => void; root: THREE.Group; wheels: THREE.Object3D[]; flames: THREE.Object3D[]; lamps: THREE.SpotLight[] };
+export type Craft = { /** a new colour for the bodywork */ paint?: (hex: string) => void; root: THREE.Group; wheels: THREE.Object3D[]; flames: THREE.Object3D[]; lamps: THREE.SpotLight[]; rider?: THREE.Object3D };
 const seat = (r: THREE.Object3D, on: THREE.Object3D) => { const c = r.clone(true); on.add(c); };
 let rider: Promise<THREE.Object3D> | null = null;
 const getRider = (base: string) => (rider ??= loader.loadAsync(base + "kit/rider.glb").then((g) => g.scene));
@@ -40,7 +40,7 @@ export async function makeRover(base: string): Promise<Craft> {
   // The model's wheels touch the ground 0.36 below its middle.
   body.position.y = 0.365;
   root.add(body); root.scale.setScalar(1.7);
-  return { root, wheels, flames: [], lamps, paint: (hex) => { const n = paint(hex); map.image = n.image as HTMLCanvasElement; map.needsUpdate = true; n.dispose(); } };
+  return { root, wheels, flames: [], lamps, rider: s, paint: (hex) => { const n = paint(hex); map.image = n.image as HTMLCanvasElement; map.needsUpdate = true; n.dispose(); } };
 }
 export async function makeRocket(base: string): Promise<Craft> {
   const [b, r] = await Promise.all([loader.loadAsync(base + "kit/rocket.glb"), getRider(base)]), root = new THREE.Group(), flames: THREE.Object3D[] = [];
