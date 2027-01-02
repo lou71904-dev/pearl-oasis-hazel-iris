@@ -1,4 +1,5 @@
 /** The planet explorer: look, fly, drive and plan routes on any world, from the same desk as Mission Control. */
+import { fitNow } from "../fit";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { Line2 } from "three/examples/jsm/lines/Line2.js";
@@ -636,7 +637,7 @@ export function openExplorer(o: ExplorerOptions) {
       const d = dirOf(lon, lat), h = alt > w.R * 0.1 ? 0 : cls.startsWith("mk near") ? globe.surface(lon, lat) : globe.height(lon, lat, 3000), p = at(d, h + up), r: D3 = [p[0] - cam[0], p[1] - cam[1], p[2] - cam[2]], l = Math.hypot(...r);
       if ((r[0] * d[0] + r[1] * d[1] + r[2] * d[2]) / l > -0.035 && !(l < 90 && cls.startsWith("mk near"))) return false;
       V.set(...r).project(camera); if (V.z > 1 || Math.abs(V.x) > 1.02 || Math.abs(V.y) > 0.96) return false;
-      const x = (V.x + 1) * W2, y = (1 - V.y) * H2, ww = text.length * 7.4 + 18; for (const b of boxes) if (Math.abs(b[0] - x) < (b[2] + ww) / 2 && Math.abs(b[1] - y) < 25) return false;
+      const x = (V.x + 1) * W2, y = (1 - V.y) * H2, ww = text.length * 7.4 * fitNow() + 18; for (const b of boxes) if (Math.abs(b[0] - x) < (b[2] + ww) / 2 && Math.abs(b[1] - y) < 25 * fitNow()) return false;
       boxes.push([x, y, ww, 24]); let e = labels.get(id); if (!e) { e = el("button", cls); (e as HTMLButtonElement).type = "button"; e.tabIndex = -1; e.append(el("i"), text); e.addEventListener("click", () => { const s = w.spots.find((q) => q.name === text); const pl = places.find((q) => q[0] === text); if (mode !== "look") { if (id[0] === "f") talk(id.slice(1)); else inspect(id.slice(1)); return; } if (s) showSpot({ ...s, kind: siteOf(s.name)?.kind }); else if (pl) showSpot(placeSpot(pl)); }); marks.append(e); labels.set(id, e); }
       e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; keep.add(id); return true;
     };

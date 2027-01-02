@@ -10,6 +10,7 @@ import { model } from './explore/hangar';
 import { makeHubble, makeIss, makeRock, makeStarlink, makeSwarm, makeTiangong } from './explore/craft';
 import { keepShownBurns, liveMode } from './burn-rules.js';
 import { formatElonPx } from './format-price';
+import { fitNow } from './fit';
 
 const BASE = import.meta.env.BASE_URL || '/';
 
@@ -8613,7 +8614,7 @@ export function startMission() {
       camera.aspect = viewW() / viewH();
       // The screens cover the bottom of the board, so lift the middle of the view above them.
       const bank = document.querySelector('.bank');
-      camera.setViewOffset(viewW(), viewH(), 0, Math.min((bank?.offsetHeight || 0) * 0.5, viewH() * 0.24), viewW(), viewH());
+      camera.setViewOffset(viewW(), viewH(), 0, Math.min((bank?.offsetHeight || 0) * fitNow() * 0.5, viewH() * 0.24), viewW(), viewH());
       camera.updateProjectionMatrix();
       renderer.setPixelRatio(viewPixelRatio());
       renderer.setSize(viewW(), viewH(), false);

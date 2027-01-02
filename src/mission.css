@@ -18,8 +18,8 @@
 #info .info-x{position:absolute;right:0;top:0;width:44px;height:40px;font-size:21px;color:var(--red)}
 .mission-shell a{color:var(--red);font-weight:700;text-underline-offset:3px}
 
-.console{position:relative;z-index:5;--tv:clamp(290px,45vh,430px);--bank:calc(var(--tv) - 40px)}
-.bank{position:absolute;left:0;right:0;bottom:calc(100% - 38px);z-index:2;display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,1.6vw,30px);max-width:1640px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));pointer-events:none}
+.console{position:relative;z-index:5;--tv:clamp(290px,calc(45vh/var(--z,1)),430px);--bank:calc(var(--tv) - 40px)}
+.bank{position:absolute;left:0;right:0;bottom:calc(100% - 38px);z-index:2;display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,calc(1.6vw/var(--z,1)),30px);max-width:1640px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));pointer-events:none}
 .bank>*{pointer-events:auto}
 .box{padding:16px 22px;border-radius:34px;box-shadow:inset 0 5px 6px #fff,inset 0 -12px 18px #7a4a1a59,0 16px 22px #000a}
 .box h2{display:flex;justify-content:space-between;gap:8px;font:700 19px/1.2 var(--desk-mono)}
@@ -43,7 +43,7 @@
 .sheen{position:absolute;inset:0;z-index:9;pointer-events:none;border-radius:inherit;background:linear-gradient(160deg,#ffffff2e,#ffffff08 24%,#0000 25%),repeating-linear-gradient(0deg,#0000 0 2px,#00000026 2px 3px);box-shadow:inset 0 0 44px #0009}
 .panel{flex:0 0 112px;display:flex;flex-direction:column;align-items:center;gap:7px;padding-top:12px;font:700 15px/1.1 var(--desk-mono);color:#fff3dc;text-align:center}
 .desk-app .knob{position:relative;flex:none;border-radius:50%;background:radial-gradient(circle at 40% 30%,#fff,#d8d2c6 38%,#8d8578 70%,#4d463d);box-shadow:0 8px 12px #0008,0 0 0 6px var(--brown)}
-.knob.ch{width:clamp(50px,8vh,72px);height:clamp(50px,8vh,72px)}.knob.vol{width:clamp(42px,6vh,54px);height:clamp(42px,6vh,54px);margin-top:9px}
+.knob.ch{width:clamp(50px,calc(8vh/var(--z,1)),72px);height:clamp(50px,calc(8vh/var(--z,1)),72px)}.knob.vol{width:clamp(42px,calc(6vh/var(--z,1)),54px);height:clamp(42px,calc(6vh/var(--z,1)),54px);margin-top:9px}
 .knob i{position:absolute;inset:0;transition:transform .22s cubic-bezier(.3,1.7,.5,1)}.knob i::before{content:'';position:absolute;left:50%;top:7%;width:6px;height:36%;margin-left:-3px;border-radius:3px;background:var(--red)}.knob.vol i::before{background:#3a2417;width:5px}
 .knob:hover{filter:brightness(1.08)}.panel span{min-height:17px}
 .grille{flex:1;min-height:0;width:64px;border-radius:12px;background:repeating-linear-gradient(0deg,#4a1605 0 5px,#0000 5px 11px)}
@@ -72,7 +72,7 @@
 
 .deck{position:relative;z-index:1;display:flex;gap:16px;justify-content:center;align-items:center;padding:58px max(22px,env(safe-area-inset-right)) calc(34px + env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left))}
 .deck .key{flex:0 1 100px;min-height:58px}.deck .big{flex:0 1 250px;min-height:78px;margin-right:10px;border-radius:40px;font:400 28px/1 var(--sign);box-shadow:inset 0 4px 5px #ffc9a9,0 0 0 6px var(--brown),0 11px 15px #6b2a0a99}
-.tvset.big{position:fixed;left:50%;top:14px;bottom:auto;z-index:30;width:min(1120px,calc(100vw - 32px));height:min(calc(100vh - 170px),690px);transform:translateX(-50%)}
+.tvset.big{position:fixed;left:50%;top:14px;bottom:auto;z-index:30;width:min(1120px,calc(100vw/var(--z,1) - 32px));height:min(calc(100vh/var(--z,1) - 170px),690px);transform:translateX(-50%)}
 #alertPrefs{position:fixed;left:auto;right:20px;bottom:170px;z-index:40;display:grid;gap:2px;width:310px;padding:14px 16px}
 #alertPrefs button{display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:4px 6px;text-align:left;font-size:17px;font-weight:700}#alertPrefs small{display:block;font-size:14px;font-weight:500}#alertPrefs .sw{font-style:normal;padding:5px 14px;border-radius:16px;background:#cdb387}#alertPrefs .sw.on{background:var(--sun);box-shadow:0 0 12px #ffb728}
 /* flying the tour ship */
@@ -83,7 +83,8 @@
 .salv-actions{position:absolute;right:max(20px,env(safe-area-inset-right));bottom:24px;z-index:48;display:grid;gap:12px}.salv-actions button{width:88px;height:50px;border-radius:16px;background:linear-gradient(#fffdf6,#dcc8a1);box-shadow:0 0 0 4px var(--brown);color:var(--ink);font:700 18px/1 var(--desk-mono);touch-action:none}.salv-actions button:active{background:var(--sun)}
 #salvageTouch[hidden]{display:none}
 
-@media (min-width:1181px) and (max-width:1400px){.pup{display:none}.price{flex-basis:286px;padding:14px 17px}#price>i{font-size:30px}.price dd{font-size:23px}.tape{flex-basis:216px;padding:14px 18px}.tvset{flex-basis:640px}.panel{flex-basis:96px}.deck{gap:13px;padding-left:16px;padding-right:16px}.deck .key{padding:0 5px;font-size:16px}.deck .big{flex-basis:200px;font-size:23px}}
+/* everything on the desk is one size, set by the window (see lib/fit.ts) */
+.console,.plate,.corner,#mcTip,#info,#banner,#tourExit,#tourCompass,#alertPrefs{zoom:var(--z,1)}#hoverName{font-size:calc(16px*var(--z,1))}
 /* phones and tablets: the price stays, the TV rises when you press a TV button */
 @media (max-width:1180px){
  .console{--tv:min(330px,42vh);--bank:112px}#board{--info:124px}

@@ -3,6 +3,7 @@ import { WORLDS as WORLD_PLACES } from "@/lib/explore/worlds";
 import { AlertPrefs, type Page, Television } from "./launch-tv";
 import pup from "../desk-parts/dogelon.webp";
 import { Boot } from "./boot";
+import { fit } from "@/lib/fit";
 import "../desk.css";
 import "../lib/explore/explore.css";
 import "../mission.css";
@@ -66,6 +67,7 @@ export function MissionShell() {
   const host = useRef<HTMLDivElement>(null), open = useRef<Open>(null), turn = useRef(0);
 
   useEffect(() => {
+    fit();
     // Wide desks have room for the TV all the time. On a phone it rises when you press a TV button.
     if (matchMedia("(min-width: 1181px)").matches) setPage("guide");
     try { if (!localStorage.getItem(TIP)) setTip(true); } catch { /* private mode */ }
