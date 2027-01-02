@@ -21,7 +21,7 @@ const PriceBox = memo(function PriceBox() {
   return (
     <section className="box price" aria-label="ELON price">
       <h2>ELON price <b id="change" /></h2>
-      <div id="price" role="img" aria-label="Waiting for a price">{[..."$0.0"].map((c, i) => <i key={i}>{c}</i>)}</div>
+      <div id="price" role="img" aria-label="Waiting for a price">{[..."$–.–"].map((c, i) => <i key={i}>{c}</i>)}</div>
       <div id="spark" title="Live price" />
       <dl><div className="mars"><dt>To Mars</dt><dd id="launches">0</dd></div><div className="earth"><dt>To Earth</dt><dd id="returns">0</dd></div><div><dt>Traded today</dt><dd id="vol">Waiting</dd></div></dl>
     </section>
@@ -42,7 +42,7 @@ const DataPages = memo(function DataPages() {
     <div className="pages" tabIndex={0} aria-label="Data">
       <div className="pg trades"><h2>Latest trades</h2><div id="trades"><p>Waiting for the first trade. They show up the moment an exchange prints one.</p></div></div>
       <div className="pg biggest"><section><h2>Biggest buys, 24 hours</h2><ol id="topBuysList"><li className="tb-empty">Watching buys</li></ol></section><section><h2>Biggest sells, 24 hours</h2><ol id="topSellsList"><li className="tb-empty">Watching sells</li></ol></section></div>
-      <div className="pg venues"><h2>Exchanges, 24 hours</h2><table id="venueTable"><thead><tr><th>Where</th><th className="num">Traded</th><th className="num">Buys</th><th className="num">Sells</th></tr></thead><tbody id="venues" /></table><p id="flow24" title="Exchanges publish volume, not a split of buys and sells." /></div>
+      <div className="pg venues"><h2>Exchanges, 24 hours</h2><table id="venueTable"><thead><tr><th>Where</th><th className="num">Traded</th><th className="num">Buys</th><th className="num">Sells</th></tr></thead><tbody id="venues" /></table><p id="flow24" /><p className="note">Exchanges do not publish how many buys and sells they had, so this counts the trades the app has seen from each one. A busy exchange can have more.</p></div>
       <div className="pg burns"><h2 id="burnsScope">This week</h2><ol id="topBurnsList"><li className="tb-empty">No burns this week</li></ol><h2 id="burnsEarlier" hidden>Earlier</h2><ol id="olderBurnsList" hidden /></div>
       <div className="pg about">
         <h2>About</h2>
@@ -60,6 +60,8 @@ function Key({ label, lens = "white", className = "", ...p }: { label: string; l
 
 /** Mission Control: the solar system on the big board, the flight controller's desk under it. */
 /** The place a link points at, or null when it is not one we know. */
+/** The place name in a link. A mangled link just opens the world. */
+const unhash = (s: string) => { try { return decodeURIComponent(s); } catch { return undefined; } };
 const deepLink = () => { const [w, s] = location.hash.slice(1).split("/"); return w && (w === "stars" || w === "worlds" || w === "craft" || WORLD_PLACES.some((x) => x.id === w)) ? [w, s] : null; };
 
 export function MissionShell() {
@@ -90,7 +92,7 @@ export function MissionShell() {
 
   useEffect(() => {
     const [w, s] = deepLink() ?? [];
-    if (w) void go(w, s ? decodeURIComponent(s) : undefined);
+    if (w) void go(w, s ? unhash(s) : undefined);
     const click = (e: MouseEvent) => { const b = (e.target as HTMLElement).closest?.<HTMLElement>("[data-explore]"); if (b) { const i = document.getElementById("info"); if (i) i.style.display = "none"; const [w, s] = b.dataset.explore!.split("/"); void go(w!, s); } };
     addEventListener("click", click);
     return () => { removeEventListener("click", click); open.current?.close(); open.current = null; };

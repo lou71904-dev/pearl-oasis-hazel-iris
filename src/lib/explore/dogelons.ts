@@ -241,7 +241,7 @@ export class Dogelon {
     this.arms(dt);
     for (const w of this.wheels) { w.rotation.order = "ZXY"; w.rotation.x += rolled / (0.274 * this.scale); }
   }
-  dispose() { this.mix.stopAllAction(); this.root.removeFromParent(); for (const o of this.own) o.dispose(); }
+  dispose() { this.mix.stopAllAction(); this.root.removeFromParent(); /* every body carries its own table of bones on the graphics card */ const bones = new Set<THREE.Skeleton>(); this.root.traverse((o) => { const k = o as THREE.SkinnedMesh; if (k.isSkinnedMesh) bones.add(k.skeleton); }); bones.forEach((b) => b.dispose()); for (const o of this.own) o.dispose(); }
 }
 const UP = new THREE.Vector3(), A1 = new THREE.Vector3(), A2 = new THREE.Vector3(), QA = new THREE.Quaternion(), QB = new THREE.Quaternion(), QC = new THREE.Quaternion(), QR = new THREE.Quaternion();
 type Stock = { cuts: Record<"top" | "leg" | "shoe" | "suit", THREE.BufferGeometry>; scene: THREE.Object3D; clips: THREE.AnimationClip[]; face: HTMLImageElement; skin: THREE.Texture; cloth: THREE.Texture; inv: Map<string, THREE.Matrix4>; eye: THREE.Material; glint: THREE.Material; soft: THREE.Material; shine: THREE.Material; glass: THREE.Material };

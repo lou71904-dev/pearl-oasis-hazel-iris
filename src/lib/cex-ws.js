@@ -1,3 +1,5 @@
+import { mexcDeals } from "./mexc-deals.js";
+
 /** Public CEX trade websockets. Heartbeat + backoff + stale-socket watchdog. */
 
 function parseJson(raw) {
@@ -65,7 +67,7 @@ export function startCexSockets(onTrade, onStatus) {
     });
   }
 
-  function persist(name, makeUrl, { onOpen, onMessage, pingMs, ping, pong }) {
+  function persist(name, makeUrl, { onOpen, onMessage, onBytes, pingMs, ping, pong }) {
     let ws = null;
     let timer = null;
     let pingTimer = null;
@@ -164,8 +166,13 @@ export function startCexSockets(onTrade, onStatus) {
           }
         }, 8000);
       };
+      if (onBytes) sock.binaryType = "arraybuffer";
       sock.onmessage = async (ev) => {
         touch();
+        if (onBytes && ev.data instanceof ArrayBuffer) {
+          try { onBytes(sock, new Uint8Array(ev.data)); } catch {}
+          return;
+        }
         const raw = await readPayload(ev.data);
         if (!raw) return;
         try {
@@ -225,37 +232,33 @@ export function startCexSockets(onTrade, onStatus) {
     }
 
     window.addEventListener("online", onOnline);
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible") onOnline();
-    });
+    const onShow = () => { if (document.visibilityState === "visible") onOnline(); };
+    document.addEventListener("visibilitychange", onShow);
 
     void connect();
     stops.push(() => {
       closed = true;
       window.removeEventListener("online", onOnline);
+      document.removeEventListener("visibilitychange", onShow);
       clearTimers();
       drop();
     });
   }
 
-  persist("MEXC", () => "wss://wbs.mexc.com/ws", {
+  // MEXC closed its old plain-text address in August 2025. The new one sends packed bytes.
+  persist("MEXC", () => "wss://wbs-api.mexc.com/ws", {
     pingMs: 15000,
     ping: (ws) => ws.send(JSON.stringify({ method: "PING" })),
     onOpen: (ws) => {
       ws.send(JSON.stringify({
         method: "SUBSCRIPTION",
-        params: ["spot@public.deals.v3.api@ELONUSDT"],
+        params: ["spot@public.aggre.deals.v3.api.pb@100ms@ELONUSDT"],
       }));
     },
-    onMessage: (_ws, raw) => {
-      const msg = parseJson(raw);
-      const deals = msg?.d?.deals || msg?.d?.dealsList;
-      if (!Array.isArray(deals)) return;
-      for (const t of deals) {
-        const side = t.S === 2 || t.S === "2" || t.S === "SELL" ? "sell" : "buy";
-        emit("MEXC", t.id || t.t, t.v, side, t.t, t.p);
-      }
+    onBytes: (_ws, bytes) => {
+      mexcDeals(bytes).forEach((t, i) => emit("MEXC", `${t.time}-${t.price}-${t.quantity}-${i}`, t.quantity, t.side, t.time, t.price));
     },
+    onMessage: () => {},
     pong: (_ws, raw) => {
       const msg = parseJson(raw);
       return msg?.msg === "PONG" || msg?.method === "PONG" || raw === "PONG";

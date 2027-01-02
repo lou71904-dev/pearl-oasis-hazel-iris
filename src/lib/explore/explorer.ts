@@ -785,7 +785,7 @@ export function openExplorer(o: ExplorerOptions) {
   raf = requestAnimationFrame(tick);
   return {
     go,
-    close: () => { dead = true; cancelAnimationFrame(raf); removeEventListener("keydown", onKey, true); removeEventListener("keyup", onKey, true); ro.disconnect(); globe?.dispose(); env.dispose(); pm.dispose(); rocks?.dispose(); dust?.dispose(); chat?.dispose(); town?.dispose(); endTrip(); built?.dispose(); R.dispose(); root.remove(); },
+    close: () => { dead = true; cancelAnimationFrame(raf); removeEventListener("keydown", onKey, true); removeEventListener("keyup", onKey, true); ro.disconnect(); globe?.dispose(); env.dispose(); pm.dispose(); rocks?.dispose(); dust?.dispose(); chat?.dispose(); me?.dispose(); me = null; afoot?.dispose(); afoot = null; tune?.stop(); town?.dispose(); endTrip(); built?.dispose(); R.dispose(); /* give the graphics connection back at once: a browser only allows about 16, and the board at home needs one */ R.forceContextLoss(); root.remove(); },
   };
 }
 

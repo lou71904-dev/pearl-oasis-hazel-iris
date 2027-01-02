@@ -3,11 +3,13 @@ const PAIR = 'https://api.dexscreener.com/latest/dex/pairs/ethereum/0x7b73644935
 const TOKEN = '0x761d38e5ddf6ccf6cf7c55759d5210750b5d60f3';
 const get = async (u) => { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) throw new Error('feed ' + r.status); return r.json(); };
 let market = null, marketAt = 0, trades = [], tradesAt = 0;
+/** DexScreener counts from the first token's side. Flip it when ELON is the second. */
+const sides = (p) => { const b = Number(p.txns?.h24?.buys || 0), s = Number(p.txns?.h24?.sells || 0), first = String(p.baseToken?.address || TOKEN).toLowerCase() === TOKEN; return first ? { buys: b, sells: s } : { buys: s, sells: b }; };
 async function spot() {
   if (Date.now() - marketAt < 15000) return market;
   marketAt = Date.now();
   const d = await get(PAIR), p = d.pair || (d.pairs || [])[0];
-  if (p) market = { price: Number(p.priceUsd), change: Number(p.priceChange?.h24 || 0), vol: Number(p.volume?.h24 || 0), volDex: Number(p.volume?.h24 || 0) };
+  if (p) market = { price: Number(p.priceUsd), change: Number(p.priceChange?.h24 || 0), vol: Number(p.volume?.h24 || 0), volDex: Number(p.volume?.h24 || 0), byVenue: { DEX: { vol: Number(p.volume?.h24 || 0), ...sides(p) } } };
   return market;
 }
 async function tape() {

@@ -79,5 +79,5 @@ export function openStars(o: { host: HTMLElement; base: string; onClose: () => v
   };
   const loop = (n: number) => { raf = requestAnimationFrame(loop); const dt = Math.min(0.06, (n - last) / 1000); last = n; frame(dt); }; raf = requestAnimationFrame(loop);
   if (import.meta.env.DEV) (window as unknown as { __st?: object }).__st = { goTo, show, aim, at, find: (n: string) => +(Object.entries(data?.names ?? {}).find(([, v]) => v[0] === n)?.[0] ?? -1), get ready() { return !!data; } };
-  return { close: () => { dead = true; cancelAnimationFrame(raf); ro.disconnect(); removeEventListener("keydown", onKey, true); removeEventListener("keyup", onKey, true); R.dispose(); root.remove(); } };
+  return { close: () => { dead = true; cancelAnimationFrame(raf); ro.disconnect(); removeEventListener("keydown", onKey, true); removeEventListener("keyup", onKey, true); R.dispose(); R.forceContextLoss(); root.remove(); } };
 }

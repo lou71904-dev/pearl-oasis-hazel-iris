@@ -54,7 +54,7 @@
     "@tanstack/router-plugin": "^1.168.0",
     "@tanstack/start-server-core": "^1.169.39",
     "@types/three": "^0.188.0",
-    "better-auth": "~1.6.30",
+    "better-auth": "~1.6.35",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",

@@ -112,7 +112,19 @@ export const Route = createFileRoute("/api/webcast")({
         );
         headers.set("referer", "https://x.com/");
         headers.set("accept", "*/*");
-        const res = await fetch(target, { headers, redirect: "follow" });
+        // Follow redirects by hand, so every hop has to be the webcast host too.
+        let res: Response;
+        try {
+          for (let hop = 0; ; hop++) {
+            res = await fetch(target, { headers, redirect: "manual", signal: AbortSignal.timeout(15_000) });
+            const to = res.status >= 300 && res.status < 400 ? res.headers.get("location") : null;
+            if (!to) break;
+            target = new URL(to, target);
+            if (hop >= 3 || !allowed(target)) return new Response("not allowed", { status: 400 });
+          }
+        } catch {
+          return new Response("webcast unavailable", { status: 502 });
+        }
         const type = res.headers.get("content-type") || "";
         const isPlaylist = /mpegurl|m3u8/i.test(type) || target.pathname.endsWith(".m3u8");
         if (isPlaylist) {
@@ -127,7 +139,8 @@ export const Route = createFileRoute("/api/webcast")({
         }
         const body = await res.arrayBuffer();
         const out = new Headers();
-        out.set("content-type", type || "video/mp2t");
+        out.set("content-type", /^(video|audio)\//i.test(type) ? type : "video/mp2t");
+        out.set("x-content-type-options", "nosniff");
         out.set("cache-control", "no-store");
         const len = res.headers.get("content-length");
         if (len) out.set("content-length", len);

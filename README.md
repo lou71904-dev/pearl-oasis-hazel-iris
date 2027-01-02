@@ -20,6 +20,8 @@ The tape shows $ELON buys and sells as they happen, and the exchange name next t
 
 Check an exchange's own site before you trade there. Nothing here is financial advice.
 
+**Buys and sells on the Exchanges page.** Exchanges publish how much was traded, but not how many buys and sells there were. The app counts them itself from each exchange's public trade list, once per trade, for the last 24 hours. To set this up on a server, see [GROK-READ-ME-FIRST.md](GROK-READ-ME-FIRST.md).
+
 ## Run it
 
     npm install
@@ -27,7 +29,7 @@ Check an exchange's own site before you trade there. Nothing here is financial a
     npm run dev:site     # the version with no server
     npm run build:site   # plain files for any web host, in dist-site
 
-The full app reads `ETHERSCAN_KEY`, `RADAR_PASSWORD` and `BIRDEYE_API_KEY` from a `.env` file, which is not in this repository. The version with no server needs no keys: it asks public price sources directly.
+The full app reads `ETHERSCAN_KEY` and `BIRDEYE_API_KEY` from a `.env` file, which is not in this repository. The version with no server needs no keys: it asks public price sources directly.
 
 ## Get out and walk
 

@@ -62,8 +62,20 @@ export async function pushPublicKey(): Promise<string> {
   return keys.public_key;
 }
 
+/** Only real browser push services. Anything else would let a stranger point this server at any address. */
+const PUSH_HOSTS = [/^fcm\.googleapis\.com$/, /^(.+\.)?push\.services\.mozilla\.com$/, /^(.+\.)?notify\.windows\.com$/, /^(.+\.)?push\.apple\.com$/];
+export function pushEndpointOk(endpoint: unknown): endpoint is string {
+  if (typeof endpoint !== "string" || endpoint.length > 1024) return false;
+  try {
+    const u = new URL(endpoint);
+    return u.protocol === "https:" && !u.port && !u.username && !u.password && PUSH_HOSTS.some((h) => h.test(u.hostname));
+  } catch {
+    return false;
+  }
+}
+
 export async function savePushSub(endpoint: string, p256dh: string, auth: string, prefs?: string): Promise<void> {
-  if (!endpoint || !p256dh || !auth) throw new Error("bad subscription");
+  if (!pushEndpointOk(endpoint) || !/^[\w-]{40,120}=*$/.test(p256dh) || !/^[\w-]{16,40}=*$/.test(auth) || (prefs && prefs.length > 300)) throw new Error("bad subscription");
   const sql = await getSql();
   const saved = prefs || null;
   await sql`
@@ -111,7 +123,11 @@ function whaleRows(feed: { trades?: LiveTrade[] }) {
   return out;
 }
 
+let lastWatch = 0;
 export async function watchWhales(): Promise<number> {
+  // The address that starts this is public, so it cannot be used to hammer the feeds.
+  if (Date.now() - lastWatch < 15_000) return 0;
+  lastWatch = Date.now();
   const sql = await getSql();
   const keys = await vapidKeys();
   const webpush = await getWebPush();
@@ -130,7 +146,7 @@ export async function watchWhales(): Promise<number> {
     await sql`insert into push_seen (id) values ('__primed__') on conflict (id) do nothing`;
     return 0;
   }
-  const subs = await sql<SubRow>`select endpoint, p256dh, auth, prefs from push_subs`;
+  const subs = (await sql<SubRow>`select endpoint, p256dh, auth, prefs from push_subs`).filter((s) => pushEndpointOk(s.endpoint));
   let sent = 0;
   for (const hit of candidates) {
     const claimed = await sql<{ id: string }>`
@@ -190,7 +206,7 @@ async function claimAndPush(id: string, title: string, body: string, kind: "laun
     returning id
   `;
   if (!claimed.length) return 0;
-  const subs = await sql<SubRow>`select endpoint, p256dh, auth, prefs from push_subs`;
+  const subs = (await sql<SubRow>`select endpoint, p256dh, auth, prefs from push_subs`).filter((s) => pushEndpointOk(s.endpoint));
   if (!subs.length) return 0;
   const keys = await vapidKeys();
   const webpush = await getWebPush();

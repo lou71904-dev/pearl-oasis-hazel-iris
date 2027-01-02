@@ -11,6 +11,7 @@ import { makeHubble, makeIss, makeRock, makeStarlink, makeSwarm, makeTiangong } 
 import { keepShownBurns, liveMode } from './burn-rules.js';
 import { formatElonPx } from './format-price';
 import { fitNow } from './fit';
+import { VenueTally } from './venue-tally.js';
 
 const BASE = import.meta.env.BASE_URL || '/';
 
@@ -5179,7 +5180,12 @@ export function startMission() {
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+    /** A web address safe to put in a link, or nothing. Feeds are outside data: never trust a javascript: or odd address. */
+    function safeHref(u) {
+      try { const x = new URL(String(u)); return x.protocol === 'https:' ? escapeInfoHtml(x.href) : ''; } catch { return ''; }
     }
     function normalizeInfoLinks(info) {
       const out = [];
@@ -6480,7 +6486,7 @@ export function startMission() {
       return '—';
     }
     function formatAmt(n) {
-      n = Number(n);
+      n = Number(n) || 0;
       if (n >= 1e12) return (n/1e12).toFixed(1) + 'T';
       if (n >= 1e9) return (n/1e9).toFixed(1) + 'B';
       if (n >= 1e6) return (n/1e6).toFixed(1) + 'M';
@@ -6496,8 +6502,9 @@ export function startMission() {
     }
 
     function pushTrade(kind, amount, live, source, extra) {
-      const row = { kind, amount, live, source: source || '', t: new Date().toLocaleTimeString(), ...(extra || {}) };
+      const row = { kind, amount, live, source: source || '', t: new Date().toLocaleTimeString(), at: Date.now(), ...(extra || {}) };
       recentTrades.unshift(row);
+      recentTrades.sort((a, b) => b.at - a.at);
       while (recentTrades.length > 24) {
         const burnCount = recentTrades.reduce((n, row) => n + (row.kind === 'burn' ? 1 : 0), 0);
         const last = recentTrades[recentTrades.length - 1];
@@ -6517,13 +6524,14 @@ export function startMission() {
         const tag = tr.live ? (tr.source ? tr.source : 'DEX') : 'manual';
         const b = brandFor(tag);
         const side = tr.kind === 'burn' ? 'Burn' : tr.kind === 'sell' ? 'Sell' : 'Buy';
-        const safeTag = String(tag).replace(/[&<>"']/g, (c) => ({ '&': '&', '<': '<', '>': '>', '"': '"', "'": '&#39;' }[c]));
-        const venue = tr.link
-          ? `<a class="tx-link" href="${String(tr.link).replace(/"/g, '')}" target="_blank" rel="noopener noreferrer">${safeTag}</a>`
+        const safeTag = escapeInfoHtml(tag);
+        const safeLink = tr.link ? safeHref(tr.link) : '';
+        const venue = safeLink
+          ? `<a class="tx-link" href="${safeLink}" target="_blank" rel="noopener noreferrer">${safeTag}</a>`
           : safeTag;
         const usd = usdLabel(tr.usd, tr.amount);
         return `<tr>
-          <td class="${tr.kind}">${side}</td>
+          <td class="${side.toLowerCase()}">${side}</td>
           <td>${formatAmt(tr.amount)}</td>
           <td class="usd">${usd}</td>
           <td>${venue}</td>
@@ -6539,7 +6547,7 @@ export function startMission() {
         </table>`;
       }
       const strip = document.getElementById('tapeStrip');
-      if (strip) strip.innerHTML = recentTrades.slice(0, 4).map((tr) => `<li class="${tr.kind}">${tr.kind === 'burn' ? 'Burn' : tr.kind === 'sell' ? 'Sell' : 'Buy'} ${formatAmt(tr.amount)}, ${escapeInfoHtml(String(tr.source || 'chain').replace(/^DEX-/, ''))}</li>`).join('');
+      if (strip) strip.innerHTML = recentTrades.slice(0, 4).map((tr) => `<li class="${tr.kind === 'burn' ? 'burn' : tr.kind === 'sell' ? 'sell' : 'buy'}">${tr.kind === 'burn' ? 'Burn' : tr.kind === 'sell' ? 'Sell' : 'Buy'} ${formatAmt(tr.amount)}, ${escapeInfoHtml(String(tr.source || 'chain').replace(/^DEX-/, ''))}</li>`).join('');
       const tease = document.getElementById('tapeTease');
       if (tease && recentTrades[0]) {
         const tr = recentTrades[0];
@@ -7057,23 +7065,23 @@ export function startMission() {
         return;
       }
       if (hit.rocket) {
-        const d = hit.data;
+        const d = hit.data, link = safeHref(d.link), txt = escapeInfoHtml;
         const openName = d.flight ? (d.name || 'Launch') : `${d.kind}-${d.time || ''}`;
         if (infoEl && infoEl.style.display === 'block' && infoEl._openName === openName) {
           hideInfoCard();
           return;
         }
         if (d.flight) {
-          const href = d.link ? `<br><a class="tx-link" href="${d.link}" target="_blank" rel="noopener noreferrer">Watch / details</a>` : '';
-          showInfoCard(`<strong>${d.name || 'Launch'}</strong><br>${d.source || ''} · ${d.status || 'LIVE'}<br>${d.pad || ''} ${d.location || ''}${href}`, openName, 8000);
+          const href = link ? `<br><a class="tx-link" href="${link}" target="_blank" rel="noopener noreferrer">Watch / details</a>` : '';
+          showInfoCard(`<strong>${txt(d.name || 'Launch')}</strong><br>${txt(d.source || '')} · ${txt(d.status || 'LIVE')}<br>${txt(d.pad || '')} ${txt(d.location || '')}${href}`, openName, 8000);
           return;
         }
         if (d.kind === 'burn') {
-          const href = d.link
-            ? `<br><a class="tx-link" href="${d.link}" target="_blank" rel="noopener noreferrer">View burn</a>`
+          const href = link
+            ? `<br><a class="tx-link" href="${link}" target="_blank" rel="noopener noreferrer">View burn</a>`
             : '';
           showInfoCard(`<strong>Burn</strong><br>
-            ${Number(d.amount).toLocaleString()} ELON<br>Straight into the Sun. Burned.${href}`, openName, 5500);
+            ${(Number(d.amount) || 0).toLocaleString()} ELON<br>Straight into the Sun. Burned.${href}`, openName, 5500);
           return;
         }
         const badge = d.live
@@ -7081,11 +7089,11 @@ export function startMission() {
           : '<span style="opacity:0.5"> (manual)</span>';
         const rt = hit.obj?.userData?.route;
         const pathLine = !rt?.days ? '' : `${rt.fast ? 'Shortcut' : 'Classic route'}, ${rt.days} days in real life`;
-        const href = d.link
-          ? `<br><a class="tx-link" href="${d.link}" target="_blank" rel="noopener noreferrer">View transaction</a>`
+        const href = link
+          ? `<br><a class="tx-link" href="${link}" target="_blank" rel="noopener noreferrer">View transaction</a>`
           : '';
         showInfoCard(`<strong>${d.kind==='sell'?'Mars to Earth':'Earth to Mars'}${badge}</strong><br>
-            ${Number(d.amount).toLocaleString()} ELON<br>${pathLine}<br>${d.source ? d.source + ' · ' : ''}${d.time}${href}<div><button type="button" class="key red go" data-explore="craft/starship"><span>Explore Starship</span></button></div>`, openName, 14000);
+            ${(Number(d.amount) || 0).toLocaleString()} ELON<br>${pathLine}<br>${d.source ? txt(d.source) + ' · ' : ''}${txt(d.time)}${href}<div><button type="button" class="key red go" data-explore="craft/starship"><span>Explore Starship</span></button></div>`, openName, 14000);
         return;
       }
       const p = hit.info;
@@ -8762,6 +8770,8 @@ export function startMission() {
       { id: 'Birdeye', name: 'Birdeye', title: 'Birdeye: every Solana pool', color: '#14F195' },
     ];
     let venueBooks = {};
+    // Trades counted by this page itself, for when no server has counted them.
+    const pageTally = new VenueTally();
 
     function notePrintTime(iso) {
       const ms = iso ? Date.parse(iso) : NaN;
@@ -8787,7 +8797,7 @@ export function startMission() {
       const ticks = cexSockets?.lastTick;
       const now = Date.now();
       const onTape = new Set(recentTrades.map((tr) => tr.source).filter(Boolean));
-      const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&', '<': '<', '>': '>', '"': '"', "'": '&#39;' }[c]));
+      const esc = escapeInfoHtml;
       const known = new Set(HEALTH_VENUES.map((v) => v.id));
       const extras = Object.keys(venueBooks)
         .filter((id) => !known.has(id) && (Number(venueBooks[id]?.vol) > 0 || Number(venueBooks[id]?.buys) > 0 || Number(venueBooks[id]?.sells) > 0))
@@ -8804,8 +8814,9 @@ export function startMission() {
         }
         const book = venueBooks[v.id] || {};
         const vol = Number(book.vol) || 0;
-        const buys = Number(book.buys) || 0;
-        const sells = Number(book.sells) || 0;
+        const own = pageTally.counts(v.id);
+        const buys = Math.max(Number(book.buys) || 0, own.buys);
+        const sells = Math.max(Number(book.sells) || 0, own.sells);
         const sideKnown = buys > 0 || sells > 0;
         const hasBook = vol > 0 || sideKnown;
         const quiet = !on && !hasBook;
@@ -9026,8 +9037,8 @@ export function startMission() {
       }
       listEl.innerHTML = rows.map((r, i) => {
         const when = r.time ? new Date(r.time).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '';
-        const href = printHref(r);
-        const venueName = chainName(r.source);
+        const href = safeHref(printHref(r));
+        const venueName = escapeInfoHtml(chainName(r.source));
         const venue = href
           ? `<a class="tx-link" href="${href}" target="_blank" rel="noopener noreferrer" title="Open transaction">${venueName}${when ? ' · ' + when : ''} ↗</a>`
           : `${venueName}${when ? ' · ' + when : ''}`;
@@ -9069,6 +9080,26 @@ export function startMission() {
       paintWeeklyBurns();
     }
 
+    /** When it happened, in the visitor's own time. Yesterday's trades say which day. */
+    function tradeClock(iso) {
+      const d = iso ? new Date(iso) : new Date();
+      if (!Number.isFinite(d.getTime())) return new Date().toLocaleTimeString();
+      return d.toDateString() === new Date().toDateString() ? d.toLocaleTimeString() : d.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+    }
+    function countTrade(t) {
+      if (t.kind === 'burn') return;
+      pageTally.add(isDexSource(t.source) ? 'DEX' : t.source, t.id || t.hash, t.kind, Date.parse(t.time) || Date.now());
+    }
+    /** A trade from before the page was opened: it goes on the tape, but no rocket leaves for it. */
+    function showOlder(t) {
+      if (!markSeen(t)) return;
+      const kind = t.kind === 'sell' ? 'sell' : 'buy', amt = Number(t.amount) || 0, px = Number(t.price) || Number(window.marketPrice) || 0;
+      const usd = Number(t.usd) > 0 ? Number(t.usd) : amt * px;
+      countTrade(t); notePrintTime(t.time);
+      pushTrade(kind, t.amount, true, t.source || 'DEX', { hash: t.hash, link: t.link, usd, t: tradeClock(t.time), at: Date.parse(t.time) || Date.now() });
+      if (amt >= 5e7 || usd >= 20) upsertTopPrint({ ...t, amount: amt, usd, kind, time: t.time });
+    }
+
     function ingestTrade(t, spawn) {
       if (isStaleTape(t)) {
         markSeen(t);
@@ -9108,7 +9139,8 @@ export function startMission() {
 
       if (isWhale(amt, usd)) celebrate(kind, amt, t.source || 'DEX', tradeKey(t), usd);
 
-      pushTrade(kind, t.amount, true, t.source || 'DEX', { hash: t.hash, link: t.link, usd });
+      countTrade(t);
+      pushTrade(kind, t.amount, true, t.source || 'DEX', { hash: t.hash, link: t.link, usd, t: tradeClock(t.time), at: Date.parse(t.time) || Date.now() });
       if (kind !== 'burn' && (amt >= 5e7 || usd >= 20)) upsertTopPrint({ ...t, amount: amt, usd, kind, time: t.time });
       paintTopPrints();
       paintHealth();
@@ -9181,6 +9213,7 @@ export function startMission() {
           ...trades.filter((t) => !isDexSource(t.source)),
         ];
         let dexSpawned = 0;
+        const older = [];
         let cexSpawned = 0;
         const wsLive = cexSockets?.connected || new Set();
         const ticks = cexSockets?.lastTick;
@@ -9215,7 +9248,7 @@ export function startMission() {
             const freshDex = isDex && ms && Date.now() - ms < 180000;
             const freshCex = !isDex && ms && Date.now() - ms < 45000;
             if (!freshDex && !freshCex) {
-              markSeen(t);
+              older.push(t);
               if (ms > tapeWatermark) tapeWatermark = ms;
               continue;
             }
@@ -9228,6 +9261,8 @@ export function startMission() {
           if (isDex) dexSpawned++;
           else cexSpawned++;
         }
+        older.sort((a, b) => (tradeMs(a) || 0) - (tradeMs(b) || 0)).forEach(showOlder);
+        if (older.length) paintTopPrints();
         for (const t of ordered) primedSources.add(t.source || 'DEX');
         if (!tapeWatermark) tapeWatermark = Date.now();
         historyPrimed = true;

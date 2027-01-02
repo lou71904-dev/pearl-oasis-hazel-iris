@@ -32,7 +32,9 @@ export class Town {
   private step() { const a = this.todo.shift(); if (!a || !this.stock) return; a.me = new Dogelon(a.folk.look, this.stock, a.n); a.me.root.visible = false; this.io.globe.scene.add(a.me.root); }
   /** Cast a town before anybody gets there. */
   async prepare(s: Site, left: () => boolean) { this.hold = s; if (this.site !== s) this.open(s); if (!this.v) return; this.stock = await getStock(this.io.base); while (this.todo.length && left()) { this.step(); await new Promise((r) => setTimeout(r, 0)); } while (this.carsDue && left()) { this.carsDue--; this.park(this.carsDue); await new Promise((r) => setTimeout(r, 0)); } for (const r of this.roots()) r.visible = false; }
-  constructor(private io: TownIO) { this.crew = new Crew(io, this.blob); this.crew.busy = () => this.acts.map((a) => a.folk.id); void flights().then((l) => { this.list = l; if (this.site) this.next = this.pick(this.site); }); }
+  constructor(private io: TownIO) { this.crew = new Crew(io, this.blob); this.crew.busy = () => this.acts.map((a) => a.folk.id); this.ask(); }
+  /** what is flying, asked again every half hour for people who leave the page open (the list itself is kept for an hour) */
+  private asked = 0; private ask() { this.asked = Date.now(); void flights().then((l) => { this.list = l; if (this.site) this.next = this.pick(this.site); }); }
   private off(x: number, n: number): D3 { const c = dirOf(this.site!.lon, this.site!.lat), h = Math.hypot(c[0], c[2]) || 1e-9, e: D3 = [c[2] / h, 0, -c[0] / h], N: D3 = [c[1] * e[2], c[2] * e[0] - c[0] * e[2], -c[1] * e[0]], R = this.io.globe.w.R, o: D3 = [c[0] + (e[0] * x + N[0] * n) / R, c[1] + (N[1] * n) / R, c[2] + (e[2] * x + N[2] * n) / R], l = Math.hypot(...o); return [o[0] / l, o[1] / l, o[2] / l]; }
   private ll(d: D3): [number, number] { return [Math.atan2(d[0], d[2]) / RAD, Math.asin(Math.max(-1, Math.min(1, d[1]))) / RAD]; }
   /** metres east and north of the site */
@@ -60,7 +62,7 @@ export class Town {
   }
   private pal: Actor | null = null; private palFar = 1e9; private met: string | undefined; private who: Folk | null = null;
   private streets(dt: number, here: D3, v0: number, cam: D3, sun: THREE.Vector3, day: number, on: boolean, quick: boolean) {
-    this.pal = null; const g = this.io.globe, R = g.w.R; this.tick++; this.near = []; let s: Site | null = null, m = 1e9; if (on) for (const q of SITES.earth ?? []) { const c = dirOf(q.lon, q.lat), d = Math.hypot(here[0] - c[0], here[1] - c[1], here[2] - c[2]) * R; if (d < m) { m = d; s = q; } } if (m > 1400) s = null; if (this.hold) s = this.hold;
+    if (Date.now() - this.asked > 1_800_000) this.ask(); this.pal = null; const g = this.io.globe, R = g.w.R; this.tick++; this.near = []; let s: Site | null = null, m = 1e9; if (on) for (const q of SITES.earth ?? []) { const c = dirOf(q.lon, q.lat), d = Math.hypot(here[0] - c[0], here[1] - c[1], here[2] - c[2]) * R; if (d < m) { m = d; s = q; } } if (m > 1400) s = null; if (this.hold) s = this.hold;
     if (s !== this.site) { if (s) this.open(s); else this.close(); } if (!this.site || !this.v) return; if (this.hold) { const c = dirOf(this.site.lon, this.site.lat); if (Math.hypot(c[0] * R - cam[0], c[1] * R - cam[1], c[2] * R - cam[2]) > 2500) { for (const a of this.acts) { if (a.me) a.me.root.visible = false; a.blob.visible = false; } for (const a of this.autos) a.root.visible = a.blob.visible = false; if (this.board) this.board.root.visible = false; return; } } if (this.board) this.board.root.visible = true; const built = this.io.built(), me = this.en(here), [mf, mr] = this.fr(...me);
     // somebody new steps out every few frames, so nothing stalls
     if (this.stock && this.todo.length && (quick || this.tick % 5 === 0)) this.step();

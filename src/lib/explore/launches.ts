@@ -1,7 +1,7 @@
 /** Which rockets really leave, from where, and when. From the free Launch Library, kept for an hour so we never ask too often. */
 export type Flight = { id: string; rocket: string; mission: string; by: string; /** when, milliseconds */ at: number; /** the exact minute is known */ sure: boolean; status: string; lon: number; lat: number; pad: string };
 const KEY = "dogelon_launches_v1", HOUR = 3_600_000;
-const read = (): { at: number; list: Flight[] } | null => { try { const s = localStorage.getItem(KEY); return s ? JSON.parse(s) : null; } catch { return null; } };
+const read = (): { at: number; list: Flight[] } | null => { try { const s = localStorage.getItem(KEY); const v = s ? JSON.parse(s) : null; return v && typeof v.at === "number" && Array.isArray(v.list) ? v : null; } catch { return null; } };
 let soon: Promise<Flight[]> | null = null, got = 0;
 type Row = { id?: string; name?: string; net?: string; net_precision?: { id?: number }; status?: { abbrev?: string }; launch_service_provider?: { name?: string }; rocket?: { configuration?: { name?: string } }; mission?: { name?: string } | null; pad?: { name?: string; latitude?: number | string; longitude?: number | string } };
 export const flights = (): Promise<Flight[]> => {
@@ -9,7 +9,7 @@ export const flights = (): Promise<Flight[]> => {
   return (soon = fetch("https://ll.thespacedevs.com/2.3.0/launches/upcoming/?limit=40&hide_recent_previous=false").then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then((d: { results?: Row[] }) => {
     const list = (d.results ?? []).map((l): Flight => ({ id: String(l.id), rocket: l.rocket?.configuration?.name ?? l.name?.split("|")[0]?.trim() ?? "Rocket", mission: l.mission?.name ?? l.name?.split("|")[1]?.trim() ?? "", by: l.launch_service_provider?.name ?? "", at: Date.parse(l.net ?? ""), sure: (l.net_precision?.id ?? 9) <= 2, status: l.status?.abbrev ?? "", lon: Number(l.pad?.longitude), lat: Number(l.pad?.latitude), pad: l.pad?.name ?? "" })).filter((f) => Number.isFinite(f.at) && Number.isFinite(f.lon));
     try { localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), list })); } catch { /* private window */ } return list;
-  }).catch(() => { soon = null; got = Date.now() - HOUR + 120_000; return kept?.list ?? []; }));
+  }).catch(() => { /* ask again in ten minutes, not on every call: the library only allows a few requests an hour */ got = Date.now() - HOUR + 600_000; return kept?.list ?? []; }));
 };
 const km = (a: number, b: number, c: number, d: number) => { const k = Math.PI / 180, x = (c - a) * k * Math.cos(((b + d) / 2) * k), y = (d - b) * k; return Math.hypot(x, y) * 6371; };
 /** The next flight from this pad or its close neighbours. */

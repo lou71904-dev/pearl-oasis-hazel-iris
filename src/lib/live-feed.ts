@@ -1,4 +1,5 @@
 // @ts-nocheck
+import { VenueTally } from "./venue-tally.js";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { serverBirdeyeKey, serverEtherscanKey } from "@/lib/server-env";
@@ -1941,12 +1942,28 @@ async function cexBooks() {
 	}
 	return cexBookP;
 }
+const TALLY_FILE = "/tmp/dogelon-venue-tally.json";
+let tally = null, tallySaved = 0;
+function venueTally() {
+	if (tally) return tally;
+	tally = new VenueTally();
+	try { tally.load(JSON.parse(readFileSync(TALLY_FILE, "utf8"))); } catch {}
+	return tally;
+}
+function saveTally() {
+	if (Date.now() - tallySaved < 6e4) return;
+	tallySaved = Date.now();
+	try { writeFileSync(TALLY_FILE, JSON.stringify(venueTally())); } catch {}
+}
 async function collectCexBooks() {
+	const seen = venueTally();
+	let countOnly = false;
 	const trades = [];
 	const last = { ...cexBook?.last || {} };
 	const push = (id, amount, kind, source, time, price) => {
 		const n = Number(amount);
-		if (!n || n < 1e6) return;
+		if (n > 0) seen.add(source, id, kind, Date.parse(toIso(Number(time) || Date.now())));
+		if (countOnly || !n || n < 1e6) return;
 		const px = Number(price);
 		const priceOk = saneElonUsd(px) ? px : void 0;
 		trades.push({
@@ -1961,28 +1978,29 @@ async function collectCexBooks() {
 		});
 	};
 	const take = (source, rows, timeOf, limit, onRow) => {
-		const ranked = keepNewest(rows, timeOf, Math.max(limit, 1));
+		const ranked = keepNewest(rows, timeOf, 500);
 		if (!ranked.length) return;
 		last[source] = ranked[0].ms;
-		for (const item of ranked.slice(0, limit)) onRow(item.row, item.ms);
+		ranked.forEach((item, i) => { countOnly = i >= limit; onRow(item.row, item.ms); });
+		countOnly = false;
 	};
 	await Promise.allSettled([
 		(async () => {
-			const list = await getJson("https://api.mexc.com/api/v3/trades?symbol=ELONUSDT&limit=30");
+			const list = await getJson("https://api.mexc.com/api/v3/trades?symbol=ELONUSDT&limit=200");
 			if (!Array.isArray(list)) return;
-			take("MEXC", list, (t) => t.time, 8, (t) => push("mexc-" + (t.id ?? t.time ?? t.qty), t.qty, t.isBuyerMaker ? "sell" : "buy", "MEXC", t.time, t.price));
+			take("MEXC", list, (t) => t.time, 8, (t) => push("mexc-" + (t.id ?? `${t.time}-${t.price}-${t.qty}`), t.qty, t.isBuyerMaker ? "sell" : "buy", "MEXC", t.time, t.price));
 		})(),
 		(async () => {
 			const data = await getJson("https://api.kucoin.com/api/v1/market/histories?symbol=ELON-USDT");
 			take("KuCoin", data?.data || [], (t) => t.time, 8, (t, ms) => push("kucoin-" + t.tradeId, t.size, (t.side || "").toLowerCase() === "sell" ? "sell" : "buy", "KuCoin", ms, t.price));
 		})(),
 		(async () => {
-			const list = await getJson("https://api.gateio.ws/api/v4/spot/trades?currency_pair=DOGELONMARS_USDT&limit=20");
+			const list = await getJson("https://api.gateio.ws/api/v4/spot/trades?currency_pair=DOGELONMARS_USDT&limit=200");
 			if (!Array.isArray(list)) return;
 			take("Gate", list, (t) => t.create_time_ms, 8, (t) => push("gate-" + t.id, t.amount, t.side === "sell" ? "sell" : "buy", "Gate", Number(t.create_time_ms), t.price));
 		})(),
 		(async () => {
-			const data = await getJson("https://api.lbkex.com/v2/supplement/trades.do?symbol=elon_usdt&size=20");
+			const data = await getJson("https://api.lbkex.com/v2/supplement/trades.do?symbol=elon_usdt&size=100");
 			take("LBank", data?.data || [], (t) => t.date_ms || t.time, 8, (t) => {
 				const amt = t.amount ?? t.qty;
 				const typ = String(t.type || "").toLowerCase();
@@ -1991,7 +2009,7 @@ async function collectCexBooks() {
 			});
 		})(),
 		(async () => {
-			const data = await getJson("https://api.coinex.com/v2/spot/deals?market=ELONUSDT&limit=20");
+			const data = await getJson("https://api.coinex.com/v2/spot/deals?market=ELONUSDT&limit=100");
 			take("CoinEx", data?.data || [], (t) => t.created_at, 8, (t) => push("coinex-" + t.deal_id, t.amount, (t.side || "").toLowerCase() === "sell" ? "sell" : "buy", "CoinEx", t.created_at, t.price));
 		})(),
 		(async () => {
@@ -1999,7 +2017,7 @@ async function collectCexBooks() {
 			take("CRO", data?.result?.data || [], (t) => t.t, 8, (t) => push("cro-" + t.d, t.q, (t.s || "").toLowerCase() === "sell" ? "sell" : "buy", "CRO", t.t, t.p));
 		})(),
 		(async () => {
-			const data = await getJson("https://api.huobi.pro/market/history/trade?symbol=elonusdt&size=15");
+			const data = await getJson("https://api.huobi.pro/market/history/trade?symbol=elonusdt&size=200");
 			const flat = [];
 			for (const batch of data?.data || []) for (const t of batch.data || []) flat.push(t);
 			take("HTX", flat, (t) => t.ts, 8, (t) => {
@@ -2009,7 +2027,7 @@ async function collectCexBooks() {
 			});
 		})(),
 		(async () => {
-			const data = await getJson("https://open-api.bingx.com/openApi/spot/v1/market/trades?symbol=ELON-USDT&limit=20");
+			const data = await getJson("https://open-api.bingx.com/openApi/spot/v1/market/trades?symbol=ELON-USDT&limit=100");
 			take("BingX", data?.data || [], (t) => t.time, 8, (t) => push("bingx-" + t.id, t.qty, t.buyerMaker ? "sell" : "buy", "BingX", t.time, t.price));
 		})(),
 		(async () => {
@@ -2021,6 +2039,7 @@ async function collectCexBooks() {
 			});
 		})()
 	]);
+	saveTally();
 	return { at: Date.now(), trades, last };
 }
 async function fetchCex() {
@@ -2227,6 +2246,11 @@ async function fetchVolumeAll(spotPrice) {
 			if (t && live("CRO")) add("CRO", t.vv);
 		})()
 	]);
+	// Exchanges only publish volume. The split comes from our own count of their trades.
+	for (const name of venueTally().venues()) {
+		const c = venueTally().counts(name);
+		add(name, 0, c.buys, c.sells);
+	}
 	return {
 		byVenue,
 		dexVol: byVenue.DEX?.vol || 0,
